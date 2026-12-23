@@ -1,0 +1,10 @@
+133a134,142
+>         for _it in range(12):
+>             if not lip < 1:
+>                 break
+>             rho_new = arb((arb("1.05") * F / (1 - lip)).upper())
+>             if not rho_new < rho:
+>                 break
+>             rho = rho_new
+>             L, comps, kw, rows = FP.lipschitz_and_forcing(sa, P, Q, C, k, rho, wts)
+>             lip = LS.weighted_norm(L, wts)

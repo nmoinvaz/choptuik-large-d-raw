@@ -1,0 +1,21 @@
+ok   T1 real segment: u*/edge = 0.99514, edge r_p^2/sqrt2 = 0.013662, room 6.645e-05
+ok   T1 corner (r1, alpha): rho U0/(cos+sin) = 0.98509, room 0.0151
+ok   T1 spiral: max over 4000 points 0.99514 at theta 0.000
+ok   T1 ray: max 0.98509
+ok   T1 spiral cells: max over cell corners 0.99713
+ok   T1 consts rho_max: cells reach 0.01362275 <= edge 0.01366201
+ok   T2 stiff exponent: mine 22.029557, programs' 22.029557
+ok   T2 G second >= fast mode: G = 24.810 against the fast mode's own exponent 22.842 (+1.97)
+ok   T2 G review >= fast mode: G = 30.451 against the fast mode's own exponent 22.842 (+7.61)
+ok   T2 N_arc eps: mine 1.4590e-22, review 1.4590e-22 (row C+0 of B5(1) at Z = 0.0089)
+ok   T2 review's bound: ln(bound/ball) mine -19.82, program -19.82
+ok   T3 C_E from its factors: 1/(2u*) 36.7767 + (1-mu+) ln u* 3.1430 + ln|V^-1| 0.3927 + ln sum x_Phi 11.5233 = 51.8357 (stored 51.8357)
+ok   T3 min|J_D| on dX: mine 2.6534e-11 (midpoint model 2.7380e-11), stored 2.6262e-11; |J^-1|_inf mine 42.77, stored 44.37
+ok   T3 degree inequality: ln n >= 63.6268 (grid 0.05 -> 63.65; stored 63.65)
+ok   T3 Krawczyk: passes from ln n = 63.4 (margins there ['2.58e-11', '3.67e-10']); the degree test binds (63.627)
+ok   T4 H2 pad: |W|/z needed 7.8861e-10 of pad 1e-09 (stored 7.8861e-10); closes to ln n = 63.46
+ok   T4 G1: mine 6.7366e-02, stored 6.7360e-02
+ok   T4 G5: mine 9.1709e-03, stored 9.1710e-03
+ok   T4 r_tot: mine 0.79012, stored 0.79012 (G_L 0.505747 from lemma L, d 2.76e-08 from the slow data: stored)
+ok   T5 XBALL: 20 max x = 1.5582e+07 <= XBALL 2.0e+07 (use 0.78)
+exit 0 

@@ -1,0 +1,119 @@
+$ /home/sprite/venv/bin/python b5_system.py --M=3
+        Phi' formula of f_eps vs the total derivative of the Phi relation along the flow, worst relative difference 4.8e-51 (PASS, threshold 1e-30)
+        f_eps - f_0 with vt arbitrary, worst |difference| |z|^2/eps = 127.702 at eps = 1e-30 and 127.702 at 1e-40, relative difference 4.51e-29 (PASS: O(eps), threshold 1e-10; an O(1) vt-dependence of the limit would give 1e10)
+exit 0
+
+$ /home/sprite/venv/bin/python b5_system.py --M=3 --mutate=t5
+        f_eps - f_0 with vt arbitrary, worst |difference| |z|^2/eps = 6.50456e+28 at eps = 1e-30 and 6.50456e+38 at 1e-40, relative difference 1.0e+10 (FAIL: O(eps), threshold 1e-10; an O(1) vt-dependence of the limit would give 1
+MUTATION t5: some check must FAIL: caught
+exit 0
+
+$ /home/sprite/venv/bin/python b5_system.py --M=3 --mutate=cvt
+        f_eps - f_0 with vt arbitrary, worst |difference| |z|^2/eps = 9.97164e+26 at eps = 1e-30 and 9.97164e+36 at 1e-40, relative difference 1.0e+10 (FAIL: O(eps), threshold 1e-10; an O(1) vt-dependence of the limit would give 1
+MUTATION cvt: some check must FAIL: caught
+exit 0
+
+$ /home/sprite/venv/bin/python j1_close_M3.py counts --M=3
+M = 3: NO = 4, NE = 5, NY = 13; counts l1_vs_sup 4, set_even 5, even_odd 4, odd_odd 4, even_even 5
+exit 0
+
+$ /home/sprite/venv/bin/python j1_close_M3.py counts --M=1
+M = 1: NO = 2, NE = 3, NY = 7; counts l1_vs_sup 2, set_even 3, even_odd 2, odd_odd 2, even_even 3
+exit 0
+
+$ /home/sprite/venv/bin/python j1_close_M3.py pi --M=3
+N = 13 (M = 3): ||X - I|| = 0.0130848673598, Lemma Pi's bound with c = 13: 0.0130848673598; holds: True
+exit 0
+
+$ /home/sprite/venv/bin/python j1_close_M3.py pi --M=1
+N = 7 (M = 1): ||X - I|| = 0.00702455726685, Lemma Pi's bound with c = 7: 0.00702455726685; holds: True
+exit 0
+
+$ /home/sprite/venv/bin/python j1_close_M3.py pi --M=3 --mutate=c7
+N = 13 (M = 3): ||X - I|| = 0.0130848673598, Lemma Pi's bound with c = 7: 0.00702455726685; holds: False
+exit 1
+
+$ /home/sprite/venv/bin/python j1_close_M3.py seg --u=0.00855 --out=/tmp/seg_chk.json
+  cell 60 [0.00773, 0.00855] 2 s
+sups: gF 62.724, gP 98.504, gC 161.67, kP 3.2648, kC 7.4459, G 57.277, vt_lip 5010.6; ell P 4.917e-17, F 4.917e-18, C 9.835e-16, v 4.917e-17  [2.3 s]
+exit 0
+
+$ /home/sprite/venv/bin/python j1_close_M3.py flows --out=/tmp/eps_chk.json
+z1 = 5.042898757493765e-4: eps_L = 0.100534, int g = 0.0957957; s_P 3.783e-11, s_C 4.536e-17; sups gF 62.172, gP 98.639, gC 163.4, kP 3.2859, kC 7.5422; delta 0.019367, ||V|| 1.3991, ||V^-1|| 1.6602 [0 s]
+exit 0
+
+$ /home/sprite/venv/bin/python j1_close_M3.py inputs --h2=j1_close_M3_h2.json --out=/tmp/in_chk.json
+ln n 89.0: rho1 3.460e-16; |C| 1, |C^-1| 1, l1 1 -> 1.001 holds: True; |P|_inf 2.726475887
+ln n 100.0: rho1 4.248e-18; |C| 1, |C^-1| 1, l1 1 -> 1.001 holds: True; |P|_inf 2.726475887
+exit 0
+
+$ /home/sprite/venv/bin/python j1_close_M3.py h2 --path=/home/sprite/raw364x/I364-j1close3-sprite/h2/path_A.json,/home/sprite/raw364x/I364-j1close3-sprite/h2/path_B.json,/home/sprite/raw364x/I364-j1close3-sprite/h2/path_0.0045.json --out=/tmp/h2_chk.json
+  ln n = 89, pad 1e-12: closes with 4 targets [0.003, 0.0033, 0.004, 0.0055] from the B5 anchor Z = 0.0026
+  ln n = 100, pad 1e-12: closes with 2 targets [0.0033, 0.0048] from the B5 anchor Z = 0.0026
+exit 0
+
+$ /home/sprite/venv/bin/python j1_close_M3.py h2 --orig --path=/home/sprite/raw364x/I364-j1close3-sprite/h2/path_A.json,/home/sprite/raw364x/I364-j1close3-sprite/h2/path_B.json,/home/sprite/raw364x/I364-j1close3-sprite/h2/path_0.0045.json --out=/tmp/h2o_chk.json
+  ln n = 89, pad 1e-12: closes with 4 targets [0.003, 0.0033, 0.004, 0.0055] from the B5 anchor Z = 0.0026
+  ln n = 100, pad 1e-12: closes with 2 targets [0.0033, 0.0048] from the B5 anchor Z = 0.0026
+exit 0
+
+$ /home/sprite/venv/bin/python j1_close_M3.py peak --targets=0.0058 --out=/tmp/peak_chk.json
+target 0.0058: c = 0.043731, peak of x over the path 2.78e+07 (value at the target 2.78e+07); 2 x_peak = 5.56e+07 < XBALL = 1e+14: True
+exit 0
+
+$ /home/sprite/venv/bin/python j1_close_M3.py peak --targets=0.0030 --mutate=xball --out=/tmp/peak_chk2.json
+target 0.003: c = 0.01, peak of x over the path 2.483e+06 (value at the target 2.483e+06); 2 x_peak = 4.97e+06 < XBALL = 1e+14: False
+MUTATION xball: a row must fail: caught
+exit 1
+
+$ /home/sprite/venv/bin/python j1_close_M3.py close --seg=j1_close_M3_seg_0.0045.json,j1_close_M3_seg_0.0072.json,j1_close_M3_seg_0.00855.json --flows=j1_close_M3_flow_0.0045.json,j1_close_M3_flow_0.0072.json,j1_close_M3_flow_0.00855.json --eps=j1_close_M3_eps.json --inputs=j1_close_M3_inputs.json --h2=j1_close_M3_h2.json --peak=j1_close_M3_peak.json --jarc=b8m3_lcj_arc_M3_L82.json
+smallest ln n of the rows at which every hypothesis holds (rows run: 82, 89, 100): u* 0.0045: 82.0, u* 0.0072: 82.0, u* 0.00855: 82.0
+=> every hypothesis holds in every row
+exit 0
+
+$ /home/sprite/venv/bin/python j1_close_M3.py close --seg=j1_close_M3_seg_0.0045.json,j1_close_M3_seg_0.0072.json,j1_close_M3_seg_0.00855.json --flows=j1_close_M3_flow_0.0045.json,j1_close_M3_flow_0.0072.json,j1_close_M3_flow_0.00855.json --eps=j1_close_M3_eps.json --inputs=j1_close_M3_inputs.json --h2=j1_close_M3_h2.json --peak=j1_close_M3_peak.json --jarc=b8m3_lcj_arc_M3_L82.json --mutate=pad
+smallest ln n of the rows at which every hypothesis holds (rows run: 82, 89, 100): u* 0.0045: None, u* 0.0072: None, u* 0.00855: None
+MUTATION pad: a row must fail: caught (exit 1)
+exit 1
+
+$ /home/sprite/venv/bin/python j1_close_M3.py close --seg=j1_close_M3_seg_0.0045.json,j1_close_M3_seg_0.0072.json,j1_close_M3_seg_0.00855.json --flows=j1_close_M3_flow_0.0045.json,j1_close_M3_flow_0.0072.json,j1_close_M3_flow_0.00855.json --eps=j1_close_M3_eps.json --inputs=j1_close_M3_inputs.json --h2=j1_close_M3_h2.json --peak=j1_close_M3_peak.json --jarc=b8m3_lcj_arc_M3_L82.json --mutate=eps
+smallest ln n of the rows at which every hypothesis holds (rows run: 82, 89, 100): u* 0.0045: 100.0, u* 0.0072: 100.0, u* 0.00855: 100.0
+MUTATION eps: a row must fail: caught (exit 1)
+exit 1
+
+$ /home/sprite/venv/bin/python j1_close_M3.py close --seg=j1_close_M3_seg_0.0045.json,j1_close_M3_seg_0.0072.json,j1_close_M3_seg_0.00855.json --flows=j1_close_M3_flow_0.0045.json,j1_close_M3_flow_0.0072.json,j1_close_M3_flow_0.00855.json --eps=j1_close_M3_eps.json --inputs=j1_close_M3_inputs.json --h2=j1_close_M3_h2.json --peak=j1_close_M3_peak.json --jarc=b8m3_lcj_arc_M3_L82.json --mutate=groen
+smallest ln n of the rows at which every hypothesis holds (rows run: 82, 89, 100): u* 0.0045: None, u* 0.0072: None, u* 0.00855: None
+MUTATION groen: a row must fail: caught (exit 1)
+exit 1
+
+$ /home/sprite/venv/bin/python j1_close_M3.py close --seg=j1_close_M3_seg_0.0045.json,j1_close_M3_seg_0.0072.json,j1_close_M3_seg_0.00855.json --flows=j1_close_M3_flow_0.0045.json,j1_close_M3_flow_0.0072.json,j1_close_M3_flow_0.00855.json --eps=j1_close_M3_eps.json --inputs=j1_close_M3_inputs.json --h2=j1_close_M3_h2.json --peak=j1_close_M3_peak.json --jarc=b8m3_lcj_arc_M3_L82.json --mutate=slow
+smallest ln n of the rows at which every hypothesis holds (rows run: 82, 89, 100): u* 0.0045: 82.0, u* 0.0072: 82.0, u* 0.00855: 82.0
+MUTATION slow: a row must fail: NOT caught
+exit 0
+
+$ /home/sprite/venv/bin/python j1_close_M3.py close --seg=j1_close_M3_seg_0.0045.json,j1_close_M3_seg_0.0072.json,j1_close_M3_seg_0.00855.json --flows=j1_close_M3_flow_0.0045.json,j1_close_M3_flow_0.0072.json,j1_close_M3_flow_0.00855.json --eps=j1_close_M3_eps.json --inputs=j1_close_M3_inputs.json --h2=j1_close_M3_h2.json --peak=j1_close_M3_peak.json --jarc=b8m3_lcj_arc_M3_L82.json --mutate=slow6
+smallest ln n of the rows at which every hypothesis holds (rows run: 82, 89, 100): u* 0.0045: None, u* 0.0072: None, u* 0.00855: None
+MUTATION slow6: a row must fail: caught (exit 1)
+exit 1
+
+$ /home/sprite/venv/bin/python j1_close_M3.py close --seg=j1_close_M3_seg_0.0045.json,j1_close_M3_seg_0.0072.json,j1_close_M3_seg_0.00855.json --flows=j1_close_M3_flow_0.0045.json,j1_close_M3_flow_0.0072.json,j1_close_M3_flow_0.00855.json --eps=j1_close_M3_eps.json --inputs=j1_close_M3_inputs.json --h2=j1_close_M3_h2.json --peak=j1_close_M3_peak.json --jarc=b8m3_lcj_arc_M3_L82.json --path=/home/sprite/raw364x/I364-j1close3-sprite/h2/path_A.json,/home/sprite/raw364x/I364-j1close3-sprite/h2/path_B.json,/home/sprite/raw364x/I364-j1close3-sprite/h2/path_0.0045.json
+smallest ln n of the rows at which every hypothesis holds (rows run: 82, 89, 100): u* 0.0045: 82.0, u* 0.0072: 82.0, u* 0.00855: 82.0
+=> every hypothesis holds in every row
+exit 0
+
+$ /home/sprite/venv/bin/python j1_close_M3.py control --M=1 --flow=j1_close_M3_m1_flow.json --inputs=j1_close_M3_m1_inputs.json
+M = 1, u* = 0.00919681, ln n = 79.55: Groenwall e^G - 1 + d e^G = 0.417325 (j1_close.py 0.413461; G_L 0.34557 against 0.34284); G1 3.2013e-03 (3.2013e-03), G5 6.911e-07 (Schwarz; j1_close.py's Cauchy 2.387e-06); d 1.81e-08 (1.81e-
+exact flow: r_tot = 0.06644 (J1_flow_M3.md 3: 0.0663), rho = 5.1596e-03
+exit 0
+
+$ /home/sprite/venv/bin/python j1_close_M3.py control --M=1 --mutate=eps --flow=j1_close_M3_m1_flow.json --inputs=j1_close_M3_m1_inputs.json
+M = 1, u* = 0.00919681, ln n = 79.55: Groenwall e^G - 1 + d e^G = inf (j1_close.py inf; G_L 0.34557 against 0.34284); G1 3.2013e+03 (3.2013e+03), G5 6.911e-07 (Schwarz; j1_close.py's Cauchy 2.387e-06); d 1.81e-08 (1.81e-08)
+exact flow: r_tot = inf (J1_flow_M3.md 3: 0.0663), rho = inf
+exit 1
+
+$ /home/sprite/venv/bin/python j1_close_M3.py scan --dirs=/home/sprite/raw364x/I364-j1close3-sprite/scan/L78,/home/sprite/raw364x/I364-j1close3-sprite/scan/L76,/home/sprite/raw364x/I364-j1close3-sprite/scan/L74,/home/sprite/raw364x/I364-j1close3-sprite/scan/L73,/home/sprite/raw364x/I364-j1close3-sprite/scan/L72,/home/sprite/raw364x/I364-j1close3-sprite/scan/L70 --out=/tmp/scan_chk.json
+ 78.0   5e-08            0.482            1.400            2.293  no
+smallest ln n at which every hypothesis holds for some pad (three u*): 73.0
+exit 0
+
+DONE

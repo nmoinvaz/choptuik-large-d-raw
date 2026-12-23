@@ -1,0 +1,45 @@
+[12] #0 arg -1.41304: herm from 4 nodes between -1.4170 and -1.3171; the other interpolant differs by 1.0e+00
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:78: RuntimeWarning: overflow encountered in multiply
+  dnum = q * ((2 * j + 2) * dS[j] + imw * dS[j])
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:78: RuntimeWarning: invalid value encountered in multiply
+  dnum = q * ((2 * j + 2) * dS[j] + imw * dS[j])
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:80: RuntimeWarning: overflow encountered in matmul
+  dnum = dnum - fold(dG[1:j + 2].T @ (D[j::-1][:j + 1] * wts) + G[1:j + 2].T @ (dD[j::-1][:j + 1] * wts), o)
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:80: RuntimeWarning: invalid value encountered in matmul
+  dnum = dnum - fold(dG[1:j + 2].T @ (D[j::-1][:j + 1] * wts) + G[1:j + 2].T @ (dD[j::-1][:j + 1] * wts), o)
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:67: RuntimeWarning: overflow encountered in matmul
+  dsj = dsj - fold(dG[1:j + 1].T @ S[j - 1::-1][:j] + G[1:j + 1].T @ dS[j - 1::-1][:j], o)
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:67: RuntimeWarning: invalid value encountered in matmul
+  dsj = dsj - fold(dG[1:j + 1].T @ S[j - 1::-1][:j] + G[1:j + 1].T @ dS[j - 1::-1][:j], o)
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:52: RuntimeWarning: invalid value encountered in multiply
+  return out * space
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:70: RuntimeWarning: overflow encountered in matmul
+  em = fold(D[:mm].T @ D[mm - 1::-1][:mm], e)
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:70: RuntimeWarning: invalid value encountered in matmul
+  em = fold(D[:mm].T @ D[mm - 1::-1][:mm], e)
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:71: RuntimeWarning: overflow encountered in matmul
+  dem = fold(dD[:mm].T @ D[mm - 1::-1][:mm] + D[:mm].T @ dD[mm - 1::-1][:mm], e)
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:71: RuntimeWarning: invalid value encountered in matmul
+  dem = fold(dD[:mm].T @ D[mm - 1::-1][:mm] + D[:mm].T @ dD[mm - 1::-1][:mm], e)
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:51: RuntimeWarning: overflow encountered in add
+  np.add.at(out, Iflat, P[ok])
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:77: RuntimeWarning: overflow encountered in multiply
+  num = q * ((2 * j + 2) * S[j] + imw * S[j])
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:77: RuntimeWarning: invalid value encountered in add
+  num = q * ((2 * j + 2) * S[j] + imw * S[j])
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:77: RuntimeWarning: invalid value encountered in multiply
+  num = q * ((2 * j + 2) * S[j] + imw * S[j])
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:78: RuntimeWarning: invalid value encountered in add
+  dnum = q * ((2 * j + 2) * dS[j] + imw * dS[j])
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:79: RuntimeWarning: overflow encountered in matmul
+  num = num - fold(G[1:j + 2].T @ (D[j::-1][:j + 1] * wts), o)
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:81: RuntimeWarning: overflow encountered in matmul
+  num = num - fold(CE[1:j + 2].T @ D[j::-1][:j + 1], o)
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:82: RuntimeWarning: overflow encountered in matmul
+  dnum = dnum - fold(dCE[1:j + 2].T @ D[j::-1][:j + 1] + CE[1:j + 2].T @ dD[j::-1][:j + 1], o)
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:66: RuntimeWarning: overflow encountered in matmul
+  sj = sj - fold(G[1:j + 1].T @ S[j - 1::-1][:j], o)
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:66: RuntimeWarning: invalid value encountered in matmul
+  sj = sj - fold(G[1:j + 1].T @ S[j - 1::-1][:j], o)
+/home/sprite/w363u/solver/inner_stokes/complex_amp_jac.py:71: RuntimeWarning: overflow encountered in add
+  dem = fold(dD[:mm].T @ D[mm - 1::-1][:mm] + D[:mm].T @ dD[mm - 1::-1][:mm], e)

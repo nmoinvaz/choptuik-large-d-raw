@@ -1,0 +1,22 @@
+[12] #0 arg -1.41304: herm from 4 nodes between -1.4170 and -1.3171; the other interpolant differs by 5.0e-05
+   it 0: |F| 1.22e+01 sv 4.95e+07 6.70e-01 newton step 1.15e+00 (strong 2.5e-07, weak 1.1e+00) rho 2.1e-06
+   it 1: |F| 6.13e+00 sv 4.33e+06 3.48e-01 newton step 1.08e+00 (strong 1.4e-06, weak 1.1e+00) rho 1.2e-05
+[12] failed step to -1.41304 (step 0.0040, 70 s): STOP: Newton did not converge: damping below 0.015625: the Newton step 1.1e+00 at the trial against 1.1e+00; the step is now 0.0020
+[12] #0 arg -1.41504: herm from 4 nodes between -1.4170 and -1.3171; the other interpolant differs by 1.4e-05
+[12] #0 x 1.86156-11.85473j arg -1.41504: bands at the guess: lower (lower mm 3.1e-01, W -1.06), contour (0.7, -0.4, 1.2, 0.0)
+/home/sprite/w363u/solver/inner_stokes/complex_amp_sing.py:149: RuntimeWarning: divide by zero encountered in scalar divide
+  step = k * Q / dQ
+/home/sprite/w363u/solver/inner_stokes/complex_amp_sing.py:151: RuntimeWarning: invalid value encountered in scalar multiply
+  step *= cap * r1 / abs(step)
+/home/sprite/w363u/solver/inner_stokes/inner_np.py:107: RuntimeWarning: invalid value encountered in divide
+  dD = (self.mul(C, S, o) - self.imw * xi * D) / (xi * xi)
+/home/sprite/w363u/solver/inner_stokes/inner_np.py:112: RuntimeWarning: invalid value encountered in divide
+  dC = cE / xi
+/home/sprite/w363u/solver/inner_stokes/inner_np.py:116: RuntimeWarning: invalid value encountered in divide
+  dS = (r2 - self.imw * xi * S) / (xi * xi)
+/home/sprite/venv/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in divide
+  err5 = np.dot(K.T, self.E5) / scale
+/home/sprite/venv/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in divide
+  err3 = np.dot(K.T, self.E3) / scale
+   cells: {'clear': 158, 'occupied': 41, 'unresolved': 0}, 19 poles, 252 loops, 152 s; present clearance -0.015
+   no contour of the family has a non-negative clearance; 66166 candidates with clearance >= -0.04
