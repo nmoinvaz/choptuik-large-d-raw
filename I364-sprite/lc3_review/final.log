@@ -1,0 +1,159 @@
+$ /home/sprite/venv/bin/python lc3_review.py series
+kmax 7 iterations 15 omega 3.88177304253163
+|c_0(0)|_1 = 1.000000e+00
+|c_1(0)|_1 = 7.445457e+00
+|c_2(0)|_1 = 1.283061e+02
+|c_3(0)|_1 = 1.754136e+03
+|c_4(0)|_1 = 2.425752e+04
+|c_5(0)|_1 = 7.464020e+05
+|c_6(0)|_1 = 1.967059e+07
+|c_7(0)|_1 = 4.607945e+08
+rho_4 at e^5: sum |coef| = 2.572233e+06; sum |coef|/m = 4.719956e+05
+rho_4 at e^6: sum |coef| = 3.706779e+07; sum |coef|/m = 5.519177e+06
+exit 0
+
+$ /home/sprite/venv/bin/python lc3_review.py check
+residuals of the original equations at Z^K, x = 0.37
+  c    1.572e-11 1.578e-16 1.578e-21 1.578e-26  log10 slopes -5.00 -5.00 -5.00
+  b    2.416e-12 2.398e-17 2.396e-22 2.396e-27  log10 slopes -5.00 -5.00 -5.00
+  p+m  2.104e-11 2.123e-16 2.124e-21 2.125e-26  log10 slopes -5.00 -5.00 -5.00
+  p-m  1.014e-08 1.008e-12 1.007e-16 1.007e-20  log10 slopes -4.00 -4.00 -4.00
+check PASS
+exit 0
+
+$ /home/sprite/venv/bin/python lc3_review.py check --mutate=beta
+residuals of the original equations at Z^K, x = 0.37
+  c    1.923e-11 1.930e-16 1.931e-21 1.931e-26  log10 slopes -5.00 -5.00 -5.00
+  b    2.897e-09 2.920e-12 2.922e-15 2.923e-18  log10 slopes -3.00 -3.00 -3.00
+  p+m  2.666e-11 2.693e-16 2.696e-21 2.696e-26  log10 slopes -5.00 -5.00 -5.00
+  p-m  1.107e-08 1.101e-12 1.101e-16 1.101e-20  log10 slopes -4.00 -4.00 -4.00
+check FAIL
+exit 1
+
+$ /home/sprite/venv/bin/python lc3_review.py kernel --lnn=15
+ln n = 15.0: exponents at x = 1 above (n-1)/2:  3.2370+11.2787i; 3.2176+3.8876i; 3.2176-3.8876i; 3.2370-11.2787i
+  eta_L = sup_L ||(I-Gamma)^-1 eta||_1 / |x(x+1)| = 14.1155 (max at r,phi = (0.025, 0.0); 126 samples)
+  min Re 1/(x(x+1)) on L = 0.48178 at (0.025, 0.0); their (1 - c1 delta/2)/2 = 0.46803
+  N_L = (n-1) min Re g - eta_L = 1.5749e+06   (n = 3.2690e+06)
+  N_L = 1.5749e+06 below the smallest Re exponent 1.6345e+06: True; smallest |Im nu_i - Im nu_j| = 7.3911 (no integer difference)
+  ||Gamma||_1 on the arc of L: 4.434e-06
+exit 0
+
+$ /home/sprite/venv/bin/python lc3_review.py kernel --lnn=20
+ln n = 20.0: exponents at x = 1 above (n-1)/2:  3.2370+11.2786i; 3.2176+3.8876i; 3.2176-3.8876i; 3.2370-11.2786i
+  eta_L = sup_L ||(I-Gamma)^-1 eta||_1 / |x(x+1)| = 14.1155 (max at r,phi = (0.025, 0.0); 126 samples)
+  min Re 1/(x(x+1)) on L = 0.48178 at (0.025, 0.0); their (1 - c1 delta/2)/2 = 0.46803
+  N_L = (n-1) min Re g - eta_L = 2.3374e+08   (n = 4.8517e+08)
+  N_L = 2.3374e+08 below the smallest Re exponent 2.4258e+08: True; smallest |Im nu_i - Im nu_j| = 7.3911 (no integer difference)
+  ||Gamma||_1 on the arc of L: 2.988e-08
+exit 0
+
+$ /home/sprite/venv/bin/python lc3_review.py kernel --lnn=15 --mutate=nl
+ln n = 15.0: exponents at x = 1 above (n-1)/2:  3.2370+11.2787i; 3.2176+3.8876i; 3.2176-3.8876i; 3.2370-11.2787i
+  eta_L = sup_L ||(I-Gamma)^-1 eta||_1 / |x(x+1)| = 14.1155 (max at r,phi = (0.025, 0.0); 126 samples)
+  min Re 1/(x(x+1)) on L = 0.48178 at (0.025, 0.0); their (1 - c1 delta/2)/2 = 0.46803
+  N_L = (n-1) min Re g - eta_L = 1.5749e+06   (n = 3.2690e+06)
+  N_L = 3.1499e+06 below the smallest Re exponent 1.6345e+06: False; smallest |Im nu_i - Im nu_j| = 7.3911 (no integer difference)
+  ||Gamma||_1 on the arc of L: 4.434e-06
+exit 1
+
+$ /home/sprite/venv/bin/python lc3_review.py box
+  centre  c5 7.46402008e+05 r4 4.71995601e+05 Re/Im exponents 3.23699-11.27868i 3.21762-3.88757i 3.21762+3.88757i 3.23699+11.27868i
+  p0-     c5 7.46402008e+05 r4 4.71995601e+05 Re/Im exponents 3.23699-11.27868i 3.21762-3.88757i 3.21762+3.88757i 3.23699+11.27868i
+  p0+     c5 7.46402008e+05 r4 4.71995601e+05 Re/Im exponents 3.23699-11.27868i 3.21762-3.88757i 3.21762+3.88757i 3.23699+11.27868i
+  p1-     c5 7.46402008e+05 r4 4.71995601e+05 Re/Im exponents 3.23699-11.27868i 3.21762-3.88757i 3.21762+3.88757i 3.23699+11.27868i
+  p1+     c5 7.46402008e+05 r4 4.71995601e+05 Re/Im exponents 3.23699-11.27868i 3.21762-3.88757i 3.21762+3.88757i 3.23699+11.27868i
+  p2-     c5 7.46402008e+05 r4 4.71995601e+05 Re/Im exponents 3.23699-11.27868i 3.21762-3.88757i 3.21762+3.88757i 3.23699+11.27868i
+  p2+     c5 7.46402008e+05 r4 4.71995601e+05 Re/Im exponents 3.23699-11.27868i 3.21762-3.88757i 3.21762+3.88757i 3.23699+11.27868i
+  p3-     c5 7.46402008e+05 r4 4.71995601e+05 Re/Im exponents 3.23699-11.27868i 3.21762-3.88757i 3.21762+3.88757i 3.23699+11.27868i
+  p3+     c5 7.46402008e+05 r4 4.71995601e+05 Re/Im exponents 3.23699-11.27868i 3.21762-3.88757i 3.21762+3.88757i 3.23699+11.27868i
+  all+    c5 7.46402008e+05 r4 4.71995601e+05 Re/Im exponents 3.23699-11.27868i 3.21762-3.88757i 3.21762+3.88757i 3.23699+11.27868i
+  all-    c5 7.46402008e+05 r4 4.71995601e+05 Re/Im exponents 3.23699-11.27868i 3.21762-3.88757i 3.21762+3.88757i 3.23699+11.27868i
+  spread over the vertices: c5 3.16e-12 (relative), r4 2.08e-12, exponents 3.65e-12 (absolute); these are samples at vertices of the box `uniq`'s half widths, not an enclosure
+box PASS
+exit 0
+
+$ /home/sprite/venv/bin/python lc3_review.py truth --lnn=15 --from=/home/sprite/out364m/truth_L15b.json --bands=b8m3_lc_scan_K4_arc_uniq.jsonl
+  formal prediction (c_5 e^5 + c_6 e^6 + c_7 e^7) n^5: -5.19312e+04+1.74649e+05j, -3.31411e+04+1.32372e+05j, -1.09070e+05+2.77373e-72j, -3.31411e+04-1.32372e+05j, -5.19312e+04-1.74649e+05j
+  |d|_1 n^5: numeric 7.463969e+05, formal 7.463971e+05; numeric / d0 = 3.0741e-02 (d0 = 2.4280e+07)
+  max |numeric - formal| / max|formal| = 3.330e-07; change between the two eta = 0.000e+00
+truth PASS
+  true remainder against the claimed bands (ratio |R| / (h w); w = theta^a (1+x)^10, n^-5 units):
+    x        V        S        beta^    c
+    0.003   1.896e-02 2.039e-02 1.095e-03 2.950e-02  N0
+    0.02    1.603e-02 1.169e-01 3.099e-02 2.494e-02  N0
+    0.05    1.199e-02 2.258e-01 4.043e-01 1.866e-02  N0
+    0.1     7.328e-03 3.014e-03 6.276e-04 1.167e-02  Na
+    0.2     3.071e-03 2.972e-03 2.496e-03 4.866e-03  Na
+    0.4     6.620e-04 2.365e-03 6.986e-03 1.018e-03  Na
+    0.6     1.900e-04 2.685e-03 1.223e-02 2.514e-04  Na
+    0.8     9.966e-05 4.068e-03 2.154e-02 6.063e-05  Na
+    0.95    1.001e-04 5.696e-03 3.134e-02 1.030e-05  Na
+    0.98    1.037e-04 7.127e-03 6.765e-01 3.035e-01  L
+    0.99    1.048e-04 7.298e-03 6.913e-01 1.488e-01  L
+    0.999   1.059e-04 7.454e-03 7.048e-01 1.462e-02  L
+  largest ratios: {'V': '1.896e-02', 'S': '2.258e-01', 'b': '7.048e-01', 'c': '3.035e-01'} -> inside
+exit 0
+
+$ /home/sprite/venv/bin/python lc3_review.py truth --lnn=15 --from=/home/sprite/out364m/truth_L15b.json --mutate=c5
+  formal prediction (c_5 e^5 + c_6 e^6 + c_7 e^7) n^5: 1.28066e+00-7.71749e-01j, 9.28983e-01-9.57502e-01j, 3.58612e-01-9.41849e-78j, 9.28983e-01+9.57502e-01j, 1.28066e+00+7.71749e-01j
+  |d|_1 n^5: numeric 7.463969e+05, formal 6.017248e+00; numeric / d0 = 3.0741e-02 (d0 = 2.4280e+07)
+  max |numeric - formal| / max|formal| = 1.219e+05; change between the two eta = 0.000e+00
+truth FAIL
+exit 1
+
+$ /home/sprite/venv/bin/python lc3_review.py truth --lnn=15 --from=/home/sprite/out364m/truth_L15b.json --bands=b8m3_lc_scan_K4_arc_uniq.jsonl --mutate=hb
+  formal prediction (c_5 e^5 + c_6 e^6 + c_7 e^7) n^5: -5.19312e+04+1.74649e+05j, -3.31411e+04+1.32372e+05j, -1.09070e+05+2.77373e-72j, -3.31411e+04-1.32372e+05j, -5.19312e+04-1.74649e+05j
+  |d|_1 n^5: numeric 7.463969e+05, formal 7.463971e+05; numeric / d0 = 3.0741e-02 (d0 = 2.4280e+07)
+  max |numeric - formal| / max|formal| = 3.330e-07; change between the two eta = 0.000e+00
+truth PASS
+  true remainder against the claimed bands (ratio |R| / (h w); w = theta^a (1+x)^10, n^-5 units):
+    x        V        S        beta^    c
+    0.003   1.896e-02 2.039e-02 1.095e-03 2.950e-02  N0
+    0.02    1.603e-02 1.169e-01 3.099e-02 2.494e-02  N0
+    0.05    1.199e-02 2.258e-01 4.043e-01 1.866e-02  N0
+    0.1     7.328e-03 3.014e-03 6.276e-04 1.167e-02  Na
+    0.2     3.071e-03 2.972e-03 2.496e-03 4.866e-03  Na
+    0.4     6.620e-04 2.365e-03 6.986e-03 1.018e-03  Na
+    0.6     1.900e-04 2.685e-03 1.223e-02 2.514e-04  Na
+    0.8     9.966e-05 4.068e-03 2.154e-02 6.063e-05  Na
+    0.95    1.001e-04 5.696e-03 3.134e-02 1.030e-05  Na
+    0.98    1.037e-04 7.127e-03 1.353e+00 3.035e-01  L
+    0.99    1.048e-04 7.298e-03 1.383e+00 1.488e-01  L
+    0.999   1.059e-04 7.454e-03 1.410e+00 1.462e-02  L
+  largest ratios: {'V': '1.896e-02', 'S': '2.258e-01', 'b': '1.410e+00', 'c': '3.035e-01'} -> OUTSIDE
+exit 1
+
+$ /home/sprite/venv/bin/python lc3_review.py dcheck --rec=b8m3_lc_scan_K4_arc_uniq.jsonl --L0=15
+  band N0: beta part 4.6366e+00, [R_c beta^K] part 1.9511e-01; sup |q| theta = 8.337e-08
+  band Na: beta part 2.3613e+07, [R_c beta^K] part 1.4731e+04; sup |q| theta = 4.391e-07
+  band L: beta part 1.5699e+05, [R_c beta^K] part 3.3977e-02; sup |q| theta = 4.278e-08
+  d0 from the claimed h (hyp), by this script: 2.425671e+07 (rho_4 4.7200e+05); recorded d0_bound 2.428297e+07; ratio 0.9989
+dcheck PASS
+exit 0
+
+$ /home/sprite/venv/bin/python lc3_review.py dcheck --rec=b8m3_lc_scan_K4_arc_uniq.jsonl --L0=20
+  band N0: beta part 2.9367e+00, [R_c beta^K] part 1.2897e-03; sup |q| theta = 5.618e-10
+  band Na: beta part 2.3224e+07, [R_c beta^K] part 9.7379e+01; sup |q| theta = 2.959e-09
+  band L: beta part 1.5059e+05, [R_c beta^K] part 2.2170e-04; sup |q| theta = 2.883e-10
+  d0 from the claimed h (hyp), by this script: 2.384683e+07 (rho_4 4.7200e+05); recorded d0_bound 2.384699e+07; ratio 1.0000
+dcheck PASS
+exit 0
+
+$ /home/sprite/venv/bin/python lc3_review.py dcheck --rec=b8m3_lc_scan_K4_arc_uniq.jsonl --L0=15 --mutate=r4
+  band N0: beta part 4.6366e+00, [R_c beta^K] part 1.9511e-01; sup |q| theta = 8.337e-08
+  band Na: beta part 2.3613e+07, [R_c beta^K] part 1.4731e+04; sup |q| theta = 4.391e-07
+  band L: beta part 1.5699e+05, [R_c beta^K] part 3.3977e-02; sup |q| theta = 4.278e-08
+  d0 from the claimed h (hyp), by this script: 2.378471e+07 (rho_4 0.0000e+00); recorded d0_bound 2.428297e+07; ratio 0.9795
+dcheck FAIL
+exit 1
+
+$ /home/sprite/venv/bin/python lc3_review.py dcheck --rec=b8m3_lc_scan_K4_arc_uniq.jsonl --L0=15 --mutate=hb
+  band N0: beta part 4.6366e+00, [R_c beta^K] part 1.9511e-01; sup |q| theta = 8.337e-08
+  band Na: beta part 2.5974e+07, [R_c beta^K] part 1.4731e+04; sup |q| theta = 4.391e-07
+  band L: beta part 1.5699e+05, [R_c beta^K] part 3.3977e-02; sup |q| theta = 4.278e-08
+  d0 from the claimed h (hyp), by this script: 2.661800e+07 (rho_4 4.7200e+05); recorded d0_bound 2.428297e+07; ratio 1.0962
+dcheck FAIL
+exit 1
+
+DONE

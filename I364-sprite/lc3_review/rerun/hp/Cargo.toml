@@ -1,0 +1,56 @@
+[package]
+name = "hpkernel"
+version = "0.1.0"
+edition = "2021"
+description = "Double-double (~32 digit) DSS solver: Taylor stepping in x, collocation in tau, exact forward-mode Jacobian"
+
+[lib]
+name = "_hpkernel"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+python = ["dep:pyo3", "dep:numpy"]
+# a counting global allocator and its report (src/memprof.rs, #1119); off in every build but the memory profile
+memprof = []
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["extension-module"], optional = true }
+numpy = { version = "0.30", optional = true }
+rayon = "1.10"
+# double-double / quad-double arithmetic, dual lanes and LU (split out of this crate; crates.io)
+# the multiple-shooting engine (crates.io; github.com/nmoinvaz/multishoot): layout, residual, exact Jacobians, jets, jvp, mode
+# matrix, f64 and staircase Jacobians; hp supplies the equations (model.rs). Its feature `mutate` gives the staircase
+# controls of hp/highm_check.py and the half-parts state controls of the quad- and octo-double checks.
+multishoot = { version = "=10.2.2", features = ["mutate"] }  # changes: github.com/nmoinvaz/multishoot/releases
+# the solvers of F(z) = 0 over multishoot's layout (crates.io; github.com/nmoinvaz/multisolver): Newton's step and loop,
+# chord, GMRES-refined Newton, Levenberg-Marquardt, ANM series, predictors, weak subspaces, the winding count
+multisolver = "=0.9.3"  # changes: github.com/nmoinvaz/multisolver/releases
+multidouble = "=10.5.1"  # changes: github.com/nmoinvaz/multidouble/releases
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "fat"
+debug = false
+# Cargo strips debuginfo from release builds by default with rustc's bundled llvm-objcopy, which on macOS can leave the
+# Mach-O string table at an offset that is not a multiple of 8; macOS 27's dyld then refuses to load the extension
+# ("mis-aligned LINKEDIT string pool"; found on the Mac runner, comms.txt 2026-10-24 22:44 UTC). Unstripped, the table is
+# aligned. The arithmetic is unchanged; the symbol and debug sections stay, and the code's layout can shift.
+strip = false
+
+# Working builds: thin LTO over 16 codegen units compiles far faster than release's fat LTO over one. Rust neither fuses
+# nor reorders floating-point operations, so the arithmetic should match release, but compare a run's digits with a
+# release build before quoting them. Built with `HP_PROFILE=release-dev hp/build.sh`.
+[profile.release-dev]
+inherits = "release"
+lto = "thin"
+codegen-units = 16
+
+# Mac working builds of form S (#1088): opt-level 1, no debug info; faster to compile, slower to run than release-dev.
+[profile.dev-o1]
+inherits = "dev"
+opt-level = 1
+debug = false
+incremental = true
+# unstripped: macOS 27's dyld refuses the stripped extension ("mis-aligned LINKEDIT string pool"), as for release
+strip = false

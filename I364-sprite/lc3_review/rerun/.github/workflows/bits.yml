@@ -1,0 +1,315 @@
+name: Bits
+# The certificates' outputs are the same bits on every platform (#1159, #1167): a fast subset of step 5 runs on Ubuntu, macOS and
+# Windows with the pinned packages, each runner hashes its outputs and uploads them, and a last job fails if any output differs,
+# naming it. The subset is stage 4 of solver/proof/step5_inventory.py and m1_c1 of stage 1 (the M = 1 box, a covering ray and its
+# row 11, the M = 5 structure block in both charts, the M = 5 plan, and la.py's double-double path on planted Hilbert, Vandermonde and
+# eigenvalue problems), about 5 minutes after the build of multidouble.
+# hp/resample_check.py's stored case (#1169) runs beside it: the sha256 of each resampled D = 3.7 state, which the exact resample_z makes the
+# same on every platform.
+on:
+  pull_request:
+    paths: ["solver/**", "hp/stall_margin.py", "hp/resample_check.py", "hp/python/hpkernel/driver.py", "requirements.txt", "requirements-dd.txt",
+            ".github/workflows/bits.yml"]
+  push:
+    branches: [main]
+    paths: ["solver/**", "hp/stall_margin.py", "hp/resample_check.py", "hp/python/hpkernel/driver.py", "requirements.txt", "requirements-dd.txt",
+            ".github/workflows/bits.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  ONLY: m1_c1,ci_cover_ray,ci_cover_row11,ci_structure_M5,ci_structure_M5_chart,ci_plan_M5,ci_la_dd
+  STAGES: "1,4"
+jobs:
+  run:
+    name: step 5 subset, ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      # numpy, scipy, mpmath, sympy and python-flint 0.9.0 (FLINT 3.6.0), pinned by requirements.txt
+      - name: Install the pinned packages
+        run: python -m pip install -r requirements.txt
+
+      # multidouble's Python package at its 7.2.0 commit (40c4a553), for la.py's double-double path (requirements-dd.txt): maturin builds it with Rust
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install multidouble 7.2.0
+        run: python -m pip install -r requirements-dd.txt
+
+      - name: Versions
+        run: |
+          python - <<'PY'
+          import platform, sys
+          import flint, numpy
+          print(sys.version.split()[0], platform.platform(), "numpy", numpy.__version__, "python-flint", flint.__version__, "FLINT", flint.__FLINT_VERSION__)
+          assert flint.__version__ == "0.9.0" and flint.__FLINT_VERSION__ == "3.6.0", "the bits are claimed for python-flint 0.9.0 with FLINT 3.6.0"
+          PY
+
+      - name: la.py and fit_audit.py selftests
+        run: |
+          python solver/proof/la.py --selftest
+          python solver/proof/fit_audit.py --selftest
+        env:
+          LA_REQUIRE_DD: "1"
+
+      # The float64 audit (#1175): float64_audit.py's wrappers and references, and the table builder's verdicts, on planted inputs. Each
+      # mutation breaks one wrapper or one rule of the builder (or hides one stage's calls) and must fail its selftest. About 20 s in all.
+      # float64_audit.py exits 2 on an unknown mutation name, so its loop needs exit 1 and the line of the mutation it ran. The other two
+      # scripts run an unknown name as the clean selftest, which exits 0.
+      - name: float64 audit selftests and their mutations
+        run: |
+          cd solver/proof
+          python float64_audit.py --selftest
+          for m in ufunc math poly fft linalg scipy_linalg fit blas reduce tol rewrite stage anchor; do
+            set +e; python float64_audit.py --selftest --mutate=$m > "$RUNNER_TEMP/fa_$m.txt" 2>&1; rc=$?; set -e
+            if [ $rc -ne 1 ] || ! grep -q "^SELFTEST FAIL (control: --mutate=$m " "$RUNNER_TEMP/fa_$m.txt"; then echo "float64_audit --mutate=$m did not fail"; exit 1; fi
+          done
+          python float64_audit_table.py --selftest
+          python float64_audit_stages.py --selftest
+          python float64_audit_anchors.py --selftest
+          for m in resolve guard stale; do
+            if python float64_audit_anchors.py --selftest --mutate=$m > "$RUNNER_TEMP/faa_$m.txt" 2>&1; then echo "float64_audit_anchors --mutate=$m did not fail"; exit 1; fi
+          done
+          for m in margin exclude notrun transcription resolved stages anchors refresh; do
+            if python float64_audit_table.py --selftest --mutate=$m > "$RUNNER_TEMP/fat_$m.txt" 2>&1; then echo "float64_audit_table --mutate=$m did not fail"; exit 1; fi
+          done
+        env:
+          LA_REQUIRE_DD: "1"
+
+      # hp/stall_margin.py's planted selftest, its two controls and the rule of its bar (#1167). The selftest needs the driver's Python and
+      # la.py's double-double solve, not the compiled kernel (stubbed here); the planted problem is exactly rounded, so every runner
+      # prints the same errors. The last command is the rule's own control: a rounding ten times larger must break the bar. It must exit 1
+      # and print BELOW THE RULE, since a misspelled option makes argparse exit 2.
+      - name: stall_margin selftest, controls and the bar's rule
+        run: |
+          cat > "$RUNNER_TEMP/stall_run.py" <<'PY'
+          import os, runpy, sys, types
+          sys.path[:0] = [os.path.abspath("hp/python"), os.path.abspath("hp")]
+          stub = types.ModuleType("hpkernel._hpkernel")
+          stub.Solver = object
+          sys.modules["hpkernel._hpkernel"] = stub
+          sys.argv = ["stall_margin.py"] + sys.argv[1:]
+          runpy.run_path("hp/stall_margin.py", run_name="__main__")
+          PY
+          python "$RUNNER_TEMP/stall_run.py" --selftest --controls
+          python "$RUNNER_TEMP/stall_run.py" --noise 60
+          set +e; python "$RUNNER_TEMP/stall_run.py" --noise 60 --eta 1e-19 > "$RUNNER_TEMP/stall_eta.txt" 2>&1; rc=$?; set -e
+          tail -n 1 "$RUNNER_TEMP/stall_eta.txt"
+          if [ $rc -ne 1 ] || ! grep -q "BELOW THE RULE" "$RUNNER_TEMP/stall_eta.txt"; then echo "the rule did not fire at eta 1e-19"; exit 1; fi
+        env:
+          LA_REQUIRE_DD: "1"
+
+      # solver/inner_amp/pade_twin_peak.py's selftest (#1167): its barrier runs in double-double, so every runner prints the same bounds to 7 digits, and
+      # one of its checks moves the whitening basis by 1e-16 and must see no change, another moves numpy's lstsq, polyfit and log10 by 4e-16 and must
+      # see no change in the data of the problem. Each mutation, --mutate=f64data (the barrier's data rounded to float64) and --mutate=floatdata
+      # (the data through numpy's float64 fits) among them, must fail it.
+      - name: pade_twin_peak selftest and its mutations
+        run: |
+          python solver/inner_amp/pade_twin_peak.py --selftest
+          for m in radius noproj dual f64data floatdata; do
+            if python solver/inner_amp/pade_twin_peak.py --selftest --mutate=$m > "$RUNNER_TEMP/mut_$m.txt"; then echo "--mutate=$m did not fail"; exit 1; fi
+            tail -n 3 "$RUNNER_TEMP/mut_$m.txt"
+          done
+        env:
+          LA_REQUIRE_DD: "1"
+
+      # The commands run from solver/proof of a work copy that `git archive` makes of this commit, below-normal, one BLAS thread.
+      - name: Step 5 subset
+        run: |
+          python solver/proof/step5_run.py "$STAGES" --commit=HEAD --work="$RUNNER_TEMP/work" --raw="$RUNNER_TEMP/raw" \
+            --py=python --jobs=3 --only="$ONLY"
+
+      - name: Hash the outputs
+        run: python solver/proof/step5_compare.py hashes --stage="$STAGES" --only="$ONLY" "$RUNNER_TEMP/raw" | tee "$RUNNER_TEMP/raw/hashes.txt"
+
+      # Two small cases of pade_twin_peak's peak stage (#1167), printed with the md5 of each stage of their data and the bracket at full digits.
+      # The compare job requires the three runners to print the same fingerprints and P_lo, P_hi, tau to 1e-12 relative. The control: the same cases with
+      # --mutate=floatdata (the data through numpy's float64 fits, whose last bits differ between platforms) must differ from the clean ones.
+      - name: pade_twin_peak cases, clean and with numpy's float64 fits
+        run: |
+          mkdir -p "$RUNNER_TEMP/raw"
+          for m in "" "--mutate=floatdata"; do
+            out="$RUNNER_TEMP/raw/pade_case${m:+_floatdata}.txt"
+            : > "$out"
+            python solver/inner_amp/pade_twin_peak.py case --wf=0.99 --n=23 --kind=chord2 $m | tee -a "$out"
+            python solver/inner_amp/pade_twin_peak.py case --wf=0.99 --n=31 --kind=arcjump $m | tee -a "$out"
+          done
+          python solver/inner_amp/pade_case_compare.py --expect-different "$RUNNER_TEMP/raw/pade_case.txt" "$RUNNER_TEMP/raw/pade_case_floatdata.txt"
+        env:
+          LA_REQUIRE_DD: "1"
+
+      # hp/resample_check.py's stored case (#1169): resample_z's exact path (integers and one correctly rounded division, no numpy FFT, no libm)
+      # is a correct rounding of the exact interpolation, so the sha256 of each resampled state is the same on every runner; the compare job
+      # requires it. The driver needs multidouble's Python package but not the compiled kernel (stubbed here). The controls, each of which must
+      # fail the check on every runner: numpy's rfft path and the four mutations of the exact path.
+      - name: resample_z, the exact path and its controls
+        run: |
+          cat > "$RUNNER_TEMP/resample_run.py" <<'PY'
+          import os, runpy, sys, types
+          sys.path[:0] = [os.path.abspath("hp/python"), os.path.abspath("hp")]
+          stub = types.ModuleType("hpkernel._hpkernel")
+          stub.Solver = object
+          sys.modules["hpkernel._hpkernel"] = stub
+          sys.argv = ["resample_check.py"] + sys.argv[1:]
+          runpy.run_path("hp/resample_check.py", run_name="__main__")
+          PY
+          mkdir -p "$RUNNER_TEMP/raw"
+          python "$RUNNER_TEMP/resample_run.py" --only=stored | tr -d '\r' | tee "$RUNNER_TEMP/resample_stored.txt"
+          sed -nE 's/^ *stored ([0-9]+->[0-9]+) .*sha256 ([0-9a-f]+)$/\1 \2/p' "$RUNNER_TEMP/resample_stored.txt" > "$RUNNER_TEMP/raw/resample_sha.txt"
+          test "$(wc -l < "$RUNNER_TEMP/raw/resample_sha.txt")" -eq 5
+          for c in --method=numpy --mutate=table --mutate=weight --mutate=topk --mutate=parity; do
+            if python "$RUNNER_TEMP/resample_run.py" --only=p1a $c > "$RUNNER_TEMP/resample_control.txt"; then echo "$c did not fail"; exit 1; fi
+            last=$(tail -n 1 "$RUNNER_TEMP/resample_control.txt" | tr -d '\r')
+            case "$last" in FAIL:*) ;; *) echo "$c: exit 1 without a FAIL line, last line: $last"; exit 1 ;; esac
+            echo "$c: $last"
+          done
+
+      - name: Upload the outputs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: step5-${{ matrix.os }}
+          path: ${{ runner.temp }}/raw
+          if-no-files-found: error
+
+  # The control: the covering ray and row of the Ubuntu run again, with the test-only switch STEP5_PLANT_ULP=ci_cover_row11 (the runner
+  # moves one float leaf of that step's output up by one ulp), which must make the comparison fail. A one-ulp change in one float64
+  # that a certificate computes is mostly absorbed by arb's rounding of radii in these short runs, so the switch acts on the output.
+  plant:
+    name: planted one-ulp switch, ubuntu-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Install the pinned packages
+        run: python -m pip install -r requirements.txt
+
+      - name: Step 5 covering ray and row, one ulp off in the row
+        run: |
+          python solver/proof/step5_run.py "$STAGES" --commit=HEAD --work="$RUNNER_TEMP/work" --raw="$RUNNER_TEMP/raw" \
+            --py=python --jobs=2 --only=ci_cover_ray,ci_cover_row11
+        env:
+          STEP5_PLANT_ULP: ci_cover_row11
+
+      - name: Upload the outputs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: step5-planted
+          path: ${{ runner.temp }}/raw
+          if-no-files-found: error
+
+  compare:
+    name: compare the three platforms
+    needs: [run, plant]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Download the outputs
+        uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+          pattern: step5-*
+
+      # The hashes side by side, then the comparison of every JSON leaf (the wall-clock keys aside) and every line of text (the times
+      # and the command aside), which names each file that differs. Both fail on any difference.
+      - name: The three platforms agree
+        run: |
+          set +e
+          F="artifacts/step5-ubuntu-latest artifacts/step5-macos-latest artifacts/step5-windows-latest"
+          python solver/proof/step5_compare.py table --stage="$STAGES" --only="$ONLY" $F | tee "$RUNNER_TEMP/table.md"
+          rc_table=${PIPESTATUS[0]}
+          { echo "### step 5 subset: sha256 of each output on the three runners"; echo; cat "$RUNNER_TEMP/table.md"; } >> "$GITHUB_STEP_SUMMARY"
+          SHA=$(python -c "import hashlib; print(hashlib.sha256(open('solver/proof/fixed_point_M.py', 'rb').read()).hexdigest()[:16])")
+          python solver/proof/step5_compare.py compare --stage="$STAGES" --only="$ONLY" --sha="$SHA" $F
+          rc_compare=$?
+          echo "table exit $rc_table, compare exit $rc_compare"
+          test $rc_table -eq 0 -a $rc_compare -eq 0
+
+      # pade_twin_peak's two cases (#1167): the same data fingerprints on the three runners and P_lo, P_hi, tau within 1e-12 relative. The control
+      # of the comparison: on each runner the clean cases against the float64-fit ones must be reported as different. The float64 cases of the
+      # three runners are compared as well, for the record: they differ if numpy's LAPACK and libm differ between the runners.
+      - name: The three platforms print the same pade_twin_peak cases
+        run: |
+          A=artifacts
+          python solver/inner_amp/pade_case_compare.py $A/step5-ubuntu-latest/pade_case.txt $A/step5-macos-latest/pade_case.txt $A/step5-windows-latest/pade_case.txt
+          for os in ubuntu macos windows; do
+            python solver/inner_amp/pade_case_compare.py --expect-different $A/step5-$os-latest/pade_case.txt $A/step5-$os-latest/pade_case_floatdata.txt | tail -n 1
+          done
+          python solver/inner_amp/pade_case_compare.py $A/step5-ubuntu-latest/pade_case_floatdata.txt $A/step5-macos-latest/pade_case_floatdata.txt $A/step5-windows-latest/pade_case_floatdata.txt || true
+
+      # resample_check's stored case: each runner's five sha256 lines equal the lines below (dh170, Linux x86-64, 4 Dec 2026, #1169), which are
+      # those of every correct rounding of the exact interpolation. The control: one character of the Ubuntu lines changed must be reported.
+      - name: The three platforms resample to the same bits
+        run: |
+          cat > "$RUNNER_TEMP/resample_expected.txt" <<'EOF'
+          48->8 1d9adfda5f1e7812
+          48->16 fc98cf24bff82a7f
+          48->32 ef948cbb8680f8e5
+          80->96 742c8490e3243962
+          80->128 cf4d082e5fbce956
+          EOF
+          for os in ubuntu macos windows; do
+            diff "$RUNNER_TEMP/resample_expected.txt" artifacts/step5-$os-latest/resample_sha.txt
+          done
+          sed '1s/.$/#/' artifacts/step5-ubuntu-latest/resample_sha.txt > "$RUNNER_TEMP/resample_planted.txt"
+          if diff "$RUNNER_TEMP/resample_expected.txt" "$RUNNER_TEMP/resample_planted.txt"; then echo "the planted difference was not reported"; exit 1; fi
+
+      # The comparison must be able to fail: the planted run differs from the clean Ubuntu run by one ulp in one leaf of the row, and
+      # the comparison must exit 1 and name the file and the number of leaves.
+      - name: A planted one-ulp difference is reported
+        run: |
+          set +e
+          python solver/proof/step5_compare.py compare --stage="$STAGES" --only=ci_cover_ray,ci_cover_row11 \
+            artifacts/step5-ubuntu-latest artifacts/step5-planted > "$RUNNER_TEMP/planted.out"
+          rc=$?
+          set -e
+          cat "$RUNNER_TEMP/planted.out"
+          test $rc -eq 1
+          grep -q "PROBLEM: lemma6b1_runs_ci/row_11.json: 1 leaves differ" "$RUNNER_TEMP/planted.out"

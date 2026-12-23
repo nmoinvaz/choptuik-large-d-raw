@@ -1,0 +1,18 @@
+0 series /home/sprite/venv/bin/python lc3_review.py series
+0 check /home/sprite/venv/bin/python lc3_review.py check
+1 m_beta /home/sprite/venv/bin/python lc3_review.py check --mutate=beta
+0 kernel15 /home/sprite/venv/bin/python lc3_review.py kernel --lnn=15
+0 kernel20 /home/sprite/venv/bin/python lc3_review.py kernel --lnn=20
+1 m_nl /home/sprite/venv/bin/python lc3_review.py kernel --lnn=15 --mutate=nl
+0 box /home/sprite/venv/bin/python lc3_review.py box
+0 truth15 /home/sprite/venv/bin/python lc3_review.py truth --lnn=15 --eta=1e-3,1e-4 --bands=b8m3_lc_scan_K4_arc_uniq.jsonl --out=/home/sprite/rv364m/truth15.json
+1 m_c5 /home/sprite/venv/bin/python lc3_review.py truth --lnn=15 --from=/home/sprite/out364m/truth_L15b.json --mutate=c5
+1 m_hb_t /home/sprite/venv/bin/python lc3_review.py truth --lnn=15 --from=/home/sprite/out364m/truth_L15b.json --bands=b8m3_lc_scan_K4_arc_uniq.jsonl --mutate=hb
+0 dcheck15 /home/sprite/venv/bin/python lc3_review.py dcheck --rec=b8m3_lc_scan_K4_arc_uniq.jsonl --L0=15
+0 dcheck20 /home/sprite/venv/bin/python lc3_review.py dcheck --rec=b8m3_lc_scan_K4_arc_uniq.jsonl --L0=20
+1 m_r4 /home/sprite/venv/bin/python lc3_review.py dcheck --rec=b8m3_lc_scan_K4_arc_uniq.jsonl --L0=15 --mutate=r4
+1 m_hb_d /home/sprite/venv/bin/python lc3_review.py dcheck --rec=b8m3_lc_scan_K4_arc_uniq.jsonl --L0=15 --mutate=hb
+0 lip25 /home/sprite/venv/bin/python b8m3_lc.py lip 25 --box=uniq --lipout=/home/sprite/rv364m/lip25.json
+0 lip1000 /home/sprite/venv/bin/python b8m3_lc.py lip 1000 --box=uniq --lipout=/home/sprite/rv364m/lip1000.json
+1 h8_656 /home/sprite/venv/bin/python b8m3_h8.py 65.6 --box=uniq --d0=2.428e7
+0 h8_657 /home/sprite/venv/bin/python b8m3_h8.py 65.7 --box=uniq --d0=2.428e7

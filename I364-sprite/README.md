@@ -34,3 +34,5 @@ Nothing here is a bound or a certificate.
 
 Logs and records of `solver/proof/b8m3_lc.py` on a Fly sprite (python-flint 0.9.0, FLINT 3.6.0, 256 bits): closures, contraction, exponents,
 the direct check, the controls (`*mut*`), and `forecast.md`.
+
+- `lc3_review/`: the independent review of Lemma LC(3) (`proof/LC3_review.md`, `solver/proof/lc3_review.py`), 2026-12-23, choptuik-sprite1. `rerun/` is the coordinator's rerun of its checks and controls (`jobs.txt`, `summary.txt`).
