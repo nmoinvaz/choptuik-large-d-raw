@@ -1,0 +1,13 @@
+ln n = 82, pad 1e-12: anchor Z = 0.0027, s0 = 0.002579, targets [0.003, 0.0036, 0.0045, 0.0058]
+order of the proof: A < Fp1 < Fp2 < Fp3 < Fp4 < Re1 < S1 < Re2 < S2 < Re3 < S3 < Re4 < S4 < Re5 < Final
+  bridge 1: 0.00257941 -> 0.003, need/pad 0.0105: uses the value at 0.00257941 (the B5 anchor): True
+  bridge 2: 0.003 -> 0.0036, need/pad 0.0158: uses the value at 0.003 (stage 1 (gamma-prime of 0.003)): True
+  bridge 3: 0.0036 -> 0.0045, need/pad 0.0227: uses the value at 0.0036 (stage 2 (gamma-prime of 0.0036)): True
+  bridge 4: 0.0045 -> 0.0058, need/pad 0.00218: uses the value at 0.0045 (stage 3 (gamma-prime of 0.0045)): True
+  bridge 5: 0.0058 -> 0.00855, need/pad 0.162: uses the value at 0.0058 (stage 4 (gamma-prime of 0.0058)): True
+half ball r/2 = 0.005; arc: B5(1) at Z = 0.0027: max x = 6.143e+05
+  stage t = 0.003: ln(boundary / half ball): arc -63.4 (stored -63.4), gamma' -62.0 (-62.0), real -22.3 (-22.3); improvement x / (ball x) = 1.0, ball 2.48e+06 < XBALL: True; D ratio with the sliver 0.5218: False
+  stage t = 0.0036: ln(boundary / half ball): arc -63.4 (stored -63.4), gamma' -61.6 (-61.6), real -22.3 (-22.3); improvement x / (ball x) = 1.0, ball 3.74e+06 < XBALL: True; D ratio with the sliver 0.6262: False
+  stage t = 0.0045: ln(boundary / half ball): arc -63.4 (stored -63.4), gamma' -60.9 (-60.9), real -22.3 (-22.3); improvement x / (ball x) = 1.0, ball 7.14e+06 < XBALL: True; D ratio with the sliver 0.7827: False
+  stage t = 0.0058: ln(boundary / half ball): arc -63.4 (stored -63.4), gamma' -59.6 (-59.6), real -22.3 (-22.3); improvement x / (ball x) = 1.0, ball 2.78e+07 < XBALL: True; D ratio with the sliver 0.9488: False
+MUTATION improve1: caught
