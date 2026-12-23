@@ -5,13 +5,13 @@
 # and below there is no held solve and harmonic 3 is released first. A point that fails is tried once more from half the
 # step in 1/(D - 2).
 #     walk_own.sh WHICH IN.json THREADS CAP_HOURS D [D ...]     in walk_<WHICH>/D<D>/; env HP, PY, START
-# START may be a comma list of solved states, START_D the D of the last one. RESUME, a state at the first D with harmonic 11
+# START may be a comma list of solved states, START_D the D of the last one (set, the walk goes on in the same folder). RESUME, a state at the first D with harmonic 11
 # released, goes on from harmonic 13 there. The releases use --tol 1e-44: at 1e-30 a residual of 1.8e-37 counted as small and
 # release_ls's Delta floor rule left Z1's harmonic 11 at D 896 unreleased.
 {
 W=$1; IN=$2; T=$3; CAP=$4; shift 4
 HERE=$(cd "$(dirname "$0")" && pwd)
-O=$HERE/walk_$W; [ -n "${RESUME:-}" ] || [ ! -e "$O/run.log" ] || { echo "$O has a run"; exit 1; }
+O=$HERE/walk_$W; [ -n "${RESUME:-}${START_D:-}" ] || [ ! -e "$O/run.log" ] || { echo "$O has a run"; exit 1; }
 mkdir -p $O; cd $HP || exit 1
 export HP_EXACT_RECIP=1 HP_EXACT_DMAT=1 HP_HORIZON_RELAXED=1 OPENBLAS_NUM_THREADS=1 PYTHONUTF8=1
 C=$(git rev-parse --short=8 HEAD); END=$(( $(date +%s) + CAP * 3600 ))
@@ -47,11 +47,13 @@ point() {
   D=$1
   P=$O/D$D
   if [ -n "${RESUME:-}" ]; then F=$RESUME; RESUME=; DF=$($PY -c "print(f'{$D:.4f}')"); finish; return; fi
-  KS=$($PY -c "import math; print(math.ceil(1.5 * ($D - 2)) + 20)"); DF=$($PY -c "print(f'{$D:.4f}')")
+  KS=$($PY -c "import math; k = math.ceil(1.5 * ($D - 2)) + 20; print(max(k, 504) if $D < 300 else k)"); DF=$($PY -c "print(f'{$D:.4f}')")
   mkdir -p $P
   $PY $HP/second_walk.py $IN $P/guess.npz --D=$D --states=$ST >> $O/run.log 2>&1 || return 1
   if $PY -c "import sys; sys.exit(0 if $D <= 250 else 1)"; then
     S0=$P/guess.npz; HS=3,5,7,9,11; SETTLE="--settle 1"
+    # no held solve here sets ks, so the releases would keep the last state's shorter series
+    $PY -B -c "import sys; sys.path.insert(0,'$HP'); from octo_corrector import load_o, save_o; z,m=load_o('$S0'); m['ks']=max(m['ks'],$KS); save_o('$S0',z,m); print('ks',m['ks'])" >> $O/run.log 2>&1 || return 1
   else
     timeout $(left) $PY -u form_s.py jump $P --D $D --states_s $P/guess.npz --deg 0 --held 1 --mob 8 --ks $KS --kc 220 --delta fit \
       --tol 1e-26 --it_max 20 --own 1 --jac qq --res od --threads $T --disc 0 --ham 0 --commit $C > $P/jump.log 2>&1
