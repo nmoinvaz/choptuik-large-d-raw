@@ -10,7 +10,7 @@ cd $HP || exit 1
 export HP_EXACT_RECIP=1 HP_EXACT_DMAT=1 HP_HORIZON_RELAXED=1 OPENBLAS_NUM_THREADS=1 PYTHONUTF8=1
 C=$(git rev-parse --short=8 HEAD); G=$HERE/seeds/g${D}_$W.npz
 KS=$($PY -c "import math; print(math.ceil(1.5 * ($D - 2)) + 20)"); A=$($PY -c "print(max(8.0, ($D - 2) / 400.0))")
-KS0=$($PY -c "print(int(round(1.2 * ($D - 2), -1)))"); DF=$D.0000
+DF=$D.0000
 [ -s "$G" ] && [ ! -e "$O/run.log" ] || { echo "no seed, or $O has a run"; exit 1; }
 mkdir -p $O/jump $O/rls $O/rls13
 END=$(( $(date +%s) + CAP * 3600 ))
@@ -23,7 +23,7 @@ timeout $(left) $PY -u form_s.py jump $O/jump --D $D --states_s $G --deg 0 --hel
 say "held solve rc $?"
 J=$O/jump/jump_s_D$DF.npz
 grep -q "^  converged" $O/jump/jump.log && [ -s $J ] || stop "the held solve did not converge"
-$PY -u ks_gate.py $J --bar 1e-64 --threads $T --down 1 --step 100 --ks0 $KS0 > $O/jump/ks_gate.log 2>&1
+$PY -u ks_gate.py $J --bar 1e-64 --threads $T --step 100 > $O/jump/ks_gate.log 2>&1
 KSG=$(grep -oE "^gate ks [0-9]+" $O/jump/ks_gate.log | awk '{print $3}')
 say "ks gate ${KSG:-none}"
 [ -n "$KSG" ] || stop "no ks passes the gate"

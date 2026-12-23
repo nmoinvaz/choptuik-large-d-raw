@@ -20,7 +20,7 @@ known_D1291/jump). `second.sh`, `verdict.py`, `variant_state.py`: copies of I132
 ## Bars, written 2026-12-23 09:04 UTC, before any solve
 
 - Slopes: at each zero the runs at radius 0.10 and 0.12 give the same Delta_1 to 1e-6.
-- Control (`control_D1291/`: the second solution through the same route): Delta = 1.509092157644954039179862846
+- Control (`second_D1291/`: the second solution through the same route): Delta = 1.509092157644954039179862846
   within 1e-20, full residual (kfreeze 13) at most 1e-48, and the held Delta misses that bar.
 - Z1, Z2 (`z1_D1291/`, `z2_D1291/`), counted only if the control passes: full residual at most 1e-48 after harmonic 13,
   Delta inside the forecast sent to t5 before the solve, A = sqrt(D - 2) |first harmonic of p1| within 1% of its own
