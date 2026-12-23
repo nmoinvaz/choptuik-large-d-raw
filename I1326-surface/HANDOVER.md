@@ -1,4 +1,4 @@
-# Handover, #1326 on the Surface laptop (written 2026-12-23 17:32 UTC)
+# Handover, #1326 on the Surface laptop (written 2026-12-23 20:40 UTC)
 
 Session `choptuik-surface-i1326-me2` (hc t3p), coordinator `nathans-macbook-air-m5-3/t5`, report by `hc send` to it.
 Jobs done: D = 2,000 (accepted), part A rates (accepted), part B harmonics at D 2,000 (accepted). Now: part C.
@@ -12,32 +12,25 @@ must return to the same Delta. One table at the end (D, M 32 with h13, M 48 afte
 `C_tail/D<value>`. Time per harmonic and size of h15, h17 forecast in `out-1326u/forecast.md` section 6: score it.
 Cap: 14 h from 13:20 UTC (03:20 on 12-24). At most 6 threads, below-normal priority.
 
-Disk: stop only below 5 GiB free on C: (t5 raised from 12). Delete nothing, touch nobody's files. Nathan's codecbench
+Disk: stop below 2 GiB free on C: (t5, 20:06). Delete nothing, touch nobody's files. Nathan's codecbench
 session pauses busy processes at times (every thread Suspended, up to 20 min) and resumes them: resume nothing, do not
 read a silent log as a hang, and leave paused time out of the minutes reported.
 
 ## State
 
-- D 360 done and accepted: h13 at M 48 +9.96e-17, h15 -1.12e-13, h17 -8.37e-15, Delta 1.542701599615200906820159.
-  h17 took two runs (README "Part C").
-- D 360 moved start: first try (random noise on every sample) was my error, kept in `C_tail/D360_moved_noise/`.
-  `move_start.py` now moves Delta alone by 1e-10 and `C.sh` passes `--settle 1`. t5: run it before anything counts.
-- Running: hc t3z `i1326u-c3` = `C_tail/C_all.sh 519 300 360:move 747 896`; D 519 in h13 outer 1 at 17:30.
+- D 360, D 519 done, control passed (h13 only, 9.8e-28), all pushed (raw 0f2e4f88) with the table and the commands.
+- D 300 stopped at the 2 GiB limit 20:28 (`C_tail/D300_disk/`, h13 outer 0 accepted). D 896 dropped by t5.
+- No solver of mine is running. t5: post nothing more for now.
 
-## Next
+## Next (t5, about 20:30)
 
-1. When `C_tail/run.log` says `done D519`: `hc kill t3z`, `mv C_tail/D300 C_tail/D300_aborted`, make `C.sh`'s release
-   line call `$HERE/peak.py` (pause logger, tested) in place of `$HERE/../B_tail/peak.py`, then start
-   `C_all.sh 360:move 300 747 896`:
-   `MSYS_NO_PATHCONV=1 hc run --bg --name i1326u-c4 --outlive-parent -- 'C:\Program Files\Git\bin\bash.exe'
-   C:/Users/nathan/Source/raw-1326u/I1326-surface/C_tail/C_all.sh 360:move 300 747 896`
-2. Waits, one background shell each: `wait-arriba log <run.log> --pattern 'done D|STOP|all done' --timeout 6h` and
-   `wait-arriba disk --available-below 5GiB --timeout 15h C:/` (running).
-3. After each point: push its folder. A job writes into `raw-1326u`, so commit from the worktree
-   `C:/Users/nathan/Worktrees/choptuik-large-d-raw/i1326-surface-push`: `git fetch`, `git checkout --detach
-   origin/main`, copy the files in, commit, `git push origin HEAD:main`. Remove that worktree at the end.
-4. At the end: table by `python cpoint.py table D360 D519 D300 D747 D896` (checks: `cpoint.py check DIR`, `same`,
-   each with `--mutate=`), README "Part C", score the forecast, push, tell t5.
+1. A background `wait-arriba disk --available-above 6GiB --for 60s` runs until 00:30 UTC on 12-24.
+2. If it fires: `MSYS_NO_PATHCONV=1 hc run --bg --name i1326u-c10 --outlive-parent --
+   'C:\Program Files\Git\bin\bash.exe' C:/Users/nathan/Source/raw-1326u/I1326-surface/C_tail/C_all.sh 300:step 747`,
+   with background waits on `C_tail/run.log` ('done D|STOP|all done') and on `--available-below 2GiB`.
+3. If it has not fired by 00:30 UTC: send t5 one line and stop for good (t5 runs D 300 and 747 on win2).
+4. After a run: push from `C:/Users/nathan/Worktrees/choptuik-large-d-raw/i1326-surface-push` (README is current only
+   there), add the rows by `cpoint.py table`, score, report, remove that worktree.
 
 ## Rules that still bind
 
