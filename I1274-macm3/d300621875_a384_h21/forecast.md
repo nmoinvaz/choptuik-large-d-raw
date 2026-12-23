@@ -13,3 +13,17 @@
 
 The three grids at this D: M' 256 on dh170 (`I1274-dh170/d300621875_a256_h21`), 320 on dh370 (`I1274-dh370/d300621875_a320_h21`) and 384 here. None has a reading yet. The error bar of
 gamma at D 3.00621875 is the change from 320 to 384 if |320 to 384| is below half of |256 to 320|; otherwise the change from 256 to 320, and the grid is not converging as at D 3.00771875.
+
+## Scored (2026-12-23 19:52 UTC, from run.log)
+
+| item | result | verdict |
+|---|---|---|
+| plain and stored checks, max abs F | 1.66e-27, 1.65e-27 | inside |
+| control | 1.4e-5 | inside |
+| gamma | 0.103409977916405 (-1.8e-9 from the forecast) | inside, 1.7% of the half range |
+| gamma(M' 384) - gamma(M' 320) | -3.88e-10 | inside |
+| lambda | 9.6702467223 | inside |
+| iterations to tol 1e-15 | 4 | inside |
+| wall time | 23.7 h (85,462 s) | inside |
+
+|320 to 384| = 3.9e-10 is below half of |256 to 320| = 6.4e-9, so the error bar of gamma at D 3.00621875 is 3.9e-10. The Newton step before the eigenvalue raised max abs F from 1.65e-27 to 2.11e-27: the state was already at its floor.
