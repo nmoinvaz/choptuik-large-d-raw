@@ -1,0 +1,37 @@
+PASS (R2) c = 3.65218 (upper 3.65218) <= 3.85934: r_m increases for m >= 1
+PASS (R3) r_0 > r_1 (ball lower end of r_0 above the upper end of r_1)
+PASS (R2) r_m increasing for 1 <= m < 60 (the numbers, at the ball's midpoint)
+PASS (R1) r_m >= m + 1/2 for every m < L
+omega = [3.82213589362 +/- 4.27e-12] (relative radius 0, 1 pieces, N = 500, 160 bits)
+constant           mine        table    finite part   tail bound  attained at
+t1           4.26071000    4.2607101                              
+tau          6.26071000    6.2607101                              
+r1           3.36022891    3.3602289                              
+cbar        0.977766987   0.97776699                              
+cS          0.527289483   0.52728949     0.52728948   0.00201463  3
+Ba           1.09753095     1.097531      1.0975309   0.00859847  5
+Bb          0.271895228   0.27189523     0.27189523   1.26329e-5  4
+Ths          15.7411717    15.741172      15.741172      10.3868  11
+Thv         0.519848789   0.51984879     0.51984879   0.00634825  
+Thd          4.37986769    4.3798677      4.3798677      3.15822  
+PASS table t1: mine 4.26071000 <= 10.10.2 4.2607101
+PASS table tau: mine 6.26071000 <= 10.10.2 6.2607101
+PASS table r1: mine 3.36022891 >= 10.10.2 3.3602289
+PASS table cbar: mine 0.977766987 <= 10.10.2 0.97776699
+PASS table cS: mine 0.527289483 <= 10.10.2 0.52728949
+PASS table Ba: mine 1.09753095 <= 10.10.2 1.097531
+PASS table Bb: mine 0.271895228 <= 10.10.2 0.27189523
+PASS table Ths: mine 15.7411717 <= 10.10.2 15.741172
+PASS table Thv: mine 0.519848789 <= 10.10.2 0.51984879
+PASS table Thd: mine 4.37986769 <= 10.10.2 4.3798677
+PASS cS: tail bound 0.00201463 <= finite part 0.52728948 (the sup is the finite part)
+PASS Ba: tail bound 0.00859847 <= finite part 1.0975309 (the sup is the finite part)
+PASS Bb: tail bound 1.26329e-5 <= finite part 0.27189523 (the sup is the finite part)
+PASS Ths: tail bound 10.3868 <= finite part 15.741172 (the sup is the finite part)
+PASS Thv: tail bound 0.00634825 <= finite part 0.51984879 (the sup is the finite part)
+PASS Thd: tail bound 3.15822 <= finite part 4.3798677 (the sup is the finite part)
+PASS Lemma C: sum_l t_l t_(n-l) <= tau t_n for n < 500; worst ratio 4.86600 at n = 5; interior/(t1 t_n) <= 0.6727; every n >= 2 by (n-1)/r_(n-1) <= 0.9990 < 1
+FAIL tail bound T(n) >= exact S(n), group by group (near, far, middle) and in total, for 102 values of n up to 2000; violations: [('cS', 10, 'mid'), ('cS', 11, 'mid'), ('cS', 12, 'mid')]
+exact/T at the worst n >= N: {'cS': 1.0, 'Ba': 1.0, 'Bb': 1.0, 'U': 1.0, 'Vp': 1.0, 'V': 1.0}
+PASS T(n) bound uses powers of n nonincreasing (asserted per term)
+FAILED: tail bound T(n) >= exact S(n), group by group (near, far, middle) and in total, for 102 values of n up to 2000; violations: [('cS', 10, 'mid'), ('cS', 11, 'mid'), ('cS', 12, 'mid')]

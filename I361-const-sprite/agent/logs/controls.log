@@ -1,0 +1,56 @@
+$ route3_const_second.py --N 500
+Thd          4.37986769    4.3798677      4.3798677      3.15842  
+exact/T at the worst n >= N: {'cS': 1.0, 'Ba': 1.0, 'Bb': 1.0, 'U': 1.0, 'Vp': 1.0, 'V': 1.0}
+all checks passed
+exit 0
+
+$ route3_const_second.py --N 300 --mutate=tau2
+FAIL Lemma C: sum_l t_l t_(n-l) <= tau t_n for n < 300; worst ratio 4.86600 at n = 5; interior/(t1 t_n) <= 0.6727; every n >= 2 by (n-1)/r_(n-1) <= 0.9983 < 1
+exact/T at the worst n >= N: {'cS': 1.0, 'Ba': 1.0, 'Bb': 1.0, 'U': 1.0, 'Vp': 1.0, 'V': 1.0}
+FAILED: Lemma C: sum_l t_l t_(n-l) <= tau t_n for n < 300; worst ratio 4.86600 at n = 5; interior/(t1 t_n) <= 0.6727; every n >= 2 by (n-1)/r_(n-1) <= 0.9983 < 1
+exit 1
+
+$ route3_const_second.py --N 300 --mutate=nomid
+FAIL tail bound T(n) >= exact S(n), group by group (near, far, middle) and in total, for 102 values of n up to 1200; violations: [('cS', 10, 'mid'), ('cS', 11, 'mid'), ('cS', 12, 'mid')]
+exact/T at the worst n >= N: {'cS': 1.0, 'Ba': 1.0, 'Bb': 1.0, 'U': 1.0, 'Vp': 1.0, 'V': 1.0}
+FAILED: tail bound T(n) >= exact S(n), group by group (near, far, middle) and in total, for 102 values of n up to 1200; violations: [('cS', 10, 'mid'), ('cS', 11, 'mid'), ('cS', 12, 'mid')]
+exit 1
+
+$ route3_const_second.py --N 300 --mutate=nofar
+FAIL tail bound T(n) >= exact S(n), group by group (near, far, middle) and in total, for 102 values of n up to 1200; violations: [('Vp', 10, 'far'), ('Vp', 10, 'total'), ('Vp', 11, 'far')]
+exact/T at the worst n >= N: {'cS': 1.0, 'Ba': 1.0, 'Bb': 1.0, 'U': 1.0, 'Vp': 1.4697, 'V': 1.4698}
+FAILED: tail bound T(n) >= exact S(n), group by group (near, far, middle) and in total, for 102 values of n up to 1200; violations: [('Vp', 10, 'far'), ('Vp', 10, 'total'), ('Vp', 11, 'far')]
+exit 1
+
+$ route3_const_interval.py --check --mutate=ball_mid
+FAIL ball table (r = 0.01) contains MyCrude at omega' = lower end for every odd nu <= 149; violations [('Q', 3)]; largest ball/float for X 1.83
+FAIL ball table (r = 0.01) contains MyCrude at omega' = upper end for every odd nu <= 149; violations [('vs', 3)]; largest ball/float for X 1.64
+FAILED: ball table (r = 0.01) contains MyCrude at omega' = lower end for every odd nu <= 149; violations [('Q', 3)]; largest ball/float for X 1.83; ball table (r = 0.01) contains MyCrude at omega' = upper end for every odd nu <= 1
+exit 1
+
+$ route3_const_interval.py --check --mutate=ball_ba_half
+FAIL the ball recursion (psi numeric, r = 0) equals MyCrude 'mine' for odd nu <= 149: worst relative difference 2.08e-01 at ('vs', 3) (bar 1e-6)
+FAILED: the ball recursion (psi numeric, r = 0) equals MyCrude 'mine' for odd nu <= 149: worst relative difference 2.08e-01 at ('vs', 3) (bar 1e-6)
+exit 1
+
+$ route3_const_interval.py --close 0 4.0
+r = 0: omega [3.822135894 +/- 3.76e-10]  closes at K = 4.0: False; fixed point (x, v, e) = (1.39961, 1.22684, 1.62582)
+exit 1
+
+$ route3_const_interval.py --close 0.0208 4.2 --split 16
+r = 0.0208: omega [4e+0 +/- 0.258]  closes at K = 4.2: False; fixed point (x, v, e) = (4.11928, 3.98724, 1.57524)
+exit 1
+
+$ route3_const_interval.py --close 0.03 4.2 --split 16
+FAIL (R2) c = 4e+0 (upper 3.87460) <= 3.85934: r_m increases for m >= 1
+r = 0.03: omega [4e+0 +/- 0.293]  closes at K = 4.2: False; fixed point (x, v, e) = (3.61466, 3.43897, 1.59342)
+exit 1
+
+$ route3_const_interval.py --close 0.02074 4.2 --split 16
+r = 0.02074: omega [4e+0 +/- 0.258]  closes at K = 4.2: True; fixed point (x, v, e) = (0.289479, 0.207848, 1.53245)
+exit 0
+
+$ route3_const_interval.py --close 0.02077 4.2 --split 16
+r = 0.02077: omega [4e+0 +/- 0.258]  closes at K = 4.2: False; fixed point (x, v, e) = (1.04868, 0.894336, 1.53264)
+exit 1
+

@@ -1,0 +1,27 @@
+PASS (R2) c = 3.7 (upper 3.65949) <= 3.85934: r_m increases for m >= 1
+PASS (R3) r_0 > r_1 (ball lower end of r_0 above the upper end of r_1)
+PASS (R2) r_m increasing for 1 <= m < 60 (the numbers, at the ball's midpoint)
+PASS (R1) r_m >= m + 1/2 for every m < L
+omega = [3.82 +/- 5.96e-3] (relative radius 0.001, 8 pieces, N = 400, 160 bits)
+constant           mine        table    finite part   tail bound  attained at
+t1           4.26804623    4.2607101                              
+tau          6.26804623    6.2607101                              
+r1           3.35654004    3.3602289                              
+cbar        0.978244754   0.97776699                              
+cS          0.527928445   0.52728949     0.52792845   0.00252294  3
+Ba           1.09987357     1.097531      1.0998736    0.0107926  5
+Bb          0.272275797   0.27189523     0.27227580   1.98083e-5  4
+Ths          15.7965371    15.741172      15.796537      10.4453  11
+Thv         0.521296127   0.51984879     0.52129613   0.00797327  
+Thd          4.39224827    4.3798677      4.3922483      3.16932  
+PASS cS: tail bound 0.00252294 <= finite part 0.52792845 (the sup is the finite part)
+PASS Ba: tail bound 0.0107926 <= finite part 1.0998736 (the sup is the finite part)
+PASS Bb: tail bound 1.98083e-5 <= finite part 0.27227580 (the sup is the finite part)
+PASS Ths: tail bound 10.4453 <= finite part 15.796537 (the sup is the finite part)
+PASS Thv: tail bound 0.00797327 <= finite part 0.52129613 (the sup is the finite part)
+PASS Thd: tail bound 3.16932 <= finite part 4.3922483 (the sup is the finite part)
+PASS Lemma C: sum_l t_l t_(n-l) <= tau t_n for n < 400; worst ratio 4.86734 at n = 5; interior/(t1 t_n) <= 0.6741; every n >= 2 by (n-1)/r_(n-1) <= 0.9987 < 1
+PASS tail bound T(n) >= exact S(n), group by group (near, far, middle) and in total, for 102 values of n up to 1600; violations: []
+exact/T at the worst n >= N: {'cS': 1.0, 'Ba': 1.0, 'Bb': 1.0, 'U': 1.0, 'Vp': 1.0, 'V': 1.0}
+PASS T(n) bound uses powers of n nonincreasing (asserted per term)
+all checks passed
