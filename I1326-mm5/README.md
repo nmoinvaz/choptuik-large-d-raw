@@ -98,6 +98,25 @@ known_D1291/jump). `second.sh`, `verdict.py`, `variant_state.py`: copies of I132
 | 9 | 1 | 1.4373530075323513725 | 8.4e-47 | 3.35e-16 (not taken) | +6.6e-18 | yes |
 | 11 | 1 | 1.4373530033223697523 | 1.0e-45 | 1.65e-13 (not taken) | -8.5e-16 | yes |
 
+  Z1 at D 360: Delta 1.44672438, solved on the retry from D 425.1 (first h9 step 9.97e-11, against 7.63e-8 in
+  `D360_first/`, where h9 was not released: the guess held harmonics 9 to 13 too far off). Rows (`h_table.py D360/rls`):
+
+| harmonic | steps taken | Delta | target max\|F\| | last step in the harmonic | its dDelta | released |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5 | 2 | 1.4467243792381370370 | 6.2e-57 | 1.12e-35 (not taken) | -2.9e-37 | yes |
+| 7 | 1 | 1.4467243792450589410 | 8.3e-45 | 4.28e-19 (not taken) | -1.4e-20 | yes |
+| 9 | 1 | 1.4467243792421259515 | 3.4e-46 | 2.88e-20 (not taken) | -4.0e-22 | yes |
+| 11 | 1 | 1.4467243792436912355 | 6.1e-46 | 2.90e-20 (not taken) | -5.8e-23 | yes |
+
+  `disc_z1/`: at D 1291, 896, 747 and 519, kc+20, ks+200 and halved steps change max|dF| by at most 7e-63. The top theta
+  harmonic (M = 32) is 4e-15 to 4e-14 relative.
+
+  Releasing harmonic 13 would move Delta by about (its first step's dDelta, a Newton estimate, `walk_z1/D*/h13/rls.log`):
+
+| D | 1291 | 896 | 747 | 519 | 425.1 | 360 |
+| --- | --- | --- | --- | --- | --- | --- |
+| dDelta | -9.7e-10 | +1.5e-10 | +2.0e-10 | +3.5e-10 | +4.7e-10 | +5.8e-10 |
+
 - `z2_D1291/`, `z2low_D1291/`: held solves of Z2 from the seed and from the seed with Delta less 1.0e-3. None
   converged, and no Delta from them is a result; they are iterates. `jump/` (from the seed). `jump2/` (from jump's
   state, which `jump` rounded to float64; fixed in ab3f0071f). `jump_qq/` (`--jac qq --res od`; at 0014a466 `--own`
