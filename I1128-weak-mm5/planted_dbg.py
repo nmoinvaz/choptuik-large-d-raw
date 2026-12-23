@@ -1,0 +1,15 @@
+import numpy as np, sys, re, inspect
+sys.path.insert(0, '/Users/nathan/Source/choptuik-1128s/solver/factored_s')
+import join2_weak as w
+p = w.zero(3)
+G, _ = w.generator(p, 3)
+ev, V = np.linalg.eig(G)
+K = np.linalg.solve(w.fast_matrix(p, 3, w.XI1), w.jump_jacobian(p, 3, w.XI1)) @ w.column_map(p, 3)
+src = inspect.getsource(w.planted).replace('assert all(', 'print("imag", float(max(abs(Y[i, j].imag) for i in range(size) for j in range(size)) / big), "big", float(big))\n        #').replace('1e-9 * big for i in range(size) for j in range(size)), "planted S not real"', '')
+ns = dict(vars(w))
+exec(src, ns)
+ns['planted']([(30.0, None, None), (500.0, None, None)], ev, V, K)
+print("dps", w.mpm().mp.dps)
+data = w.load_blocks('/Users/nathan/Source/out-1128s/s', 3, "theorem")
+print(len(data), [type(data[0][0]).__name__], flush=True)
+ns['planted'](data, ev, V, K)
