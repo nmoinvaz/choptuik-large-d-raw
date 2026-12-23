@@ -60,6 +60,22 @@ known_D1291/jump). `second.sh`, `verdict.py`, `variant_state.py`: copies of I132
 | 9 | 1 | 1.4100479059447920425 | 5.3e-32 | 1.53e-14 (not taken) | -5.6e-16 | yes |
 | 11 | 4 | 1.4100479088551319324 | 8.9e-48 | 1.70e-20 (not taken) | -1.8e-22 | yes |
 
+  Z1 at D 747: Delta 1.41497267, harmonic 13 not released (first step 6.03e-8). Rows (`h_table.py D747/rls`):
+
+| harmonic | steps taken | Delta | target max\|F\| | last step in the harmonic | its dDelta | released |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5 | 3 | 1.4149726965413692045 | 4.2e-47 | 3.92e-46 (not taken) | +1.7e-45 | yes |
+| 7 | 2 | 1.4149726731740439427 | 6.7e-50 | 1.76e-24 (not taken) | +4.3e-26 | yes |
+| 9 | 1 | 1.4149726737386432823 | 2.0e-45 | 5.85e-15 (not taken) | +2.5e-16 | yes |
+| 11 | 1 | 1.4149726728183713059 | 2.3e-50 | 7.03e-15 (not taken) | -1.9e-17 | yes |
+
+  1/n test on D 1291, 896, 747 (branch wip/i1326-third-solve, `hp/third_solution_fit.py`; quadratic in 1/(D-2), bar
+  written before the fit = 3 x the second solution's miss): Z1 gives Delta_inf 1.385301 against 1.386560 (miss 1.26e-3)
+  and A 4.365172 against 4.359122 (miss 6.05e-3). Both are over the "undecided" limits (1e-3, 3e-3), so by the rule
+  written beforehand: another solution. The targets are M = 7 truncated values and the bar, taken from the second
+  solution's converged limit, holds no truncation error. In w/w_inf the fit is 1.186668, which is the M = 7 value moved
+  back by 0.11 of the M 5 to 7 shift. A moves by 2.3 of its shift. The Z1 zero at M = 9 would decide; it has not been run.
+
 - `z2_D1291/`, `z2low_D1291/`: held solves of Z2 from the seed and from the seed with Delta less 1.0e-3. None
   converged, and no Delta from them is a result; they are iterates. `jump/` (from the seed). `jump2/` (from jump's
   state, which `jump` rounded to float64; fixed in ab3f0071f). `jump_qq/` (`--jac qq --res od`; at 0014a466 `--own`
