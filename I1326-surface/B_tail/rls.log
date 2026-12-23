@@ -7,3 +7,15 @@ release_ls from h13_M48.npz: D 2000, Delta 1.50446399455768918409994530208835264
     h13 outer 1: target |F| 5.46e-50, harmonic-13 step 3.16e-22 (918 s)
   h13 outer 1: target |F| 5.46e-50, harmonic-13 step 3.16e-22, the step's dDelta -7.00e-26: released
     h15 outer 0 (qq Jacobian) starts 09:20:39 UTC, predicted end 10:18 UTC (3480 s, the last qq full step; first outer of the harmonic)
+    h15 outer 0: target |F| 2.83e-42, harmonic-15 step 2.89e-09 (906 s)
+    h15 outer 0 trial lam 1: inner converged in 4 steps (|F| 4.37e-69), target |F| 1.39e-53 against 2.83e-42 (4562 s)
+  h15 outer 0: target |F| 2.83e-42 -> 1.39e-53, harmonic-15 step 2.89e-09 (full step's dDelta +2.45e-14), lam 1, Delta 1.504463994557713702169309544795330610921 (4562.1 s)
+    h15 outer 1 (qq Jacobian) starts 10:36:41 UTC, predicted end 10:51 UTC (906 s, the last qq target step; the last outer left |F| 1.39e-53, within --tol 1e-48; 11:52 UTC if the full step runs)
+    h15 outer 1: target |F| 1.39e-53, harmonic-15 step 1.38e-20 (892 s)
+    h15 outer 1: target |F| 1.39e-53 is below --tol, but the step's dDelta -5.25e-25 is above --ddelta 1e-25: the step is taken
+    h15 outer 1 trial lam 1: inner converged in 2 steps (|F| 7.03e-83), target |F| 1.34e-75 against 1.39e-53 (2993 s)
+  h15 outer 1: target |F| 1.39e-53 -> 1.34e-75, harmonic-15 step 1.38e-20 (full step's dDelta -5.25e-25), lam 1, Delta 1.504463994557713702169309020023162939547 (2993.3 s)
+    h15 outer 2 (qq Jacobian) starts 11:26:34 UTC, predicted end 11:41 UTC (892 s, the last qq target step; the last outer left |F| 1.34e-75, within --tol 1e-48; 12:16 UTC if the full step runs)
+    h15 outer 2: target |F| 1.34e-75, harmonic-15 step 1.46e-42 (1266 s)
+  h15 outer 2: target |F| 1.34e-75, harmonic-15 step 1.46e-42, the step's dDelta -5.14e-47: released
+    h17 outer 0 (qq Jacobian) starts 11:47:41 UTC, predicted end 12:37 UTC (2993 s, the last qq full step; first outer of the harmonic)
