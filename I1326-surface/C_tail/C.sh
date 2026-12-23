@@ -34,7 +34,7 @@ say "start D $D $2 commit $C"
 release() {  # state, harmonics, log, tol
   timeout $(left)s $PY -u $HERE/../B_tail/peak.py form_s.py release_ls $1 $O/rel --harm $2 --kmax 21 \
     --jac_by 13:qq,15:qq,17:qq,19:qq --res od --tol ${4:-1e-48} --tol_h 1e-44 --ddelta 1e-25 --threads 6 --outer 8 \
-    --inner_chord 0 --commit $C > $O/$3 2>&1
+    --inner_chord 0 --commit $C ${SETTLE} > $O/$3 2>&1
 }
 if [ "$2" != resume ]; then
 $PY -u $HERE/../B_tail/peak.py $HERE/../B_tail/resample_m.py $STATE $O/h13_M48.npz 48 > $O/resample.log 2>&1 || { say "STOP: resample"; exit 5; }
@@ -43,7 +43,9 @@ if [ "$2" = move ]; then
   $PY -u $HERE/move_start.py $START $O/h13_M48_moved.npz > $O/move.log 2>&1 || { say "STOP: move"; exit 5; }
   START=$O/h13_M48_moved.npz
 fi
+[ "$2" = move ] && SETTLE="--settle 1"
 release $START 13,15,17 rls.log
+SETTLE=
 say "release rc $?"
 fi
 for n in 1 2; do

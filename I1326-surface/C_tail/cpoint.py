@@ -3,7 +3,8 @@ D<value>_moved.
 
     python cpoint.py check DIR      exit 1: 13, 15 or 17 not released, |h17's change| above |h15's|, a final |F| above
                                     1e-30, or a start Delta that is not the CSV's M 32 row (moved: not 1e-10 from it)
-    python cpoint.py floor DIR      print the lowest of 13, 15, 17 that ran and was not released; exit 1 when none
+    python cpoint.py floor DIR      print the lowest of 13, 15, 17 that accepted a step and was not released;
+                                    exit 1 when none
     python cpoint.py h19 DIR        exit 0 when h17 moves Delta by more than 1e-14, else 1
     python cpoint.py same DIR DIR2  exit 1 when the two final Deltas differ by more than 1e-20
     python cpoint.py table DIR...   the table
@@ -118,7 +119,7 @@ if args[0] == "check":
     sys.exit(check(args[1]))
 if args[0] == "floor":
     p = point(args[1])
-    open_ = [k for k in (13, 15, 17) if k in p["h"] and not p["h"][k]["released"]]
+    open_ = [k for k in (13, 15, 17) if k in p["h"] and not p["h"][k]["released"] and p["h"][k]["after"] != p["h"][k]["before"]]
     print(open_[0] if open_ else "")
     sys.exit(0 if open_ else 1)
 if args[0] == "h19":

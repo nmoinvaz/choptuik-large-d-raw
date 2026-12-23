@@ -63,3 +63,28 @@ its output, `tail_summary.txt`, also has it on win2's D = 1,291 log.
 - Harmonic 19 was stopped during its first Jacobian, on the coordinator's order. At D = 1,291 it moved Delta by -3e-18.
 - Harmonics 13 to 17 move Delta by +2.34e-14 in all, so job 1's 8.7e-12 from the forecast is the extrapolation's.
 - Pilot (`pilot.log`): residual 20 s, qq Jacobian and solve 788 s, peak private memory 13.05 GB.
+
+## Part C: the same tail at smaller D
+
+`C_tail/`: `C_all.sh` runs `C.sh D` for each point: win2's h13 state at M 32 resampled to M 48, then harmonics 13, 15
+and 17 released by B.sh's recipe, and 19 when h17 moves Delta by more than 1e-14. `cpoint.py` has the checks and the
+table; `--mutate=order|resid|row|moved` makes each check fail.
+
+| D 360 step | Delta after it | change |
+|---|---|---|
+| M 32 with h13 | 1.542701599615321113679931 | |
+| h13 at M 48 | 1.542701599615321213248493 | +1.0e-16 |
+| h15 | 1.542701599615209280921443 | -1.12e-13 |
+| h17 | 1.542701599615200906820158 | -8.37e-15 |
+
+D 360's h17 took two runs:
+
+1. `--tol 1e-48` (`D360/rls.log`, `check_first.log`): h17 not released. The full step's inner solve ended at 1.7e-45,
+   above the tolerance, so a quarter step was taken. The Delta floor rule then read the three quarters still pending as
+   a floor.
+2. From h17's saved state with `--tol 1e-44` (`D360/rls_resume1.log`): the full step is accepted and h17 released, final
+   |F| 8.4e-56. `C.sh` now does this by itself for a harmonic that took a step and was not released.
+
+The control from a moved start: the first try (`D360_moved_noise/`) moved every sample by a random +-1e-10. That puts
+noise in the top harmonics: |F| 1.17e9, and no step was accepted. It says nothing about the solution. The control now
+moves Delta alone by 1e-10 and settles the inner system first (`--settle 1`).
