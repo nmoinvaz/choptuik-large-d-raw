@@ -16,3 +16,14 @@ Span it 0 start to it 4 start: 162 s here, 161 s on win2 (its "2 min 41 s"), so 
 Forecast (mine): 2 to 6 h at 6 threads (the D = 1,291 speed matches win2; ks 3,017 against 1,954). t5's: 8 to 12 h.
 Delta (t5's, written before the run): 1.504464 within 2e-6, refuted outside 1.50446 to 1.50447.
 Score at 12-23 06:13 UTC: VERDICT PASS in 168.1 min (summary.txt). Mine held; t5's 8 to 12 h missed (faster). Delta held: forecast - 5.4e-9, inside 2e-6 and inside 1.50446..1.50447.
+
+## 4. Part A: rates at D = 2,000 (12-23 06:19 UTC)
+Forecast: 1 to 3 h. Real rate 1.99973 +- 0.0001 (t5's; refuted outside 1.9996 to 1.9999). Signs at 3.4, 6.7, 11.1 all the
+same as at 2.3 (mine: no further real zero, as at D = 1,291).
+t5's score after the run (hc): a miss by 1.2 times its sharper bar, 8.7e-12 from its forecast +- 7e-12 (a spread over fits).
+
+## 5. Part B: harmonics above 13 at D = 2,000 (12-23 06:23 UTC)
+t5: harmonic 15 moves Delta by less than 3e-13, 17 by less than 5e-14.
+Mine: 15 by 1e-14 to 5e-14 (2.3e-14 at D = 1,291), 17 by less than 5e-15, 19 by less than 1e-17, the 48 samples alone by
+less than 1e-17. So the 8.7e-12 is the extrapolation, not the harmonics. Time: 6 to 10 h; memory under 4 GB.
+Score at 12-23 07:53 UTC: A held. 93 min; real rate 1.99973437 (double-double), inside 1.99973 +- 0.0001; the three signs above are all +1, as at 2.3.

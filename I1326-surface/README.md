@@ -31,3 +31,16 @@ h13       1.50446399455768918409995     4.99e-13    7.13e-68   qq      3   51.3
 
 The digits are those of the discrete system at M = 32: `second_D2000/jump/jump.log`'s discretization line reports
 theta's top harmonic at 1.6e-16 relative, over its 1e-25 bar, and its effect on Delta was not measured.
+
+## Part A: the real rates at D = 2,000
+
+`A_rates/`: `A.sh` runs `hp/second_rates.py` of choptuik-large-d's branch `wip/i1326-rates` (e55e57fc, unchanged) on
+`second_D2000/rls13`'s state, 6 rayon threads. Control first, on win2's D = 1,291 state (`win2_D1291_h13.npz`).
+
+- Control: the root is 6.8e-9 from 1.99956365595177 (bar 1e-6), exit 0 (`control.log`; the secant used all 14
+  determinants, its last step 1.3e-8). `--mutate=slave --it_max=6` exits 1 (`mutate_slave.log`).
+- Gauge rate 0.99329347175108 (`gauge.log`). Exact rate 0: det M's zero at +2.9e-7 in double-double (`dd_roots.log`).
+- The growth rate: 1.9997343669546625 in double-double. In quad-double det M is - at root - 1e-4 and + at root + 1e-4,
+  and the two put it at 1.99973428 (an interpolation, not a bound; `rates_table.csv`).
+- One quad-double sign each at 3.4, 6.7 and 11.1: all +1 (`scan_table.csv`). A real scan sees neither complex pairs nor
+  double roots, and one sign per point does not see a pair of zeros between two points.
