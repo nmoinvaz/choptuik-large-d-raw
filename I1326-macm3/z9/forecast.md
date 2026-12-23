@@ -68,3 +68,10 @@ past the D = infinity value 1.0988427. Against t5's forecast: w/w_inf inside 1.0
 jac9_z7c gives S9 = [[2.636e-26, -3.574e-26], [-7.175e-27, 4.844e-26]], within 7% of S7, but r1 moved 4% from
 jac9_z7b. Forecast: the noise is integration error, so at 1e-40 r1 at the z7c state differs from jac9_z7c's by 1-10%;
 run time 30-50 min each with the gamma run beside them.
+
+## 2026-12-23 16:19 UTC: z7d scored, before jac9_z1c
+
+z7d: r1 equals z7c's to 10 digits and the H step is 4.4e-21, so r1(z7) is converged. S from one record is not (z7c and
+z7d disagree entirely): S will come from differences of r1 between tuned points.
+Forecast at z1b's (A, w/w_inf) = (3.668452330, 1.098957750), from S7: r1 = (-3.3e-30, -4e-31) +- 10% of r1(z7).
+Tuned after 2 to 3 more inner steps.
