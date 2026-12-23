@@ -27,3 +27,16 @@ release_ls from jump_s_D896.0000.npz: D 896, Delta 1.410047839313421232617317655
     h9 outer 0 (qq Jacobian) starts 13:08:25 UTC, predicted end 13:11 UTC (200 s, the last qq full step; first outer of the harmonic)
     h9 outer 0: target |F| 1.18e-37, harmonic-9 step 1.14e-07 (66 s)
     h9 outer 0: target |F| 1.18e-37 is below --tol, but the step's dDelta -1.08e-09 is above --ddelta 1e-14: the step is taken
+    h9 outer 0 trial lam 1: inner converged in 3 steps (|F| 5.29e-32), target |F| 5.29e-32 against 1.18e-37 (276 s)
+  h9 outer 0: target |F| 1.18e-37 -> 5.29e-32, harmonic-9 step 1.14e-07 (full step's dDelta -1.08e-09), lam 1, Delta 1.410047905944792042597266333248184142968 (276.5 s)
+    h9 outer 1 (qq Jacobian) starts 13:13:01 UTC, predicted end 13:14 UTC (66 s, the last qq target step; the last outer left |F| 5.29e-32, within --tol 1e-30; 13:17 UTC if the full step runs)
+    h9 outer 1: target |F| 5.29e-32, harmonic-9 step 1.53e-14 (64 s)
+  h9 outer 1: target |F| 5.29e-32, harmonic-9 step 1.53e-14, the step's dDelta -5.61e-16: released
+    h11 outer 0 (qq Jacobian) starts 13:14:06 UTC, predicted end 13:18 UTC (276 s, the last qq full step; first outer of the harmonic)
+    h11 outer 0: target |F| 5.29e-32, harmonic-11 step 2.92e-09 (64 s)
+    h11 outer 0: target |F| 5.29e-32 is below --tol, but the step's dDelta +2.58e-11 is above --ddelta 1e-14: the step is taken
+    h11 outer 0 trial lam 1: inner converged in 2 steps (|F| 1.79e-37), target |F| 1.79e-37 against 5.29e-32 (200 s)
+  h11 outer 0: target |F| 5.29e-32 -> 1.79e-37, harmonic-11 step 2.92e-09 (full step's dDelta +2.58e-11), lam 1, Delta 1.410047905970543129987693851530683895950 (199.9 s)
+    h11 outer 1 (qq Jacobian) starts 13:17:25 UTC, predicted end 13:18 UTC (64 s, the last qq target step; the last outer left |F| 1.79e-37, within --tol 1e-30; 13:20 UTC if the full step runs)
+    h11 outer 1: target |F| 1.79e-37, harmonic-11 step 2.15e-07 (63 s)
+  h11: Delta floor, the pending step's dDelta +2.88e-09 fell by less than 10x (from 2.58e-11) at target |F| 1.79e-37: harmonic 11 not released

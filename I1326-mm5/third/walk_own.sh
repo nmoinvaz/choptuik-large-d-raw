@@ -5,19 +5,22 @@
 # and below there is no held solve and harmonic 3 is released first. A point that fails is tried once more from half the
 # step in 1/(D - 2).
 #     walk_own.sh WHICH IN.json THREADS CAP_HOURS D [D ...]     in walk_<WHICH>/D<D>/; env HP, PY, START
+# START may be a comma list of solved states, START_D the D of the last one. RESUME, a state at the first D with harmonic 11
+# released, goes on from harmonic 13 there. The releases use --tol 1e-44: at 1e-30 a residual of 1.8e-37 counted as small and
+# release_ls's Delta floor rule left Z1's harmonic 11 at D 896 unreleased.
 {
 W=$1; IN=$2; T=$3; CAP=$4; shift 4
 HERE=$(cd "$(dirname "$0")" && pwd)
-O=$HERE/walk_$W; [ ! -e "$O/run.log" ] || { echo "$O has a run"; exit 1; }
+O=$HERE/walk_$W; [ -n "${RESUME:-}" ] || [ ! -e "$O/run.log" ] || { echo "$O has a run"; exit 1; }
 mkdir -p $O; cd $HP || exit 1
 export HP_EXACT_RECIP=1 HP_EXACT_DMAT=1 HP_HORIZON_RELAXED=1 OPENBLAS_NUM_THREADS=1 PYTHONUTF8=1
 C=$(git rev-parse --short=8 HEAD); END=$(( $(date +%s) + CAP * 3600 ))
-ST=${START:-$HERE/${W}_D1291/rls/release_ls_h11_D1291.0000.npz}; LAST=1291; FREE13=0
-[ -s $ST ] || { echo "no state at D 1291"; exit 1; }
+ST=${START:-$HERE/${W}_D1291/rls/release_ls_h11_D1291.0000.npz}; LAST=${START_D:-1291}; FREE13=0
+for F in ${ST//,/ }; do [ -s $F ] || { echo "no state $F"; exit 1; }; done
 left() { echo $(( END - $(date +%s) )); }
 say() { echo "$* $(date -u '+%m-%d %H:%M:%S')" >> $O/run.log; }
 say "start walk $W inputs $(basename $IN) threads $T cap $CAP h commit $C points $*"
-REL="--kmax 13 --jac qq --res od --tol 1e-30 --tol_h 1e-24 --ddelta 1e-14 --it_in 20 --own 1 --threads $T --outer 8 --inner_chord 0 --commit $C"
+REL="--kmax 13 --jac qq --res od --tol 1e-44 --tol_h 1e-24 --ddelta 1e-14 --it_in 20 --own 1 --threads $T --outer 8 --inner_chord 0 --commit $C"
 rel() { # state folder harmonics extra...
   local S0=$1 P=$2 HS=$3 h; shift 3
   mkdir -p $P
@@ -40,9 +43,11 @@ h13() { # state folder: 0 released, 1 not released, 2 left held by the 1e-8 rule
   grep -qE "^  h13 outer .*: released" $P/rls.log
 }
 point() {
-  local KS DF P X F S0 HS SETTLE="" rc
+  local KS DF P X F S0 HS SETTLE=""
   D=$1
-  P=$O/D$D; KS=$($PY -c "import math; print(math.ceil(1.5 * ($D - 2)) + 20)"); DF=$($PY -c "print(f'{$D:.4f}')")
+  P=$O/D$D
+  if [ -n "${RESUME:-}" ]; then F=$RESUME; RESUME=; DF=$($PY -c "print(f'{$D:.4f}')"); finish; return; fi
+  KS=$($PY -c "import math; print(math.ceil(1.5 * ($D - 2)) + 20)"); DF=$($PY -c "print(f'{$D:.4f}')")
   mkdir -p $P
   $PY $HP/second_walk.py $IN $P/guess.npz --D=$D --states=$ST >> $O/run.log 2>&1 || return 1
   if $PY -c "import sys; sys.exit(0 if $D <= 250 else 1)"; then
@@ -56,6 +61,10 @@ point() {
   fi
   rel $S0 $P/rls $HS $SETTLE || return 1
   F=$P/rls/release_ls_h11_D$DF.npz
+  finish
+}
+finish() { # harmonic 13 from $F, then the point's line and state
+  local rc H11=$F # later guesses use the harmonic 11 states, so that all have the same harmonics free
   h13 $F $P/h13; rc=$?
   if [ $rc = 0 ]; then
     F=$P/h13/release_ls_h13_D$DF.npz; FREE13=1
@@ -63,7 +72,7 @@ point() {
     say "D $D: harmonic 13 is not released"; return 1
   fi
   $PY $HERE/walk_line.py $HP $W $F >> $O/run.log 2>&1
-  ST=$ST,$F; LAST=$D
+  ST=$ST,$H11; LAST=$D
   say "D $D: solved, harmonic 13 $([ $rc = 0 ] && echo released || echo held) state ${F#$HERE/}"
 }
 for A in "$@"; do
