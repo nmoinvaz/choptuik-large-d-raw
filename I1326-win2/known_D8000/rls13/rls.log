@@ -1,0 +1,19 @@
+release_ls from release_ls_h11_D8000.0000.npz: D 8000, Delta 1.645190212271044458610763275786628644705, od residual
+    h13 outer 0 (qd Jacobian) starts 23:02:54 UTC
+    h13 outer 0: target |F| 3.20e-37, harmonic-13 step 4.01e-12 (1278 s)
+    h13 outer 0 trial lam 1: inner NOT converged in 3 steps (|F| 1.72e-40), target |F| 1.72e-40 against 3.20e-37 (5920 s)
+  h13 outer 0: target |F| 3.20e-37 -> 3.20e-37, harmonic-13 step 4.01e-12 (full step's dDelta +2.82e-15), lam 0, Delta 1.645190212271044458610763275786628644705 (5919.6 s)
+  h13: the qd inner solve floored above the target residual 3.20e-37; harmonic 13 continues with Jacobian mode qq
+    h13 outer 1 (qq Jacobian) starts 00:41:33 UTC
+    h13 outer 1: target |F| 3.20e-37, harmonic-13 step 4.21e-12 (1230 s)
+    h13 outer 1 trial lam 1: inner converged in 4 steps (|F| 9.77e-86), target |F| 2.38e-51 against 3.20e-37 (6595 s)
+  h13 outer 1: target |F| 3.20e-37 -> 2.38e-51, harmonic-13 step 4.21e-12 (full step's dDelta +2.81e-15), lam 1, Delta 1.645190212271047273404498087530574554504 (6595.2 s)
+    h13 outer 2 (qq Jacobian) starts 02:31:28 UTC, predicted end 02:51 UTC (1230 s, the last qq target step; the last outer left |F| 2.38e-51, within --tol 1e-48; 04:21 UTC if the full step runs)
+    h13 outer 2: target |F| 2.38e-51, harmonic-13 step 3.49e-20 (1069 s)
+    h13 outer 2: target |F| 2.38e-51 is below --tol, but the step's dDelta -1.62e-25 is above --ddelta 1e-25: the step is taken
+    h13 outer 2 trial lam 1: inner converged in 2 steps (|F| 2.02e-81), target |F| 7.00e-74 against 2.38e-51 (3473 s)
+  h13 outer 2: target |F| 2.38e-51 -> 7.00e-74, harmonic-13 step 3.49e-20 (full step's dDelta -1.62e-25), lam 1, Delta 1.645190212271047273404497925102653469013 (3472.7 s)
+    h13 outer 3 (qq Jacobian) starts 03:29:21 UTC, predicted end 03:47 UTC (1069 s, the last qq target step; the last outer left |F| 7.00e-74, within --tol 1e-48; 04:27 UTC if the full step runs)
+    h13 outer 3: target |F| 7.00e-74, harmonic-13 step 1.16e-42 (1201 s)
+  h13 outer 3: target |F| 7.00e-74, harmonic-13 step 1.16e-42, the step's dDelta -2.55e-49: released
+  the full system: qd check max |F| 4.33e-57; held -> full dDelta +1.759e-09; h13's change +2.815e-15
