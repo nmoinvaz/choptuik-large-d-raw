@@ -1,0 +1,18 @@
+release_ls from release_ls_h11_D1291.0000.npz: D 1291, Delta 1.509092157644240139462277711607713394910, od residual
+    h13 outer 0 (qd Jacobian) starts 10:32:46 UTC
+    h13 outer 0: target |F| 5.97e-37, harmonic-13 step 2.26e-09 (102 s)
+    h13 outer 0 trial lam 1: inner NOT converged in 3 steps (|F| 5.43e-38), target |F| 5.43e-38 against 5.97e-37 (448 s)
+  h13 outer 0: target |F| 5.97e-37 -> 5.97e-37, harmonic-13 step 2.26e-09 (full step's dDelta +4.83e-13), lam 0, Delta 1.509092157644240139462277711607713394910 (447.6 s)
+  h13: the qd inner solve floored above the target residual 5.97e-37; harmonic 13 continues with Jacobian mode qq
+    h13 outer 1 (qq Jacobian) starts 10:40:13 UTC
+    h13 outer 1: target |F| 5.97e-37, harmonic-13 step 3.29e-09 (101 s)
+    h13 outer 1 trial lam 1: inner converged in 4 steps (|F| 8.63e-61), target |F| 3.08e-47 against 5.97e-37 (522 s)
+  h13 outer 1: target |F| 5.97e-37 -> 3.08e-47, harmonic-13 step 3.29e-09 (full step's dDelta +7.14e-13), lam 1, Delta 1.509092157644954041809505453514171487548 (521.8 s)
+    h13 outer 2 (qq Jacobian) starts 10:48:55 UTC, predicted end 10:57 UTC (522 s, the last qq full step; the last outer left |F| 3.08e-47, above --tol 1e-48)
+    h13 outer 2: target |F| 3.08e-47, harmonic-13 step 1.15e-14 (102 s)
+    h13 outer 2 trial lam 1: inner converged in 2 steps (|F| 3.06e-59), target |F| 3.06e-59 against 3.08e-47 (324 s)
+  h13 outer 2: target |F| 3.08e-47 -> 3.06e-59, harmonic-13 step 1.15e-14 (full step's dDelta -2.63e-18), lam 1, Delta 1.509092157644954039179862846137788744503 (324.2 s)
+    h13 outer 3 (qq Jacobian) starts 10:54:19 UTC, predicted end 10:56 UTC (102 s, the last qq target step; the last outer left |F| 3.06e-59, within --tol 1e-48; 10:59 UTC if the full step runs)
+    h13 outer 3: target |F| 3.06e-59, harmonic-13 step 4.43e-30 (107 s)
+  h13 outer 3: target |F| 3.06e-59, harmonic-13 step 4.43e-30, the step's dDelta -3.30e-34: released
+  the full system: qd check max |F| 3.06e-59; held -> full dDelta -7.883e-08; h13's change +7.139e-13
