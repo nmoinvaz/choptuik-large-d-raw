@@ -51,3 +51,8 @@ This was found after the fact, so it is tested on the two runs left. The predict
 
 The cause is confirmed if a reading is within 3 propagated errors of the new prediction. It is refuted if a reading is nearer the registered centre. If it is near neither, the readings at large D have an error
 that is not known yet, and the table is not refreshed. The registered bars (3e-23 and 1e-22) are judged as well.
+
+## D 32000's result (added 2026-12-23 04:15 UTC)
+
+The reading is 2.00009473648972242119311234106 (`g19_D32000.jsonl`, end 04:09 UTC). Minus the new prediction: -7.2e-25, 0.7 of the 1.1e-24 above. Minus the registered centre: -6.58e-24, inside its bar of 1e-22.
+D 20000 was -4.8e-25, 0.7 of its 7.1e-25. Both are within 3 propagated errors, so the cause is confirmed and the table is refreshed.
