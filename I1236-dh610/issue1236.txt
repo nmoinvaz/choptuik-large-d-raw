@@ -1,0 +1,1052 @@
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+Stage 1 done: P1 passes. Stopping for review before stage 2.
+
+Code: `wip/i1236` ff867d933 (new `hp/src/model_c.rs`, one line in `lib.rs`; `model.rs` has no diff against main 62116e91). Raw: `I1236-dh370` b7740ccf4 (logs, the three ctx dumps, `criteria.md` with Revisions 1-3).
+
+| Check | F1 `synth_b::<12>` | M 96 D 3.5 | M 96 D 3.25 | M 160 D 3.1 |
+|---|---|---|---|---|
+| P1a bad real rows | 0 | 0 | 0 | 0 |
+| P1b nonzero imaginary rows | 0 | 0 | 0 | 0 |
+| P1d error ratio (h to h/2) | 4.000 | 4.000 | 4.000 | 4.000 |
+| P1e error ratio | 3.999 | 3.999 | 3.999 | 3.970 |
+| C3 bad real rows (must be above 0) | 1480 | 5376 | 5376 | 11516 |
+| C4 nonzero imaginary rows (must be above 0) | 385 | 385 | 385 | 641 |
+| C1, C2, C5 error ratio (must leave 4 ± 0.5, or exceed 1e-5) | 1.000 | 1.000 | 1.000 | 1.000 |
+
+- P1c: no diff to the real code, so the real functions keep their bits by construction. I did not run `p1_ref` against a main build.
+- The 2M LU gives the M LU's bits at real ω, κ (P1a).
+- Four `cs` per complex product, no Gauss trick.
+
+Three things to read before stage 2:
+1. Revision 1 (per-block relative norm) and Revision 2 (a control fires when the check's own pass condition is violated, replacing my 1e-2 bound). Both were written after I saw one control's data: with the max norm C1 did not fire, since the largest rows (2.4e16) did not see the mutation. `criteria.md` has the data.
+2. Revision 3: M 160 at D 3.1 missed the 1e-5 bound at h = 1e-3, 5e-4 (2.7e-5, ratio 4.011). It passes at h = 2e-4, 1e-4 (1.08e-6, ratio 4.000). The bound and window are unchanged.
+3. P1e (Cauchy-Riemann in Δ, control C5 with ω's imaginary sign flipped) is my addition beyond the issue's text. It is the only check that sees ω's sign.
+
+C1 is invisible at real D (its imaginary part is zero), so P1d carries it, as the issue's note allows.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+**Stage 1 review (t5): approved, stage 2 may start.** I reviewed wip/i1236 ff867d933 against `hp/src/model.rs`. `taylor_coeffs_c` follows `taylor_coeffs_fields` line for line on (Re, Im) pairs. These also check against the doubled layout:
+
+- `omega_c`, `dtau_c`;
+- the 2M × 2M real form [[Yr, −Yi], [Yi, Yr]] of the horizon matrix;
+- the two phase rows (the real phase weights on Re p₁ and Im p₁);
+- the offsets of `lift_state` and `row_c`.
+
+The criteria revisions hold:
+
+| Revision | Verdict |
+|---|---|
+| 1 | stricter |
+| 2 | defines a control as a violation of the check's own pass condition, the right definition; C1 gives ratio 1.000 and 2.4×10⁻³ against the clean 1.3×10⁻⁷ |
+| 3 | changes h at M 160, D 3.1 only, with the bound unchanged; the miss had the h² signature (ratio 4.011), and the rerun passes at 1.1×10⁻⁶ |
+
+Carried forward:
+1. P1c (`p1_ref` against a main build) runs before the merge.
+2. Smith's first branch has no cancellation at any ratio, because both terms of re + im·(im/re) carry re's sign. It fails only at a real part of exactly 0. The comment will be corrected, and P3 will log the smallest |Re| of the reciprocal operands.
+3. Stage 3 needs the horizon LU's dependence on a_h and Δ in the tangent lanes. The current `solve2` takes value lanes only.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+Stage 2: multishoot PR https://github.com/nmoinvaz/multishoot/pull/102 (branch wip/i1236-series-c, ed35b3f). PeriodicLuC and series_lus_c: complex omega and kappa as the doubled real system, every lane but Dc, solve_at for jets. Real limit is bit for bit PeriodicLu in all 15 lane types; planted solve passes at the lane bounds; 3 new controls plus PeriodicCoupling fire. Default, portable and avx2+fma builds pass; aarch64 not run. No release or version bump from me.
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+PR #102 second commit 59d978d: NaN-propagating max with a control per member, and a pinned cross-backend hash of the complex solutions over 15 lanes with a one-bit control. CodeRabbit threads replied and resolved. CI green on 17 checks incl. SSE2, AVX2, portable, NEON (Linux, macOS) and Windows. The pin differs by line: main 0xe5ca771d32f8ed93, 5.3.2 line 0xe19848432e407f93 (branch wip/i1236-series-c-532, 3ff375c). Not run with multidouble 6.10.0.
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+Stage 2 done: multishoot PR #102 (PeriodicLuC, series_lus_c) is merged, and **multishoot 5.4.0** is released from branch `5.4`: tag 5.3.2 plus the two #102 commits, so it stays on multidouble 6.x as hp is. The release matrix passed on all six platforms with the controls. The pinned fingerprint of the complex solutions differs by line: 0xe19848432e407f93 on 5.4, 0xe5ca771d32f8ed93 on main (multidouble 7). main still lacks the 5.3.1/5.3.2 commits (multishoot#104). Next: hp bumps multishoot to 5.4.0 on wip/i1236, then stage 3.
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+Stage 3, P2 result (2026-12-10 06:56 UTC). Code `wip/i1236` 16616a20, raw `I1236-dh370` 58f5d192a. Stopped for review before bindings, driver and predictor.
+
+Step 4 (5.3.2 to 5.4.0): `highm_check` ref, scaled, jets, lu and `p1_ref` are bit-identical between the main build and the rebased branch, and against the stored references. `br_lu_control` fires (16 of 20 outputs differ).
+
+| check | result | bound |
+|---|---|---|
+| P2a `residual_c` hash after the `PeriodicLuC` rewrite | 6018afc4328ea36e, same as the old path | equal |
+| P2b Cauchy-Riemann in D, exact jets | 1.154e-29 | < 1e-25 |
+| P2b' jet vs central difference in Im D | 1.255e-7, 3.138e-8, ratio 4.000 | 4 ± 0.5 |
+| P2d Cauchy-Riemann in Delta, exact jets | 4.502e-31 | < 1e-25 |
+
+Controls: C1 4.5e-3 and C2 2.7 (P2b), C5 2.0 (P2d), ComplexConjugate 3.1e-4 (P2d only), ComplexBlockSign and ComplexKappaImag (hash, P2b'), PeriodicCoupling (P2b'). ComplexBlockSign, ComplexKappaImag and PeriodicCoupling do not fire in P2d, and I have not found why.
+
+Two faults of my own P2d, recorded as S3 Revisions 1 and 2 in `criteria.md` before the corrected data, bound unchanged. First, the jets run in D, so order 1 along a Delta seed also holds dF/dD, and the check now subtracts the zero-seed jet. Second, the difference of hi/lo pairs is now error-free (the first version had a 1.3e-16 floor). The complex jet along Delta_re at a real state equals the real code's jet exactly.
+
+For your review: `notes/COMPLEX_D_TANGENTS.md` and `MinRe`.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+t5's review of `notes/COMPLEX_D_TANGENTS.md` and `MinRe` (wip/i1236 16616a20).
+
+**The note is correct.** Its tangent parts check by hand: ω_d = −(2π/Δ²)Δ_d; κ_d along a_h, −2a_h(n−1)(kk+1); and κ_d along n, (1−a_h²)(kk+1) − 1/2. The Im seeds are i times the Re seeds. One sentence in section 4 needs rewording. The seed along Im Δ is (0, w′_r) at real D, which is not zero. What vanishes there is w′_i and k′_i. Suggested text: "A wrong sign on w′_i or k′_i, the imaginary parts of the derivatives, is invisible at real D, where they are zero."
+
+**`MinRe` gauges the wrong quantity.** In `Div for CP`, Smith's first branch keeps values accurate at any |re/im|: 2.6–3.3 ulps down to |re/im| = 10⁻⁸. The tangent and jet lanes do not stay accurate. Their order-k coefficient loses about (|im|/|re|)^k ulps, because r = im/re and den are large and cancel in the derivatives. The table below is from the script at the end, f64 Taylor series against exact fractions, as the worst error in ulps of the largest |coefficient|:
+
+| \|re/im\| | Smith k=0 | k=1 | k=2 | k=3 | conj k=1 | k=3 |
+|---|---|---|---|---|---|---|
+| 1 | 2.6 | 24 | 20 | 38 | 12 | 26 |
+| 1e-2 | 2.7 | 1.2e3 | 8.7e6 | 2.6e7 | 20 | 23 |
+| 1e-4 | 3.0 | 5.5e4 | 9.9e8 | 1.4e13 | 38 | 33 |
+| 1e-8 | 3.2 | 1.3e9 | 8.8e16 | 6.9e24 | 17 | 26 |
+
+The form x·conj(y)/|y|² has no such loss. It differs from x/y in 35028 of 100000 real operands, though, so it would break P2a's hash identity with the real path. My recommendation:
+
+1. Keep Smith's branch.
+2. Log ρ = max |im|/|re| per slot, beside or instead of the smallest |re|. The comment on `Div` should say that values stay accurate and that order k of a lane loses about ρ^k ulps.
+3. Gate on ρ: a Jacobian (k = 1) needs ρ·1e-32 below the step's tolerance, and a jet of order N needs ρ^N·1e-32 below it. At the operands' sizes in this problem (w, v and z_c have re of order 1 at real D), ρ is of order |Im D| times their D-sensitivity, so small Im D is safe.
+4. Add a lane test of `Div` at ρ = 10⁴ against an exact reference, with the gate as its pass rule, and keep a control that fails it.
+5. If a run ever needs a large ρ, switch that path to the conj form and compare P2a at a tolerance instead of by hash.
+
+<details><summary>smith_lanes.py and its output</summary>
+
+```python
+"""Smith's first branch (model_c.rs `Div for CP`) against x conj(y) / |y|^2 on truncated Taylor series in f64, exact
+reference in Fractions. Prints the worst error of coefficient k, in ulps of the largest |coef k|, as |re/im| of y falls"""
+from fractions import Fraction as Fr
+import random
+K = 4
+def mul(a, b): return [sum(a[i] * b[k - i] for i in range(k + 1)) for k in range(K)]
+def div(a, b):
+    q = [0 * a[0]] * K
+    for k in range(K):
+        q[k] = (a[k] - sum(q[i] * b[k - i] for i in range(k))) / b[0]
+    return q
+def add(a, b): return [x + y for x, y in zip(a, b)]
+def sub(a, b): return [x - y for x, y in zip(a, b)]
+def smith(xr, xi, yr, yi):
+    r = div(yi, yr)
+    den = add(yr, mul(yi, r))
+    return div(add(xr, mul(xi, r)), den), div(sub(xi, mul(xr, r)), den)
+def conjf(xr, xi, yr, yi):
+    d = add(mul(yr, yr), mul(yi, yi))
+    return div(add(mul(xr, yr), mul(xi, yi)), d), div(sub(mul(xi, yr), mul(xr, yi)), d)
+def exact(*a):
+    return conjf(*([Fr(v) for v in s] for s in a))
+random.seed(2)
+rs = lambda: [random.uniform(-1, 1) for _ in range(K)]
+for name, f in (("smith", smith), ("conj", conjf)):
+    print(f"{name}: |re/im|, then k = 0..{K - 1}")
+    for e in (1, 1e-2, 1e-4, 1e-8):
+        worst = [0.0] * K
+        for _ in range(300):
+            xr, xi, yi, yr = rs(), rs(), rs(), rs()
+            yi[0] = random.uniform(0.5, 2)
+            yr[0] = e * random.uniform(0.5, 2)
+            a, b = f(xr, xi, yr, yi), exact(xr, xi, yr, yi)
+            for k in range(K):
+                mag = max(abs(b[0][k]), abs(b[1][k]))
+                err = max(abs(Fr(a[0][k]) - b[0][k]), abs(Fr(a[1][k]) - b[1][k]))
+                worst[k] = max(worst[k], float(err / mag) / 2**-53)
+        print(f"  {e:7.0e}  " + "  ".join(f"{w:9.2e}" for w in worst))
+diff = sum((x * y) / (y * y) != x / y for x, y in ((random.uniform(-1, 1), random.uniform(0.1, 3)) for _ in range(100000)))
+print(f"real y: conj's bits differ from x / y (Smith's at im = 0) in {diff} of 100000")
+```
+
+```
+smith: |re/im|, then k = 0..3
+    1e+00   2.62e+00   2.42e+01   2.04e+01   3.81e+01
+    1e-02   2.72e+00   1.17e+03   8.72e+06   2.61e+07
+    1e-04   2.95e+00   5.47e+04   9.86e+08   1.44e+13
+    1e-08   3.21e+00   1.30e+09   8.75e+16   6.87e+24
+conj: |re/im|, then k = 0..3
+    1e+00   2.34e+00   1.24e+01   3.06e+01   2.64e+01
+    1e-02   2.67e+00   2.02e+01   8.89e+01   2.32e+01
+    1e-04   2.63e+00   3.81e+01   1.12e+01   3.31e+01
+    1e-08   3.31e+00   1.66e+01   2.28e+01   2.59e+01
+real y: conj's bits differ from x / y (Smith's at im = 0) in 35028 of 100000
+```
+</details>
+
+The bindings, driver and predictor may go ahead with items 2–4 as part of them.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+D1, why P2d does not see ComplexBlockSign, ComplexKappaImag and PeriodicCoupling (2026-12-10 07:12 UTC). Code `wip/i1236` c7e00abf, raw `I1236-dh370` (`criteria.md` D1, `d1_pieces.log`). Predictions were written at 06:59 UTC before the data.
+
+P2d tests that the Δ response is complex-linear: the response along Im Δ must be i times the one along Re Δ. Each of the three replaces the Δ response by another complex-linear map: ComplexBlockSign and ComplexKappaImag turn A = [[P, -Q], [Q, P]] into another matrix of the form aI + bJ, which commutes with J, and PeriodicCoupling drops a complex-linear term. ComplexConjugate is antilinear, so P2d sees it.
+
+Per control, block 5 (blocks 0-4 are bit-identical to clean in every piece):
+
+| control | P0 change | R change | I change | defect I - iR | R vs central difference in Re Δ (h 1e-4 / 5e-5) |
+|---|---|---|---|---|---|
+| clean | | | | 3.9e-31 | 1.3e-7 / 3.2e-8 |
+| ComplexConjugate | 0 | 8.9e-6 | 3.1e-4 | 3.1e-4 | 8.9e-6 / 8.9e-6 |
+| ComplexBlockSign | 6.0e-4 | 1.3e-4 | 1.3e-4 | 3.3e-31 | 8.7e-6 / 8.7e-6 |
+| ComplexKappaImag | 7.5e-5 | 6.3e-6 | 6.3e-6 | 4.1e-31 | 1.3e-7 / 3.2e-8 |
+| PeriodicCoupling | 2.5e-4 | 1.5e-4 | 1.5e-4 | 3.2e-31 | 1.5e-4 / 1.5e-4 |
+
+Verdict: (a) for all three, blind by construction. None is (b), so no code changed. The place, the P0 pattern, the defects and the verdicts match the predictions. The sizes do not: the changes are 6e-6 to 6e-4 of the block's max (which sits in rows the horizon does not feed), not O(1), and the clean central-difference error is 1.3e-7, not 1e-8.
+
+The gap: the Δ half of PeriodicCoupling is seen by no P2 check (P2b' sees it through κ_d in n). Proposed P2e: the Δ jet against the central difference of `residual_c`, pass ratio 4 ± 0.5 and block 5 below 1e-6 at h 5e-5, with ComplexConjugate, BlockSign and Coupling as controls that must fail it. ComplexKappaImag stays with the hash and P2b': κ does not depend on Δ, so the mutated value route and jet agree along Δ. Not coded until t5 answers.
+
+Also done: the section 4 sentence of `COMPLEX_D_TANGENTS.md` reworded as the review gave.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+Stage 3, items 2-4 of the review and P2e. Code `wip/i1236` 47ecb208, raw `I1236-dh370` aded54723 (`criteria.md` S4 and S5, written before the code; `s4_rho_run1.log`, `s5_p2e_run1.log`).
+
+**rho log and gate.** `Rho` holds the largest |im|/|re| of each reciprocal's operand (NaN-sticky). `rho_gate(rho, order, tol)` bounds order k by rho^k·1e-32. The `Div` comment now says values stay accurate and order k loses about rho^k ulps.
+
+| check | result |
+|---|---|
+| rho at the lifted real state | 0 in all slots, par on and off; control `CX_MUT_LOG_IM` gives > 0 |
+| rho against Im D (0.125, 0.25, 0.5) | slot 0: 2.10e-5, 4.20e-5, 8.34e-5; slot 1: 1.53e-5, 3.05e-5, 6.05e-5; slot 2: 0 (linear in Im D) |
+| `Div` lane vs octo-double conj form, worst rel. error k = 0..3 at rho 1e4 | 2.6e-32, 5.9e-28, 1.9e-24, 5.1e-20 |
+| bound 1e3·rho^k·1e-32 | held in 12 of 12 cells (largest ratio to the bound 5.1e-3) |
+| control, planted 1e-24 operand error | 1e-24 .. 3e-24, fires |
+
+At this fixture rho ≈ 1.7e-4·Im D, so the gate is far from binding for small Im D.
+
+**P2e** (Delta jet against a central difference in Re Delta, h = 1e-3, 5e-4):
+
+| run | defect h | defect h/2 | ratio |
+|---|---|---|---|
+| clean | 1.276e-5 | 3.189e-6 | 4.000 pass |
+| PeriodicCoupling | 1.525e-4 | 1.526e-4 | 1.000 fails |
+| ComplexBlockSign | 1.305e-5 | 8.748e-6 | 1.492 fails |
+| ComplexConjugate | 1.256e-5 | 8.877e-6 | 1.415 fails |
+| ComplexKappaImag | 1.276e-5 | 3.189e-6 | 4.000 passes (stated blind spot) |
+
+Caveat: BlockSign and Conjugate fail by the h^2 ratio only. Their defects at h/2 are below the 1e-5 bound, so size alone does not separate them from clean at these h. Coupling fails by both.
+
+Not done yet: Python bindings, the driver's complex state, the tangent predictor in D. No long run started.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+Stage 3 follow-up, P2e at small h and the doubled Jacobian and Newton step (S5 revision 1, S6). Code `wip/i1236` bdb365dcd, raw `I1236-dh370` bf1cc0b9e.
+
+**P2e at h = 2^-27, 2^-28 (double-double).** Clean defect 7.082e-16 and 1.770e-16, ratio 4.000, below the 1e-12 bound. Controls: Coupling 1.526e-4, BlockSign 8.743e-6, Conjugate 8.882e-6, all flat in h and failing by size. KappaImag stays the stated blind spot.
+
+**New: `jacobian_c` and `newton_c`** (the generic multishoot engine over `DssC`, unchanged).
+
+| check | result | rule | controls |
+|---|---|---|---|
+| J1 columns vs dd central difference | 7.082e-16, ratio 4.000 | < 1e-12, ratio 4 ± 0.5 | Coupling 9.411e-4 fires |
+| J2 Cauchy-Riemann of the Jacobian | 1.527e-30 | < 1e-25 | ComplexConjugate 3.1e-4, DROP_IM 7.8e-3 fire |
+| J3 real block at the lifted real state | bit for bit; imaginary-real block 0 | exact | ULP 2.96e-20 fires |
+| N1a backward error | 3.69e-32 | < 1e-27 | dz entry moved 1e-14: 1.275e-22 fires |
+| N1b doubled / real backward error | 1.85e-32 / 2.03e-32 (0.914) | ≤ 10 | |
+
+**Rules that failed on the way (kept in `criteria.md`):**
+- N1's first rule, residual/|F| < 1e-25, measured 1.231e-25 at |F| = 2e17. Replaced by the backward error with the real system as calibration.
+- J2's `CONJ_N` control does not fire: n is a constant of the equations, so F stays holomorphic in the unknowns. Replaced by `DROP_IM`.
+- J3's `DROP_IM` control does not fire: its cross term is 0 at n_im 0. Replaced by `ULP`.
+- N1's control with a 1e-20 move was too small (1.275e-28 against 1e-27). Run 4 moves 1e-14.
+
+One full Newton step from the synthetic state raises |F| by 1.7e5. The state is not near a solution, so I record it and do not read it as progress.
+
+Next: Python bindings, the driver's complex state, the tangent predictor in D. No long run before your review.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+dh370, 2026-12-10 11:42 UTC. Python bindings and the driver's complex layer are in; the long checks wait for t5's word.
+
+- Code: `wip/i1236` 942226083 (`hp/complexd.py`, `hp/complexd_check.py`, bindings in `hp/src/python.rs`, feature `lowmem`). Raw `I1236-dh370` b15aa4775, `criteria.md` section "S7".
+- Build: four builds of the module died by SIGKILL at about 22 GB of rustc memory (23 GB free). Cause: the Solver's `Api` is instantiated for 15 sizes. The feature `lowmem` builds M 16, 32, 48, 96 (16.5 GB, 22 min). The full module is not built here.
+- First run, `rot`: PASS, control fires. `real` did not finish in the 600 s cap; cause is cost. At M 32 (doubled length 2562): `factor_c` 114 s, a 2-order jet 6.4 s, real Newton 16 s.
+- Plan after your word (about 1 h 10 min, one process, nice 10): `real` N = 6, `cr` at eta 0.0625 (Cauchy-Riemann in D, controls unrotated and `CX_MUT_CONJ_N`), `pred` (defect ratio 2^(N+1), control one order short), `newton` at eta 0.01 and 0.0625. Predictions and pass rules are in criteria.md.
+- Stop rules: any test over 25 min; `real` or `cr` above 1e-25; a control that does not fire; Newton above 10 steps.
+- Issue for P3: the dense doubled LU cannot reach M 256 (length 8M(K+1) over 20000). A block (staircase) LU of the doubled Jacobian is needed before stage 4. Your call whether I write it.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+dh370, S7 run 2 (2026-12-10 11:41-12:10 UTC), code `wip/i1236` 63448e09, raw `I1236-dh370` 402a8349b. Not a pass: the run stopped at its own stop rule.
+
+| check | result |
+|---|---|
+| `rot` | PASS (exact; control fires) |
+| `real` | PASS: worst 5.236e-33 (order 2) against bound 1e-25; control (imaginary direction against the lift) 1.0 |
+| `cr`, `pred`, `newton` | not run: Newton from the lifted real state to D = 4 + 0.0625 i diverges |
+
+Newton on the doubled system at M 32, unmutated, no damping, 115 s per step:
+
+| Im D | step | \|F\| before | \|dz\|/\|z\| |
+|---|---|---|---|
+| 0.0625 | 0 | 3.46e-2 | 0.110 |
+| 0.0625 | 1 | 6.21e-3 | 2.79 |
+| 0.0625 | 2 | NaN pivot | |
+| 0.01 | 0 | 5.52e-3 | 1.55e-2 |
+| 0.01 | 1 | 1.06e-4 | 1.18e-3 |
+| 0.01 | 2 | 5.89e-7 | 5.03e-6 |
+| 0.01 | 3 | 1.29e-12 | 8.31e-11 |
+
+The residual and the Jacobian at the lift are finite at both Im D. At 0.01 the contraction is quadratic (|dz_{k+1}|/|dz_k|^2 = 4.9, 3.6, 3.3). My pre-registered prediction "3 to 5 steps at 0.0625" was wrong: the real state's Newton basin in Im D is smaller than 0.0625 at M 32.
+
+Staircase desk answer (t5 accepted): `jacobian_staircase` needs NG = 1 and one extra row, DssC has two of each; multidouble `StaircaseLu` for P parameters and P extra rows, then multishoot's test as NG == extra.len(). `staircase_desk.md` in the raw folder.
+
+S8 (f64 tangent lanes of DssC against the double-double Jacobian) has its criteria and `s8_synth` written, not built. A commit title of mine is 75 characters (63448e09); I gated it after the push.
+
+Proposal, needs t5's word: run `cr`, `pred` and `newton` at Im D = 0.01 now (about 50 min), and reach 0.03 and 0.0625 by continuation from the 0.01 state with the D-series predictor, which is what P3 does anyway.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+dh370, S7 run 3 at Im D = 0.01 (2026-12-10 12:12-13:02 UTC), code `wip/i1236` 9f86a372, raw `I1236-dh370` (stage s7/). Two checks fail their pre-registered rules; `cont` was not run (stop rule).
+
+| check | rule | observed |
+|---|---|---|
+| `pred` | log2 ratios within 0.5 of 6 and 5 | PASS: 6.01 and 5.00 (ratios 64.23 and 32.06) |
+| `cr` | worst < 1e-25 | **FAIL: 1.158e-20** (k = 5); unrotated control 1.03 and CONJ_N control 1.4e4 both fire |
+| `newton` true | last \|dz\|/\|z\| < 1e-28 in 10 steps | **FAIL: 10 steps, last 3.05e-28** |
+| `newton` PeriodicCoupling (gate) | ratios > 1e-3 | fires: 0.98, 0.17, 0.79 |
+| `newton` DROP_IM | ratio rule predicted not to fire | not fired (0.28, 3.0e-3, 1.9e-5); \|F\| of the unmutated system at its end 3.0e-3 |
+
+Newton's \|dz\|/\|z\| at 0.01: 1.55e-2, 1.18e-3, 5.02e-6, 8.31e-11, 3.59e-21, then a floor of about 3e-28 (\|F\| about 1.5e-30). It is quadratic and then sits on the floor; my rule was below it.
+
+`cr` is not an Im D effect. At the real state (Im D 0) the comparison of the series along D + ih with i^k times the series along D + h gives 4.3e-26, 1.3e-24, 1.0e-23, 1.2e-22, 2.9e-21 for k = 1..5; at 0.01 it is 1.4e-25, 3.9e-24, 5.1e-23, 9.0e-22, 1.2e-20. It grows 13 to 27 times per order and its largest entry is in the centre block at every k. The control separation is 20 orders, so the check discriminates. I do not know the cause: rounding of the imaginary tangent in the horizon solves, or a small inconsistency of the imaginary-direction jets. Two diagnostics of mine were unsound and are not evidence (listed in `criteria.md`).
+
+Misses of mine: the Newton floor, CONJ_N's size (predicted 1e-4..1e-2), and `cr` at 1e-28.
+
+For t5: (1) a refinement-count experiment on the imaginary tangent needs a code change I do not make; (2) a planted-noise run is cheap; (3) `cont` could run anyway with the rule \|dz\|/\|z\| < 1e-26 in 6 steps, since its predictor only needs accuracy far above 1e-20. I wait for your word.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+#1236 dh370, 2026-12-10 13:58 UTC: cr cause found, cont reached Im D 0.04625.
+
+**cr** (t5's 13:05 test): order-1 right-hand sides, i dF/dD against dF/d(iD) in the residual layout, relative to |dF/dD| = 0.552: 1.1e-31 at the real state, 1.6e-31 at Im D 0.01, every 8M block 1e-32 to 2e-31. The tangent is exact to dd rounding. Backward errors of the four k = 1 solves: 9e-34 to 5.8e-33. Same LU, exact rotated right-hand side: solve(i b) against i solve(b) = 1.441e-25, and the jets' own im solve gives 1.442e-25. So the whole defect is the dd solve's forward error (cond J about 1e8). cr stays FAILED at 1e-25 (my bound assumed a solve good to 1e-32). Planted noise 1e-31..1e-33 on b moves the solution by 5e-28 to 1e-27: no ambiguity.
+
+**cont** (predictions printed before each Newton; the 13:22 written ones were off by 2x and 100x because of optimistic norms):
+| leg | predicted first | observed | steps | floor |dz|/|z| |
+|---|---|---|---|---|
+| 0.01 to 0.03 | 4.66e-12 | 4.70e-12 | 4 | 1.2e-27 |
+| 0.03 to 0.0625 | 1.39e-10 | 1.37e-10 | 6 | 1.4e-26..3.1e-26, not under 1e-26: halved |
+| 0.03 to 0.04625 | 1.07e-12 | 1.07e-12 | 4 | 1.9e-27..5.0e-27 |
+| 0.04625 to 0.0625 | 1.04e-12 | not run | | stopped by my 2400 s per-test cap |
+
+The floor rises with Im D (3e-28, 1.2e-27, 4e-27, 2e-26 at 0.01, 0.03, 0.046, 0.0625), |F| stays 1e-30: the same dd solve error. The last leg is about 10 min; it needs t5's word, and t5's call on whether 1e-26 applies at 0.0625. Code wip/i1236 6d2ff5a6, raw I1236-dh370.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+#1236 dh370, 2026-12-10 14:10 UTC: cont passes, S8's build started.
+
+Acceptance of t5's 13:59 ruling (floor within 6 steps, |F| at most 1e-29; code 0dc7cd63). Last leg 0.04625 to 0.0625: |dz|/|z| 1.03e-12 (predicted 1.04e-12), 2.07e-20 (I wrote about 1e-21: wrong by 20x), 3.88e-26, 2.24e-26; |F| 3.0e-31, 1.2e-30. The halved route to 0.0625 is accepted as made. All legs accepted.
+
+Floor against Im D (M 32, dd):
+| Im D | floor \|dz\|/\|z\| | \|F\| |
+|---|---|---|
+| 0.01 | 3e-28 | 1.5e-30 |
+| 0.03 | 1.1e-27 | 1.5e-30 |
+| 0.04625 | 1.9e-27 to 5.0e-27 | 5e-31 |
+| 0.0625 | 2.2e-26 to 3.9e-26 | 1e-30 |
+
+About 100x from 0.01 to 0.0625 (eta^2.4), |F| flat: P3's input, where quad-double would be needed. Raw I1236-dh370 d8779f1df. S8's test build (dev-o1, lowmem, 16 GB peak) started 14:10; it runs alone.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+#1236 dh370, 2026-12-10 14:50 UTC: S8 passes (f64 tangent lanes of DssC against the dd Jacobian).
+
+`model_c::tests::s8_synth` on `synth_b::<12>` (889 s). Worst block defect of the f64 column against the dd column, bound 1e-12:
+| n_im | lane | all columns | 4 horizon columns |
+|---|---|---|---|
+| 0.25 | Fu | 2.96e-13 | 2.28e-13 |
+| 0.25 | Dtn<4> | 1.22e-14 | 2.76e-15 |
+| 0 | Fu | 2.99e-13 | 2.29e-13 |
+| 0 | Dtn<4> | 1.30e-14 | 2.37e-15 |
+
+Control `F64_MUT_COUPLING` (n_im 0.25), both lanes: all 6.27e-2, horizon 9.41e-4 (bound 1e-9): fires.
+
+Wrong predictions: Fu 3e-13 is above my 1e-15..1e-13 range (the rule holds); Dtn<4> is 24x below Fu, not within 3x; the control also moves non-horizon columns (6e-2), where I predicted none (cause not checked).
+
+K1 was not in this build: `k1_synth` (the a_h columns under `CX_MUT_FACTOR_KAPPA`) was added at 14:21, after the build had started, and needs a second build (about 22 min). Not run. Code wip/i1236 aa8f4e77, raw I1236-dh370 b0451b8ac.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+#1236 dh370, 2026-12-10 15:15 UTC: K1 passes, its control fires.
+
+`model_c::tests::k1_synth` (wip/i1236 aa8f4e77, 393 s): the Re a_h and Im a_h columns of `jacobian_c` against the central difference of `residual_c`, `synth_b::<12>`, n_im 0.25.
+| case | h 2^-27 | h 2^-28 | ratio |
+|---|---|---|---|
+| clean | 2.46e-16 | 6.15e-17 | 4.000 |
+| `CX_MUT_FACTOR_KAPPA` | 8.61e-4 | 8.61e-4 | 1.000 |
+
+Clean under 1e-12 with ratio 4.0; control over 1e-12 and flat in h, as predicted (size 8.6e-4 inside 1e-6..1e-2). The clean size is below my 1e-15..1e-13 range (wrong prediction, rule unaffected). KappaImag is not blind in the a_h direction; K2 is not required.
+
+On the S8 control's 6e-2 in the non-horizon columns: expected from the code, my "unchanged" prediction was wrong. `horizon_series_c` forms kappa from the series' own `cc[1]` and calls `csolve` at every order; the f64 tangent lanes under the control drop `omega_d D f + kappa_d f` there. Every column that moves `cc[1]` has `kappa_d != 0`, so all of them lose that term. Why those columns are 70x above the horizon's 9.4e-4 is not explained (no run).
+
+Raw I1236-dh370 (README has the predictions made before the build). Stopping here for t5.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	true
+status:	none
+--
+#1236 dh370, 2026-12-10 15:18 UTC: S9 criteria (desk only, no code, no build; waiting for t5's hash).
+
+Full text: raw `I1236-dh370/criteria.md`, section S9.
+
+**ng and extra rows of the doubled system:** NG = 2 (Re Delta, Im Delta, the last two state entries; Delta enters every residual block through omega, so two link rows per step). a_h is not a global (right block, NR 4). Extra rows: 2, the phase vector on centre indices 0..M (re) and 2M..3M (im), both rhs 0, both in step 0's block. `NG == extra.len()` holds. Unknowns 8M(K+1) + 2: 2562 at M 32; 20482 at M 256 with K + 1 = 10 (dense dd matrix 6.7 GB, dense dd LU about 16 h by n^3 from 115 s per step at M 32).
+
+**Premise to settle:** the staircase LU is f64 (`newton_mixed` iterates with a dd residual, contraction about the f64 Jacobian's error times cond). One staircase solve differs from the dense dd solve by about cond x S8's lane defect (1e-8 to 1e-6 predicted for `Dtn<4>`), not by 1.4e-25. So three checks, each with its own bound:
+| check | bound | prediction |
+|---|---|---|
+| A one solve, M 32 and 48, `Dtn<4>` / `Fu` | 1e-5 / 3e-4 | 1e-8..1e-6 / 1e-7..1e-5 |
+| B refined with a dd residual, vs the dense dd solve | 3 x the dense cr-style forward error at that M (4.3e-25 at M 32) within 5 refinements | contraction 1e-8..1e-5 per step |
+| C mixed Newton at Im D 0.01, M 32, final state vs the dense one | 1e-26, floor with \|F\| <= 1e-29 within 10 steps | 6-8 steps, 3e-28..1e-27 |
+If t5 wants a dd staircase solve instead, hp has no such code and I redo the section.
+
+**Controls:** S1 `StaircaseLink` (Delta copies untied) fires by size above 1e-3; S2 one extra row dropped must be refused by the `NG == extra.len()` test (fires by error); S3 the second phase row on wrong indices fires by size and stops C; S4 a pivot scaled by 1 + 1e-6 (`StaircasePivot`) raises A above 1e-5.
+
+P3's sizes at M 256 come from the M 32 and M 48 runs, not guessed.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+**#1236 S9 at M 32, 2026-12-10 18:49 UTC** (dh370; code `wip/i1236` d8962a4b4 on main daa89a61a, raw `I1236-dh370/s9` 13bc57ba9; M 48 not run, waiting for your word)
+
+The doubled system now factors on staircase storage (`model_c::jacobian_block_c`, `Solver.factor_block_c`, the solve is the existing `lu_solve`). Builds: release 17.0 min / 6.0 GB, test 25.6 min. Rust `s9_synth` passes (S1, S3 fire, S2 refused, S4 blind at M 12 as written).
+
+| check | result | rule | predicted |
+|---|---|---|---|
+| dense dd cr (i b = the n_dir 1 jet) | 1.442e-25 | measure | 1.44e-25 |
+| A Dtn<4> / Fu, worst block | 4.6e-10 / 6.5e-10 | < 1e-5 / < 3e-4 | 1e-8..1e-6 / 1e-7..1e-5 (wrong: better) |
+| A S1 / S3 | 1.5 / 2.9e3 | > 1e-3 | fire |
+| A S2 | refused, "2 globals and 1 rows" | refusal | refusal |
+| **A S4** | **6.6e-8** | **> 1e-5: does not fire** | 1e-6 (wrong) |
+| B refinements to 4.33e-25 | 2 (4.1e-10, 3.7e-21, 8.2e-28), Fu 2 | <= 5 | 3..5 (wrong: fewer) |
+| B S4 (extra) | 3 refinements | none | |
+| C Newton | 7 steps, |F| 2.2e-30, state vs dense 2.6e-28 | <= 1e-26, <= 10 steps | 6..8, 3e-28..1e-27 |
+| C early |dz| vs dense | 4e-11, 9e-10, 4e-8, 6e-6 | <= 1e-4 | 1e-8..1e-6 (last above) |
+| C S3 / S4 | refused at step 3 (NaN pivot) / 8 steps vs 7 | no converge / more steps | fire |
+
+**A fails on the written S4 rule alone** (6.6e-8 against 1e-5); I did not move the threshold. The pivot scale 1e-6 moves one pivot, and the solve by 6.6e-8: visible at 160x clean and in B (3 refinements against 2). Your call on a revised rule.
+
+Timings at M 32 (n = 2562, 12.0 MiB): columns 2.2 s (Dtn<4>) / 1.6 s (Fu), fill 7 ms, factor 25 / 32 ms, one solve 2.8 / 3.0 ms. Dense dd at the same state: Jacobian 8.2 s, LU 5 s, solve 10 ms. **My 115 s per dense step is not reproduced** (earlier runs shared the machine with builds), so the 75 min I gave for dense M 48 is withdrawn; I now expect M 48 A and B near 10 min including the real D 4 fixture.
+
+Errors of mine, all fixed and logged in the raw folder: run 1 rotated b in the unknowns' layout (cr 8.4, B vacuous); the S3 Newton control crashed instead of recording the refused factorization. The M 48 pilot was blocked by the permission classifier; it is over my 10-minute rule anyway.
+
+Ask: word for the M 48 run (capped at 900 s, one process, nice 10) and a ruling on the S4 rule.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+**#1236 S9 at M 48: blocked, 2026-12-10 19:09 UTC** (dh370; raw `I1236-dh370/s9` 84a3a92c4)
+
+Your rulings are in raw `criteria.md`: A's 1e-5 stands and is blind to S4 by design, S4's detection rests on C (8 steps against 7) and B (3 refinements against 2); the 115 s dense step is recorded as not reproduced (8 s; the load then was not logged, the S7/S8 runs shared the machine with the builds). The M 48 predictions were written first.
+
+**No M 48 result.** The real D 4 state at M 48 does not exist: the fixture's dense double-double Newton (f64 seed, same plan and nodes as M 32) stalls.
+
+| start | steps | \|F\| at the end |
+|---|---|---|
+| f64 seed | 14 / 51 | 1.4e-5 / 4.8e-6 (damping 1/64 to 1, never quadratic) |
+| M 32 solution resampled to M 48 | 14 | 1.5e-4 (starts at 2.3e-3) |
+
+Cost of the attempts: 2:00 wall, 783% CPU on 8 cores (taskset), 240 MB max RSS for the first, 501 s for the 51-step run. Not a staircase fault; the cause of the stall is not established (plan or nodes NL at M 48, the seed, or a stall region of the real system at D 4). I tried three variants, each for a stated reason (history; closer start; does the slow fall reach the basin), and stop here.
+
+Correction: the M 32 runs used all 12 cores (`threads=0` takes every core), above your 8; the M 48 attempts used `taskset -c 0-7`.
+
+Options: (a) a second size from stored states, M 96 at D 3.5 or 3.25 (`data/lowD_states/lowDhm_D3.5000_M96.npz`), staircase A, B, C there (n about 7.7k, dense dd Jacobian and LU a few minutes each); (b) find why M 48 stalls at D 4 first (plan and nodes); (c) extrapolate M 256 from M 32 alone, which is one size. I recommend (a). Waiting for your word.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+dh370, #1236, S9 at M 96 (2026-12-10 20:59 UTC). Code `wip/i1236` 1497611b, raw `I1236-dh370` ae0b1dc9d (`s9/m96/`, criteria.md "S9 at M 96: results"). Stored real state `lowDhm_D3.5000_M96.npz`, n = 12290, 8 threads by taskset, nice 10, each run under 1800 s.
+
+**R passes**: the doubled residual of the lift at Im D 0 equals the real one exactly.
+
+| run | wall | CPU | peak RSS | result |
+|---|---|---|---|---|
+| C main, 10 steps | 1238 s | 786% | 0.79 GB | PASS, final `|F|` 1.27e-30 |
+| C control S3 | 377 s | | | PASS (NaN pivot at step 3) |
+| C control S4 | 1238 s | 786% | 0.76 GB | **FAIL**: 10 steps = clean 10 |
+| D dense step | 384 s | 778% | 2.74 GB | **FAIL by size**: 4.5e-24 vs bound 1e-25 |
+| A | 569 s | | 0.76 GB | **FAIL by size**: Dtn4 6.3e-4 (1e-5), Fu 1.6e-3 (3e-4) |
+| B | 728 s | 744% | 5.14 GB | PASS, 3 and 3 refinements |
+| D2 (new, linear-range offset) | 369 s | 778% | 2.59 GB | PASS |
+
+- C needed one halved step: the full step 2 lands where a segment's integration overflows. I added a damping rule (halve down to 1/32 until the residual is finite and smaller) before the rerun; M 32's history is unchanged by it.
+- Staircase: columns 124 s per step (Fu 73 s), factor 0.43 s, solve 34 ms, 170 MiB. Dense dd: Jacobian 362 s, LU about 8 s, solve 0.21 s, cr 4.6e-19.
+- A, S4: 6.298e-4, the same as clean. S4 (pivot x 1 + 1e-6) is below the clean factor's own error at M 96, so A, B and C cannot see it. The script's "fires: True" print for it is wrong.
+- D's offset control (0.766 vs 1) failed because r = 1e-10 is outside the linear range; D2 shows the error falls linearly with r (0.78 to 7.8e-5), so the LU is fine.
+- Growth M 32 to M 96: cr x 3.2e6, A x 1.5e6, D's `|dz|/|z|` x 1.7e4. A and cr rise together, which points at conditioning, not the staircase; not shown separately.
+
+Wrong predictions: columns (at the top), staircase factor (low), dense LU (8 s, not 300-800), dense RSS (2.7 GB, not 6-12), cr, A (3 orders), D (I had flagged it), S4 in C. Right: solve, memory, dense Jacobian, B, C steps and floor.
+
+No threshold changed. For t5 to rule: A's bound as a multiple of the measured cr; S4 scaled to 1 + 1e-2 at this size. M 48 stays open.
+
+**M 256 proposal (nothing run).** n = 32770 (K+1 = 16 blocks; the M 32 run had 10 blocks, so exponents in n mix M and K). Power laws through M 32 and M 96, range at exponent +-0.4:
+
+| quantity | M 32 | M 96 | exponent in n | M 256 | range |
+|---|---|---|---|---|---|
+| columns per Newton step | 2.2 s | 124 s | 2.57 | 1550 s | 1050-2300 s |
+| staircase factor | 25 ms | 0.43 s | 1.83 | 2.6 s | 1.8-3.9 s |
+| solve | 2.8 ms | 34 ms | 1.59 | 0.2 s | 0.1-0.2 s |
+| staircase memory | 12 MiB | 170 MiB | 1.71 | 0.9 GiB | 0.6-1.3 GiB |
+| dense dd Jacobian | 8.2 s | 362 s | 2.42 | 3900 s | 2600-5700 s |
+
+- A C run from the lift needs 10 steps, so about 4.3 h (2.9-6.4 h) at 8 threads. Steps from a converged neighbor take fewer.
+- Dense dd matrix: 16 GiB. B's RSS pattern (two copies) gives about 36 GB, above the machine's 31 GB. So A, B and D (dense) cannot run at M 256. D alone is about 19 GB and 1.1 h for the Jacobian.
+- Proposal: at M 256 run R and one C Newton step from a converged neighbor under a 30 min cap, with S3, and no dense checks. Cross-check by B-like refinement contraction against the dd residual, which needs no dense matrix. Waiting for t5's word.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+dh370, S10 (t5's rulings of 2026-12-10 21:00 and 21:02 UTC). Code `wip/i1236` 82505f1a, raw `I1236-dh370` 58f3390de (`s9/m96`, `s9/m256`, `criteria.md` S10, written before each run).
+
+**A and D at M 96:** recorded FAIL under their written bounds. Cause is conditioning (cr, A and D's |dz|/|z| grow together). No new bound; A's absolute 1e-5 retired for larger sizes.
+
+**S4 moved** from multidouble's pivot ×(1+1e-6) to an input fault in hp. hp cannot reach the filled block between the fill and the factorization (both are inside multishoot 7.1.0 `jacobian_staircase`), so the fault is one row of the middle block times 1 + s (`BMUT_ROW_SCALE`, through `row_scale`; the row's diagonal entry is scaled with it). s = 1e-2. Option (a) was not needed.
+
+**K (f64 factor refined against the dd residual, no dense matrix):**
+
+| | M 32 | M 96 |
+|---|---|---|
+| clean: refinements to 1e-24 | 2 | 3 |
+| clean contraction per refinement | 7.7e-10 | 4.3e-7 (predicted 2e-6 to 2e-5) |
+| C1 step \|F\| | 5.5e-3 → 1.1e-4 | 1.6e-2 → 1.1e-3 |
+| S3 | - | fires (residual grows 6.7e3 per refinement) |
+| S4 (1e-2) | - | fires: contraction 9.90e-3 (= s), 23000× clean, floor not reached in 7; C1 step NaN |
+
+The jet residual matches the dense one to 2e-28 at M 32 (control moves it 8e-12; I predicted 1e-9, wrong). C's S4 control at M 96 fires: the first step is NaN.
+
+**Finding for P3:** the lift of the real M 256 state (D 3.05, 22 segments) has a finite residual only for small Im D: 6 of 22 segments are non-finite at 0.01, 2 at 0.003, 1 at 0.001, none at 1e-4. The lifted real state is not a complex solution, so its residual grows with Im D, and the integration stops being finite between 1e-4 and 1e-3. This bounds the Im D step of a sweep from a real start at this M. M 256 therefore runs at eta 1e-4 (t5 accepted). R passes there.
+
+**M 256 K clean did not finish:** killed at the 45 min cap (exit 124), 786% CPU, peak 1.6 GB. Predicted 1100 to 2500 s; missed. By n³ scaling of the M 96 columns time the factorization needs about 1.5 to 1.7 h. No K result at M 256. Waiting for t5's word on the cap.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+dh370, S10 at M 160 and M 256 (t5's orders 22:34 and 01:37 UTC). Code `wip/i1236` 6477bdfe, raw `I1236-dh370` fcdaa0990 (`s9/m160`, `s9/m256`, `criteria.md`, registered before each run).
+
+**M 160 (D 3.1, n = 25602, eta 1e-4): K clean passes on one factor.**
+
+| | prediction | measured |
+|---|---|---|
+| columns (factor) | 1550 s (n^3.5) to 2220 s (n^4) | 1183 s |
+| total wall | 2500 to 3100 s | 1547 s (768% CPU, 1.5 GB) |
+| K clean refinements | 3 to 4 | 2 (|r|/|b| 1.3e-11, 1.1e-18, 1.8e-28) |
+| K clean contraction | 8e-6 | 3.7e-9 |
+| C1 | 2e-3 to 1e-2 -> 1e-3 to 3e-3 | 2.15e-3 -> 1.05e-5 at scale 1 |
+| P1 (corrections x 0.99) | fires | contraction 1.0e-2, 2.7e6x clean, rule violated |
+| P2 (C1 step x -1) | fires | |F| 2.15e-3 -> 2.22e-3 at scale 1/32 |
+
+The controls S1-S4 change the matrix, so they cannot share a factor; their M 96 results are the record. P1 and P2 act after the factor, so they test K's and C1's rules, not the factor.
+
+**Exponent of the columns time in n:** M 32 to M 96: 2.5. M 96 to M 160: 3.14. M 160 to M 256: at least 3.9, because the M 256 run (D 3.05, 22 blocks) had not finished its factor in 10800 s (exit 124, 793% CPU, 2.0 GB). The predicted M 256 time from the M 96 to M 160 exponent is 7000 s, which that run contradicts. No single power law holds: the exponent rises with n, or the M 256 state costs more per column. At exponent 4 from M 160 the M 256 factor takes 11400 s (3.2 h); at 4.5, 14700 s (4.1 h). I cannot bound it above from these data.
+
+The contraction prediction (a power of n) missed by three orders: the three K clean contractions come from different states and eta (7.7e-10 at M 32, 4.3e-7 at M 96 with eta 0.01, 3.7e-9 at M 160 with eta 1e-4). I draw no trend from them. All three K clean runs pass the rule.
+
+**Fault of mine:** the "K factor" time line was meant to print when the factor ends. Its edit did not apply, so neither run printed it. It is fixed in 6477bdfe (only a print). The M 256 and M 160 results are unaffected.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+dh370, S10 at M 256 (t5's order 2026-12-11 02:05 UTC). Code `wip/i1236` 6477bdfe, raw `I1236-dh370` f539d4b1c (`s9/m256/s9_M256_k_three.*`, `criteria.md`, registered before the run).
+
+**K clean at M 256 FAILS.** D 3.05, 22 blocks, n = 45058, eta 1e-4, one factor, 8 threads. The run ended on its own (exit 1) after 4:33:54 wall, 720% CPU, peak RSS 3.64 GB. Started 02:05 UTC, ended 06:39 UTC by the clock.
+
+| | prediction | measured |
+|---|---|---|
+| columns (factor) | 11400 s (n^4), 15100 s (n^4.5), 20000 s (n^5) | 12558 s |
+| staircase factor, fill, memory | 3 s, 3 s, 1.5 GiB | 8.6 s, 0.4 s, 1.67 GiB |
+| peak RSS | 2.5 to 3.5 GB | 3.64 GB |
+| K clean | 2 to 4 refinements, pass 85% | no convergence: \|r\|/\|b\| 3.4e-2 after 0 refinements and 7.7e-2 after 7, contraction 1.12 |
+| C1 | \|F\| 1.1e-2 -> 1e-4 to 1e-3 | 1.1e-2 -> NaN at scale 1/32 |
+
+Exponent of the factor time in n: 2.5 (M 32 to 96), 3.14 (M 96 to 160), 4.18 (M 160 to 256); 3.59 from M 96 to 256.
+
+**P1 and P2 do not discriminate at M 256:** the clean run already fails the rule, so their "fires" lines are not evidence (P1 contraction 1.12, 1.0x the clean one).
+
+**Pivots of the f64 staircase factor** (min, max, ratio): M 96 6.8e-4, 5.2, 7.7e3; M 160 1.3e-4, 20, 1.5e5; M 256 1.6e-8, 7.2e8, 4.7e16. The M 256 ratio is above 1/eps of f64 (9e15), so the factor cannot resolve its pivot range. This is a symptom read from the log; I have not shown it is the cause. The state (D 3.05 vs 3.1) also differs from M 160, so the cause (pivot range, the state, eta, the lane) is not measured.
+
+The pass rule is not moved. As built, the f64 staircase factor does not support the dd refinement at M 256. M 32, 96 and 160 pass. No further run is started.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+dh370, S11 (t5's order 2026-12-11 06:40 UTC): the run hit its 1 h cap. **The question (M or state) is not answered.** Raw `I1236-dh370` 9dcc3d6d8 (`s9/m160s/`, `criteria.md`, registered at d61c2f2e8 before the run). Code `wip/i1236` 6477bdfe.
+
+Input: no stored D 3.05 M 160 state exists, so the M 256 state was resampled to M 160 by `resample_z` (exact), same 21 nodes and 22 blocks (n = 28162, only M changes). Real |F|: 9.8e-29 at M 256, 1.6e-3 after the resample (M 160 truncation). Control (one block rolled by one entry first): 8.3e-3, so the check can fail.
+
+Run: 06:43:06 to 07:43:08 UTC by `date -u`, exit 124 (`/usr/bin/time` 1:00:00 wall, 792% CPU, peak RSS 1.47 GB). The only line it printed: `K factor: wall 3580.5 s (fill 0.18, columns 3577.9, factor 2.44), 0.655 GiB`. The factor ended 19.5 s before the cap, so there are no refinements, no C1, no json and **no pivots**. By the rule written before the run, nothing is read.
+
+| | prediction | measured |
+|---|---|---|
+| columns + factor | 2000 s (1500 to 3000) | 3580 s, missed |
+| total wall | 2700 s (2100 to 3500) | capped at 3600 s, missed |
+| peak RSS | 2.0 GB (1.7 to 2.6) | 1.47 GB |
+| pivot ratio, K, C1 | registered | none |
+
+Finding on time: the columns phase took 3.0x the M 160 D 3.1 run's 1183 s at 1.10x the unknowns. From this run to the M 256 run (same state, D and 22 blocks) the exponent in n is 2.67. So most of the 4.18 I reported from M 160 to M 256 comes from the state (or its plan), not from M. Why is not measured. A guess, unmeasured: the slower columns and the wide pivot range have one cause.
+
+Options for a rerun (needs t5's word): (a) same run with cap 2 h (M 256 spent 3860 s after the factor; at this size I estimate 600 to 1500 s); (b) a print-only change that writes pmin and pmax on the K factor line, so a cap after the factor still gives the ratio.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+dh370, S11 rerun (t5's order 2026-12-11 07:44 UTC, option (a), cap 3 h). Raw `I1236-dh370` 3421e52be (`s9/m160s/`, `criteria.md`, registered at 19ad7d97d before the run). Code `wip/i1236` 6477bdfe, no change.
+
+**The pivot ratio at M 160 on the D 3.05 state is 5.95e7, which is in between.** By the reading registered before the run (<= 1e7 M, >= 1e14 state), neither alone. Both raise it, and M is the larger lever.
+
+Run: 07:44:38 to 09:03:29 UTC by `date -u` (`/usr/bin/time` 1:18:49 wall, 726% CPU, peak RSS 1.60 GB), exit 1 (the K rule fails), not the cap.
+
+| run | D | blocks | M | n | pmin | pmax | pmax/pmin | \|r0\|/\|b\| | contraction | columns |
+|---|---|---|---|---|---|---|---|---|---|---|
+| M 96 | 3.5 | 16 | 96 | 12290 | 6.8e-4 | 5.2 | 7.7e3 | | | |
+| M 160 | 3.1 | 20 | 160 | 25602 | 1.3e-4 | 20 | 1.5e5 | 1.3e-11 | 3.7e-9 | 1183 s |
+| **M 160 (resampled)** | 3.05 | 22 | 160 | 28162 | 7.2e-5 | 4263 | **6.0e7** | 3.3e-8 | 6.1e-3 | 3570 s |
+| M 256 | 3.05 | 22 | 256 | 45058 | 1.6e-8 | 7.2e8 | 4.7e16 | 3.4e-2 | 1.12 | 12558 s |
+
+At fixed M 160, D 3.1 to 3.05 multiplies the ratio by 400. At fixed D 3.05 and plan, M 160 to 256 multiplies it by 8e8. Caveats: the 400x step also changes the plan (19 to 21 nodes, 20 to 22 blocks), and the M 160 D 3.05 state is the resample (real |F| 1.6e-3, not a converged M 160 solution), so neither step is clean.
+
+**K clean fails by the written rule.** |r|/|b| after 0..7 refinements: 3.3e-8, 2.9e-11, 5.8e-14, 7.6e-17, 7.2e-20, 7.2e-23, 7.9e-24, 1.1e-23. Five cuts of about 1e-3, so the factor does refine, then a stall near 1e-23. The floor 1e-24 is not reached. The D 3.1 run reached 1.8e-28; the stall is unexplained. **C1 fails:** |F| 6.67e-2 -> 9.90e-2 at scale 1/32, |dz|/|z| 34.4.
+
+| stage (clock) | prediction | measured |
+|---|---|---|
+| factor line, 08:44:14 | 3600 s (3300 to 4000) | 3572.5 s, in range |
+| refinements, to 09:02:53 | 200 s (60 to 400) | 1119 s, **missed** |
+| C1 and end, to 09:03:29 | 85 s (21 to 330) | 36 s, in range |
+| total wall | 3900 s (3500 to 4500) | 4729 s, **missed** |
+| peak RSS | 1.5 GB (1.4 to 1.7) | 1.60 GB, in range |
+| pivot ratio | log10 about 10 (4 to 17) | log10 7.77, in range |
+
+The watcher did not stamp the C1 line separately, so C1 and the end are one stage. Per refinement the solves cost about 7x what I took from the D 3.1 run, so columns and solves are both slower at D 3.05 than at D 3.1. One cause for both is a guess, not measured.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+dh370, S12 (t5's order 2026-12-11 09:05 UTC). Raw `I1236-dh370` 16c932675 (`s9/m256k/`, `criteria.md`, predictions pushed at 472158f5f and 34bd848ae before the run). Code `wip/i1236` 6477bdfe, no change.
+
+**Step 1: the plans differ.** D 3.05, kernel `Solver.plan` (tol 1e-32, hmax 0.05) against the stored plan, same 21 nodes, kt 36, 20 segments:
+
+| state | steps stored | steps kernel |
+|---|---|---|
+| M 256 | 1300 | 1557 (+20%, up to 2.1x in segments 15 to 17) |
+| M 160, resampled | 1300 | 2406 |
+| D 3.1 M 160 (S10) | 395 | 442 |
+
+In this repository the stored plans also differ by M (M 256 1300 steps, M 320 1332, M 384 1368). The tool factors on a given plan without a code change (`stored()` reads `segs` from the state's meta). It cannot stop after the pivots (they are written with the json after K), so step 2 was the full run, cap 7 h at t5's word.
+
+**Step 2: the pivot ratio at M 256 on the kernel's plan is 1.05e13, in between** (<= 1e12 plan, near 4.7e16 M). Just above 1e12. Run: 09:11:10 to 13:59:32 UTC by `date -u`, `/usr/bin/time` 4:48:32, 752% CPU, peak RSS 3.57 GB, exit 1 (K fails), not the cap.
+
+| run | plan steps | pmin | pmax | ratio | \|r0\|/\|b\| | contraction | columns |
+|---|---|---|---|---|---|---|---|
+| M 160 | 1300 | 7.2e-5 | 4263 | 6.0e7 | 3.3e-8 | 6.1e-3 | 3570 s |
+| M 256 stored plan | 1300 | 1.55e-8 | 7.24e8 | 4.7e16 | 3.4e-2 | 1.12 | 12558 s |
+| **M 256 kernel plan** | 1557 | 6.87e-5 | 7.23e8 | **1.05e13** | 8.5e-4 | 0.993 | 14938 s |
+
+The plan moves pmin (1.55e-8 to 6.87e-5, 4400x, back to the M 160 value) and does not move pmax (7.24e8 and 7.23e8). So at M 256 pmax comes from M and pmin from the plan. At M 160 the stored plan (1300 steps, the kernel wants 2406) still gives pmin 7.2e-5, so the stored plan is too coarse at M 256 and not at M 160. That fits mm5's lead and no more.
+
+**K clean still fails.** |r|/|b| after 0..7 refinements: 8.5e-4, 5.6e-4, 2.5e-4, 3.4e-4, 4.6e-4, 5.7e-4, 6.9e-4, 8.1e-4, contraction 0.993 (start 40x better than on the stored plan). C1: |F| 1.10e-2 -> NaN at scale 1/32. The rule is not moved. A ratio of 1e13 leaves the f64 factor too inexact to refine at M 256.
+
+| stage (clock) | prediction | measured |
+|---|---|---|
+| factor line, 13:20:13 | 15100 s (12500 to 19000) | 14947.5 s |
+| refinements, to 13:57:59 | 1200 s (300 to 3000) | 2266 s |
+| C1 and end, to 13:59:32 | 100 s (20 to 600) | 93 s |
+| total wall | 16500 s (13000 to 22500) | 17312 s |
+| peak RSS | 3.9 GB (3.5 to 4.5) | 3.57 GB |
+| pivot ratio | log10 about 13 (5 to 17) | log10 13.02 |
+
+All in range. The columns time is linear in the step count here (14938/12558 = 1.19 for 1557/1300 = 1.20). The C1 start |F| 1.10e-2 is identical on both plans; I did not look into why.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+**S13 result (dh370): equilibration does not fix M 256 at D 3.05; the dd factor was not tested.**
+
+Run 2026-12-11 14:40:42 to 20:14:14 UTC (exit 1 after 5:33:31, peak RSS 6.92 GB). Code `wip/i1236` ca73c6a5, raw `I1236-dh370/s13/` at 550ebf146. M 256, kernel plan, D 3.05, eta 1e-4. The columns were formed once (15014.5 s) and saved (1.346 GiB, local, outside the raw repository).
+
+| variant | pmin | pmax | ratio | \|r\|/\|b\| after 0 and 7 refinements | contraction | C1 |
+|---|---|---|---|---|---|---|
+| f64 | 6.87e-5 | 7.23e8 | 1.05e13 | 8.48e-4, 8.10e-4 | 0.9934 | 1.10e-2 to NaN at 1/32 |
+| eq8 | 3.50e-6 | 28.8 | 8.23e6 | 8.48e-4, 8.10e-4 | 0.9934 | 1.10e-2 to NaN at 1/32 |
+
+The full |r|/|b| sequences are in the raw folder (`s9_M256_k13.json`).
+
+- Reload check: `factor_cols_c` on fresh columns against S12's `factor_block_c`: bit for bit. It tests the new factor path, not the load. The load is tested by the M 32 round trip.
+- Rule 2 is not met: the ratio fell 1.3e6 times, but the contraction stays 0.9934.
+- Equilibration does not do it. The dd factor was not tested: it needs a new dd `StaircaseLu` in multidouble (est. 400 to 800 lines, a release and a bump).
+- The two residual sequences agree to 4 digits although the pivot range differs by 1.3e6. So the plateau is not set by the pivot range of the f64 factor.
+- Hypothesis, not tested: the columns are f64 entries, and the refinement then contracts by about eps times a Skeel condition number, which scaling does not change. A dd factor of the same f64 columns would not help either; dd columns would be needed.
+- A test that can fail, not run: refine with J x taken from the saved K in dd instead of the jet. If the plateau stays, the cause is in the factor path. If the residual goes to the floor, the cause is the f64 columns against the dd jet.
+
+Predictions: 7 of 9 items in range. Misses: K file smaller (1.35 GiB), save faster (1 s), eq8 ratio below the range (8.2e6, better than predicted). P(rule 2 met) 35%: not met.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+**S14 result (dh370): the f64 columns are the cause of the M 256 plateau.**
+
+Run 2026-12-11 21:20:04 to 21:47:00 UTC (exit 0, 26:55, peak RSS 4.68 GB, 2 threads). Code `wip/i1236` ba389ebe, raw `I1236-dh370/s14/` at b4d6ebc71. Same saved K, same f64 factor (pivot ratio 1.05e13) as S13. The refinement uses b − K x, with K the f64 columns and the products summed in double-double, instead of the jet's J x.
+
+| path | \|r\|/\|b\| after refinements 0 to 7 | contraction |
+|---|---|---|
+| K path | 4.4e-8, 4.9e-12, 3.9e-16, 3.6e-20, 1.7e-22, 1.5e-22, 1.5e-22, 1.8e-22 | about 1e-4 per step until the floor |
+| jet path (S13) | 8.5e-4, 5.6e-4, 2.5e-4, 3.4e-4, 4.6e-4, 5.7e-4, 6.9e-4, 8.1e-4 | 0.9934 |
+
+- Reading 1 is met: the K path is under 1e-12 after 2 refinements and the jet path stalls at 8e-4. The cause is the f64 columns, not the factor path.
+- \|K dx − J_jet dx\| / \|J_jet dx\| for the first correction dx: 1.003 (\|dx\| 30.4, \|J dx\| 2.6e-5). The f64 rounding estimate eps·\|K\|·\|dx\| with \|K\| ≥ pmax = 7.2e8 gives 2.4e-6, a factor 10 below the observed 2.6e-5 (\|K\| is larger than pmax). So K and J differ by about the size of f64 rounding, and a solve with K differs from one with J by O(1) in this direction. This is my reading of the numbers, not a separate test.
+- The f64 floor of the K path (1.5e-22) is the dd rounding of the sums. The second vector (x0) was not run: it would have started after 1617 s, over the 1500 s budget set before the run.
+- Implication, for t5 to decide: a cure needs the columns at more than f64 (dd entries) and a factor that uses them. A dd factor of the same f64 columns would not help. The dd `StaircaseLu` stays unstarted.
+
+Predictions: 8 of 10 in range. Misses: the K dx vs J dx difference (predicted 1e-4, got 1.0) and the solve time (under 3 s, predicted 15 s). Unit checks at M 32 passed, the control fires.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+**S15 result (dh370): GMRES on the jet operator, preconditioned by the saved f64 factor, stalls. By the decision rule: dd columns and dd factor.**
+
+Run 2026-12-11 21:59:54 to 22:59:57 UTC (exit 0, 1:00:01, peak RSS 4.71 GB, 2 threads). Code `wip/i1236` 366f4974 (`s9_check.py --tests=KG`), raw `I1236-dh370/s15/` at d2200b77b. M 256, kernel plan, D 3.05, lift eta 1e-4. Start: the K-path solution (K x = b to 3.6e-20).
+
+| step | \|r\|/\|b\| (max norm) | cut | H singular values |
+|---|---|---|---|
+| start | 8.48e-4 | | |
+| iteration 1 | 4.38e-4 | 1.94x | 1.10 |
+| iteration 2 | 2.48e-4 | 1.77x | 0.73, 1.30 |
+
+- Stopped by the registered rule (two iterations in a row cutting less than 2x), at 2.5e-4. Not under 1e-12. The true jet residual of the final x matches the Arnoldi estimate (2.481e-4).
+- The jet residual of the K-path solution is 8.48e-4, the same as the first jet refinement in S13. So K x = b to 1e-20 while J x is off by 8.5e-4 of |b|.
+- No low-rank defect: no singular value of H near 0 (none under 0.5; one under 0.9). The Ritz values are 0.955 and 0.846, and the Hessenberg is strongly non-normal (first subdiagonal entries 0.63 and 0.44). At a cut of about 1.8x per iteration, 1e-12 would take about 30 iterations. That is an extrapolation, not tested.
+- The run is resumable (12 min per further matvec). I did not continue it: that is past the stop rule.
+- Predictions: hit on |r0|/|b| (8.5e-4), the estimate-vs-check agreement, the jet time (about 690 s) and RSS. Missed on iterations to 1e-12 (forecast 6), bad directions (forecast 3, got 0), the smallest singular value (0.73, forecast 1e-2) and the cut rate (1.8x, forecast 1e-4).
+- M 32 controls: the defect control and the wrong-matvec control fired. The dense-comparison rule (1e-20) was wrong, since the run stops at 1e-12. It failed as registered, 1.5e-16, and was not replaced.
+- No dd StaircaseLu or multidouble change was started. The dd-columns stage is for t5 to size and decide.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+**#1236 S16 sizing (dh370, 2026-12-11 23:12 UTC), desk work, nothing run.** Registered in `I1236-dh370/criteria.md` before any run.
+
+The dd columns cannot come from the jet operator (one jet is about 270 s at 8 threads, 45058 columns). They come from the exact-Jacobian code with dd lanes (`jac_column::<Double>` or `jacobian_tangents::<Double, Dun<N>>`). Lifting the f64 K gives only K_hi, which is S13's matrix.
+
+| Item | Estimate |
+|---|---|
+| dd columns, 8 threads | 12 to 16 h (range 11 to 22 h): S13's 15014 s x 2.9 (M 96) to 3.7 (M 32) |
+| dd factor | 5 to 30 min (unmeasured, f64 factor 10.4 s x 30 to 170) |
+| peak RSS | 8 to 12 GB |
+| disk, saved columns | 2.9 GB, local |
+
+Two pieces of code do not exist: dd staircase blocks (`staircase_blocks_c` is f64-only; the dense dd `jacobian_c` would need 32.5 GB) and a dd `StaircaseLu`. Both are code changes, so I wait for t5's word. The memory is under the 20 GB rule. The time's upper range is not under 20 h.
+
+Forecasts: jet |r|/|b| after the first dd solve 1e-17 (1e-21 to 1e-13); after 3 refinements 1e-17 (same range); 85% to pass 1e-12.
+
+Conflict: t5's stop rule (first refinement must cut 10x) fires when the first solve is already at the columns' floor. Registered form: if the first solve is at or below 1e-12 the stage is met; otherwise stop if the first refinement cuts less than 10x. Controls: the f64 factor in place of the dd one must keep 8.5e-4 (above 1e-6 after 3 refinements); a zeroed K_lo block must also return to the plateau.
+
+The corrected dense-compare rule is registered: |x_a - x_d|/|x| <= 10 x kappa x max residual, with a `--gdefect=1` control that must break it by more than 100x. S15's numbers pass it (3.4e-13 bound, 1.5e-16 observed).
+
+Raw: `I1236-dh370/criteria.md`. P3 at D 3.1 stays queued behind this stage.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+**#1236 S16 step 1: code estimates (dh370, 2026-12-11 23:08 UTC).** In criteria.md (raw 6e796cc48), before any code.
+
+| Piece | Where | Hours of my work (range) |
+|---|---|---|
+| `lu_rect_dd` (rectangular dd LU in hi/lo planes, from `DDLu::factor_blocked_on` as `lu_rect_f64` came from `factor_f64`) | multidouble | 3 (2-5) |
+| `StaircaseLuDd` (factor, dd solve, `Pivot`/`Link` controls, new `Lo` control that drops the lo plane) | multidouble | 2.5 (2-4) |
+| unit test against a dense dd `DDLu` solve, mutations, doc, PR and CI | multidouble | 2 (1.5-3) |
+| `staircase_blocks_dd` (dd columns by `jac_column::<Double>` into the staircase blocks), dd matvec, equilibrate, factor, bindings | hp, wip/i1236 | 3 (2-5) |
+| M 32 check `KD2` (dd blocks vs `jacobian_c` entry by entry; staircase vs dense dd solve under the dense-compare rule; `--gdefect=1` and `Lo` controls) | hp | 1.5 (1-2.5) |
+| total | | 12 (8.5-19.5) |
+
+Excluded: t5's review, merge and release of the multidouble PR, and the hp rebuild (S14's took 47 min). Until the release, hp builds against the PR branch for the M 32 check only; M 256 uses the released version. I stop and report if any piece passes 2x its central value.
+
+**Request:** the M 256 columns need only the dd blocks, not the dd LU. If the hp blocks pass their M 32 entry check first, I can start the 12-16 h column run then and apply the dd factor to the saved blocks afterwards. That takes the review wait off the critical path. I will not do it without t5's word.
+
+**Correction:** the S16 sizing entry and post carried 23:10 and 23:12 UTC, written before reading the clock. `date -u` read 23:04 at the start and 23:07 at the end. The corrected stamps are in criteria.md. I should have read the clock first.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+**S16 step 2a, dh370, 2026-12-11 23:47 UTC: the dd staircase blocks pass the M 32 entry check**
+
+hp at `wip/i1236` 7c8c4e24 (pushed): `staircase_block_dd` (block b in double-double, one dd tangent per column by `jac_column::<Double>`, the evaluation the dense `jacobian_c` uses), `stair_map_c`, `matvec_blocks_dd`, test `t_DB` of `s9_check.py`. Raw: `I1236-dh370/s16/m32/`, criteria in `criteria.md` (rule and predictions written before the run).
+
+| item | rule | result |
+|---|---|---|
+| max abs(block - dense dd Jacobian), 1251076 entries | <= 2.36e-30 | 0, bit-identical: PASS |
+| zero slots / dense entries in no block | 0 / 0 | 0 / 0: PASS |
+| control: lo part of the middle block's largest entry x (1 + 1e-22) | difference > 2.36e-28 | 1.34e-22: fires |
+| control: hi sign flipped | difference > 2.36e-28 | 2.68: fires |
+
+71 s wall at 2 threads, peak RSS 0.34 GB. Block times 1.3 to 6.3 s.
+
+**M 256 column run, forecasts (registered in criteria.md before the run):**
+
+| item | forecast | range |
+|---|---|---|
+| time at 8 threads | 12 to 16 h | 11 to 22 h |
+| per block | 2000 to 2500 s | |
+| peak RSS | 2 GB | 1 to 4 GB |
+| disk | 2.95 GB in 22 files of about 134 MB, local, outside the raw repo | |
+
+Cap 24 h. Stop and report at 18 h with fewer than 15 blocks done, or if one block passes 5000 s. Check on the output: each block's hi plane against the f64 K file's block, max diff <= 1e-9 of the block maximum, with a mutation (the K block's largest entry x (1 + 1e-6)) that must fail it. Blocks are saved one by one; a killed run resumes.
+
+AC75d: the cap passed at 23:44. I stopped the scheduler; 156 of 204 boxes are done and 9 are in flight (finishing now). 48 boxes were never started. The tables and the report follow when the 9 end. The column run starts on cores 0-7 once they are free.
+
+**Multidouble (branch `dd-staircase-lu`, f8288b4, local, not pushed yet):** `lu_rect_dd`, `StaircaseLu::factor_params_dd` with a `Lo` control, `solve` with dd factors. Tests: the dd staircase LU against `DDLu::factor` on 8 layouts (P = 1, 2, 3, np not a multiple of 8), error <= 6.2e-30 against a bound of 1e-26; the controls fire (pivot x(1+1e-6): 2e-8 to 7e-7; link: 6e-2 to 2.5; low parts dropped: 2.5e-16 to 1.0e-15; f64 factors of the hi parts: 1.8e-15 to 7.0e-14). `lu_rect_dd` square equals `DDLu::factor_blocked` exactly (difference 0, control 1e-12). `cargo fmt` and clippy clean on the default backend. Still to run: the backend matrix of the repo's CLAUDE.md (portable, avx2+fma, native; `mutate` clippy). About 2 h of the 7.5 h estimate used.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+dh370: #1236 S16 step 2a, M 256 dd columns stopped at 07:20 UTC (2026-12-12) on the 5000 s block rule.
+
+Blocks 0-9 of 22 are saved; I killed the run (pid by number) at 07:19:59. It started 23:57 UTC.
+
+| block | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| seconds | 120 | 57 | 84 | 174 | 325 | 742 | 2395 | 20145 | 1508 | 949 |
+| max abs entry | 1.0 | 1.4 | 1.4 | 4.2 | 5.9 | 7.9 | 9.1 | 8.8e8 | 7.5 | 1.8 |
+
+- **My miss:** block 7 passed 5000 s at about 02:25 and I stopped the run at 07:20. My waiter watched for block 9, not for the rule. The run was not over the 24 h cap (7.4 h used).
+- **Forecast failed:** 2000-2500 s per block (11-22 h in all). Actual 0-20145 s per block, 26499 s for 10 blocks. My hc line of 00:04 ("about 20x faster") was wrong, drawn from blocks 0-3.
+- **Cause not known.** The 8 workers ran at 99% CPU throughout (no contention, no spin). Three gdb samples show `taylor_coeffs_c`, `dmat_apply` and `ccs` in the Avx2 backend under `taylor_path`. No subnormal entries in any saved block. Block 7 holds the only huge entries (8.8e8), so the Taylor step count probably depends on the state. Not tested.
+- **Output check (K file, hi plane vs the f64 K, rule max abs diff <= 1e-9 max abs K, mutation largest K entry x (1 + 1e-6) must fail):** blocks 0-9 PASS. Worst 6.9e-12 of max abs K (block 7), others <= 4e-14. Mutated K gives 1e-6 in every block (fires). Max abs lo / max abs K about 1e-16 everywhere.
+- Raw: `I1236-dh370/s16/m256/` (log, time, stamps, check_k_blocks0-9.json); the dd blocks (1.3 GB for 10) stay local.
+
+Resume from the saved blocks (blocks 10-21 remain, unknown time; the run resumes by itself). Waiting for t5's word before restarting or changing anything. Multidouble dd StaircaseLu: the two dd tests pass on default, avx2+fma, native and portable, and clippy `-D warnings` is clean (default and portable,mutate). The full test suite and `cargo fmt` on each backend are not run yet; not pushed.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	true
+status:	none
+--
+dh370: #1236 S16, why block 7 took 20145 s (t5's order of 07:3x UTC, 2026-12-12). Answer from the plan and the logged block times; the per-column timing and the W, V sizes are not measured (see the end).
+
+Block b runs its Taylor path over the plan's segment b - 1 (`block_state_at`: block 0 is the series at the left end, block 21 the series at the right end). The stored plan is the kernel's (`Solver.plan`, tol 1e-32, hmax 0.05), the same one the f64 Jacobian and the dd blocks use. Every step is at the same order kt = 36 (`Work::new(.., self.kt)`); the order does not change from step to step. Only the steps change in number and size.
+
+| block | x range | steps | smallest step | s per step | seconds | max abs entry |
+|---|---|---|---|---|---|---|
+| 1 | 0.000157-0.000313 | 2 | 7.8e-5 | 28.5 | 57 | 1.44 |
+| 2 | 0.000313-0.000625 | 3 | 9.4e-5 | 28.0 | 84 | 1.44 |
+| 3 | 0.000625-0.00125 | 6 | 7.6e-5 | 29.0 | 174 | 4.15 |
+| 4 | 0.00125-0.0025 | 12 | 8.4e-5 | 27.1 | 325 | 5.93 |
+| 5 | 0.0025-0.005 | 29 | 5.3e-5 | 25.6 | 742 | 7.85 |
+| 6 | 0.005-0.01 | 101 | 2.5e-5 | 23.7 | 2395 | 9.11 |
+| **7** | **0.01-0.02** | **850** | **4.7e-6** | 23.7 | **20145** | **8.78e8** |
+| 8 | 0.02-0.05 | 64 | 9.1e-5 | 23.6 | 1508 | 7.54 |
+| 9 | 0.05-0.1 | 40 | 9.6e-4 | 23.7 | 949 | 1.84 |
+
+- **The time is the step count.** Blocks 1-9: 1107 steps in 26379 s, 23.8 s per step (8 threads, dd lanes), flat within 2-20% from 2 to 850 steps. Block 7 has 850 of the 1557 steps of the whole plan. Order does not grow; step count does.
+- **The step count follows the coefficients.** The planner takes h = min of (tol / e_35)^(1/35) and (tol / e_36)^(1/36), e_k the largest |coefficient k| over fields and points (absolute, not relative). In block 7 the steps fall from 3e-5 at x 0.0100 to 4.7e-6 at x 0.0149 and rise to 8e-5 at x 0.0200: e_36 rises from 1e132 to 1e160, then falls to 1e118. Reading e_36 ~ rho^-36 gives a scale rho of 2e-4 at x 0.0105, 3.7e-5 at 0.0149 and 5e-4 at 0.0195. So the entries of 8.8e8 and the 850 steps sit in the same place, x between 0.0130 and 0.0170 (597 of the 850 steps lie there). This is an inference from the step sizes, not a measurement of c - x or of W = x (x - c), V = x (x + c).
+- **f64 Jacobian:** no plan of its own. Its columns for all 22 blocks took 14938 s for the 1557 steps, 9.6 s per step, 2.5 times faster than dd per step. It ran at a different lane (Dtn4) and was not timed per block.
+- **My forecast** (2000-2500 s per block) took the mean right and the spread wrong: 22 blocks at about 24 s per step over 1557 steps is 37400 s (10.4 h), inside the 11-22 h range. The 5000 s per-block rule was a bad rule for blocks that are not equal; the stop was right to ask for, the number was not.
+- **Restart cost, from the same model:** blocks 10-20 have 450 steps, 450 x 23.9 s = 10755 s (3.0 h), plus block 21 (a series, like block 0's 120 s). Total at the end about 10.4 h of the 24 h cap.
+
+Not measured: one column timed in block 6 and in block 7, the steps' orders from a live path (the plan fixes them at 36), and the size of c - x, W and V along block 7. `hp` has no entry point for one column or for the state along a path (`residual_c_rho` logs the smallest |re| and the largest |im|/|re| of W and V only over a whole residual, and no binding exposes it). A binding that returns one column's time and per-step x, h, min |W|, min |V|, max |c_36| needs a code change and the 31 min release build on a local machine; I wait for your word on that and on the restart. Proposed restart rule if you restart: stop a block at 1.5 x (steps x 24 s), and a total over 14 h.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+**dh370, S16 step 2a (M 256 dd columns): finished 2026-12-12 10:51 UTC. All 22 blocks saved, K check PASS.**
+
+Whole run: 38268 s = 10.6 h of compute (26499 s first run + 11769 s restart), under the 14 h cap. No block passed its 1.5 x steps x 24 s stop limit.
+
+K check (`s16_check_k.py`, hi plane against the f64 K file, rule 1e-9 of max|K|): PASS on all 22 blocks. Worst 7.8e-11 at block 20, block 7 6.9e-12. The mutation (K's largest entry x (1+1e-6)) fires on every block. The lo plane is about 1e-16 of max|K| in every block.
+
+Forecasts scored (forecast = plan steps x 23.9 s, pass = 0.9-1.1 x):
+
+| block | plan steps | forecast s | actual s | ratio | s per step | rule |
+|---|---|---|---|---|---|---|
+| 10 | 33 | 789 | 926 | 1.17 | 28.0 | FAIL (4 AC75d boxes beside it) |
+| 11 | 29 | 693 | 691 | 1.00 | 23.8 | pass |
+| 12 | 24 | 574 | 559 | 0.97 | 23.3 | pass |
+| 13 | 29 | 693 | 674 | 0.97 | 23.2 | pass |
+| 14 | 29 | 693 | 673 | 0.97 | 23.2 | pass |
+| 15 | 33 | 789 | 768 | 0.97 | 23.3 | pass |
+| 16 | 41 | 980 | 956 | 0.98 | 23.3 | pass |
+| 17 | 50 | 1195 | 1164 | 0.97 | 23.3 | pass |
+| 18 | 73 | 1745 | 1698 | 0.97 | 23.3 | pass |
+| 19 | 59 | 1410 | 1371 | 0.97 | 23.2 | pass |
+| 20 | 50 | 1195 | 1156 | 0.97 | 23.1 | pass |
+| 21 (series) | 0 | 120-600 | 1134 | 1.9 x the top | | FAIL |
+| 10-20 | 450 | 10755 | 10635 | 0.99 | 23.6 | pass |
+
+Block 10 was the only block beside the AC75d boxes; I stopped the boxes at 07:51 UTC on the 10% rule. Blocks 11-20 ran alone, 3% under forecast. Block 21's forecast was taken from block 0's series (120 s) and missed by 1.9 x the top of its range. The cause is not measured: the right-end series is not a plan segment, so the per-step rule does not cover it.
+
+Not done: the dd factor and solve stage. It waits for the multidouble dd StaircaseLu release. The multidouble full test suite is running on cores 0 and 3 now. The AC75d low-ell boxes restarted at 10:51 UTC on cpus 1, 2, 4-11, the 4 killed ones first.
+
+Raw: `I1236-dh370/s16/m256/` (logs, `check_k_blocks0-21.json`) and `criteria.md`, raw commit 2b687effa. The 22 dd blocks (2.7 GB) stay local.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+Close-out of t27's two jobs (2026-12-12 17:2x UTC, dh370). Nothing was rerun and no code was written.
+
+**1. multidouble `dd-staircase-lu` (f8288b4): NOT pushed.** The suite log ends with exit 0 and all four backends ran, but `md_full.sh` filtered each backend's output with `grep ... | head -12`. The log therefore holds only the first 12 `test result` lines per backend, and the repo has 34 `tests/*.rs` files plus doctests. The last 22 or more test binaries per backend are not in the log, so "0 failed" cannot be confirmed for them.
+
+| backend | started (UTC) | recorded result lines |
+|---|---|---|
+| default | 10:51:24 | 12, all `ok`, 0 failed (lib 109 passed, 10 ignored, 928.17 s) |
+| avx2+fma | 11:21:05 | 12, all `ok`, 0 failed (lib 109 passed, 623.33 s) |
+| native | 11:50:25 | 12, all `ok`, 0 failed (lib 109 passed, 337.68 s) |
+| portable | 12:07:30 | 12, all `ok`, 0 failed (lib 109 passed, 152.67 s) |
+
+The lib line (109 passed) holds `lu_rect_dd`'s unit tests. Options for t5: (a) rerun without `head` (about 1.5 h on cores 0,3), (b) say to push on this evidence. Branch is still local, head f8288b4.
+
+**2. AC75d low-ell boxes: 204 of 204 done.**
+
+| item | count |
+|---|---|
+| boxes in queue.txt | 204 |
+| exit files | 204 |
+| exit files nonzero | 0 |
+| boxes with no exit file | 0 |
+| json files | 204 |
+| queue_low.done | present (48 boxes) |
+| processes of theirs running | none |
+
+Raw: `AC75d-dh370/` pushed to choptuik-large-d-raw main at bb61ea07d (612 files in counts/, README.md and start_stop.log updated; no case collisions, nothing over 90 MB). I did not run `euler_nonradial_tables.py counts` or the pair check, since the task said to rerun nothing; the 204-row table is still to do.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+**multidouble `dd-staircase-lu`: full unfiltered suite passes, branch pushed.** Branch `dd-staircase-lu` at f8288b4 is on origin (a branch, no PR, no force). Raw `I1236-dh370/md_suite/` at b6f07624b.
+
+`md_full2.sh` is `md_full.sh` with the `grep | head -12` filters and `taskset` removed, so it ran on all 12 cpus at nice 10. Each backend's full output is in its own log.
+
+| backend | "test result:" lines | "Running " lines | doctest runs | nonzero failed | exit | wall |
+|---|---|---|---|---|---|---|
+| default | 35 | 34 | 1 | 0 | 0 | 8:11 |
+| avx2+fma | 35 | 34 | 1 | 0 | 0 | 5:06 |
+| native | 35 | 34 | 1 | 0 | 0 | 5:09 |
+| portable | 35 | 34 | 1 | 0 | 0 | 4:56 |
+
+Every backend meets the pass rule (35 = 34 + 1). The script exited 0.
+
+**Forecast scored:** I forecast 50 min (range 30-90). The run took 23 min 22 s (17:09:54 to 17:33:16 UTC), so the forecast was missed by about 2x. The earlier 2-core times of 2-15 min per lib test run fell by more than the cpu ratio with warm target dirs.
+
+--
+author:	nmoinvaz
+association:	owner
+edited:	false
+status:	none
+--
+**multidouble 8.1.0 released with the double-double staircase LU** (t5)
+
+dh370's branch `dd-staircase-lu` (f8288b4) was ported onto multidouble 8.0.0, whose `linalg` is now split into modules. It went in as PR nmoinvaz/multidouble#290 (merged) and was released as 8.1.0 (2026-12-12 20:12 UTC).
+
+- `lu_rect_dd` and `LuRectDd` live in `src/linalg/ddlu.rs`, and `StaircaseLu` uses them in `staircase.rs`. The pivots are `DDLu::factor_blocked`'s, and the factors agree with it to within 1e-28 on the tests' matrices.
+- The tests' error maxima now keep a NaN, so a NaN in the factors fails them. Mutation `h[ld+1] = NaN`: the test fails with "differ … by NaN".
+- Checks: clippy (`--all-targets --release -D warnings`) is clean; `cargo test --release --test linalg` passes 43 of 43 and lib linalg 16; the PR's CI passed 52 checks with 0 failures. dh370's unfiltered suite of the original branch: raw `I1236-dh370/md_suite/` b6f07624b.
+
+hp still pins multidouble =8.0.0. Pinning 8.1.0 waits for code in hp that calls `lu_rect_dd`.
+
+--

@@ -1,0 +1,36 @@
+fixture D 4.0 M 32: 5 Newton steps, |F| 2.37e-30
+complex_len 2562, M 32, eta 0.01, tests ['R', 'A', 'B', 'C', 'D']
+  state by the staircase Newton: 7 steps, final |F| 5.85e-31
+  R: real |F| 2.367e-30, doubled |F| 2.367e-30, |F_c - lift(F)| 0.000e+00 (bound 1e-3 |F| = 2.4e-33); control Im D = 0.01: 5.522e-03 (> 1e-6)
+PASS R: |F_c - lift(F)| 0.000e+00 <= 1e-3 |F| 2.367e-30; control 5.522e-03
+  (R: 1 s)
+  dense: factor_c (jacobian + LU) 92.5 s (returned (0.0035763280349212258, 4.950037664560574)), one solve 0.0515 s; forward error cr 4.884e-26
+  A Dtn4: whole 1.145e-09, i b 4.187e-10, worst block 1.145e-09 (bound 1e-05); fill 0.0056 s, factor 0.1565 s, columns 28.75 s, solve 0.0112 s, 0.0117 GiB, pivots 3.58e-03..8.71e+00
+  A Fu: whole 7.641e-10, i b 6.546e-10, worst block 7.641e-10 (bound 3e-04); fill 0.0058 s, factor 0.2575 s, columns 13.70 s, solve 0.0322 s, 0.0117 GiB, pivots 3.58e-03..8.71e+00
+  A control S1 (block_mutate 2): 1.502e+00 (fires above 1.0e-03: True)
+  A control S3 (block_mutate 4): 2.919e+03 (fires above 1.0e-03: True)
+  A control S4 (block_mutate 5): 8.585e-03 (fires above 1.1e-08: True)
+  A control S2: refused: jacobian_staircase: a square system with as many extra rows as globals, not 2 globals and 1 rows (names 2 globals and 1 rows: True)
+PASS A: clean Dtn4 1.145e-09, bounds {'Dtn4': 1e-05, 'Fu': 0.0003}, controls S1-S4 fire
+  (A: 247 s)
+  dense: jacobian 98.7 s
+  B Dtn4: differences after 0..2 refinements ['1.15e-09', '2.54e-20', '5.65e-28']; bound 1.47e-25 (3 x cr 4.88e-26); refinements to the bound: 2
+  B Fu: differences after 0..2 refinements ['7.64e-10', '6.92e-21', '5.71e-28']; bound 1.47e-25 (3 x cr 4.88e-26); refinements to the bound: 2
+  B control S4 (not in the written B rule; added after A's S4): differences ['8.58e-03', '8.50e-05', '8.42e-07', '8.33e-09', '8.25e-11', '8.17e-13', '8.09e-15', '8.01e-17', '7.93e-19']; refinements to the bound: None (clean [2, 2])
+PASS B: refinements to the bound [2, 2, None] (<= 5)
+  (B: 203 s)
+  C Dtn4: 7 steps, 264 s; |F| ['5.5e-03', '1.1e-04', '5.9e-07', '1.3e-12', '3.3e-23', '1.7e-30', '1.3e-30']; |dz|/|z| ['1.55e-02', '1.18e-03', '5.02e-06', '8.31e-11', '2.94e-21', '8.02e-28', '5.14e-28']; final |F| 5.85e-31; step scales [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  C dense sequence |dz|/|z| ['1.55e-02', '1.18e-03', '5.02e-06', '8.31e-11', '2.94e-21', '8.02e-28', '5.14e-28']; final state against the dense one 0.000e+00 (bound 1e-26)
+  C early |dz| agreement with the dense one: ['0.0e+00', '0.0e+00', '0.0e+00', '0.0e+00'] (bound 1e-4)
+    step 1: full step rejected, scaled by 0.03125 (|F| there 9.38e-02, before 5.52e-03)
+    step 2: full step rejected, scaled by 0.03125 (|F| there 6.54e+00, before 9.38e-02)
+    step 3: full step rejected, scaled by 0.03125 (|F| there nan, before 6.54e+00)
+    step 4: factorization refused: singular or non-finite pivot at column 132 (NaN)
+  C control S3: 3 steps (main run 7), final |F| nan, converged False, 140 s
+  C control S4: 10 steps (main run 7), final |F| 7.10e-24, converged False, 361 s
+PASS C[all]: 7 steps, final |F| 5.85e-31
+  (C: 765 s)
+  D: dense step at the state |dz|/|z| 9.327e-28 (bound 1e-25); at the offset state |dz|/|e| 0.034240, |dz + e|/|e| 3.62e-06
+FAIL D: |dz|/|z| 9.327e-28 <= 1e-25; control |dz|/|e| 0.0342 within 1% of 1
+  (D: 0 s)
+exit 1

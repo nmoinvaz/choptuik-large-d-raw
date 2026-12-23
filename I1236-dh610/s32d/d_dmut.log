@@ -1,0 +1,7 @@
+complex_len 2562, M 32, eta 0.01, tests ['D']
+  state by the staircase Newton: 7 steps, final |F| 1.09e-30
+  dense: factor_c (jacobian + LU) 28.1 s (returned (0.0035763280349212258, 4.950037664560458)), one solve 0.0424 s; forward error cr 9.228e-26
+  D: dense step at the state |dz|/|z| 4.327e-28 (bound 1e-25); at the offset state |dz|/|e| 1.050000, |dz + e|/|e| 5.00e-02
+FAIL D: |dz|/|z| 4.327e-28 <= 1e-25; control |dz|/|e| 1.0500 within 1% of 1
+  (D: 36 s)
+exit 1

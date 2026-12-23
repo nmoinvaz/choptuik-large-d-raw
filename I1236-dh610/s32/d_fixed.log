@@ -1,0 +1,12 @@
+complex_len 2562, M 32, eta 0.01, tests ['D', 'D2']
+  dense: factor_c (jacobian + LU) 43.9 s (returned (0.0035763280349212258, 4.950037664560458)), one solve 0.0569 s; forward error cr 7.572e-26
+  D: dense step at the state |dz|/|z| 7.108e-28 (bound 1e-25); at the offset state |dz|/|e| 1.000000, |dz + e|/|e| 1.06e-04
+PASS D: |dz|/|z| 7.108e-28 <= 1e-25; control |dz|/|e| 1.0000 within 1% of 1
+  (D: 52 s)
+  D2 r 1e-10: |dz|/|e| 1.000000, |dz + e|/|e| 1.058e-04
+  D2 r 1e-12: |dz|/|e| 1.000000, |dz + e|/|e| 1.058e-06
+  D2 r 1e-13: |dz|/|e| 1.000000, |dz + e|/|e| 1.058e-07
+  D2 r 1e-14: |dz|/|e| 1.000000, |dz + e|/|e| 1.058e-08
+PASS D2: |dz + e|/|e| ['1.1e-04', '1.1e-06', '1.1e-07', '1.1e-08'] falls with r, last below 1e-2
+  (D2: 53 s)
+exit 0

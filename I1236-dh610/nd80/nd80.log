@@ -1,0 +1,43 @@
+complex_len 10242, M 80, eta 0.01, tests ['ND']
+  ND leg 0.0 -> 0.0625: factor at the base: blocks 1047 s, fill 0.1 s, factor 1.9 s, pivots 9.44e-04..3.54e+00
+  ND control eta = 0: |F| 7.35e-30, first step |dz|/|z| 3.18e-28, Delta moved by 0.00e+00 (bound 1e-25): ok
+  ND series: norms ['3.80e+01', '1.20e+02', '3.45e+02', '1.02e+03', '2.09e+03', '4.90e+03', '1.15e+04', '2.54e+04', '9.49e+04'], ratio of the last two 3.735, a r 0.233, predicted first |dz|/|z| 1.77e-07
+    block 0/15 done at 18 s
+    block 1/15 done at 26 s
+    block 2/15 done at 44 s
+    block 3/15 done at 70 s
+    block 4/15 done at 114 s
+    block 5/15 done at 239 s
+    block 6/15 done at 314 s
+    block 7/15 done at 353 s
+    block 8/15 done at 383 s
+    block 9/15 done at 415 s
+    block 10/15 done at 447 s
+    block 11/15 done at 484 s
+    block 12/15 done at 523 s
+    block 13/15 done at 568 s
+    block 14/15 done at 642 s
+    block 15/15 done at 748 s
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1236/hp/s9_check.py", line 1123, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/choptuik-1236/hp/s9_check.py", line 1115, in main
+    res[t] = f()
+             ~^^
+  File "/home/nathan/Source/choptuik-1236/hp/s9_check.py", line 1110, in <lambda>
+    "ND": lambda: t_ND(s, M, zh, zl, [float(x) for x in opts.get("legs", "0.0625").split(",")], int(opts.get("nterms", 8)),
+                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       tuple(float(opts[k]) for k in ("fc_re", "fc_im", "fc_err")), "conj" in opts, int(opts.get("mutate", 0))),
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1236/hp/s9_check.py", line 1010, in t_ND
+    zh1, zl1, hist = cd.newton_dd_c(s, ph, pl, (e1, 0.0), log=log)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1236/hp/complexd.py", line 166, in newton_dd_c
+    factor_dd(s, zh, zl, n_im, log=log)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1236/hp/complexd.py", line 152, in factor_dd
+    fill, fact, _, pmin, pmax = s.factor_dd_c(bh, bl, nh, nl, control)
+                                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: singular or non-finite pivot at column 324 (NaN)
+exit 1
