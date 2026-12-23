@@ -113,15 +113,21 @@ known_D1291/jump). `second.sh`, `verdict.py`, `variant_state.py`: copies of I132
   At D 425.1, 360 and 300 the ks+200 change is 7.9e-58 (ks 655), 8.8e-50 (557) and 2.2e-42 (467). At D 300, mob 1 gives
   5.9e-43 at ks 200 and 4.4e-50 at ks 300 (`D300_mob1_ks*`), with the same Delta to 40 digits.
 
-  Releasing harmonic 13 would move Delta by about (its first step's dDelta, a Newton estimate, `walk_z1/D*/h13/rls.log`):
+  Harmonic 13 is held in every third row. A row's error is that harmonic's first-order step, not a bound: the change of
+  Delta from freeing it at a held solution (`jump --held 1 --kfreeze 13`; `noise.sh` in `noise_z1/`, else `disc_z1/`).
 
 | D | 1291 | 896 | 747 | 519 | 425.1 | 360 | 300 | 250 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| dDelta | -9.7e-10 | +1.5e-10 | +2.0e-10 | +3.5e-10 | +4.7e-10 | +5.8e-10 | +3.1e-9 | +7.0e-10 |
+| dDelta | +1.79e-9 | +1.46e-10 | +1.95e-10 | +3.49e-10 | +4.69e-10 | +5.80e-10 | +3.14e-9 | +6.96e-10 |
 
-  With harmonics 15 to 21 free as well (`disc_z1/*_kf*`), the same estimate at D 519 is +3.495e-10 (13 alone: +3.489e-10).
-  At D 360 and 1291 it is -6.6e-10 and -5.6e-7, with Delta's gain 1e4 to 1e7 times larger. Those two are not trusted as
-  errors: no release has confirmed them.
+  At D 360 a full solve with harmonic 13 free (`h13full.sh`, `h13_z1/D360_full`) moves Delta by +5.7948e-10 against the
+  first-order +5.795e-10. Its |F| stops at 7.8e-30 and the solver reports NOT converged; later steps move Delta by
+  3e-16 or less.
+  At D 1291 the same full solve moves Delta by +1.7857e-9 against the first-order +1.786e-9 (`h13_z1/D1291_full`; |F|
+  stops at 2.2e-31, later steps 1e-17 each). A release's own first step there, through a quad-double Jacobian, gave
+  -9.7e-10, so its sign was wrong.
+  The same shift with harmonics to 21 free is not usable: converged again, D 360 went from -6.6e-10 to +1.36e-8 (gain
+  1.3e45 to 2.5e46).
 
   Z1 at D 300: Delta 1.45894685, harmonic 13 not released (first step 2.93e-6). Rows (`h_table.py D300/rls`):
 
