@@ -1,0 +1,30 @@
+release_ls from guess.npz: D 220, Delta 1.572156356666144220251843174019869609193, od residual
+    h3 settled at its start value: inner converged in 2 steps (|F| 2.52e-31, 136 s), Delta 1.572156356664735453374586536505015972508
+    h3 outer 0 (qd Jacobian) starts 04:22:52 UTC
+    h3 outer 0: target |F| 7.01e-27, harmonic-3 step 6.42e-14 (66 s)
+    h3 outer 0 trial lam 1: inner converged in 2 steps (|F| 1.79e-53), target |F| 7.32e-39 against 7.01e-27 (210 s)
+  h3 outer 0: target |F| 7.01e-27 -> 7.32e-39, harmonic-3 step 6.42e-14 (full step's dDelta +2.58e-14), lam 1, Delta 1.572156356664761207938478397184227177230 (210.3 s)
+    h3 outer 1 (qd Jacobian) starts 04:26:22 UTC, predicted end 04:27 UTC (66 s, the last qd target step; the last outer left |F| 7.32e-39, within --tol 1e-30; 04:29 UTC if the full step runs)
+    h3 outer 1: target |F| 7.32e-39, harmonic-3 step 7.20e-26 (67 s)
+  h3 outer 1: target |F| 7.32e-39, harmonic-3 step 7.20e-26, the step's dDelta +1.37e-26: released
+    h5 settled at its start value: inner converged in 0 steps (|F| nan, 3 s), Delta 1.572156356664761207938478397184227177230
+    h5 outer 0 (qd Jacobian) starts 04:27:32 UTC, predicted end 04:31 UTC (210 s, the last qd full step; first outer of the harmonic)
+    h5 outer 0: target |F| 1.97e-31, harmonic-5 step 1.44e-14 (66 s)
+  h5 outer 0: target |F| 1.97e-31, harmonic-5 step 1.44e-14, the step's dDelta +1.09e-15: released
+    h7 settled at its start value: inner converged in 0 steps (|F| nan, 3 s), Delta 1.572156356664761207938478397184227177230
+    h7 outer 0 (qd Jacobian) starts 04:28:42 UTC, predicted end 04:32 UTC (210 s, the last qd full step; first outer of the harmonic)
+    h7 outer 0: target |F| 2.65e-31, harmonic-7 step 4.37e-15 (67 s)
+  h7 outer 0: target |F| 2.65e-31, harmonic-7 step 4.37e-15, the step's dDelta +1.17e-15: released
+    h9 settled at its start value: inner converged in 0 steps (|F| nan, 5 s), Delta 1.572156356664761207938478397184227177230
+    h9 outer 0 (qq Jacobian) starts 04:29:54 UTC
+    h9 outer 0: target |F| 2.78e-31, harmonic-9 step 1.18e-15 (131 s)
+  h9 outer 0: target |F| 2.78e-31, harmonic-9 step 1.18e-15, the step's dDelta +1.17e-15: released
+    h11 settled at its start value: inner converged in 0 steps (|F| nan, 6 s), Delta 1.572156356664761207938478397184227177230
+    h11 outer 0 (qq Jacobian) starts 04:32:12 UTC
+    h11 outer 0: target |F| 2.80e-31, harmonic-11 step 2.08e-14 (134 s)
+  h11 outer 0: target |F| 2.80e-31, harmonic-11 step 2.08e-14, the step's dDelta +1.16e-15: released
+    h13 settled at its start value: inner converged in 0 steps (|F| nan, 6 s), Delta 1.572156356664761207938478397184227177230
+    h13 outer 0 (qq Jacobian) starts 04:34:32 UTC
+    h13 outer 0: target |F| 2.80e-31, harmonic-13 step 2.23e-12 (132 s)
+  h13 outer 0: target |F| 2.80e-31, harmonic-13 step 2.23e-12, the step's dDelta +1.11e-15: released
+  the full system: qd check max |F| 2.80e-31; held -> full dDelta unknown (no held Delta); h13's change +0.000e+00
