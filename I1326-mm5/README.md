@@ -34,3 +34,23 @@ known_D1291/jump). `second.sh`, `verdict.py`, `variant_state.py`: copies of I132
   Their R 0.10/0.12 pair replaces the bar above, which now reads R 0.10 and 0.09 after full Newton steps.
 - `slopes/slope7_second_*`: the control. R 0.10 gives the stored 17.0459474869818438, R 0.12 is off by 6.7e-11.
 - `forecast_delta.json` (run/forecast_delta.py), `forecast.md`: written before any form-S solve.
+
+### third/ solves at D 1291 (2026-12-23)
+
+- `second_D1291/`: the control passed. Delta 1.509092157644954039179862846137788744503, the stored value less 1.4e-28,
+  full residual 3.1e-59, held Delta off by 7.9e-8.
+- `z1_D1291/`: the held solve converged with `form_s.py jump --own 1` (branch wip/i1326-own-step, 0014a4668).
+  `z1_D1291_try1/` and `try2/` are the two runs without it. `rls13_try1/`: harmonic 13 with the default inner step cap
+  of 6, which the inner solves hit. `rls13/` ran with `--it_in 20` (`h13_own.sh`) and was stopped: `release_ls` at
+  0014a466 did not pass `--own` to its inner solves with `--res od` (fixed at 1d21d341), and they did not converge.
+  Z1 at D 1291 is the state after harmonic 11 (`rls/`): Delta 1.40248627, harmonic 13 not released (its first step would
+  move Delta by 1e-9), full residual 9.9e-40 (`state_res.py`, `state_res.txt`).
+- `walk_z1/`: Z1 walked down from that state (`walk_own.sh`, commit ab3f0071f).
+- `z2_D1291/`, `z2low_D1291/`: held solves of Z2 from the seed and from the seed with Delta less 1.0e-3. None
+  converged, and no Delta from them is a result; they are iterates. `jump/` (from the seed). `jump2/` (from jump's
+  state, which `jump` rounded to float64; fixed in ab3f0071f). `jump_qq/` (`--jac qq --res od`; at 0014a466 `--own`
+  was not passed with `--res od`; ended by itself, rc 1). `jump_qq2/` (`--jac qq` alone, stopped at its first step).
+  `jump_qq3/` (bb34be16, `--own 1`: the same steps as the double-double Jacobian's, stopped by hand).
+- `z2_D1291/h3first/`: `release_ls --settle 1` from the seed (main 0539ec4e): harmonic 3 held too, then released in its
+  own step.
+- `held_table.py`, `held_table.json`: A and harmonics 1 and 3 of each seed and held state.
