@@ -1,5 +1,5 @@
 """S at M = 9 by differences of r1 between jac.py records, and the Newton point. fdS.py BASE.json A.json W.json
-OUT.json [--mutate=swap]. --mutate=swap uses each offset record for the other column and must fail. Exit 1 unless every
+OUT.json [--mutate=swap]. --mutate=swap gives each offset the other record's r1 and must fail. Exit 1 unless every
 entry of S is within 20% of S7 (jac7_z7.json, the same directory)."""
 import json, os, sys
 from mpmath import mp, mpf, matrix, lu_solve
@@ -10,7 +10,7 @@ base, ja, jw, out = args
 R = lambda f: json.load(open(f))
 o, P = R(base), [R(ja), R(jw)]
 if '--mutate=swap' in sys.argv:
-    P = P[::-1]
+    P[0]['r1'], P[1]['r1'] = P[1]['r1'], P[0]['r1']
 r0 = [mid(x) for x in o['r1']]
 S = matrix(2, 2)
 for col, j in enumerate(P):

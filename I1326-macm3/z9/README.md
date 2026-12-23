@@ -11,13 +11,15 @@ python-flint 0.9.0, FLINT 3.6.0. Every run is nice 19, one thread. A gamma run u
 - `tune/`: the `m7_wind.py` tunes. `tune_p1_r10` is at the M = 7 second zero, radius 0.10; `tune_p1_r11` (radius
   0.11) was stopped after its first evaluation passed 45 minutes and has no json; `tune_p2_r10` at another point was
   stopped after two evaluations.
-- `d5/`: the M = 7 tune at the M = 5 second zero, radius 0.10, and its r1 in hier.py's units.
+- `d5/`: the M = 7 tune at the M = 5 second zero, radius 0.10, its r1 in hier.py's units, and the M = 9 r1 at
+  the M = 7 zero (`r1_d7_r10.txt`, from `jac9_z7d`).
 - `jac/`: one evaluation per file, with the step, r1, the outer Jacobian S and C. `jac7_*` is M = 7 at its zero.
   `jac9_z7*` is M = 9 at the M = 7 zero (`z7_r09*` at radius 0.09, `z7c_h1` at num_rate 1.0, `z7c40` at num_tol
   1e-40), `z1*` at a chord step from it, `fd_A*`, `fd_w*` at offsets from it. `zs*` is at z*, the Newton point of
   `fdS.json`, `fd3_*` at offsets of 1e-8 from z*, `z2*` at a superseded point, `z3*` at the Newton point from z*, and
   `z4*` at the Newton point from `z3c`. `_r09` is radius 0.09, the rest 0.10.
-- `zero9_r010.json`: the M = 9 zero (`bin/zero.py` on the last two records at the zero).
+- `zero9_r010.json`: the M = 9 zero (`bin/zero.py` on `jac9_z5b` and `jac9_z5`, both at the same point).
+- `report_numbers.txt`: the distances to the ten-solve limit and |delta_7 / delta_5| (`bin/report_numbers.py`).
 - `fdS.json`: S at M = 9 from differences of r1 at the M = 7 zero, and z* (`bin/fdS.py`). `fdS3.json`: the same
   from the differences at z*, which are tuned further; `fdS.json` differs from it by 2-6%.
 - `control/`: the coupling-flip control, stopped after its second iteration, where the harmonics had reached 13.

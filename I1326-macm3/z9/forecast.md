@@ -126,3 +126,10 @@ The tuned differences at z* (fd3_A2, fd3_w2) give S 1.4-2.7% from S7, and 0.1% f
 fdS.json by 2-6%, so that forecast (3%) missed, and fdS.json was the less accurate one. The zero from z* is 8e-7 from
 z3 (forecast 1e-6: hit). Forecast: the zero at rho 0.10 is A = 3.66860704 +- 3e-8, w/w_inf = 1.09897683 +- 3e-8. The
 full step at z4 is below 1e-7 once tuned and may be just above 1e-8. rho 0.09 gives the same zero within 1e-7.
+
+## 2026-12-23 21:46 UTC: z4c scored, before flip_r10_c
+
+z4c's full step is 2.1e-9 and rho 0.09 agrees to 2e-9 (forecast below 1e-7 once tuned, radii within 1e-7: hit). The
+zero moved 2e-8 from the forecast's centre (within +-3e-8: hit). flip_r10_c resumes the coupling-flip control from its
+second iterate. Forecast: it does not reach a zero within 1e-3 of the M = 9 zero by 22:45; its full step in (A, w)
+stays above 1e-2 or its harmonics stay far from the true ones (order 1 or more).
