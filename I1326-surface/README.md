@@ -85,6 +85,23 @@ D 360's h17 took two runs:
 2. From h17's saved state with `--tol 1e-44` (`D360/rls_resume1.log`): the full step is accepted and h17 released, final
    |F| 8.4e-56. `C.sh` now does this by itself for a harmonic that took a step and was not released.
 
-The control from a moved start: the first try (`D360_moved_noise/`) moved every sample by a random +-1e-10. That puts
-noise in the top harmonics: |F| 1.17e9, and no step was accepted. It says nothing about the solution. The control now
-moves Delta alone by 1e-10 and settles the inner system first (`--settle 1`).
+The control from a moved start runs harmonic 13 only and passes within 1e-15 of D 360's Delta after it.
+**It passes:** the two differ by 9.83e-28 (`D360_moved/same.log`).
+
+| folder | start | settle | outcome |
+|---|---|---|---|
+| `D360_moved_noise/` | every sample moved by a random +-1e-10 | none | \|F\| 1.17e9, no step accepted |
+| `D360_moved_cap10/` | Delta + 1e-10 | `--settle 1`, 10 steps at most | not converged, \|F\| 7.6e-23 |
+| `D360_moved_cap34/` | Delta + 1e-10 | `--settle 1 --it_in 30` | stopped in step 5 |
+| `D360_moved_ten/` | Delta + 1e-10 | `settle_full.py`, 10 steps at most | stopped in step 8, the cap too low |
+| `D360_moved/` | Delta + 1e-10 | `settle_full.py`, 30 steps at most | 13 steps, \|F\| 1.4e-64, h13 released |
+
+The noise of the first try lands in the top harmonics and says nothing about the solution. With Delta alone moved,
+Newton is on the solution family after three steps, where Delta is barely held. The line search makes max |F| fall at
+every step and cuts the next step to 1/64: Delta then moved 3.9e-14 a step with 5.2e-12 to go. `settle_full.py` takes
+full steps with the same held system and quad-double step. |F| rises to about 1e-20 on a slide along the family and
+falls back on the next step. `verbose.py` prints every Newton step of the release.
+
+`D360_moved_restarted/` and `D300_aborted/` are starts stopped within minutes to change the queue. In `D360/run.log` and
+`D519/run.log` the line `release rc 0` does not give the release's exit code: `C.sh` read it after another command. The
+check reads the release's records, not that line.

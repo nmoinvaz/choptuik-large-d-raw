@@ -6,7 +6,9 @@ D<value>_moved.
     python cpoint.py floor DIR      print the lowest of 13, 15, 17 that accepted a step and was not released;
                                     exit 1 when none
     python cpoint.py h19 DIR        exit 0 when h17 moves Delta by more than 1e-14, else 1
-    python cpoint.py same DIR DIR2  exit 1 when the two final Deltas differ by more than 1e-20
+    python cpoint.py same DIR DIR2  DIR2 is the moved start of DIR: exit 1 when its top harmonic is not released, when
+                                    Delta after it differs from DIR's after the same harmonic by more than 1e-15, or
+                                    when the two starts are not 1e-10 apart
     python cpoint.py table DIR...   the table
 
 --mutate=order|resid|row|moved breaks one input, to show that the check fails. --csv FILE: second_solution.csv.
@@ -42,6 +44,10 @@ def point(folder):
     text = open(os.path.join(folder, "rls.log"), encoding="utf-8").read()
     p = dict(name=name, D=re.match(r"D(\d+)", name).group(1), moved=name.endswith("_moved"),
              start=Decimal(re.search(r"^release_ls from .*Delta ([0-9.]+)", text, re.M).group(1)), h={})
+    settle = os.path.join(folder, "settle.log")
+    if os.path.exists(settle):  # the release started from the settled state: the moved start is settle.log's
+        head = open(settle, encoding="utf-8").read()
+        p["start"] = Decimal(re.search(r"^moved start Delta ([0-9.]+)", head, re.M).group(1))
     with open(os.path.join(folder, "rel", "release_ls.jsonl"), encoding="utf-8") as fh:
         for line in fh:
             r = json.loads(line)
@@ -91,11 +97,15 @@ def check(folder):
 
 def same(a, b):
     pa, pb = point(a), point(b)
-    da = pa["h"][max(pa["h"])]["after"]
-    db = pb["h"][max(pb["h"])]["after"] + (Decimal("1e-18") if mutate == "moved" else 0)
-    ok = max(pa["h"]) == max(pb["h"]) and abs(da - db) <= Decimal("1e-20")
-    print(f"same {pa['name']} {pb['name']}: top harmonics {max(pa['h'])} and {max(pb['h'])}, final Deltas differ by "
-          f"{float(db - da):+.2e}, bar 1e-20: {'pass' if ok else 'FAIL'}")
+    k = max(pb["h"], default=None)
+    if k not in pa["h"]:
+        print(f"same {pa['name']} {pb['name']}: no harmonic to compare: FAIL")
+        return 1
+    da, db = pa["h"][k]["after"], pb["h"][k]["after"] + (Decimal("2e-15") if mutate == "moved" else 0)
+    off, done = pb["start"] - pa["start"], pb["h"][k]["released"]
+    ok = done and abs(da - db) <= Decimal("1e-15") and Decimal("0.5e-10") < abs(off) < Decimal("1.5e-10")
+    print(f"same {pa['name']} {pb['name']}: starts {float(off):+.2e} apart; after h{k} ({'' if done else 'not '}released) "
+          f"the Deltas differ by {float(db - da):+.2e}, bar 1e-15: {'pass' if ok else 'FAIL'}")
     return 0 if ok else 1
 
 

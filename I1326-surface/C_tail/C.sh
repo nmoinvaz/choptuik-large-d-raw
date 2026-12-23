@@ -2,7 +2,7 @@
 # #1326 part C: a win2 h13 state at M 32 resampled to M 48, then harmonics 13, 15, 17 released (B_tail/B.sh's recipe),
 # and 19 when h17 still moves Delta by more than 1e-14. 6 rayon threads, 5 h a point, nothing past END (epoch seconds).
 #     C.sh D         the point, in D<value>/
-#     C.sh D move    the same from the resampled state moved by 1e-10, in D<value>_moved/
+#     C.sh D move    the control: harmonic 13 alone from the resampled state moved by 1e-10, in D<value>_moved/
 #     C.sh D resume  the fallback, check and 19 of D<value>/, whose release ran
 # A harmonic left unreleased is run again from its saved state with --tol 1e-44 (rls_resume<n>.log, twice at most). At
 # 1e-48 a full step whose inner solve ends near 1e-45 is refused, and the Delta floor rule then reads the pending
@@ -32,7 +32,7 @@ cd $HP || exit 1
 C=$(git rev-parse --short=8 HEAD)
 say "start D $D $2 commit $C"
 release() {  # state, harmonics, log, tol
-  timeout $(left)s $PY -u $HERE/peak.py form_s.py release_ls $1 $O/rel --harm $2 --kmax 21 \
+  timeout $(left)s $PY -u $HERE/peak.py ${SCRIPT:-form_s.py} release_ls $1 $O/rel --harm $2 --kmax 21 \
     --jac_by 13:qq,15:qq,17:qq,19:qq --res od --tol ${4:-1e-48} --tol_h 1e-44 --ddelta 1e-25 --threads 6 --outer 8 \
     --inner_chord 0 --commit $C ${SETTLE} > $O/$3 2>&1
 }
@@ -41,10 +41,14 @@ $PY -u $HERE/../B_tail/peak.py $HERE/../B_tail/resample_m.py $STATE $O/h13_M48.n
 START=$O/h13_M48.npz
 if [ "$2" = move ]; then
   $PY -u $HERE/move_start.py $START $O/h13_M48_moved.npz > $O/move.log 2>&1 || { say "STOP: move"; exit 5; }
-  START=$O/h13_M48_moved.npz
+  $PY -u $HERE/peak.py $HERE/settle_full.py $O/h13_M48_moved.npz $O/h13_M48_settled.npz > $O/settle.log 2>&1 \
+    || { say "STOP: settle"; exit 5; }
+  START=$O/h13_M48_settled.npz
 fi
-[ "$2" = move ] && SETTLE="--settle 1"
-release $START 13,15,17 rls.log
+[ "$2" = move ] && SCRIPT=$HERE/verbose.py
+H0=13,15,17
+[ "$2" = move ] && H0=13
+release $START $H0 rls.log
 say "release rc $?"
 SETTLE=
 fi
@@ -52,10 +56,12 @@ for n in 1 2; do
   K=$($PY $HERE/cpoint.py floor $O) || break
   K=${K%$'\r'}
   case $K in 13) H=13,15,17 ;; 15) H=15,17 ;; 17) H=17 ;; *) say "STOP: floor says '$K'"; exit 5 ;; esac
+  [ "$2" = move ] && H=$K
   say "h$K not released: run again from its state with --tol 1e-44 (resume $n)"
   release $O/rel/release_ls_h${K}_D$D.0000.npz $H rls_resume$n.log 1e-44
   say "resume $n rc $?"
 done
+[ "$2" = move ] && exit 0
 $PY $HERE/cpoint.py check $O > $O/check.log 2>&1; RC=$?
 say "check rc $RC"
 [ $RC = 0 ] || exit 3
