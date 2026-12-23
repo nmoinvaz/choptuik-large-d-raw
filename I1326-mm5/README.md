@@ -54,3 +54,10 @@ known_D1291/jump). `second.sh`, `verdict.py`, `variant_state.py`: copies of I132
 - `z2_D1291/h3first/`: `release_ls --settle 1` from the seed (main 0539ec4e): harmonic 3 held too, then released in its
   own step.
 - `held_table.py`, `held_table.json`: A and harmonics 1 and 3 of each seed and held state.
+
+Z2 at D 1291 by harmonic (`h_table.py z2_D1291/h3first`, so far):
+
+| harmonic | steps taken | Delta | target max\|F\| | last step in the harmonic | its dDelta | released |
+| --- | --- | --- | --- | --- | --- | --- |
+| 3 | 3 | 1.3193393879886754500 | 6.2e-45 | 4.71e-25 (not taken) | +3.3e-25 | yes |
+| 5 | 2 | 1.3193364927370158549 | 3.3e-33 | 2.17e-09 (taken at lam 0.5) | +4.2e-10 | no: not released by the rule |
