@@ -1,0 +1,16 @@
+gates of the crude induction against the exact tables, nu <= 31, l < 320 (Model at 700 bits, Crude at 200): actual / bound, must be <= 1
+| inequality | worst actual / bound | at |
+|---|---|---|
+| B8 |g_1| <= gamma | 1.000e+00 | (3, 1) |
+| B8 |g_i| <= G t_{i-1} / i | 5.684e-01 | (3, 4) |
+| |q_nu| <= Q | 1.000e+00 | (3,) |
+| |u_nu(l)| <= X_nu(l) | 9.283e-01 | (3, 2) |
+| sup |u| <= X_nu | 5.532e-02 | (3,) |
+| |zeta_j| <= ZB_j (j < j0) | 1.892e+00 FAILS | (3, 4) |
+| j^2 |zeta_j| <= C2 (j >= j0) | 3.252e-02 | (3, 23) |
+| (l+1)|u - q| <= eps (l >= 2 nu + 3) | 2.521e-03 | (3, 9) |
+| B8s |Ss| <= vs t | 2.462e-01 | (3, 4) |
+| near end = its decomposition (rel) | 1.765e-82 | (31, 149) |
+| j^2 |rest^u_j| <= Lam (j >= j0) | 8.347e-04 | (5, 149) |
+| j^2 |psi_j| <= Psi (j >= j0) | 5.649e-01 | (21, 149) |
+[4 s]

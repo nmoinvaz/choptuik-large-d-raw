@@ -1,0 +1,10 @@
+arb 200 bits, majorant from x_1 alone at L0 = 60, level Y_nu = X^bd_nu(L0) of Crude, nu <= 21
+| nu | Y_nu | X_nu(0) (upper) | level share of X_nu(0) | per step (upper/lower) | min over l < L0 of X_nu(l) / \|x_{nu,l}\| |
+|---|---|---|---|---|---|
+| 3 | 0.000e+00 | 0.00921994 | 4.9e-59 |  | 0.145 FAILS |
+| 5 | 0.000e+00 | 8.44434e-5 | 8.9e-59 | 0.009159 | 0.242 FAILS |
+| 9 | 0.000e+00 | 7.17780e-9 | 1.8e-58 | 0.009225 | 0.987 FAILS |
+| 13 | 0.000e+00 | 6.11017e-13 | 2.7e-58 | 0.009226 | 1.550 |
+| 17 | 0.000e+00 | 5.20082e-17 | 3.6e-58 | 0.009226 | 1.800 |
+| 21 | 0.000e+00 | 4.42626e-21 | 4.5e-58 | 0.009225 | 2.089 |
+largest per-step upper bound over nu = 21..21: 0.0092252 (at nu = 21) against r_max^2 = 0.0373: ok; largest level share 4.51e-58

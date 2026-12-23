@@ -1,0 +1,18 @@
+0 exact151 /home/sprite/venv/bin/python route3_super.py --exact 420 2200 151 /home/sprite/chk361m/exact.csv 10 20
+0 table251 /home/sprite/venv/bin/python route3_super.py --table_crude 251 300 0
+0 table151 /home/sprite/venv/bin/python route3_super.py --table_crude 151 240 0
+0 table99 /home/sprite/venv/bin/python route3_super.py --table_crude 99 148 41
+0 crude_check /home/sprite/venv/bin/python route3_super.py --crude_check 340 700 61
+0 exact_check /home/sprite/venv/bin/python route3_super.py --exact_check /home/sprite/chk361m/F17.json 340 700 17
+1 m_notune /home/sprite/venv/bin/python route3_super.py --exact_check /home/sprite/chk361m/F17.json 340 700 17 --mutate=ex_notune
+1 m_plainfit /home/sprite/venv/bin/python route3_super.py --exact_check /home/sprite/chk361m/F17.json 340 700 17 --mutate=ex_plainfit
+0 consts /home/sprite/venv/bin/python route3_super.py --crude_consts
+1 m_crude_notune /home/sprite/venv/bin/python route3_super.py --crude_check 340 700 31 --mutate=crude_notune
+1 m_crude_gam /home/sprite/venv/bin/python route3_super.py --crude_check 340 700 31 --mutate=crude_gam
+1 m_crude_t1 /home/sprite/venv/bin/python route3_super.py --crude_check 340 700 31 --mutate=crude_t1
+1 m_crude_lam /home/sprite/venv/bin/python route3_super.py --crude_check 340 700 31 --mutate=crude_lam
+0 crude151 /home/sprite/venv/bin/python route3_super.py --crude 151 data/route3_h1_exact.csv /home/sprite/chk361m/crude.csv
+0 cmp /home/sprite/venv/bin/python route3_super.py --exact_cmp data/route3_h1_exact.csv /home/sprite/chk361m/exactB3.csv
+1 m_cmp /home/sprite/venv/bin/python route3_super.py --exact_cmp data/route3_h1_exact.csv /home/sprite/chk361m/exactB3.csv --mutate=cmp_perturb
+0 l0window /home/sprite/venv/bin/python route3_super.py --l0window 99 3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83,85,87,89,91,93,95,97,99 1.5
+1 m_nolevel /home/sprite/venv/bin/python route3_super.py --table_crude 21 60 21 --mutate=tc_nolevel
