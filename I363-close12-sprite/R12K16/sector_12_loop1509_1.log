@@ -1,0 +1,27 @@
+matching radius 0.2 at every x
+start x 1.8221-11.8609j arg -1.4184: ok True ndz 5.2e-09 contour (0.7, -0.4, 1.2, 0.0)
+start bands: lower clear (mm 1.8e-07, W -0.00), upper clear (mm 1.1e-12, W -0.00)
+   halving at x 1.8280-11.8599j (arg -1.4179): damping below 0.015625: the Newton step 1.1e-01 at the trial against 1.1e-01 (1); 32 s
+   x 1.8251-11.8604j arg -1.4181 dx 0.003: |S_1| 1.685e+04 spread 2 rho 4.6e-14 contour (0.7, -0.4, 1.2, 0.0) bands clear/clear 96 s
+   x 1.8295-11.8597j arg -1.4177 dx 0.005: |S_1| 1.692e+04 spread 2 rho 4.8e-14 contour (0.7, -0.4, 1.2, 0.0) bands clear/clear 116 s
+   halving at x 1.8362-11.8587j (arg -1.4172): damping below 0.015625: the Newton step 1.7e-02 at the trial against 1.7e-02 (1); 32 s
+   x 1.8328-11.8592j arg -1.4175 dx 0.003: |S_1| 1.698e+04 spread 2 rho 1.2e-13 contour (0.7, -0.4, 1.2, 0.0) bands clear/clear 122 s
+   x 1.8378-11.8584j arg -1.4170 dx 0.005: |S_1| 1.706e+04 spread 2 rho 3.8e-14 contour (0.7, -0.4, 1.2, 0.0) bands clear/clear 104 s
+   halving at x 1.8452-11.8573j (arg -1.4164): damping below 0.015625: the Newton step 3.9e-02 at the trial against 3.9e-02 (1); 32 s
+   predicted point x 1.8415-11.8579j (arg -1.4167): the lower band is occupied (mm 8.8e-01, W -0.44); choosing before the tuning
+   cells: {'clear': 161, 'occupied': 41, 'unresolved': 0}, 19 poles, 256 loops, 151 s; present clearance -0.015
+   no contour of the family has a non-negative clearance; 66166 candidates with clearance >= -0.04
+/home/sprite/w363t/solver/inner_stokes/inner_np.py:53: RuntimeWarning: invalid value encountered in multiply
+  return self.wt * c * space
+/home/sprite/venv/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in divide
+  err5 = np.dot(K.T, self.E5) / scale
+/home/sprite/venv/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in divide
+  err3 = np.dot(K.T, self.E3) / scale
+/home/sprite/w363t/solver/inner_stokes/complex_amp_cells.py:59: RuntimeWarning: invalid value encountered in scalar divide
+  return np.concatenate([dY * u, [dQ / Q * u]])
+/home/sprite/w363t/solver/inner_stokes/complex_amp_cells.py:58: RuntimeWarning: overflow encountered in multiply
+  Q, dQ = np.sum(D * D[::-1]), 2 * np.sum(D[::-1] * dD)
+/home/sprite/venv/lib/python3.14/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: invalid value encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+/home/sprite/w363t/solver/inner_stokes/complex_amp_cells.py:58: RuntimeWarning: invalid value encountered in scalar multiply
+  Q, dQ = np.sum(D * D[::-1]), 2 * np.sum(D[::-1] * dD)

@@ -1,0 +1,44 @@
+matching radius 0.9 r1_of(x)
+matching radius 0.22041 at every x
+start x 3.1183-11.5878j arg -1.3079: ok True ndz 5.4e-12 contour (0.9, 0.05, 1.0, 0.0)
+start bands: lower clear (mm 1.0e-11, W -0.00), upper clear (mm 2.2e-12, W +0.00)
+   cells: {'clear': 124, 'occupied': 30, 'unresolved': 0}, 11 poles, 192 loops, 140 s; present clearance -0.011
+   no contour of the family has a non-negative clearance; 66163 candidates with clearance >= -0.04
+   candidate (0.9, -0.05, 1.0, 0.0) (move 2): band clear but refused, the root would move by 4.7e-01 (a pole between the contours)
+   candidate (0.7, -0.25, 1.08, -0.06) (7.11): band clear but refused, the root would move by 2.4e-01 (a pole between the contours)
+   candidate (0.9, -0.15, 1.02, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
+   candidate (0.9, -0.15, 1.04, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
+   candidate (0.95, -0.15, 1.02, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
+   candidate (0.9, -0.2, 1.02, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
+   candidate (0.85, -0.15, 1.02, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
+   candidate (0.95, -0.15, 1.04, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
+   candidate (0.9, -0.2, 1.04, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
+   candidate (0.85, -0.15, 1.04, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
+   candidate (0.95, -0.2, 1.02, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
+   candidate (0.8, -0.15, 1.02, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
+   candidate (0.9, -0.25, 1.02, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
+   candidate (0.85, -0.2, 1.02, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
+   candidate (0.95, -0.2, 1.04, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
+   candidate (0.8, -0.15, 1.04, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
+/home/sprite/w363t/solver/inner_stokes/inner_np.py:53: RuntimeWarning: invalid value encountered in multiply
+  return self.wt * c * space
+/home/sprite/w363t/solver/inner_stokes/complex_amp_cells.py:68: RuntimeWarning: overflow encountered in multiply
+  Q, dQ = np.sum(D * D[::-1]), 2 * np.sum(D[::-1] * dD)
+/home/sprite/venv/lib/python3.14/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: invalid value encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+/home/sprite/w363t/solver/inner_stokes/complex_amp_cells.py:69: RuntimeWarning: invalid value encountered in scalar divide
+  return np.concatenate([dY * dx, [dQ / Q * dx]])
+/home/sprite/venv/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in divide
+  err5 = np.dot(K.T, self.E5) / scale
+/home/sprite/venv/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in divide
+  err3 = np.dot(K.T, self.E3) / scale
+/home/sprite/w363t/solver/inner_stokes/complex_amp_cells.py:58: RuntimeWarning: overflow encountered in multiply
+  Q, dQ = np.sum(D * D[::-1]), 2 * np.sum(D[::-1] * dD)
+/home/sprite/w363t/solver/inner_stokes/complex_amp_cells.py:59: RuntimeWarning: invalid value encountered in scalar divide
+  return np.concatenate([dY * u, [dQ / Q * u]])
+   candidate (0.85, -0.2, 1.04, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
+   candidate (0.95, -0.25, 1.02, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
+   candidate (0.8, -0.2, 1.02, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
+   candidate (0.9, -0.3, 1.02, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
+   candidate (0.75, -0.15, 1.02, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
+   candidate (0.85, -0.25, 1.02, 0.0) (family, clearance < 0): band clear but refused, the root would move by 1.2e+00 (a pole between the contours)
