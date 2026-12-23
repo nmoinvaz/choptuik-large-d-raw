@@ -1,0 +1,28 @@
+  states: 0 form A, 1 form S (D 8000)
+guess at D 8000 from 1 states, D 8000.0000 .. 8000.0000, degree 0 in 1/n; degree -1 differs by 0.00e+00 (unknowns), 0.00e+00 (Delta)
+  1110 Taylor steps; the guess's max |F| per block 1.5e-11 2.6e-11 5.3e-11 1.0e-10 2.0e-10 2.1e-09 8.9e-17
+  p1's harmonics 5-13 at the guess's values (kfreeze 3 with the held offset)
+  ladder stage 0: dd residual, at most 12 steps
+  start: max |F| 1.455e-09, Delta 1.498093850690277673010086800786666572094
+  it 0 starts 03:52:41 UTC
+  it 0: |F| 1.455e-09 -> 2.362e-11, |dz| 6.91e-06, dDelta -5.423e-08, lam 1, Delta's gain 2.15e+13, gain |F| 5.07e+02, 417.4 s (J and solves 411 s), Delta 1.498093796458296185202061212447518449213
+  it 1 starts 03:59:39 UTC, predicted end 04:06 UTC (417 s)
+  it 1: |F| 2.362e-11 -> 1.640e-11, |dz| 4.35e-05, dDelta +4.354e-05, lam 1, Delta's gain 8.12e+15, gain |F| 1.33e+05, 370.8 s (J and solves 366 s), Delta 1.498137334051816047935547868822814563279
+  it 2 starts 04:05:49 UTC, predicted end 04:12 UTC (371 s)
+  it 2: |F| 1.640e-11 -> 1.323e-11, |dz| 2.09e-05, dDelta -2.092e-05, lam 0.5, Delta's gain 2.21e+16, gain |F| 2.92e+05, 272.9 s (J and solves 261 s), Delta 1.498126873607032313409478350441217598490
+  it 3 starts 04:10:22 UTC, predicted end 04:14 UTC (273 s)
+  it 3: |F| 1.323e-11 -> 3.617e-14, |dz| 1.48e-06, dDelta -1.479e-06, lam 1, Delta's gain 1.11e+16, gain |F| 4.03e+02, 263.0 s (J and solves 258 s), Delta 1.498125394644664464830333073163036899852
+  it 4 starts 04:14:45 UTC, predicted end 04:19 UTC (263 s)
+  it 4: |F| 3.617e-14 -> 3.617e-14, |dz| 5.55e-06, dDelta +4.980e-06, lam 0, Delta's gain 3.46e+17, gain |F| 1.25e+04, 308.3 s (J and solves 260 s), Delta 1.498125394644664464830333073163036899852
+  ladder stage 1: qd residual, at most 2 steps, chord steps with the last Jacobian
+  start: max |F| 3.617e-14, Delta 1.498125394644664464830333073163036899852
+  it 0 (chord) starts 04:20:04 UTC
+  it 0 (chord): |F| 3.617e-14 -> 3.617e-14, |dz| 5.55e-06, dDelta +4.980e-06, lam 0, Delta's gain 3.46e+17, gain |F| 1.25e+04, 87.4 s (J and solves 0 s), Delta 1.498125394644664464830333073163036899852
+  chord step rejected: the next step forms the Jacobian again
+  it 1 starts 04:21:31 UTC, predicted end 04:26 UTC (308 s)
+  it 1: |F| 3.617e-14 -> 3.617e-14, |dz| 5.55e-06, dDelta +4.980e-06, lam 0, Delta's gain 3.46e+17, gain |F| 1.25e+04, 348.1 s (J and solves 256 s), Delta 1.498125394644664464830333073163036899852
+  end state: od max |F| 3.617e-14; Delta's first-order bound gain |F| 1.25e+04 (gain 3.46e+17, the last step's Jacobian)
+  the full system (kfreeze 13) at the held solution: max |F| 3.617e-14, first-order dDelta +7.243e-06 (Delta's gain sum |dDelta/dF| 3.54e+17)
+  discretization (bars 1e-25): top harmonic 3.4e-17 relative (mh); kc+20: |dF| 3.6e-62, gain |dF| 1.2e-44; ks+200: |dF| 3.6e-62, gain |dF| 1.2e-44; steps halved: |dF| 1.8e-49, gain |dF| 6.3e-32: over the 1e-25 bar: theta (M 32): top harmonic 3.4e-17
+  Hamiltonian code check (form A's residual in double-double, a slaved): segment blocks' max |F| 1: a 1.4e-21, p/m/c 5.1e-15; 2: a 2.8e-21, p/m/c 6.5e-15; 3: a 4.9e-21, p/m/c 8.0e-15; 4: a 8.6e-21, p/m/c 1.0e-14
+  NOT converged; Delta 1.498125394644664464830333073163036899852; saved D:/choptuik-large-d-raw/I1326-win2/second_D8000/jump\jump_s_D8000.0000.npz

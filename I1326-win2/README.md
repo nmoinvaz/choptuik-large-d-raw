@@ -20,4 +20,7 @@ Runs, in order. Table: `hp/data/second_solution.csv`; note: `notes/SECOND_SOLUTI
 - `d275k/`: D 275 with 560 terms, D 300 with 610. `tail13/`: harmonics 15 to 19 held at extended values, no change (`D275_zero`: its control).
 - `ksheld/`: held solves at 262 and 240 with a longer series, not converged.
 - `h3first/`, `h13fin/`: harmonic 3 released in its own step, then 5 to 13, at D 262 and 240.
-- `known_D8000/` is still running and comes later.
+- `known_D8000/`: the control at D 8000.
+- `second_D8000/`: the first try from the old start; its held solve did not converge. `second8p_D8000/`: no start (the states' layouts differ, `graft.py`).
+- `second8q_D8000/` (`second8q.sh`): the second solution at D 8000 from the 1/n polynomial of the solved D. Harmonics 3 to 11 solved; harmonic 13 stopped at
+  max |F| 8.3e-42 with a step left whose dDelta is -1.2e-12, so its verdict against --tol 1e-48 is FAIL. Delta 1.498134793887, good to that step.
