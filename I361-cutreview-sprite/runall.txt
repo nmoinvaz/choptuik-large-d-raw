@@ -1,0 +1,178 @@
+### a_pairs: nice -n 10 /home/sprite/venv/bin/python lemmaz_group_second.py --pairs=203,303,553 --procs=4
+exit 0
+  time 0 s
+[a: pairs nu=303] configs 676
+  max ln(group/bound), L>=1          : -0.595719  (ratio 0.551166) at orders (101, 201), L = 1
+  max ln(group/bound), L>=L0(m_min)  : -109.016619  (ratio 4.51527e-48) at orders (101, 201), L = 183
+  max ln(cut part/(bound - uncut))   : -280.241 at orders (101, 201), L = 410
+  max ln(both tails cut: c1*c2 / bound)    : -400.011 at orders (101, 201), L = 547
+  time 2 s
+[a: pairs nu=553] configs 7832
+  max ln(group/bound), L>=1          : -0.358846  (ratio 0.698482) at orders (101, 451), L = 1
+  max ln(group/bound), L>=L0(m_min)  : -65.668864  (ratio 3.02256e-29) at orders (101, 451), L = 183
+  max ln(cut part/(bound - uncut))   : -329.157 at orders (101, 451), L = 847
+  max ln(both tails cut: c1*c2 / bound)    : -527.395 at orders (101, 451), L = 1000
+  time 49 s
+EXIT 0
+### b_multi: nice -n 10 /home/sprite/venv/bin/python lemmaz_group_second.py --multi=303,553 --procs=4
+exit 0
+[b: triples+quadruples nu=303] configs 1
+  max ln(group/bound), L>=1          : -1.098612  (ratio 0.333333) at orders (101, 101, 101), L = 1
+  max ln(group/bound), L>=L0(m_min)  : -201.046049  (ratio 4.86195e-88) at orders (101, 101, 101), L = 183
+  max ln(cut part/(bound - uncut))   : -379.842 at orders (101, 101, 101), L = 235
+  time 0 s
+[b: triples+quadruples nu=553] configs 285
+  max ln(group/bound), L>=1          : -0.755908  (ratio 0.469584) at orders (101, 101, 351), L = 1
+  max ln(group/bound), L>=L0(m_min)  : -138.331196  (ratio 8.38542e-61) at orders (101, 101, 351), L = 183
+  max ln(cut part/(bound - uncut))   : -541.984 at orders (101, 101, 351), L = 324
+  time 2 s
+EXIT 0
+### c_far: nice -n 10 /home/sprite/venv/bin/python lemmaz_group_second.py --far=1437 --procs=4
+exit 0
+[c: pairs sum nu-1, windows nu=1437] configs 309
+  max ln(group/bound), L>=1          : -17.410060  (ratio 0.000000) at orders (101, 1335), L = 123
+  max ln(group/bound), L>=L0(m_min)  : -25.902772  (ratio 5.63078e-12) at orders (101, 1335), L = 183
+  max ln(cut part/(bound - uncut))   : -366.837 at orders (101, 1335), L = 2432
+  max ln(both tails cut: c1*c2 / bound)    : -713.593 at orders (101, 1335), L = 2600
+  time 10 s
+EXIT 0
+### scan: nice -n 10 /home/sprite/venv/bin/python lemmaz_group_second.py --scan=203,253,303,403,553,803,1437,3001 --procs=4
+exit 0
+  time 3 s
+[scan: pairs on a family nu=1437] configs 306
+  max ln(group/bound), L>=1          : -0.141545  (ratio 0.868016) at orders (101, 1335), L = 1
+  max ln(group/bound), L>=L0(m_min)  : -25.902772  (ratio 5.63078e-12) at orders (101, 1335), L = 183
+  max ln(cut part/(bound - uncut))   : -366.837 at orders (101, 1335), L = 2432
+  max ln(both tails cut: c1*c2 / bound)    : -713.593 at orders (101, 1335), L = 2600
+  time 11 s
+[scan: pairs on a family nu=3001] configs 306
+  max ln(group/bound), L>=1          : -0.067946  (ratio 0.934311) at orders (101, 2899), L = 1
+  max ln(group/bound), L>=L0(m_min)  : -12.434186  (ratio 3.98017e-06) at orders (101, 2899), L = 183
+  max ln(cut part/(bound - uncut))   : -379.539 at orders (101, 2899), L = 5257
+  max ln(both tails cut: c1*c2 / bound)    : -851.891 at orders (101, 2899), L = 5431
+  time 46 s
+EXIT 0
+### gate: nice -n 10 /home/sprite/venv/bin/python lemmaz_group_second.py --gate=6001 /home/sprite/tab361r/crude351.pkl /home/sprite/tab361r/t99_2910.pkl
+exit 0
+  log10 f(101) = 9.6503
+  log10 f(103) = 10.3929
+  log10 f(351) = 103.0780
+  log10 f(353) = 51.9710
+  log10 f(551) = 96.1335
+  log10 f(1001) = 196.5926
+  log10 f(2001) = 419.9746
+  log10 f(6001) = 1313.8672
+  m in [353, 6001] where f is not shown to rise (balls overlap or f falls): [] (0 of 2824)
+  closed lower bound of f(nu+2)/f(nu) at nu = 353: 2.7117 (>= 1: True)
+  closed lower bound of f(nu+2)/f(nu) at nu = 551: 2.7408 (>= 1: True)
+  closed lower bound of f(nu+2)/f(nu) at nu = 6001: 2.7888 (>= 1: True)
+  exact log10 f(nu+2) - log10 f(nu) over odd nu in [6001, 8001): min 0.44613 at nu = 6077 (must be >= 0)
+EXIT 0
+### lemmaE: nice -n 10 /home/sprite/venv/bin/python lemmaz_group_second.py --lemmaE
+exit 0
+Lemma E on y in [0.5, 0.9991] (x = xi (y + s (1-y)), s in [0,1]; maximum over X by concavity): 3875 boxes, depth 17, every box has max(E) - T <= -6.601e-08 (least negative; at y in [0.99678, 0.99691])
+EXIT 0
+### F: nice -n 10 /home/sprite/venv/bin/python lemmaz_group_second.py --F
+exit 0
+(F): 88178 points (every (k, m_S) at nu in [203, 253, 303, 353, 553, 737], lattices at nu in 1437 .. 10^300+1); least margin 43.739 nats at nu = 203, k = 2, m_S = 203; ok (2 s)
+EXIT 0
+### consts: nice -n 10 /home/sprite/venv/bin/python lemmaz_group_second.py --consts
+exit 0
+2. q/Lambda * y <= 1/xi = 1.00166; (c nu + k)/Lambda * y <= 1 + 1/(101 c) = 1.00547; both <= 1.01: True
+3. min over nu, y of Phi(c y nu) / (0.63 min(1, 183 y)) = 1.3731 at nu = 1000001, y = 0.005479 (>= 1 needed); 202 c (1 - 101/203) = 183.711 >= 183
+4. 1 - (k+2)/(c 101 k) >= 1 - 3/(c 101) = 0.98359 >= 0.98: True
+5. 0.98 c 101 = 179.154 >= 179; L0(101) = 183 (183 per tail)
+6. min of g(y) = y ln(1/y) on [1/e, 1/2] = 0.34657 (at y = 1/2: (ln 2)/2); 0.98 c g = 0.6148 >= 0.6: True
+7. c y / 2 at y = 1/2: 0.4525 >= 0.45: True
+8. 9.65 ln 10 = 22.21995  (the proof writes 22.22: 5e-5 k too large, no effect)
+9. cost - (ln(1.81 T + 1) + 0.02 T + 2.7 k + 1.9) over the grid: max -4.543 at nu = 203, k = 1, T = 101 (<= 0 needed)
+11. min over T >= 0 of 0.43 T - ln(1.81 T + 1) = -0.6749  (the proof writes >= -0.67: false as a global inequality by 0.005, and harmless: for T >= 101 it is 38.22)
+12. r_k <= k+1 for every k in (6, 4000) in balls: True; the cubic (k+1)^3 - (1/4+2q)(k+1)^2 + q(k+1) - q(1/4+q) at k = 7 is 43.5 > 0 and its derivative 74.8 > 0 (convex beyond), so r_k <= k+1 for all k >= 7; false at k = 6
+    r_k >= k+1/2 (k < 4000): True; r_(k+1) >= r_k for k in [1, 4000): True; r_0 = 4.261 > r_1 = 3.360
+    kappa0 = 3.28696 > c^2 = 3.2761: True; xi = c/sqrt(kappa0) = 0.998346
+    max over orders of sum m_i^2 / nu^2 minus (1 - delta): -1.80e-03 at (nu, n) = (1001, 2) (<= 0 needed; 0 = the vertex (101, nu - 101) for n = 2)
+EXIT 0
+### l2: nice -n 10 /home/sprite/venv/bin/python lemmaz_group_second.py --l2
+exit 0
+(L2) subset by subset, 7 orders sets at nu = 203 .. 403: max ln(r_S / D_S) = +0.00000 at (nu, orders, S, L) = (253, (125, 127), (0,), 227)  (<= 0 needed; = 0 at L = Lambda_S, S = one tail: the bound is tight there)
+EXIT 0
+### mutations (each should exit 1 unless predicted otherwise)
+### m_gate1e9_group: nice -n 10 /home/sprite/venv/bin/python lemmaz_group_second.py --pairs=203,303 --procs=4 --mutate=gate1e9
+exit 0
+[a: pairs nu=203] configs 1
+  max ln(group/bound), L>=1          : -0.703024  (ratio 0.495086) at orders (101, 101), L = 1
+  max ln(group/bound), L>=L0(m_min)  : -128.653345  (ratio 1.33833e-56) at orders (101, 101), L = 183
+  max ln(cut part/(bound - uncut))   : -184.466 at orders (101, 101), L = 243
+  max ln(both tails cut: c1*c2 / bound)    : -219.038 at orders (101, 101), L = 366
+  time 0 s
+[a: pairs nu=303] configs 676
+  max ln(group/bound), L>=1          : -0.595719  (ratio 0.551166) at orders (101, 201), L = 1
+  max ln(group/bound), L>=L0(m_min)  : -109.016619  (ratio 4.51527e-48) at orders (101, 201), L = 183
+  max ln(cut part/(bound - uncut))   : -237.298 at orders (101, 201), L = 410
+  max ln(both tails cut: c1*c2 / bound)    : -314.124 at orders (101, 201), L = 547
+  time 2 s
+EXIT 0
+### m_gate1e9_F: nice -n 10 /home/sprite/venv/bin/python lemmaz_group_second.py --F --mutate=gate1e9
+exit 1
+(F): 88178 points (every (k, m_S) at nu in [203, 253, 303, 353, 553, 737], lattices at nu in 1437 .. 10^300+1); least margin -205234862279535541284635672576.000 nats at nu = 1000000000000000000000000000001, k = 9900990099009900990099009901, m_S = 1000000000000000000000000000001; FAILS (2 s)
+EXIT 1
+### m_gate1e120_group: nice -n 10 /home/sprite/venv/bin/python lemmaz_group_second.py --pairs=203,303 --procs=4 --mutate=gate1e120
+exit 1
+  max ln(group/bound), L>=1          : +292.135941  (ratio 7464954059626265195192298451503523345013868159095746684629859977053134850541840059778331242891657897415064752639763551497486336.000000) at orders (101, 101), L = 366
+  max ln(group/bound), L>=L0(m_min)  : +292.135941  (ratio 7.46495e+126) at orders (101, 101), L = 366
+  max ln(cut part/(bound - uncut))   : +292.136 at orders (101, 101), L = 366
+  max ln(both tails cut: c1*c2 / bound)    : +292.136 at orders (101, 101), L = 366
+  FAIL: 1 configs with a ratio > 1 or a gap <= 0, first (101, 101) ('ratio>1', 183, 21.504079174452222)
+  time 0 s
+[a: pairs nu=303] configs 676
+  max ln(group/bound), L>=1          : +197.049770  (ratio 37811849754042098373258711333306240213952034033235140043888314752252347992321868955648.000000) at orders (101, 201), L = 547
+  max ln(group/bound), L>=L0(m_min)  : +197.049770  (ratio 3.78118e+85) at orders (101, 201), L = 547
+  max ln(cut part/(bound - uncut))   : +197.050 at orders (101, 201), L = 547
+  max ln(both tails cut: c1*c2 / bound)    : +197.050 at orders (101, 201), L = 547
+  FAIL: 675 configs with a ratio > 1 or a gap <= 0, first (101, 103) ('ratio>1', 370, 0.24057157240486815)
+  time 2 s
+EXIT 1
+### m_twice: nice -n 10 /home/sprite/venv/bin/python lemmaz_group_second.py --pairs=203,303 --procs=4 --mutate=twice
+exit 1
+  max ln(group/bound), L>=1          : +253.283945  (ratio 99958449546145819035414998914222694493735217149612862866453100982426228971863736073554508020241626298402734080.000000) at orders (101, 101), L = 367
+  max ln(group/bound), L>=L0(m_min)  : +253.283945  (ratio 9.99584e+109) at orders (101, 101), L = 367
+  max ln(cut part/(bound - uncut))   : +253.284 at orders (101, 101), L = 367
+  max ln(both tails cut: c1*c2 / bound)    : +253.284 at orders (101, 101), L = 367
+  FAIL: 1 configs with a ratio > 1 or a gap <= 0, first (101, 101) ('ratio>1', 183, 1.3862943611198906)
+  time 0 s
+[a: pairs nu=303] configs 676
+  max ln(group/bound), L>=1          : +381.230949  (ratio 3685510180489794660274912885851031371760297948310810647441254072745591054314503103699849141742694598352446024751373194501642530452838453348377140349647375551445336064.000000) at orders (101, 101), L = 548
+  max ln(group/bound), L>=L0(m_min)  : +381.230949  (ratio 3.68551e+165) at orders (101, 101), L = 548
+  max ln(cut part/(bound - uncut))   : +381.231 at orders (101, 101), L = 548
+  max ln(both tails cut: c1*c2 / bound)    : +381.231 at orders (101, 101), L = 548
+  FAIL: 676 configs with a ratio > 1 or a gap <= 0, first (101, 101) ('ratio>1', 183, 1.3862943611198906)
+  time 2 s
+EXIT 1
+### m_nogamma: nice -n 10 /home/sprite/venv/bin/python lemmaz_group_second.py --pairs=203,303 --procs=4 --mutate=nogamma
+exit 0
+[a: pairs nu=203] configs 1
+  max ln(group/bound), L>=1          : -0.703024  (ratio 0.495086) at orders (101, 101), L = 1
+  max ln(group/bound), L>=L0(m_min)  : -128.653345  (ratio 1.33833e-56) at orders (101, 101), L = 183
+  max ln(cut part/(bound - uncut))   : -227.408 at orders (101, 101), L = 243
+  max ln(both tails cut: c1*c2 / bound)    : -304.924 at orders (101, 101), L = 366
+  time 0 s
+[a: pairs nu=303] configs 676
+  max ln(group/bound), L>=1          : -0.595719  (ratio 0.551166) at orders (101, 201), L = 1
+  max ln(group/bound), L>=L0(m_min)  : -109.016619  (ratio 4.51527e-48) at orders (101, 201), L = 183
+  max ln(cut part/(bound - uncut))   : -280.239 at orders (101, 201), L = 410
+  max ln(both tails cut: c1*c2 / bound)    : -400.011 at orders (101, 201), L = 547
+  time 2 s
+EXIT 0
+### m_lemE_rest: nice -n 10 /home/sprite/venv/bin/python lemmaz_group_second.py --lemmaE --mutate=lemE_rest
+exit 1
+Lemma E on y in [0.5, 0.9991]: FAILS, 6+ boxes with upper bound >= 0 (first: y~0.999100, s~0.9548, bound +2.418e-10); 269 boxes
+EXIT 1
+### m_lemE_T: nice -n 10 /home/sprite/venv/bin/python lemmaz_group_second.py --lemmaE --mutate=lemE_T
+exit 1
+Lemma E on y in [0.5, 0.9991]: FAILS, 6+ boxes with upper bound >= 0 (first: y~0.627860, s~0.0000, bound +1.843e-11); 30259 boxes
+EXIT 1
+### m_l2_dec: nice -n 10 /home/sprite/venv/bin/python lemmaz_group_second.py --l2 --mutate=l2_dec
+exit 1
+(L2) subset by subset, 7 orders sets at nu = 203 .. 403: max ln(r_S / D_S) = +0.01000 at (nu, orders, S, L) = (253, (125, 127), (0,), 227)  (<= 0 needed; = 0 at L = Lambda_S, S = one tail: the bound is tight there)
+EXIT 1
+~/out361s/runall.sh  45.71s user 0.97s system 26% cpu 2:58.16 total
