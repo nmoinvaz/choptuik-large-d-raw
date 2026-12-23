@@ -1,0 +1,14 @@
+0 series /home/sprite/venv/bin/python b5_flow_review.py series --N=40 --check
+0 label /home/sprite/venv/bin/python b5_flow_review.py label
+0 label91 /home/sprite/venv/bin/python b5_flow_review.py label --ustar=0.0091 --z0=0.0001
+1 label_dropP /home/sprite/venv/bin/python b5_flow_review.py label --mutate=dropP --z0=0.0001
+1 label_sign /home/sprite/venv/bin/python b5_flow_review.py label --mutate=sign --z0=0.0005
+0 flow /home/sprite/venv/bin/python b5_flow_review.py flow
+1 flow_x100 /home/sprite/venv/bin/python b5_flow_review.py flow --mutate=forcex100
+1 flow_fastsign /home/sprite/venv/bin/python b5_flow_review.py flow --mutate=fastsign
+1 domain /home/sprite/venv/bin/python b5_flow_review.py domain
+1 domain_sym /home/sprite/venv/bin/python b5_flow_review.py domain --sym
+0 domain_z /home/sprite/venv/bin/python b5_flow_review.py domain --zmax=0.0075
+0 joint /home/sprite/venv/bin/python b5_flow_review.py joint
+1 joint_exp /home/sprite/venv/bin/python b5_flow_review.py joint --mutate=exp
+0 lasites /home/sprite/venv/bin/python check_la_sites.py
