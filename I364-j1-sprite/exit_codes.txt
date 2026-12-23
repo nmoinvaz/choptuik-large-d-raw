@@ -1,0 +1,40 @@
+$ /home/sprite/venv/bin/python j1_h2.py --json=j1_h2_M1.json
+exit 0 ::   the pad must hold |W|/z: 3.278e-25 <= pad 1.0e-12: True
+$ /home/sprite/venv/bin/python j1_close.py --json=j1_close_M1.json
+exit 0 :: => r_tot < 1 at every ln n: (I + R~') is invertible
+$ /home/sprite/venv/bin/python j1_planted.py
+exit 0 :: (C) the integrated change is at most the bound at every c_P: True
+$ /home/sprite/venv/bin/python j1_m3.py
+exit 0 :: M = 3: s0 = 0.002650, 1/(2 s0) - 1/(2 u*) = 130.21, x_Phi(s0) = 339000: ln x' = 145.8; ln n_pad = 168.4 (pad 5.5e-8), 179.4 (pad 1e-12)
+$ /home/sprite/venv/bin/python j1_close.py --mutate=eps
+exit 1 :: MUTATION eps: a row must fail: caught
+$ /home/sprite/venv/bin/python j1_close.py --mutate=slow
+exit 1 :: MUTATION slow: a row must fail: caught
+$ /home/sprite/venv/bin/python j1_close.py --mutate=linv
+exit 1 :: MUTATION linv: a row must fail: caught
+$ /home/sprite/venv/bin/python j1_close.py --mutate=zlow
+exit 1 :: MUTATION zlow: a row must fail: caught
+$ /home/sprite/venv/bin/python j1_planted.py --mutate=slow100
+exit 1 :: MUTATION slow100: a check must fail: caught
+$ /home/sprite/venv/bin/python j1_h2.py --mutate=pad
+exit 1 :: MUTATION pad: the check must fail: caught
+$ /home/sprite/venv/bin/python j1_m3.py --mutate=exponent
+exit 1 :: MUTATION exponent: the reproduction must fail: caught
+$ /home/sprite/venv/bin/python b8m3_lcj.py --M=1 --outer=arc --log=../../../choptuik-large-d-raw/I364-sprite/lcj/jarc/arc45_m1.jsonl --L0=45
+exit 0 :: => J-arc (endpoint n^gamma0), numerical evidence: (H-J) at M = 1: contraction holds
+$ /home/sprite/venv/bin/python lemma6_sector_M.py --M=3 --rp=0.110 --k=12 --box=1e-6
+exit 0 :: ALL CHECKS PASS (M = 3): True
+$ /home/sprite/venv/bin/python lemma6_sector_M.py --M=3 --rp=0.1102 --k=12 --box=1e-6
+exit 2 :: ALL CHECKS PASS (M = 3): False
+$ /home/sprite/venv/bin/python check_la_sites.py
+exit 0 :: check_la_sites: 323 files (295 under solver/proof, 28 outside it), 1933 sites, 1933 exempt (132 in the 30 files of the claim of #1159, 1801 outside it), 0 left, 0 stale e
+$ /home/sprite/venv/bin/python wrap_prose.py --since 1d14429d
+exit 0 :: 0 of 161 files gained prose lines over 120 since 1d14429d
+$ /home/sprite/venv/bin/python proof_status_lint.py
+exit 0 :: proof_status_lint: 0 lines listed, 52 results in the reference
+$ /home/sprite/venv/bin/python check_links.py
+exit 0 :: 1691 links checked, 0 broken (40 in quoted proposal text, also resolved from the root); 0 split table rows
+$ /home/sprite/venv/bin/python make_doc_index.py check
+exit 0 :: check: pass
+$ /home/sprite/venv/bin/python check_csv_makers.py
+exit 0 :: 284 tracked CSVs: 232 named by a script, 63 covered by the registry (12 by both), 42 registry rows
