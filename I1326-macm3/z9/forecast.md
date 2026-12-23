@@ -45,3 +45,19 @@ step is the bar. Forecast: zero by 16:00 UTC (15:00 to 17:00); first chord step 
 tune_p1 k12 and k13 give r1 = 1.1e-26, about 38 times |delta_5| in hier.py units, where I forecast 0.1.
 Run time 25 min. Forecast: r1 within 10% of k13's; S9 within a factor of 3 of S7 (so the M = 9 rule has no zero near
 the M = 7 one). The other outcome, |S9| above 100 |S7|, would mean the step was taken with the wrong matrix.
+
+## 2026-12-23 14:39 UTC: jac9_z7 scored
+
+Missed. r1 = (4.49e-29, -5.97e-29), not k13's (1.8e-27, 1.11e-26): k12 and k13 were contaminated although they agreed to
+5%. S9 came out about 4e-23 at an inner step of 1e-8, which is noise and tests nothing. Run time 24 min 9 s (hit).
+
+Before jac9_z7b (the same, one inner step further): r1 within 1% of jac9's; 25 min.
+
+## 2026-12-23 15:03 UTC: jac9_z7b scored, and a forecast for z1
+
+Hit: r1 = (4.4509e-29, -5.9695e-29), 0.5% from jac9's; 24 min. |delta_7| = 2.951e4 (hier.py units),
+|delta_7/delta_5| = 0.160 (forecast 0.1; 0.035 at the known zero).
+
+The first chord step from the M = 7 zero is (+1.31e-4, +1.264e-3) to w/w_inf = 1.098981, A = 3.668674 (forecast within
+30% of (-1e-4, +1.3e-3): w hit, A missed, wrong sign). Forecast for the zero: w/w_inf = 1.09898 +- 2e-5, so 1.4e-4
+past the D = infinity value 1.0988427 (hit of t5's 3e-4 bound; a miss of t5's 1e-4 forecast); A = 3.66867 +- 3e-5.
