@@ -1,0 +1,22 @@
+  states: 0 form A, 1 form S (D 1291)
+guess at D 1291 from 1 states, D 1291.0000 .. 1291.0000, degree 0 in 1/n; degree -1 differs by 0.00e+00 (unknowns), 0.00e+00 (Delta)
+  224 Taylor steps; the guess's max |F| per block 2.2e-08 3.7e-08 7.7e-08 1.5e-07 3.1e-07 2.3e-06 2.0e-16
+  p1's harmonics 5-13 at the guess's values (kfreeze 3 with the held offset)
+  ladder stage 0: dd residual, at most 12 steps
+  start: max |F| 2.282e-06, Delta 1.403585164387190165058427737676538527012
+  it 0 starts 09:35:39 UTC
+  it 0: |F| 2.282e-06 -> 1.164e-10, |dz| 1.67e-05, dDelta +1.439e-07, lam 1, Delta's gain 3.95e+09, gain |F| 4.59e-01, 25.3 s (J and solves 25 s), Delta 1.403585308291536454207731636948908213926
+  it 1 starts 09:36:04 UTC, predicted end 09:36 UTC (25 s)
+  it 1: |F| 1.164e-10 -> 1.164e-10, |dz| 1.28e-03, dDelta -1.277e-03, lam 0, Delta's gain 1.84e+14, gain |F| 2.14e+04, 28.4 s (J and solves 24 s), Delta 1.403585308291536454207731636948908213926
+  ladder stage 1: qd residual, at most 2 steps, chord steps with the last Jacobian
+  start: max |F| 1.164e-10, Delta 1.403585308291536454207731636948908213926
+  it 0 (chord) starts 09:36:34 UTC
+  it 0 (chord): |F| 1.164e-10 -> 1.164e-10, |dz| 1.28e-03, dDelta -1.277e-03, lam 0, Delta's gain 1.84e+14, gain |F| 2.14e+04, 13.0 s (J and solves 0 s), Delta 1.403585308291536454207731636948908213926
+  chord step rejected: the next step forms the Jacobian again
+  it 1 starts 09:36:47 UTC, predicted end 09:37 UTC (28 s)
+  it 1: |F| 1.164e-10 -> 1.164e-10, |dz| 1.28e-03, dDelta -1.277e-03, lam 0, Delta's gain 1.84e+14, gain |F| 2.14e+04, 39.0 s (J and solves 25 s), Delta 1.403585308291536454207731636948908213926
+  end state: od max |F| 1.164e-10; Delta's first-order bound gain |F| 2.14e+04 (gain 1.84e+14, the last step's Jacobian)
+  the full system (kfreeze 13) at the held solution: max |F| 1.164e-10, first-order dDelta -5.155e-04 (Delta's gain sum |dDelta/dF| 1.86e+14)
+  discretization (bars 1e-25): top harmonic 4.1e-15 relative (n4m); kc+20: |dF| 7.1e-63, gain |dF| 1.3e-48; ks+200: |dF| 7.2e-52, gain |dF| 1.3e-37; steps halved: |dF| 4.2e-49, gain |dF| 7.8e-35: over the 1e-25 bar: theta (M 32): top harmonic 4.1e-15
+  Hamiltonian code check (form A's residual in double-double, a slaved): segment blocks' max |F| 1: a 1.8e-16, p/m/c 1.8e-11; 2: a 3.5e-16, p/m/c 2.3e-11; 3: a 5.9e-16, p/m/c 2.8e-11; 4: a 9.3e-16, p/m/c 3.3e-11
+  NOT converged; Delta 1.403585308291536454207731636948908213926; saved /Users/nathan/Source/raw-1326t/I1326-mm5/third/z1_D1291/jump/jump_s_D1291.0000.npz
