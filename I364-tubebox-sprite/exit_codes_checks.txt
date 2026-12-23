@@ -1,0 +1,16 @@
+orders_M3_1e-9: lemma6_tube_box.py orders --M=3 --box=1e-9 exit 0
+check_M3_1e-9_K2: lemma6_tube_box.py check --M=3 --box=1e-9 --K=2 --npts=6 exit 0
+check_M3_1e-7_K3: lemma6_tube_box.py check --M=3 --box=1e-7 --K=3 --npts=4 exit 0
+check_M3_1e-9_mut_jet: lemma6_tube_box.py check --M=3 --box=1e-9 --mutate=jet --npts=2 exit 1
+mut_jet_M3_1e-9: lemma6_tube_box.py tube --M=3 --box=1e-9 --mutate=jet exit 1
+mut_half_M3_1e-9: lemma6_tube_box.py tube --M=3 --box=1e-9 --mutate=half exit 1
+mut_series_M3_1e-9: lemma6_tube_box.py tube --M=3 --box=1e-9 --mutate=series exit 1
+mut_jet_M3_1e-7: lemma6_tube_box.py tube --M=3 --box=1e-7 --K=3 --mutate=jet exit 1
+mut_half_M3_1e-7: lemma6_tube_box.py tube --M=3 --box=1e-7 --K=3 --mutate=half exit 1
+tube_M1_2e-6: lemma6_tube_box.py tube --M=1 --box=2e-6 --K=3 --vs=b5_path_review_lemmaS.json --json=/home/sprite/rawwt364u/I364-tubebox-sprite/tube_M1_2e-6.json exit 0
+mut_jet_M1_2e-6: lemma6_tube_box.py tube --M=1 --box=2e-6 --K=3 --mutate=jet --vs=b5_path_review_lemmaS.json exit 1
+mut_half_M1_2e-6: lemma6_tube_box.py tube --M=1 --box=2e-6 --K=3 --mutate=half --vs=b5_path_review_lemmaS.json exit 1
+mut_jet_M1_2e-6 (rerun after the M = 1 parameter index fix): lemma6_tube_box.py tube --M=1 --box=2e-6 --K=3 --mutate=jet --vs=b5_path_review_lemmaS.json exit 1
+tubes_M3: lemma6_tube_box.py tubes --M=3 --K=3 --boxes=1e-12,1e-10,1e-9,1e-8,1e-7,1e-6 --json=/home/sprite/rawwt364u/I364-tubebox-sprite/tubes_M3_K3.json exit 0
+tube_M3_1e-9_sumabs: lemma6_tube_box.py tube --M=3 --box=1e-9 --corners=0 exit 0
+tube M=3 box=1e-6 K=3 exit 0

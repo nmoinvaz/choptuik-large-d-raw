@@ -1,0 +1,16 @@
+M = 1, rp = 0.141, k = 12, box +-2e-6, K = 3: N = 31, 1.1 s
+  centre: rho 1014.66   box: lip0 0.971418, lip(rho_box) 0.971418, F_box 8.659e+04
+  rho_box = 1.21184e+07 = centre 781.7 + b R1 1.212e+07 + b^2 R2 951.4 + remainder 114.8   (component ('v', -1))
+  R1 = 6.0583e+12, R2 = 2.3785e+14; lemma S on the box with this tube: lip < 1 True, F + lip rho < rho True, lower orders True, centre ok True => ok True
+  lemma S's own rho at 24 points of the box (4 corners): largest 2.42315e+07, smallest 4.22844e+06; rho_box 1.21184e+07; all below rho_box: False, all lemma S ok: True
+  against b5_path_review_lemmaS.json (box ['2e-6', '1e-6'], N 31, lip 0.9719); eta_j <= coefficient |z|^e: mine / stored
+    p-1: 4.149e+05 / 4.206e+17 = 9.87e-13  exponent 12 vs 12
+    p+1: 4.149e+05 / 4.206e+17 = 9.87e-13  exponent 12 vs 12
+    v-1: 8.558e+06 / 8.675e+18 = 9.87e-13  exponent 12 vs 12
+    v+1: 8.558e+06 / 8.675e+18 = 9.87e-13  exponent 12 vs 12
+    c-2: 5.922e+04 / 6.003e+16 = 9.87e-13  exponent 13 vs 13
+    c+0: 1.142e+05 / 1.158e+17 = 9.87e-13  exponent 13 vs 13
+    c+2: 5.922e+04 / 6.003e+16 = 9.87e-13  exponent 13 vs 13
+  lip 0.9714 against 0.9719
+  rho_box / largest sampled = 0.5001
+TUBE OVER THE BOX x +- 2e-6: False   (mutation half: must be False)

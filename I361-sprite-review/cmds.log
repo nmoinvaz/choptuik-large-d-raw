@@ -1,0 +1,85 @@
+$ /home/sprite/venv/bin/python route3_lemmaz_rev.py --cmp_table /home/sprite/out361q/tab/t99_2910.pkl /home/sprite/out361o/exf99_2910.pkl
+cmp_table: orders 49, worst relative difference 0.000e+00 at (r, l) = None; gate 1e-30
+exit 0
+exit 0
+
+$ /home/sprite/venv/bin/python route3_lemmaz_rev.py --cmp_table /home/sprite/out361q/tab/t21_6000.pkl /home/sprite/out361p/kernel/exf21_6000.pkl
+cmp_table: orders 10, worst relative difference 0.000e+00 at (r, l) = None; gate 1e-30
+exit 0
+exit 0
+
+$ cmp /home/sprite/out361q/tab/t99_2910.pkl /home/sprite/out361o/exf99_2910.pkl
+exit 0
+
+$ /home/sprite/venv/bin/python route3_lemmaz_rev.py --check_series /home/sprite/out361o/exf99_2910.pkl
+check_series: series (exp/inverse by Newton) against the loops, nu = 553, j < 60: worst relative difference of the midpoints 2.65e-89 (gate 1e-12), every pair of balls overlaps: True
+exit 0
+exit 0
+
+$ /home/sprite/venv/bin/python route3_lemmaz_rev.py --check_series /home/sprite/out361o/exf99_2910.pkl --mutate=lapse
+check_series: series (exp/inverse by Newton) against the loops, nu = 553, j < 60: worst relative difference of the midpoints 1.31e+01 (gate 1e-12), every pair of balls overlaps: False
+exit 1
+exit 1
+
+$ /home/sprite/venv/bin/python route3_lemmaz_rev.py --weights
+  worst sum / (n^3 W^(n-1) w_M), M >= 101 n (gate <= 1):  n=2: 0.3330, n=3: 0.1729, n=4: 0.1079, n=5: 0.0746, n=6: 0.0550
+  max over odd nu in [101, 6000] and every s with nu - s >= 202 of rho^-s (nu/M)^2 = 1.0000 (gate <= 4)
+exit 0
+exit 0
+
+$ /home/sprite/venv/bin/python route3_lemmaz_rev.py --weights --mutate=order
+  worst sum / (n^3 W^(n-1) w_M), M >= 101 n (gate <= 1):  n=2: 0.3330, n=3: 0.1729, n=4: 0.1079, n=5: 0.0746, n=6: 0.0550
+  max over odd nu in [101, 6000] and every s with nu - s >= 202 of rho^-s (nu/M)^2 = 1.0000 (gate <= 4)
+exit 1
+exit 1
+
+$ /home/sprite/venv/bin/python route3_lemmaz_rev.py --weights --mutate=weight
+  worst sum / (n^3 W^(n-1) w_M), M >= 101 n (gate <= 1):  n=2: 0.3331, n=3: 0.1730, n=4: 0.1080, n=5: 0.0747, n=6: 0.0551
+  max over odd nu in [101, 6000] and every s with nu - s >= 202 of rho^-s (nu/M)^2 = 1.0000 (gate <= 4)
+exit 1
+exit 1
+
+$ /home/sprite/venv/bin/python route3_lemmaz_rev.py --env /home/sprite/out361q/tab/t21_6000.pkl 21
+| bS | 1.5326e+22 | 4.2604e+21 | 0.3055 | 1495 |
+| bH | 7.1874e+18 | 2.2300e+18 | 0.2902 | 1003 |
+exit 0
+exit 0
+
+$ /home/sprite/venv/bin/python route3_lemmaz_rev.py --env /home/sprite/out361q/tab/t21_6000.pkl 21 --mutate=env
+| bS | 3.1059e+20 | 4.2604e+21 | 15.0729 FAILS | 1495 |
+| bH | 2.3436e+18 | 2.2300e+18 | 0.8899 | 1003 |
+exit 1
+exit 1
+
+$ /home/sprite/venv/bin/python route3_lemmaz_rev.py --lemma /home/sprite/out361q/tab/t99_2910.pkl 553,1437,1501 99
+| 1501 | 2716 | 0.199862 | 0.277084 | 1.3864 | inf | 5.45e-22 | 1.53e-24 | 0 |
+exit 0
+
+$ /home/sprite/venv/bin/python route3_lemmaz_rev.py --lemma /home/sprite/out361q/tab/t21_6000.pkl 3001 21
+| 3001 | 5431 | 0.098987 | 0.137098 | 1.3850 | inf | 80.9 | 0.0121 | 0 |
+exit 0
+
+$ /home/sprite/venv/bin/python route3_lemmaz_rev.py --lemma /home/sprite/out361q/tab/t99_2910.pkl 3001,10001,100001 99
+| 100001 | 181001 | nan | 0.00407235 | nan | nan | 2.37e-18 | 1.5e-24 | nan |
+exit 0
+
+$ /home/sprite/venv/bin/python route3_lemmaz_rev.py --lemma /home/sprite/out361q/tab/t99_2910.pkl 1501 99 --mutate=lapse
+| 1501 | 2716 | 0.564038 | 0.564104 | 1.0001 | inf | 1.11e-21 | 3.12e-24 | 0 |
+exit 1
+
+$ /home/sprite/venv/bin/python route3_lemmaz_rev.py --env /home/sprite/out361q/tab/t99_2910.pkl 99
+| bH | 1.5486e+121 | 1.3373e+111 | 0.1096 | 2889 |
+exit 0
+
+$ /home/sprite/venv/bin/python route3_lemmaz_rev.py --env /home/sprite/out361q/tab/t41_6000.pkl 41
+| bH | 4.6156e+44 | 5.8573e+42 | 0.0778 | 2999 |
+exit 0
+
+$ /home/sprite/venv/bin/python route3_lemmaz_rev.py --cut_slots /home/sprite/out361q/tab/t99_2910.pkl /home/sprite/out361o/crude351.pkl
+| 351 | 636 | 1063 | -103.1 | nan | 1370.2 | -881.7, -1812.9 |
+exit 0
+
+$ /home/sprite/venv/bin/python route3_lemmaz_rev.py --monotone /home/sprite/out361q/tab/t99_2910.pkl
+join: odd nu in [553, 20001] with the top l = ceil(1.81 nu) - 1 >= 2598 and nu < 1437: 0 (gate 0); largest nu with L0 <= 2598: 1435; 1.81 * 1435 = 2597.35, 1.81 * 1437 = 2600.97
+exit 0
+

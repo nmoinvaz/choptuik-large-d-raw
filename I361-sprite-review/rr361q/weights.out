@@ -1,0 +1,11 @@
+W = sum_(odd m >= 101) w_m = 49.003367 (author's W = 49.5): <= 49.5
+  S_w(103) = 5.79718 >= exact sum 0.61538: True
+  S_w(201) = 5.79710 >= exact sum 1.52437: True
+  S_w(305) = 5.79710 >= exact sum 1.49771: True
+  S_w(553) = 5.79710 >= exact sum 1.47551: True
+  S_w(1437) = 5.79710 >= exact sum 1.45924: True
+  S_w(5001) = 5.79710 >= exact sum 1.45212: True
+  n = 2: convolution against the double loop over compositions, worst relative difference 3.54e-15 (gate 1e-12)
+  worst sum / (n^3 W^(n-1) w_M), M >= 101 n (gate <= 1):  n=2: 0.3330, n=3: 0.1729, n=4: 0.1079, n=5: 0.0746, n=6: 0.0550
+  max over odd nu in [101, 6000] and every s with nu - s >= 202 of rho^-s (nu/M)^2 = 1.0000 (gate <= 4)
+exit 0

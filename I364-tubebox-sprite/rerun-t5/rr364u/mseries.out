@@ -1,0 +1,7 @@
+M = 3, rp = 0.110, k = 12, box +-1e-9, K = 2: N = 44, 10.0 s
+  centre: rho 339.112   box: lip0 0.993566, lip(rho_box) 0.993566, F_box 3153
+  rho_box = 1.96036e+06 = centre 339.1 + b R1 1.96e+06 + b^2 R2 0.09288 + remainder 229.3   (component ('v', 3))
+  R1 = 1.9598e+15, R2 = 9.2881e+16; lemma S on the box with this tube: lip < 1 True, F + lip rho < rho True, lower orders False, centre ok False => ok False
+  lemma S's own rho at 24 points of the box (16 corners): largest 1.96013e+06, smallest 443348; rho_box 1.96036e+06; all below rho_box: True, all lemma S ok: True
+  rho_box / largest sampled = 1
+TUBE OVER THE BOX x +- 1e-9: False   (mutation series: must be False)
