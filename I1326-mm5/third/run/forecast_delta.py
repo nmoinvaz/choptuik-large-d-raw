@@ -2,11 +2,12 @@
 minus 0.3 of the M 5 to 7 shift; the second solution goes through the same formula as the yardstick for the omitted 1/n^2 term."""
 import json
 import os
+import sys
 
 import mpmath as mp
 
 mp.mp.dps = 40
-OUT = os.path.expanduser("~/Source/out-1326t")
+OUT, RAW = sys.argv[1], sys.argv[2]  # the folder with slopes/, and I1326-mm5/third of the raw-data repository
 DINF, N = mp.mpf("1.6438937454"), 1289
 W = {"z1": ("1.1955292", "1.1855918358"), "z2": ("1.281204291", "1.2669262207")}   # w/w_inf at M = 5, 7
 res = {}
@@ -17,7 +18,7 @@ for z, (w5, w7) in W.items():
     w7, w5 = mp.mpf(w7), mp.mpf(w5)
     ends = sorted(DINF / w + d1 / N for w in (w7, w7 - mp.mpf("0.3") * (w7 - w5)))
     res[z] = {"delta1": mp.nstr(d1, 15), "radii_differ_by": mp.nstr(d1b - d1, 3), "delta_lo": mp.nstr(ends[0], 7), "delta_hi": mp.nstr(ends[1], 7)}
-s = mp.mpf(json.load(open(os.path.expanduser("~/Source/raw-1326t/I1326-mm5/third/inputs/slope7_second_r0.10.json")))["delta1"])
+s = mp.mpf(json.load(open(RAW + "/inputs/slope7_second_r0.10.json"))["delta1"])
 got = mp.mpf("1.509092157644954039179862846")
 res["second_minus_formula"] = {"w_M7": mp.nstr(got - DINF / mp.mpf("1.097717518") - s / N, 3), "w_series": mp.nstr(got - DINF / mp.mpf("1.0988427") - s / N, 3)}
 w5, w7 = mp.mpf("1.102974183"), mp.mpf("1.097717518")
