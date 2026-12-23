@@ -91,3 +91,12 @@ step. The Newton point from z7 is A = 3.6685856, w/w_inf = 1.0989895 (fdS.json).
 Forecast: the zero is within 3e-6 of that point in both (second order in the step 1.3e-3). The quadratic predictor's
 first record at the point has an H step below 1e-8, and r1 is tuned after 1 to 2 more records. At rho 0.09 the step
 from z7 agrees with rho 0.10's to 1e-6.
+
+## 2026-12-23 18:45 UTC: zs2 and rho 0.09 scored, before jac9_zs3 and jac9_zs_r09
+
+rho 0.09 at z7 tuned after two records; harmonics agree with rho 0.10's to 3e-12. Its normalized r1 is 13% larger, so
+the forecast "the step agrees to 1e-6" missed: S in hier units depends on the radius. Two radii compare only at the
+zero. radius.py --mutate=radius was a mutation that could not fail (both points scaled alike); replaced by the control
+of feeding it the z7 record.
+The quadratic predictor's first record had H 6.1e-11 (hit, below 1e-8) but r1 is not tuned after two records.
+Forecast: zs3 or zs4 gives r1 tuned, |r1| about 1e-31 to 1e-30; its step from S is below 1e-5.
