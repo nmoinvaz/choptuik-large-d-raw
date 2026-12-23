@@ -1,0 +1,66 @@
+B5 start at Z = 0.0020935: Perron 0.8537, strict inequality True; x_Phi [52681.8 15347.  15099.1 51026.8]
+path t = 0.00300: c 0.0050 D-ratio 0.5265, E_vol 11.39, sum x_Phi 5.463e+06, xP 424, xC 15.4
+path t = 0.00330: c 0.0050 D-ratio 0.5791, E_vol 11.60, sum x_Phi 6.68e+06, xP 550, xC 16.1
+path t = 0.00360: c 0.0050 D-ratio 0.6318, E_vol 11.81, sum x_Phi 8.213e+06, xP 714, xC 16.8
+path t = 0.00400: c 0.0050 D-ratio 0.7020, E_vol 12.10, sum x_Phi 1.09e+07, xP 1.01e+03, xC 17.7
+path t = 0.00450: c 0.0050 D-ratio 0.7897, E_vol 12.47, sum x_Phi 1.57e+07, xP 1.57e+03, xC 19.6
+path t = 0.00500: c 0.0050 D-ratio 0.8775, E_vol 12.85, sum x_Phi 2.286e+07, xP 2.43e+03, xC 22.7
+path t = 0.00550: c 0.0050 D-ratio 0.9652, E_vol 13.24, sum x_Phi 3.361e+07, xP 3.8e+03, xC 27.1
+path t = 0.00600: c 0.0339 D-ratio 0.9976, E_vol 13.95, sum x_Phi 6.737e+07, xP 6.73e+03, xC 28.1
+path t = 0.00660: c 0.0864 D-ratio 0.9950, E_vol 15.05, sum x_Phi 2.052e+08, xP 1.68e+04, xC 35.8
+path t = 0.00720: c 0.1349 D-ratio 0.9915, E_vol 16.18, sum x_Phi 6.363e+08, xP 4.69e+04, xC 56.2
+path t = 0.00780: c 0.1761 D-ratio 0.9945, E_vol 17.22, sum x_Phi 1.819e+09, xP 1.29e+05, xC 109
+path t = 0.00810: c 0.2013 D-ratio 0.9853, E_vol 17.84, sum x_Phi 3.389e+09, xP 2.35e+05, xC 172
+path t = 0.00855: c 0.2301 D-ratio 0.9993, E_vol 18.60, sum x_Phi 7.301e+09, xP 5.07e+05, xC 338
+B5 anchor Z = 0.0021: Perron 0.8552, ok True
+B5 anchor Z = 0.0024: Perron 0.9223, ok True
+B5 anchor Z = 0.0026: Perron 0.9656, ok True
+B5 anchor Z = 0.0027: Perron 0.9869, ok True
+bridge from ('B5', 0.0021) at 0.00201: reach 0.002006
+bridge from ('B5', 0.0024) at 0.00229: reach 0.002822
+bridge from ('B5', 0.0026) at 0.00248: reach 0.003246
+bridge from ('B5', 0.0027) at 0.00258: reach 0.003391
+bridge from ('path', 0.003) at 0.00300: reach 0.004114
+bridge from ('path', 0.0033) at 0.00330: reach 0.004689
+bridge from ('path', 0.0036) at 0.00360: reach 0.005304
+bridge from ('path', 0.004) at 0.00400: reach 0.006185
+bridge from ('path', 0.0045) at 0.00450: reach 0.007404
+bridge from ('path', 0.005) at 0.00500: reach 0.008550  (reaches u*)
+bridge from ('path', 0.0055) at 0.00550: reach 0.008550  (reaches u*)
+bridge from ('path', 0.006) at 0.00600: reach 0.008550  (reaches u*)
+bridge from ('path', 0.0066) at 0.00660: reach 0.008550  (reaches u*)
+bridge from ('path', 0.0072) at 0.00720: reach 0.008550  (reaches u*)
+bridge from ('path', 0.0078) at 0.00780: reach 0.008550  (reaches u*)
+bridge from ('path', 0.0081) at 0.00810: reach 0.008550  (reaches u*)
+bridge from ('path', 0.00855) at 0.00855: reach 0.008550  (reaches u*)
+ln n = 89.0, pad 1e-12: closes with 3 targets: B5 0.00248, path 0.00300, path 0.00400, path 0.00500
+Traceback (most recent call last):
+  File "/home/sprite/w364w/solver/proof/j1_h2_second.py", line 1378, in <module>
+    aP, aF, aC = [abs(v) for v in Z[:NO]], [abs(v) / u for v in Z[NO:2 * NO]], [abs(v) for v in Z[2 * NO:2 * NO + NE]]
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w364w/solver/proof/j1_h2_second.py", line 1190, in cmd_chain
+    anchors[("path", t)] = (t, dict(P=np.array(r["xP"]), F=np.array(r["xF"]), C=np.array(r["xC"]), v=np.array(r["xv"])), lj)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 181, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/usr/lib/python3.14/json/encoder.py", line 444, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/usr/lib/python3.14/json/encoder.py", line 413, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.14/json/encoder.py", line 413, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.14/json/encoder.py", line 413, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.14/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/usr/lib/python3.14/json/encoder.py", line 413, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.14/json/encoder.py", line 451, in _iterencode
+    newobj = _default(o)
+TypeError: float() argument must be a string or a real number, not 'flint.types.acb.acb'
+when serializing dict item 'zb'
+when serializing list item 0
+when serializing dict item '_cells'
+when serializing dict item '0.003'
+when serializing dict item 'paths'

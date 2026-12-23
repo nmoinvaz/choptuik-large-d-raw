@@ -1,0 +1,15 @@
+1. field_exact against b5_system.Model.f_eps (Phi', vt', eps = 1e-3, vt != 0): max rel diff 8.24e-55
+2. Jacobian blocks of z G0 against central differences of b5_system.f_0: largest excess of the difference over the bound 0.0e+00 (must be <= 1e-9), largest slack 2.9e-14
+3. R_Phi, R_C, T_F against b5_system at eps = 1e-40 on the series: max rel diff 2.9e-14 (bar 1e-5)
+4. the series' Phi', Q' against this code's field at |z| = 0.003: max rel diff 6.9e-28 (bar 1e-8)
+5. the code's fast-rate lower bound dmin against h'(s)/2 by finite differences at 5 cells: max rel gap 2.0e+00 (bar 0.05)
+6. gamma' to 0.00855 with c = 0.2301 lies in D (r_p = 0.110): True, largest U0 rho/(cos + sin) 0.9993
+7. u* = 0.0045: bound / actual |Z1| per component between 3.58e+91 and 5.86e+97 (must be >= 1 and <= 1e10); in D True
+7. u* = 0.006: bound / actual |Z1| per component between 1.59e+81 and 1.34e+87 (must be >= 1 and <= 1e10); in D True
+7. u* = 0.0072: bound / actual |Z1| per component between 5.17e+75 and 1.76e+81 (must be >= 1 and <= 1e10); in D True
+7. u* = 0.0081: bound / actual |Z1| per component between 5.76e+72 and 1.17e+78 (must be >= 1 and <= 1e10); in D True
+7. u* = 0.00855: bound / actual |Z1| per component between 3.56e+71 and 5.93e+76 (must be >= 1 and <= 1e10); in D True
+8. t = 0.0045, c = 0.005: ODE majorant / Volterra trapezoid on the exact geometry per component between 7221458735290412391100268271814839933153811402683777660775357826089439199386300445320282112.0000 and 1433442091044561496368138857972359939612578086295866863790299373503962380701122335890284216320.0000 (bar 0.97 to 1.15)
+9. 2 eps max x = 3.61e+64 <= r_w = 1e-20; b-mode Lipschitz term 3.8e+72 against x_vt(0) >= 20.4; B5 strict inequality True, Perron 0.8537
+10. the label-frame bridge from 0.0045 to 0.005 (no forcing) against a double-precision integration of the linearized system, 8 random phases: bound / simulated between 9.34e+04 and 4.54e+09 (must be >= 1 and <= 1e4)
+=> FAILED: fast rate, actual at 0.0045, actual at 0.006, actual at 0.0072, actual at 0.0081, actual at 0.00855, ODE against Volterra, a posteriori, bridge
