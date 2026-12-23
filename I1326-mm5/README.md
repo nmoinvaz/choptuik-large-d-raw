@@ -45,7 +45,21 @@ known_D1291/jump). `second.sh`, `verdict.py`, `variant_state.py`: copies of I132
   0014a466 did not pass `--own` to its inner solves with `--res od` (fixed at 1d21d341), and they did not converge.
   Z1 at D 1291 is the state after harmonic 11 (`rls/`): Delta 1.40248627, harmonic 13 not released (its first step would
   move Delta by 1e-9), full residual 9.9e-40 (`state_res.py`, `state_res.txt`).
+  Correction: `rls/` ran under `--ddelta 1`, so harmonics 9 and 11 count as released with their last steps not taken
+  (9.4e-12 and 3.2e-9, dDelta -5.3e-13 and -5.2e-11). 1.40248627 is unchanged at its quoted digits.
 - `walk_z1/`: Z1 walked down from that state (`walk_own.sh`, commit ab3f0071f).
+  Z1 at D 896: Delta 1.41004791, harmonic 13 not released (first step 3.97e-8, above the walk's limit of 1e-8).
+  Harmonic 11 was not released at `--tol 1e-30` (`D896/rls/`): the Delta-floor rule fired on a step of 2.15e-7 that was
+  still large, because a target |F| of 1.8e-37 counted as small. `D896_h11tol/` released it at `--tol 1e-44`, used for
+  every release since. `D1057.8/` is the retry that was stopped by hand. Rows (`h_table.py D896/rls D896_h11tol`):
+
+| harmonic | steps taken | Delta | target max\|F\| | last step in the harmonic | its dDelta | released |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5 | 2 | 1.4100479410028516094 | 1.5e-42 | 3.54e-22 (not taken) | -2.8e-23 | yes |
+| 7 | 2 | 1.4100479070198996688 | 2.8e-49 | 2.29e-24 (not taken) | -6.3e-26 | yes |
+| 9 | 1 | 1.4100479059447920425 | 5.3e-32 | 1.53e-14 (not taken) | -5.6e-16 | yes |
+| 11 | 4 | 1.4100479088551319324 | 8.9e-48 | 1.70e-20 (not taken) | -1.8e-22 | yes |
+
 - `z2_D1291/`, `z2low_D1291/`: held solves of Z2 from the seed and from the seed with Delta less 1.0e-3. None
   converged, and no Delta from them is a result; they are iterates. `jump/` (from the seed). `jump2/` (from jump's
   state, which `jump` rounded to float64; fixed in ab3f0071f). `jump_qq/` (`--jac qq --res od`; at 0014a466 `--own`
@@ -61,3 +75,4 @@ Z2 at D 1291 by harmonic (`h_table.py z2_D1291/h3first`, so far):
 | --- | --- | --- | --- | --- | --- | --- |
 | 3 | 3 | 1.3193393879886754500 | 6.2e-45 | 4.71e-25 (not taken) | +3.3e-25 | yes |
 | 5 | 2 | 1.3193364927370158549 | 3.3e-33 | 2.17e-09 (taken at lam 0.5) | +4.2e-10 | no: not released by the rule |
+| 7 | 2 | 1.3193360645652066657 | 1.2e-46 | 2.02e-18 (not taken) | -5.2e-19 | yes |
