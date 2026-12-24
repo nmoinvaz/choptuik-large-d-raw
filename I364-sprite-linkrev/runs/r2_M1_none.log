@@ -1,0 +1,27 @@
+ok   C1 radius at the zero: ratio of consecutive coefficients at most 18.0 for j 60..120 (2 j would be 120..240); rho 0.1039 from the ratios, 0.1039 from the pair fit
+ok   C0 closure depth: coefficients j < 100 of closures 200 and 160 differ by 2.2e-88
+ok   C7 same series: D_(j,1), j = 1..30, from conv_mp and from inner_borel/inner_series.py: relative difference 1e-350
+ok   C8 certified box: A 2.542148047616561 in ('2.54214804761338', '2.54214804761975'): True; omega/omega_inf 0.776994013609724 in ('0.776994013607438', '0.776994013612010'): True
+ok   C9 y+ is the sum of the series: at the zero, y+_1(xi = 0.25) by integration against the series summed to j = 120 at u = 0.0625: relative difference 2.6e-15
+  w+@0.001: fit residual 2.5e-32, window shift 2.8e-12 (8.5e-13 of the largest amplitude), |JD1| 1.117e-06, |a| ['2.68e-01', '9.05e-01'], ratio/j at 250 1.971  16 s
+  w-@0.001: fit residual 2.5e-32, window shift 2.8e-12 (8.4e-13 of the largest amplitude), |JD1| 1.097e-06, |a| ['2.63e-01', '8.89e-01'], ratio/j at 250 1.970  30 s
+  D0im+@0.001: fit residual 1.3e-32, window shift 1.8e-12 (5.5e-13 of the largest amplitude), |JD1| 3.535e-06, |a| ['6.41e-01', '2.16e+00'], ratio/j at 250 1.990  45 s
+  D0im-@0.001: fit residual 1.3e-32, window shift 1.8e-12 (5.5e-13 of the largest amplitude), |JD1| 3.602e-06, |a| ['6.32e-01', '2.14e+00'], ratio/j at 250 1.990  60 s
+  w+2@0.001: fit residual 2.5e-32, window shift 2.8e-12 (8.5e-13 of the largest amplitude), |JD1| 2.254e-06, |a| ['5.39e-01', '1.83e+00'], ratio/j at 250 1.971  75 s
+  w+D0im+@0.001: fit residual 1.0e-32, window shift 1.3e-12 (4.0e-13 of the largest amplitude), |JD1| 2.777e-06, |a| ['5.26e-01', '1.78e+00'], ratio/j at 250 1.984  90 s
+  w+@0.0001: fit residual 2.5e-32, window shift 2.8e-12 (8.4e-13 of the largest amplitude), |JD1| 1.108e-07, |a| ['2.66e-02', '8.98e-02'], ratio/j at 250 1.970  104 s
+  w-@0.0001: fit residual 2.5e-32, window shift 2.8e-12 (8.4e-13 of the largest amplitude), |JD1| 1.106e-07, |a| ['2.65e-02', '8.96e-02'], ratio/j at 250 1.970  117 s
+  D0im+@0.0001: fit residual 1.3e-32, window shift 1.8e-12 (5.5e-13 of the largest amplitude), |JD1| 3.565e-07, |a| ['6.37e-02', '2.15e-01'], ratio/j at 250 1.990  131 s
+  D0im-@0.0001: fit residual 1.3e-32, window shift 1.8e-12 (5.5e-13 of the largest amplitude), |JD1| 3.572e-07, |a| ['6.36e-02', '2.15e-01'], ratio/j at 250 1.990  145 s
+  w+2@0.0001: fit residual 2.5e-32, window shift 2.8e-12 (8.4e-13 of the largest amplitude), |JD1| 2.218e-07, |a| ['5.32e-02', '1.80e-01'], ratio/j at 250 1.970  160 s
+  w+D0im+@0.0001: fit residual 1.0e-32, window shift 1.3e-12 (3.9e-13 of the largest amplitude), |JD1| 2.789e-07, |a| ['5.19e-02', '1.75e-01'], ratio/j at 250 1.984  173 s
+ok   C2 exponents: late coefficients fit with the predicted gamma_k: worst relative residual 2.5e-32, worst change of the amplitudes between the windows j 190..260 and 160..230 (7 corrections), relative to the largest amplitude, 8.5e-13 (per mode 2.8e-12), over 12 points
+ok   C1b growth off the zero: ratio/j at j = 250 at 0.001 off the zero: 1.970 to 1.990
+ok   C4 linear in delta: |a(0.001)| / |a(0.0001)| = 10.082, expected 10.0 within 5%
+ok   C6 jump at the zero: |JD1| at the zero / at the first point: 4.6e-09
+  delta 0.001: 6 points, 2 kappas, misfit max 6.97e-03, leave-one-out max 1.04e-02
+  delta 0.0001: 6 points, 2 kappas, misfit max 6.96e-04, leave-one-out max 1.03e-03
+ok   C3 link: leave-one-out misfit of JD_1 = sum kappa_k a_k at delta 0.001: 1.0e-02
+ok   C3b order delta: leave-one-out misfit 1.0e-03 at delta 0.0001, 1.0e-02 at 0.001
+wrote /home/sprite/out364linkrev/runs/r2_M1_none.csv; 277 s; all criteria pass
+exit=0

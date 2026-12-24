@@ -1,0 +1,48 @@
+   zero J=20 it 0: step 1.05e-03
+   zero J=20 it 1: step 1.48e-06
+   zero J=20 it 2: step 1.25e-11
+   zero J=20 it 3: step 1.05e-21
+   zero J=20 it 4: step 6.99e-42
+   zero J=20 it 5: step 3.16e-82
+   zero J=20 it 6: step 6.45e-163
+   zero J=20 it 7: step 1.31e-282
+   zero J=40 it 0: step 1.04e-03
+   zero J=40 it 1: step 1.13e-06
+   zero J=40 it 2: step 1.26e-11
+   zero J=40 it 3: step 1.54e-21
+   zero J=40 it 4: step 2.31e-41
+   zero J=40 it 5: step 5.19e-81
+   zero J=40 it 6: step 2.62e-160
+   zero J=40 it 7: step 7.27e-280
+   zero J=60 it 0: step 3.00e-19
+   zero J=60 it 1: step 7.82e-37
+   zero J=60 it 2: step 2.57e-72
+   zero J=60 it 3: step 5.74e-143
+   zero J=60 it 4: step 1.74e-262
+   zero J=80 it 0: step 5.57e-39
+   zero J=80 it 1: step 7.97e-77
+   zero J=80 it 2: step 5.46e-152
+   zero J=80 it 3: step 1.61e-271
+   zero J=100 it 0: step 9.73e-62
+   zero J=100 it 1: step 1.01e-122
+   zero J=100 it 2: step 2.71e-242
+   zero J=130 it 0: step 5.80e-87
+   zero J=130 it 1: step 4.47e-173
+   zero J=130 it 2: step 9.20e-293
+   zero J=160 it 0: step 3.27e-128
+   zero J=160 it 1: step 9.83e-248
+   zero J=200 it 0: step 1.15e-172
+   zero J=200 it 1: step 5.67e-292
+ok   K1 zero: A - A_stored = 7.5e-31, omega - omega_stored = 3.0e-30 (21 s)
+ok   K1b coefficients: log10 |D_(j,1)|, j = 40..140, against the stored values: largest difference 4.8e-07
+ok   K0 series solves the system: |u^2 Z' - H(u, Z)| / |H| = 1.7e-55 at u = 7e-4, Z cut at 70 terms (the last term is 1e-221 of Z_0 times Gamma growth)
+ok   K2 eigenvalues: A_0 eigenvalues (real parts) -1.8e-62, 0.0e+00, 0.0e+00, 0.0e+00, 3.9e-62, 5.0e-01, 5.0e-01; rank A_0 = 2 (= M + 1: 0 has 5 eigenvectors), rank (A_0 - 1/2) = 5 (= 5: 1/2 has 2); the Y and C rows of dH/dZ at u = 1e-8 divided by u: 3.98
+   Y_1 of the fast eigenvectors 1.6e-61; exponents of Y_1: u^(b_k + 1), b_k + 1 = (2.731258348 - 2.49184992942j), (2.731258348 + 2.49184992942j)
+FAIL K3 radius at the zero: ratio of consecutive coefficients at most 231.1 for j 60..120 (2j would be 120..240), radius 0.0058
+   point A+0.001: ratio/j at 250 1.982; fit residual 1.3e-32; amplitude change between windows 5.4e-13; gamma ['(-2.7377241 + 2.4897509j)', '(-2.7377241 - 2.4897509j)']; |a_k,0| [2.1621358971510127, 0.6411176973664325]; jump by integration -3.671679e-08-5.219350e-09j, predicted -3.673633e-08-5.233379e-09j, relative difference 6.49e-04  30 s
+   point w+0.001: ratio/j at 250 1.962; fit residual 2.4e-32; amplitude change between windows 8.3e-13; gamma ['(-2.7312583 + 2.4953886j)', '(-2.7312583 - 2.4953886j)']; |a_k,0| [0.905385527126023, 0.26750752509173714]; jump by integration 1.905402e-08-1.261103e-08j, predicted 1.906273e-08-1.260971e-08j, relative difference 3.86e-04  35 s
+ok   K4 growth of the coefficients: 2^j Gamma(j + gamma_k) with the exponents of the linearization: residual 2.4e-32, amplitude change between windows 8.3e-13, ratio/j at j = 250 1.962
+ok   K5 jump: Delta (integrated on both sides) against 2 pi i e^(-1/(2u)) sum a (2u)^(-gamma + m): worst relative difference 6.49e-04 at u = 0.04, delta 0.001
+FAIL K5b jump at the zero: |Delta| at the zero over |Delta| at the last point off it: 1.6e+00 (|Delta| at the zero 3.7e-08)
+done 37 s; FAILED: K3 radius at the zero, K5b jump at the zero
+exit=1
