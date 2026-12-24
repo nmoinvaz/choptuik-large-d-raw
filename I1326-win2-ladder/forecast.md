@@ -212,3 +212,5 @@ Forecast: round 1 moves Delta by 1e-7 to 1e-5, round 2 by under 1e-10. Each solv
 Trial re-tie at D 61.78 (to x = 5e-3): Delta falls linearly, 6.83e-7 per unit of x. Forecast: at D 63 own-ratio Delta is
 1.719283015389955 minus 5e-7 to 9e-7, 1 h. March: 30 to 40 points of 4 to 8 min, D 74 between 19:40 and 21:30 UTC, so the cap
 at 21:00 UTC may cut it short.
+
+2026-12-24 16:56 t5: cap moved to 22:30 UTC; at D 74 re-tie, then compare with M 32 value 1.6359689697732.
