@@ -1,0 +1,36 @@
+seed3	2026-12-24 22:10:01	35	0.53	0	conv_seed.py rows3.json inputs/third_D250 7:30,9:40,11:50,13:60,13:80 --a=0.05 --out=states/s3_seed_D250.npz
+seed4	2026-12-24 22:10:01	41	0.53	0	conv_seed.py rows4.json inputs/fourth_D250 7:30,9:40,11:50,13:60,13:80 --a=0.05 --out=states/s4_seed_D250.npz
+walk3	2026-12-24 22:10:36	186	0.56	0	conv_walk.py states/s3_seed_D250.npz states/walk3
+walk4	2026-12-24 22:10:42	285	0.56	0	conv_walk.py states/s4_seed_D250.npz states/walk4
+ladder3	2026-12-24 22:13:42	227	2.01	0	conv_ladder.py run states/walk3/Dinf.npz raw3.csv --solution=3 --ladder=17:100,21:100 --states=states/ladder
+ladder4	2026-12-24 22:17:43	211	2.01	0	conv_ladder.py run states/walk4/Dinf.npz raw4.csv --solution=4 --ladder=17:100,21:100 --states=states/ladder
+seed5	2026-12-24 22:21:14	50	0.57	0	conv_seed.py rows5.json inputs/fifth_D250 7:30,9:40,11:50,13:60,13:80 --a=0.04 --go=1 --out=states/s5_seed_D250.npz
+nk3	2026-12-24 22:15:40	651	0.43	0	repo:nk_point.py inputs/start3.json inf 60 31 --Jc=130 --Mc=121 --rho=1/45 --goal=1e-20 --its=14 --centre=1 --save=inputs/s3.json
+check3	2026-12-24 22:26:44	5	0.15	0	repo:mode_second.py inputs/s3.json check
+s3_J40_M21	2026-12-24 22:26:49	24	0.26	1	repo:mode_second.py inputs/s3.json spectrum --J=40 --M=21 --tj=0.7 --cond=2 --claim=9 --out=res/s3_J40_M21
+s3_J60_M31	2026-12-24 22:27:28	120	0.83	1	repo:mode_second.py inputs/s3.json spectrum --J=60 --M=31 --tj=0.7 --cond=2 --claim=9 --out=res/s3_J60_M31
+walk5	2026-12-24 22:22:05	445	0.89	0	conv_walk.py states/s5_seed_D250.npz states/walk5 --M=17 --J=80
+ladder5	2026-12-24 22:29:30	402	2.79	0	conv_ladder.py run states/walk5/Dinf.npz raw5.csv --solution=5 --ladder=21:100,25:100 --states=states/ladder
+nk4	2026-12-24 22:36:57	138	0.66	1	repo:nk_point.py inputs/start4.json inf 60 31 --Jc=130 --Mc=121 --rho=1/60 --goal=1e-20 --its=14 --centre=1 --save=inputs/s4.json
+s3_J60_M31	2026-12-24 22:37:07	134	0.82	1	repo:mode_second.py inputs/s3.json spectrum --J=60 --M=31 --tj=0.7 --direct --cond=1 --claim=7 --out=res/s3_J60_M31
+s2_J60_M31	2026-12-24 22:39:21	102	0.82	0	repo:mode_second.py inputs/s2.json spectrum --J=60 --M=31 --tj=0.7 --direct --cond=1 --claim=5 --out=res/s2_J60_M31
+s1_J40_M21	2026-12-24 22:41:04	31	0.26	0	repo:mode_second.py inputs/s1.json spectrum --J=40 --M=21 --tj=0.7 --direct --cond=1 --claim=3 --out=res/s1_J40_M21
+s1_J60_M31	2026-12-24 22:41:35	104	0.82	0	repo:mode_second.py inputs/s1.json spectrum --J=60 --M=31 --tj=0.7 --direct --cond=1 --claim=3 --out=res/s1_J60_M31
+nk4b	2026-12-24 22:41:19	208	1.03	1	repo:nk_point.py inputs/start4.json inf 80 41 --Jc=130 --Mc=121 --rho=1/60 --goal=1e-20 --its=14 --centre=1 --save=inputs/s4.json
+s3_J60_M45	2026-12-24 22:43:19	310	1.57	1	repo:mode_second.py inputs/s3.json spectrum --J=60 --M=45 --tj=0.7 --direct --cond=1 --claim=7 --out=res/s3_J60_M45
+nk4c	2026-12-24 22:45:13	306	2.14	1	repo:nk_point.py inputs/start4.json inf 120 41 --Jc=130 --Mc=121 --rho=1/60 --goal=1e-20 --its=14 --centre=1 --save=inputs/s4.json
+nk4d	2026-12-24 22:50:50	229	1.05	1	repo:nk_point.py inputs/start4.json inf 80 41 --Jc=130 --Mc=121 --rho=1/45 --goal=1e-20 --its=14 --centre=1 --save=inputs/s4.json
+s3_J80_M45	2026-12-24 22:48:58	636	2.69	1	repo:mode_second.py inputs/s3.json spectrum --J=80 --M=45 --tj=0.7 --direct --cond=1 --claim=7 --out=res/s3_J80_M45
+s2_J60_M45	2026-12-24 22:59:35	265	1.57	0	repo:mode_second.py inputs/s2.json spectrum --J=60 --M=45 --tj=0.7 --direct --cond=1 --claim=5 --out=res/s2_J60_M45
+s3_plant	2026-12-24 23:04:00	134	0.82	1	repo:mode_second.py inputs/s3.json spectrum --J=60 --M=31 --tj=0.7 --direct --plant=0.5+1j --claim=7 --out=res/s3_plant
+s3_check_omega_mut	2026-12-24 23:06:13	56	0.14	1	repo:mode_second.py inputs/s3.json check --direct --mutate=omega --out=res/s3_mut
+s3_check_scale_mut	2026-12-24 23:07:09	54	0.14	1	repo:mode_second.py inputs/s3.json check --direct --mutate=scale --out=res/s3_mut
+s3_check_drop_mut	2026-12-24 23:08:03	52	0.14	1	repo:mode_second.py inputs/s3.json check --direct --mutate=drop --out=res/s3_mut
+s3_plant	2026-12-24 23:09:03	144	0.82	0	repo:mode_second.py inputs/s3.json spectrum --J=60 --M=31 --tj=0.7 --direct --plant=0.5+1j --claim=7 --out=res/s3_plant
+s3_plant_mut	2026-12-24 23:11:27	131	0.82	1	repo:mode_second.py inputs/s3.json spectrum --J=60 --M=31 --tj=0.7 --direct --plant=0.5+1j --mutate=plant --claim=7 --out=res/s3_mut
+nk4e	2026-12-24 23:09:03	300	2.09	1	repo:nk_point.py inputs/start4.json inf 80 61 --Jc=130 --Mc=121 --rho=1/45 --goal=1e-20 --its=14 --centre=1 --save=inputs/s4.json
+x4_check	2026-12-24 23:14:50	71	0.14	1	repo:mode_second.py inputs/start4.json check --direct
+x4_J40_M21	2026-12-24 23:16:01	14	0.25	1	repo:mode_second.py inputs/start4.json spectrum --J=40 --M=21 --direct --claim=7 --out=res/x4_J40_M21
+x4_J60_M31	2026-12-24 23:16:16	66	0.81	1	repo:mode_second.py inputs/start4.json spectrum --J=60 --M=31 --direct --claim=7 --out=res/x4_J60_M31
+nk5	2026-12-24 23:14:50	187	1.05	1	repo:nk_point.py inputs/start5.json inf 80 41 --Jc=130 --Mc=121 --rho=1/55 --goal=1e-20 --its=14 --centre=1 --save=inputs/s5.json
+nk5b	2026-12-24 23:24:30	139	1.04	1	repo:nk_point.py inputs/start5b.json inf 80 41 --Jc=130 --Mc=121 --rho=1/63 --goal=1e-20 --its=14 --centre=1 --save=inputs/s5.json

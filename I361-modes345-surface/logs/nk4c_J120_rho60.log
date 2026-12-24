@@ -1,0 +1,38 @@
+# 2026-12-24 22:45:13 UTC: repo:nk_point.py inputs/start4.json inf 120 41 --Jc=130 --Mc=121 --rho=1/60 --goal=1e-20 --its=14 --centre=1 --save=inputs/s4.json
+[    0 s] code nk_point.py 6179bdb72b5b, nk_fixed.py ace7bd6ed191, nk_cert.py 79e511395518; inputs/start4.json inf 120 41 --Jc=130 --Mc=121 --rho=1/60 --goal=1e-20 --its=14 --centre=1 --save=inputs/s4.json
+[  169 s] inverse of the block: 5083
+[  169 s] centre 0: |F| 3.3e-03  Delta 1.2986141556386994
+[  216 s] centre 1: |F| 4.5e-05  Delta 1.2989946279166542
+C:\Users/nathan/Source/choptuik-361ms345/solver/inner_conv\nk_fixed.py:69: RuntimeWarning: overflow encountered in scalar multiply
+  return Fld((x - y) // ONE, z // ONE, s.N + t.N, s.L + t.L, 0.0 if drop_error else (s.e * t.norm() + t.e * s.norm() + 1.5 * n * ULP) * (1 + 1e-12))
+Traceback (most recent call last):
+  File "<string>", line 10, in <module>
+    script = sys.argv[1]; sys.argv = sys.argv[1:]; sys.path.insert(0, os.path.dirname(script)); runpy.run_path(script, run_name="__main__")
+                                                                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:/Users/nathan/Source/choptuik-361ms345/solver/inner_conv/nk_point.py", line 346, in <module>
+    if __name__ == "__main__": sys.exit(main())
+                                        ~~~~^^
+  File "C:/Users/nathan/Source/choptuik-361ms345/solver/inner_conv/nk_point.py", line 333, in main
+    ef = Fraction(0) if a[1] == "inf" else 1 / (Fraction(a[1]) - 2); e = arb(ef.numerator) / ef.denominator; s = Point(e, fr, J, M, say); s.newton(*s.load(a[0]), float(kw.get("goal", 1e-14)), int(kw.get("its", 60)))
+                                                                                                                                          ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:/Users/nathan/Source/choptuik-361ms345/solver/inner_conv/nk_point.py", line 276, in newton
+    w = (s.w - arb(float(d[s.n].real))).mid(); s.defect([[v.mid() for v in p] for p in s.real(Ya)], w, s.st.Eh)
+                                               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:/Users/nathan/Source/choptuik-361ms345/solver/inner_conv/nk_point.py", line 255, in defect
+    L, Mc = s.L, s.Mc; s.Ya, s.w = Ya, w; s.st = State(Fld.of(Ya, Mc), w, s.e, s.rho, s.N, L, Eh, rigorous=rig, its=its if rig else 0); s.r = s.st.AG.rows(); s.big = [[(y - v) for y, v in zip(p, q[L - Mc:L + Mc + 1])] for p, q in zip(Ya, s.r)]
+                                                 ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:/Users/nathan/Source/choptuik-361ms345/solver/inner_conv/nk_point.py", line 78, in __init__
+    s.c, s.W, s.Z, s.P = c, W, Z, P; s.G = pi(c * Z).cut(N, L); s.AG = diagonal(s.G, s.Ae, 1 + up(e))
+                                           ~~~~~~~~~~~~~^^^^^^
+  File "C:\Users/nathan/Source/choptuik-361ms345/solver/inner_conv\nk_fixed.py", line 58, in cut
+    a, b = s.lists(); d, l, n, S = max(0, s.L - L), min(L, s.L), min(N, s.N), s.S; pad = [fmpz(0)] * (S - 2 * l - 1); out = total(moduli(a[(n + 1) * S:], b[(n + 1) * S:])) if n < s.N else 0.0; keep = ([], [])
+                                                                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users/nathan/Source/choptuik-361ms345/solver/inner_conv\nk_fixed.py", line 19, in moduli
+    def moduli(a, b): return np.hypot(np.fromiter((int(x) for x in a), float, len(a)), np.fromiter((int(x) for x in b), float, len(b))) * ULP
+                                      ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OverflowError: int too large to convert to float
+# peak_gb 2.14
+# exit 1

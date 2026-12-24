@@ -1,0 +1,3 @@
+seed5 conv_seed.py rows5.json inputs/fifth_D250 7:30,9:40,11:50,13:60,13:80 --a=0.04 --go=1 --out=states/s5_seed_D250.npz
+walk5 conv_walk.py states/s5_seed_D250.npz states/walk5 --M=17 --J=80
+ladder5 conv_ladder.py run states/walk5/Dinf.npz raw5.csv --solution=5 --ladder=21:100,25:100 --states=states/ladder

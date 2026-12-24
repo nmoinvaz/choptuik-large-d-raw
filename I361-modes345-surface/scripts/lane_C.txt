@@ -1,0 +1,6 @@
+s3_J80_M45 repo:mode_second.py inputs/s3.json spectrum --J=80 --M=45 --tj=0.7 --direct --cond=1 --claim=7 --out=res/s3_J80_M45
+s2_J60_M45 repo:mode_second.py inputs/s2.json spectrum --J=60 --M=45 --tj=0.7 --direct --cond=1 --claim=5 --out=res/s2_J60_M45
+s3_plant repo:mode_second.py inputs/s3.json spectrum --J=60 --M=31 --tj=0.7 --direct --plant=0.5+1j --claim=7 --out=res/s3_plant
+s3_check_omega_mut repo:mode_second.py inputs/s3.json check --direct --mutate=omega --out=res/s3_mut
+s3_check_scale_mut repo:mode_second.py inputs/s3.json check --direct --mutate=scale --out=res/s3_mut
+s3_check_drop_mut repo:mode_second.py inputs/s3.json check --direct --mutate=drop --out=res/s3_mut

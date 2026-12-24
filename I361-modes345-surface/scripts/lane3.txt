@@ -1,0 +1,3 @@
+seed3 conv_seed.py rows3.json inputs/third_D250 7:30,9:40,11:50,13:60,13:80 --a=0.05 --out=states/s3_seed_D250.npz
+walk3 conv_walk.py states/s3_seed_D250.npz states/walk3
+ladder3 conv_ladder.py run states/walk3/Dinf.npz raw3.csv --solution=3 --ladder=17:100,21:100 --states=states/ladder
