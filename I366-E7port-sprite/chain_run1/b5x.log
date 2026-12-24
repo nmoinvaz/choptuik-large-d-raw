@@ -1,0 +1,13 @@
+kappa = 0.3, Z = 0.0089 (lemma S: rp = 0.14, k = 12, contraction 0.9518, ok True; D covers |z| <= 0.00914 in 0 <= arg z <= pi/2 + kappa: True); derived polynomials exact: True; 145 cells
+  inner solution: N = 31 series terms; lemma S's eta at |z| = Z (and eta/|z|^2): p 1.2e-08 (0.00016), v 2.5e-07 (0.0032), c 3.1e-11 (3.9e-07)
+  Lambda <= 0.9971; forcing (weighted) F <= 1.177e+07; R_Phi <= 93.65, R_C <= 3.438, TF <= 4.215; eps-part ell = P 3.60e-12, F 3.60e-13, C 7.19e-11, v 3.60e-12 (G <= 34.7)
+  largest L entries: F-1<-C+0 283; F+1<-C+0 238; F+1<-C+2 177; F-1<-C-2 147; F+1<-P+1 102; F-1<-P-1 100
+  Perron weights P-1 310.1, P+1 310.1, F-1 1.396, F+1 1.396, C-2 2.319e+04, C+0 1.247e+04, C+2 2.319e+04, v-2 1.396e+06, v+0 1.396e+06, v+2 1.396e+06
+  super-solution (forcing + data delta = {'P': 1.0, 'F': 1000.0, 'C': 10.0, 'v': 20.0}): certified True: x = P-1 1842, P+1 1793, F-1 4.134e+05, F+1 4.024e+05, C-2 36.35, C+0 57.49, C+2 34.73, v-2 30.11, v+0 30.11, v+2 30.11
+  super-solution (forcing only): certified True: x = P-1 259.2, P+1 252.5, F-1 5.81e+04, F+1 5.659e+04, C-2 4.122, C+0 7.083, C+2 3.898, v-2 9.085, v+0 9.085, v+2 9.085
+  super-solution (unit data in P): certified True: x = P-1 36.09, P+1 35.17, F-1 7884, F+1 7678, C-2 0.47, C+0 0.8807, C+2 0.4391, v-2 0.001001, v+0 0.001001, v+2 0.001001
+  super-solution (unit data in F): certified True: x = P-1 0.3892, P+1 0.3791, F-1 87.25, F+1 84.97, C-2 0.006113, C+0 0.01056, C+2 0.005777, v-2 0.001001, v+0 0.001001, v+2 0.001001
+  super-solution (unit data in C): certified True: x = P-1 114.9, P+1 111.8, F-1 2.582e+04, F+1 2.512e+04, C-2 2.544, C+0 3.866, C+2 2.442, v-2 0.001001, v+0 0.001001, v+2 0.001001
+  super-solution (unit data in v): certified True: x = P-1 0.6883, P+1 0.6697, F-1 154.4, F+1 150.3, C-2 0.01488, C+0 0.02286, C+2 0.01426, v-2 1.002, v+0 1.002, v+2 1.002
+  => contraction: True;  domain condition gives ln n0 >= kappa1/(Z cos kappa) = 70.57 (kappa1 = 0.6); the run assumed ln n >= 62.5  [1 s]
+b5_bounds: lemma S ball tight (2 calls)

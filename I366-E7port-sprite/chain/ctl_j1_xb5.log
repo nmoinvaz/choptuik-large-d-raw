@@ -1,0 +1,13 @@
+b5_bounds: lemma S ball tight
+  cross-check, actual eps Z1 at u* = 0.0092 (n0_inner.py): P 0.5482, F 131.2, C 3.518; the bound is above it: True
+H2 gap [0.0085025, 0.01359556], ln n = 62.5, pad = 1.0e-08
+  Jacobian sups over the gap with pad: gF 21.6146 gP 15.8760 gC 40.3795 kP 2.4264 kC 5.6318  (record, whole segment: 21.3745 16.2436 42.8752 2.5450 6.4626); int g over the gap = 0.19111
+  data a~_W(s0) <= 4.976e+05, forcing and slow data D <= 2.719e+06, A_W(u*) <= 3.894e+06
+  |W_j| / (eps m_j) at u*: P 5.729e+12, F 3.099e+16, C 1.132e+11, v 37.43   B5(1) at s0: P 1842, F 4.134e+05, C 57.49, v 30.11
+  the pad must hold |W|/z: 2.620e-09 <= pad 1.0e-08: True
+H2 exit 0
+J1 closing, G5 split at s0; x_max 3.099e+16
+  ln n   62.50: G_L 0.505746 G1 8.568e-02 G5 2.457e+08 d 2.76e-08 r_tot inf  FAILS
+  ln n   90.00: G_L 0.505746 G1 3.503e-04 G5 1.677e+01 d 2.76e-08 r_tot 31908717.359951  FAILS
+  ln n  100.00: G_L 0.505746 G1 4.742e-05 G5 4.157e-02 d 2.76e-08 r_tot 0.728696
+r_tot exit 1
