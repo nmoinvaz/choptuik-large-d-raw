@@ -1,0 +1,22 @@
+largest dropped coefficient at 5 points: 1.762e-66; injected: 1.762e-66 into the 'series' atoms
+Traceback (most recent call last):
+  File "/home/sprite/w364jr/solver/proof/jarc_zeros_inject.py", line 67, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/sprite/w364jr/solver/proof/jarc_zeros_inject.py", line 63, in main
+    return JC.main()
+           ~~~~~~~^^
+  File "/home/sprite/w364jr/solver/proof/jarc_cert.py", line 158, in main
+    at, PO, rs, _ = box_atoms(M, K, box)
+                    ~~~~~~~~~^^^^^^^^^^^
+  File "/home/sprite/w364jr/solver/proof/jarc_cert.py", line 87, in box_atoms
+    return L3.atoms_for(M, K, box)
+           ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/sprite/w364jr/solver/proof/b8m3_lc.py", line 73, in atoms_for
+    at = BG.atoms_M(K, 1, F, om, polys_out=PO)
+  File "/home/sprite/w364jr/solver/proof/b8_gain.py", line 194, in atoms_M
+    put("S/x2", AT.vdivx2(S), 1, 0, 0)
+                ~~~~~~~~~^^^
+  File "/home/sprite/w364jr/solver/proof/b8m_atoms.py", line 81, in vdivx2
+    raise ValueError("divide by x^2: not divisible")
+ValueError: divide by x^2: not divisible

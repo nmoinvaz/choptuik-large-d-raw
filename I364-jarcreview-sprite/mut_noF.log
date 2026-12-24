@@ -1,0 +1,19 @@
+mutation noF: segment bands ('L', 'Na', 'Nb')
+J-arc M = 1, ln n >= 45, box m1:2e-6: hH 1.294e-16, ||Lambda^-1|| <= 1.523e-08, |Phi-| <= 2.207e-06, ||Omega|| <= 2.96978, |C - I| <= 8.705e-17
+   Gamma_V: V 0.000e+00  S 5.940e+00  b 0.000e+00  c 0.000e+00
+   Gamma_S: V 9.208e-16  S 4.523e-08  b 3.790e-23  c 1.444e-14
+   Gamma_b: V 4.612e+00  S 3.320e+00  b 6.388e-35  c 2.345e+01
+   Gamma_c: V 0.000e+00  S 1.284e-16  b 3.697e-34  c 3.736e-33
+   theta (Perron weights) 5.2762e-04, theta0 5.8367e-05; J weights: Gamma w <= 1.000e-02 w (bar 0.01), lambda_1 = 1.5384e-08; theta_LC 0.0483; structural zeros <= 1.8e-66 at 5 points
+CHECK FAILS: Gamma_SV: check 2.1806e-15 above certified 9.2081e-16
+CHECK FAILS: Gamma_Sb: check 7.1844e-23 above certified 3.7899e-23
+CHECK FAILS: Gamma_Sc: check 2.2173e-14 above certified 1.4438e-14
+CHECK FAILS: Gamma_bV: check 5.0843e+00 above certified 4.6116e+00
+CHECK FAILS: Gamma_bb: check 1.6904e-26 above certified 6.3884e-35
+CHECK FAILS: Gamma_bc: check 2.5850e+01 above certified 2.3447e+01
+CHECK FAILS: Gamma_cS: check 1.5487e-07 above certified 1.2837e-16
+CHECK FAILS: Gamma_cb: check 4.6391e-16 above certified 3.6971e-34
+CHECK FAILS: Gamma_cc: check 5.9960e-15 above certified 3.7364e-33
+CHECK FAILS: hH: check 1.7211e-07 above certified 1.2940e-16
+REFUSED: the second implementation does not agree
+exit 1
