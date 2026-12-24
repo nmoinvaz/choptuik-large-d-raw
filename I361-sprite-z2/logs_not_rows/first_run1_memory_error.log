@@ -1,0 +1,25 @@
+# solution=first D=inf command=nk_point.py /home/sprite/out361z2/f_21_46.npz inf 80 45 --M2=105 --d1=16 --rho=37/1024
+[   26 s] inverse of the block: 3727
+[   26 s] centre 0: |F| 8.6e-06  Delta 1.6438937451253322
+[   33 s] centre 1: |F| 1.2e-14  Delta 1.6438937451253575
+[   41 s] centre 2: |F| 2.2e-23  Delta 1.6438937451253575
+Traceback (most recent call last):
+  File "/home/sprite/w361z2/solver/inner_conv/nk_point.py", line 225, in <module>
+    if __name__ == "__main__": sys.exit(main())
+                                        ~~~~^^
+  File "/home/sprite/w361z2/solver/inner_conv/nk_point.py", line 216, in main
+    o = s.bounds(); st, mt, b0 = s.st, s.mt, o["b0"]; jj, mc = mt.cols; R = o["R"]
+  File "/home/sprite/w361z2/solver/inner_conv/nk_point.py", line 184, in bounds
+    mt = s.mt = Matrices(st, J, M2, Lm, N1, s.tol); X = s.inverse(mt) if X is None else X; X = X * 2.1 if mutate == "inverse" else X; jj, mc = mt.cols; inside = (jj <= J) & (mc <= M); inb = (mt.jr <= J) & (abs(mt.mr) <= M); s.X, s.inside = X, inside
+                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w361z2/solver/inner_conv/nk_point.py", line 68, in __init__
+    k, dZ = rest(d); V = s.mul("G", s.o, s.v, k) + s.mul("c", s.o, s.o, dZ); V *= s.a[:, :, None]; gf = s.box(s.f["G"], s.o); V[:, :, -1] += -1j * s.o[None] / (2 * j + 1 + 1j * s.o[None] * w) * s.a * gf; s.V = V[:N1 + 1].reshape((N1 + 1) * len(s.o), nc)
+            ~~~~^^^
+  File "/home/sprite/w361z2/solver/inner_conv/nk_point.py", line 64, in rest
+    def rest(d): k = s.I(d); return k, S_Z + s.B(s.mul("W", s.o, s.v, k))
+                                             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w361z2/solver/inner_conv/nk_point.py", line 85, in B
+    def B(s, X): out = np.zeros_like(X); out[:-1] = s.b[:-1, :, None] * X[1:]; return out
+                                                    ~~~~~~~~~~~~~~~~~~^~~~~~~
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 875. MiB for an array with shape (97, 136, 4347) and data type complex128
+# exit=1
