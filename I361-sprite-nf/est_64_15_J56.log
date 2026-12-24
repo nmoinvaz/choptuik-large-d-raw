@@ -1,0 +1,18 @@
+defect ||A F(X_0)|| in the same weights: block part 7.559e-07, total 2.081e+01 (the tail part is the truncation of the center at J_0 = 56, M_0 = 15)
+rho 0.05 big (J 76, M 29) block (J 64, M 15) block size 4914 tail size 6230
+residual of the embedded center 7.90e-01  (rows beyond the center's J are its truncation)
+unweighted: return 1.835e+02 leakage 2.073e+02 ||A_b|| 7.631e+05
+best weights Y,Z,P,E,g,omega: [1.0000e+00 9.5572e-03 9.7401e-05 1.5989e-02 4.1495e+00 1.2974e+00]
+weighted: return 1.0368  leakage 1.0368  ||A_b|| 1.898e+07  rounding of I - A_b J_b 1.57e-07
+tail coupling Q[row field][column field], fields Y Z P E g, columns j = 30 to 34 (row-diagonal normalised):
+[[  0.      0.031   0.      0.      2.473]
+ [ 37.547   0.      0.      0.    361.695]
+ [ 18.258   0.008   0.      0.      0.   ]
+ [  0.      0.      0.946   0.005   0.   ]
+ [  0.      0.      0.      0.001   0.071]]
+spectral radius of Q: 1.189610932572402
+center residual on rows j < 56, |mu| <= 15: 1.03e-13
+integrity (block inverse and center): OK
+return and leakage: NOT both below 1 (does not close)
+estimate: FAILED (a part is >= 1, the block inverse is wrong, or the center is not a solution)
+exit 1

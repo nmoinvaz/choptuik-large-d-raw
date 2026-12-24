@@ -1,0 +1,6 @@
+M1 - T4                    -> x**2*C(x**2/n, theta)*E(x**2/n, theta)/n**2
+a*M2 - u*T3                -> x**2*(-n**4*E(x**2/n, theta) - n**3*E(x**2/n, theta) - 2*n**2*x**2*E(x**2/n, theta)**2 + n**2*x**2*E(x**2/n, theta)*Y(x**2/n, theta)**2/2 - 2*n**2*x**2*Subs(Derivative(E(_xi_1, theta), _xi_1), _xi_1, x**2/n) + n*x**2*E(x**2/n, theta)**2 + x**4*E(x**2/n, theta)*Z(x**2/n, theta)**2/2)/(n**5*(n - 1))
+M3 - M4 - xi*T1            -> 0
+M3 + M4 - sqrt(e)*T2       -> 0
+MISMATCH
+exit 1
