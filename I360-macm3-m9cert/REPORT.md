@@ -183,7 +183,9 @@ evidence.
 
 ## Proposed findings row
 
-> M = 9 point certificate, pilot (numerical evidence): zero to a full step of 1.2e-57, same on arc 0.15; start data needs 384 bits; outer width 1e-24; orders 32/20 cost about 29 h a box on dh610 (from M = 7), 32 h for five together. Inner widths, second-order term, arc leg and the arc's margin to a singularity of y+ are untested.
+```text
+M = 9 point certificate, pilot (numerical evidence): zero to a full step of 1.2e-57, same on arc 0.15; start data needs 384 bits; outer width 1e-24; orders 32/20 cost about 29 h a box on dh610 (from M = 7), 32 h for five together. Inner widths, second-order term, arc leg and the arc's margin to a singularity of y+ are untested.
+```
 
 ## Proposed issue comment
 
