@@ -1,0 +1,17 @@
+# read log, issue #361 lit3 (times from date -u)
+- 2026-12-24 ~14:55 Gohberg-Sigal English PDF, https://www.mathnet.ru/php/getFT.phtml?jrnid=sm&paperid=3169&what=fullteng&option_lang=eng, sha256 ffc903e49fb015ff87cea1a74bf8ee37ccfe5093aa586c00606133ae9f9b4f7d, 23 pp, text layer, read Sec 2 (def of normal, Thm 2.1, 2.2) and Sec 6 proof start
+- Trefethen ATAP chapter 8 as M-file, http://www.chebfun.org/ATAP/chap8.m sha256 42e5252f53f52296af5492ff42286ec1c0690fb0f7331f35cc4d1e5887c7166a
+- Ehlich-Zeller: zbMATH review Zbl 0131.06602 (https://zbmath.org/?q=an:0131.06602); paper itself (Springer 503) not obtained; Crossref doi 10.1007/BF01111276
+- scripts/ez_check.py, ez_check.log: LP check of the constant 1/cos(pi d/2N) at zeros of T_N
+- 2026-12-24 Gundlach talk, Joint Math Relativity Colloquium 3/10/24, https://www.southampton.ac.uk/~cjg/talks/vacuumcollapse_jomarec.pdf sha256 92dd902a35482f3a54c7a83e2e99ab628640c9e970c3af177cde43597588d8ea, 18 pp text layer, read pp 15-18
+- INSPIRE cited-by of 1203.3766 (recid 1094078): 30 hits, rt_citing.json; Semantic Scholar citations (24 incl dups) s2_rt.json; new: 2603.29544 Nirenberg problem, 1905.13739
+- R-T TeX re-fetched https://arxiv.org/e-print/1203.3766 sha256 3001c85ab701b60262aa1de7e2f2511e6780d3d7f27cdbcfa9429994423e4295: K enclosed to 1e-80 (choptuik.tex line 135-137), "We do not study perturbations" (line 271)
+- GHJS arXiv 2509.12435 TeX https://arxiv.org/e-print/2509.12435 sha256 e9f781c5c1e259aeb917463d06c9de006d0d18c81e66e5c0ad65e511b4a93fdf: intro 370-380, Theorem mode stability (T:SPECTRAL line 1747), section on IA (lines 2176-2310)
+- Lanford, Physica 124A (1984) 465-470 (Knill archive copy) sha256 6d1d4f722edb5a9f9ee5cec1aab41920da08c79bd52140d5f176654a7d105f89, 6 pp text layer, read all
+- Arioli-Koch FHN author's PDF https://web.ma.utexas.edu/users/koch/papers/fhn/fhn5.pdf sha256 3676e581bd748f2ed2854ff4efbdfe24a2bc58dc1c1860f888fa4592c3b1a94d: intro, Sec 4.2-4.3 by search
+- Lessard-Mireles James JCD 7 (2020) 123-158, par.nsf.gov/servlets/purl/10169724: abstract, intro (36 pp text layer)
+- Barker-Zumbrun MMMAS 26 (2016) par.nsf.gov/servlets/purl/10057683 (19 pp): abstract only so far
+- arXiv abstracts via export API: 2603.27198 2610.39611 2105.06895 2302.12877 2509.16693 1710.02500 2612.15843 2210.11325 2610.01964 2112.10826
+- Emparan-Herzog RMP review TeX arXiv:2003.11394 sha256 5b38843adc5dd4deddb5b7fae6e8a97de894ba6ca8f481d90d1c80343a0fe5c2 read Sec 'Critical collapse and Choptuik scaling' (lines 2092-2140)
+- Koch 2016 abstract from https://web.ma.utexas.edu/users/koch/papers/maps-spec (page text); Lanford IHES preprint P/81/17 https://repo-archives.ihes.fr/A_GARDER/20180409/Test/I_Prepublications/LANFORD/1968-2013/P_81_17/P_81_17.pdf sha256 709125dd1016b8af699bd958e0f39d45d0ecb9aea1b228e2aaf8a7fcb3c39df4 (13 pp, text layer partial, read Sec 2-3 parts)
+- Gameiro-Lessard KS PDF https://www.math.mcgill.ca/jplessard/PDEs_files/KS_v10.pdf sha256 48956e45b913481f9a8c9d9e26896e7eb37c9f35595d9cb9b08b326b67ded608 (35 pp text layer): abstract, intro lines 80-104, Floquet theorems 8.x by search
