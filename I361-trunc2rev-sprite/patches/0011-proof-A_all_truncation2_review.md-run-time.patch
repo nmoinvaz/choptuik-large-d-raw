@@ -1,0 +1,24 @@
+From bda8e9c9fa9031fa985afe89bcf3280b484f25f3 Mon Sep 17 00:00:00 2001
+From: Nathan Moinvaziri <nathan@nathanm.com>
+Date: Thu, 24 Dec 2026 21:34:03 +0000
+Subject: [PATCH 11/11] proof: A_all_truncation2_review.md, run time
+
+---
+ proof/A_all_truncation2_review.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/proof/A_all_truncation2_review.md b/proof/A_all_truncation2_review.md
+index 41a0f6712..805285db3 100644
+--- a/proof/A_all_truncation2_review.md
++++ b/proof/A_all_truncation2_review.md
+@@ -166,6 +166,6 @@ or run `trunc_review2_check.py --only=Z` in the Lint workflow. The shift of N′
+ 
+ From `solver/inner_conv`, with `--center=…/I361-modes/center/inf130.json --log=…/I361-modes/single_D/inf130.log`:
+ 
+-    trunc_review2_check.py                 about 40 s, exit 0 (also --only=N,I,E,V,N',D,K,Z,U,H); each --mutate=k0|intk|noac|
++    trunc_review2_check.py                 about 10 s, exit 0 (also --only=N,I,E,V,N',D,K,Z,U,H); each --mutate=k0|intk|noac|
+                                            noshift|nopropD|hole|dropy|halfZ|cutshift exits 1 (with its --only)
+     trunc_review2_check.py --only=Z --csv=MUTATED.csv      my formulas against another bounds file
+-- 
+2.53.0
+

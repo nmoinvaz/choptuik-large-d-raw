@@ -1,0 +1,17 @@
+trunc_check2.py -> exit 0
+trunc_check2.py --mutate=halfint -> exit 1
+trunc_check2.py --mutate=intk -> exit 1
+trunc_check2.py --mutate=nosource -> exit 1
+trunc_check2.py --mutate=nopropD -> exit 1
+trunc_check2.py --mutate=colshift -> exit 1
+trunc_bound2.py $IN/inf130.log data/trunc_norms.json data/trunc_norms2.json /tmp/bm.csv --cut=data/trunc_cut.csv --mutate=XA -> exit 1
+trunc_bound2.py $IN/inf130.log data/trunc_norms.json data/trunc_norms2.json /tmp/bm.csv --cut=data/trunc_cut.csv --mutate=noprop -> exit 1
+trunc_bound2.py $IN/inf130.log data/trunc_norms.json data/trunc_norms2.json /tmp/bm.csv --cut=data/trunc_cut.csv --mutate=notail -> exit 1
+trunc_bound2.py $IN/inf130.log data/trunc_norms.json data/trunc_norms2.json /tmp/bm.csv --cut=data/trunc_cut.csv --mutate=halfint -> exit 1
+trunc_bound2.py $IN/inf130.log data/trunc_norms.json data/trunc_norms2.json /tmp/bm.csv --cut=data/trunc_cut.csv --mutate=oldexp -> exit 1
+trunc_bound2.py $IN/inf130.log data/trunc_norms.json data/trunc_norms2.json /tmp/bm.csv --cut=data/trunc_cut.csv --mutate=twoC -> exit 1
+trunc_bound2.py $IN/inf130.log data/trunc_norms.json data/trunc_norms2.json /tmp/bm.csv --cut=data/trunc_cut.csv --mutate=noshift -> exit 1
+trunc_bound2.py $IN/inf130.log data/trunc_norms.json data/trunc_norms2.json /tmp/bm.csv --cut=data/trunc_cut.csv --mutate=cutshift -> exit 1
+trunc_bound2.py $IN/inf130.log data/trunc_norms.json data/trunc_norms2.json /tmp/bm.csv --cut=data/trunc_cut.csv --mutate=ballfake -> exit 1
+trunc_bound2.py $IN/inf130.log data/trunc_norms.json data/trunc_norms2.json /tmp/bm.csv --cut=data/trunc_cut.csv --mutate=nodouble -> exit 1
+trunc_bound2.py $IN/inf130.log data/trunc_norms.json data/trunc_norms2.json /tmp/bm.csv --whatif=100 -> exit 0

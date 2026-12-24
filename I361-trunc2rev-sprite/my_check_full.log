@@ -1,0 +1,60 @@
+ok   N sigma 0.0 y: file 12.8952906219212, mine 12.8952906219212, (file - mine)/mine +0.0e+00
+ok   N sigma 0.0 y1: file 8.45482890693005, mine 8.45482890693005, (file - mine)/mine +0.0e+00
+ok   N sigma 0.0 e: file 55.6074755767786, mine 55.6074755767786, (file - mine)/mine +0.0e+00
+ok   N sigma 0.0 e1: file 28.7504291126008, mine 28.7504291126008, (file - mine)/mine +0.0e+00
+ok   N sigma 0.3 y: file 24.3852535298227, mine 24.3852535298227, (file - mine)/mine +0.0e+00
+ok   N sigma 0.3 y1: file 13.3305123043987, mine 13.3305123043987, (file - mine)/mine +0.0e+00
+ok   N sigma 0.3 e: file 151.402209772633, mine 151.402209772633, (file - mine)/mine +1.9e-16
+ok   N sigma 0.3 e1: file 55.2876343866684, mine 55.2876343866684, (file - mine)/mine +1.3e-16
+ok   N sigma 0.425 y: file 42.9534483194326, mine 42.9534483194326, (file - mine)/mine +0.0e+00
+ok   N sigma 0.425 y1: file 17.6096531390383, mine 17.6096531390383, (file - mine)/mine +0.0e+00
+ok   N sigma 0.425 e: file 440.991005257447, mine 440.991005113457, (file - mine)/mine +3.3e-10
+ok   N sigma 0.425 e1: file 94.6854331638561, mine 94.6854330198608, (file - mine)/mine +1.5e-09
+ok   N norm0 Y: file 12.8952906232, mine (float64, all powers) 12.8952906219, rel +1.0e-10
+ok   N norm0 E: file 55.6074755823, mine (float64, all powers) 55.6074755768, rel +1.0e-10
+ok   N norm0 c: file 1.53674890595, mine (float64, all powers) 1.5367489058, rel +1.0e-10
+ok   N norm0 Z: file 90.3136651204, mine (float64, all powers) 90.3136651114, rel +1.0e-10
+     [N: 4 s]
+ok   I (I2) <fg>/(<f>|g|) at most 0.255 (powers 0..8, 200 random pairs, both orders), (I3) <f+g>/(<f> + <g>) at most 0.855165
+ok   I sharp case: <1 * 1> = 1.0
+     [I: 0 s]
+ok   E sharp scalar (E = 3.0 at power 0, rho 0.4): |c| = 1.822118800391, C^ = 1.822118800391
+ok   E sharp inhomogeneous: |v| = 0.255096632055, (rho/2) C^ g = 0.255096632055
+ok   E |c|_sigma, |c_M|_sigma / C^ at most 0.9996 on 200 random systems
+     [E: 0 s]
+ok   V actual/bound at most: c - c_M 0.268, W - W_M 0.593, Phi - Phi_M 0.0641 (150 random systems + 18 planted)
+     [V: 0 s]
+ok   N' |w(t)|_psi / Theta'(shifted point) at most 0.0436 on circles of 60 random instances; column |K_M e - K e|_0 / bound at most 0.0007
+ok   N' planted (Y = 0, e at harmonic 3, |t e| = 2.0): |w(t)|_psi = 1.457e-01, Theta' at the center 0, at the shifted point 4.006e+01; bound used 4.006e+01
+     [N': 1 s]
+ok   D center rho 0.04: |delta c|_0/D_0 and |delta c|_sigma/D_sigma at most 0.198, 0.158; |K_M e|_0 / (T's bound with D_0, D_sigma, Omega_sigma) at most 1.21e-03
+ok   D rho 0.4: |delta c|_0/D_0 and |delta c|_sigma/D_sigma at most 0.349, 0.298; |K_M e|_0 / (T's bound with D_0, D_sigma, Omega_sigma) at most 6.69e-04
+ok   D rho 0.8: |delta c|_0/D_0 and |delta c|_sigma/D_sigma at most 0.400, 0.360; |K_M e|_0 / (T's bound with D_0, D_sigma, Omega_sigma) at most 6.63e-04
+ok   D rho 0.4, large Y: the propagator is 22: |delta c|_0/D_0 and |delta c|_sigma/D_sigma at most 0.166, 0.082; |K_M e|_0 / (T's bound with D_0, D_sigma, Omega_sigma) at most 1.90e-04
+ok   D small Y, w 0.05: the gain 1/(2a) is attained: |delta c|_0/D_0 and |delta c|_sigma/D_sigma at most 0.332, 0.316; |K_M e|_0 / (T's bound with D_0, D_sigma, Omega_sigma) at most 3.49e-04
+ok   D small Y, w 0.02: |delta c|_0/D_0 and |delta c|_sigma/D_sigma at most 0.332, 0.316; |K_M e|_0 / (T's bound with D_0, D_sigma, Omega_sigma) at most 1.20e-04
+ok   D summary: delta c / D_0 0.400, delta c / D_sigma 0.360, column / bound 1.21e-03
+     [D: 0 s]
+ok   K log: J 60, M_b 31, M2 101; the columns next to the block are at j <= 61, `high` is j > 61, `wide` |mu| > 101
+ok   K every (power < 400, odd harmonic < 800) is in a class; columns in none: []
+ok   K columns in two classes (so counted twice, which only costs): 0; the third class of T (j <= 61, 101 < mu <= m0 = 101) is empty: True
+ok   K Lemma D' hypothesis m1 - s = 68 > M_b = 31
+     [K: 0 s]
+ok   Z M = 135: Z_A+D 0.9044734 Z_hi+D 0.8841734 Lemma D' 0.7432655 Z_M 0.9044734 R_M 5.15036e-16 C_M 2.1462e+09 (note 2.1705e+09) r_M 1.07831e-14; r_big 2.225e-11; Lemma 2: R + (Z-1)r + Cr^2/2 = -5.149e-16
+ok   Z M = 137: Z_A+D 0.6845587 Z_hi+D 0.6642587 Lemma D' 0.7432655 Z_M 0.7432655 R_M 5.15015e-16 C_M 2.1462e+09 (note 2.1705e+09) r_M 4.01205e-15; r_big 5.981e-11; Lemma 2: R + (Z-1)r + Cr^2/2 = -5.150e-16
+ok   Z M = 155: Z_A+D 0.5204781 Z_hi+D 0.5001781 Lemma D' 0.7432655 Z_M 0.7432655 R_M 5.15000e-16 C_M 2.1462e+09 (note 2.1705e+09) r_M 4.01193e-15; r_big 5.981e-11; Lemma 2: R + (Z-1)r + Cr^2/2 = -5.150e-16
+ok   Z M = infinity: Z 0.7432655, r 4.0119e-15
+ok   Z M = 133 does not close with this P: Z_M = 1.4190
+       M 135: Z_M 0.904473, R_M 5.150360e-16, r_M 1.078309e-14
+       M 137: Z_M 0.743266, R_M 5.150154e-16, r_M 4.012047e-15
+       M 201: Z_M 0.743266, R_M 5.150000e-16, r_M 4.011927e-15
+ok   Z every odd M in [135, 4001]: closes, and the rows of Z_M, R_M, r_M do not grow
+     [Z: 1 s]
+ok   U r_big = 2.225e-11 at M = 135 (Lemma C's ball is 1e-6); the ball of T' is r_135 = 1.0783e-14
+ok   U M = 101: the run's Delta within 6.47e-15 of the center's (T' does not apply)
+ok   U M = 199: ball of T' in Delta [1.6438937451253557, 1.6438937451253592] against the run's 1.6438937451253599 +/- 4.0e-15: meet (necessary, not sufficient)
+ok   U M = 259: ball of T' in Delta [1.6438937451253557, 1.6438937451253592] against the run's 1.6438937451253599 +/- 4.0e-15: meet (necessary, not sufficient)
+     [U: 0 s]
+ok   H least odd M with m0 >= M2 (the note's grid) and my finer grid: 135 (Z_M 0.9028); with m0 free below M2: 123 (Z_M 0.9386, P = (0.425, 0.7589314467251215, 89, 0.425, 34)) (float64, not balls)
+     [H: 0 s]
+PASS

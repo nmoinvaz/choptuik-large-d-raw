@@ -1,0 +1,26 @@
+From 40655dcbab15adae9679092a87c63f0a107fec05 Mon Sep 17 00:00:00 2001
+From: Nathan Moinvaziri <nathan@nathanm.com>
+Date: Thu, 24 Dec 2026 21:29:52 +0000
+Subject: [PATCH 08/11] trunc_review2_check.py: a case where the propagator of
+ Lemma D' is needed
+
+---
+ solver/inner_conv/trunc_review2_check.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/solver/inner_conv/trunc_review2_check.py b/solver/inner_conv/trunc_review2_check.py
+index faad8e988..ed9b94c0a 100644
+--- a/solver/inner_conv/trunc_review2_check.py
++++ b/solver/inner_conv/trunc_review2_check.py
+@@ -276,7 +276,7 @@ def check_Np():
+ # ----- D -----
+ def check_D():
+     d, Yd = read_center(); ok = True; n = 9; om0 = float(d["omega"][:25]); worst0 = worstS = worstT = 0.0; tot = {}
+-    for name, My, M, rho, scale, omv in (("center rho 0.04", 21, 41, RHO, 1.0, om0), ("rho 0.4", 7, 15, 0.4, 0.5, om0), ("rho 0.8", 5, 9, 0.8, 0.3, om0),
++    for name, My, M, rho, scale, omv in (("center rho 0.04", 21, 41, RHO, 1.0, om0), ("rho 0.4", 7, 15, 0.4, 0.5, om0), ("rho 0.8", 5, 9, 0.8, 0.3, om0), ("rho 0.4, large Y: the propagator is 22", 7, 15, 0.4, 1.0, om0),
+                                          ("small Y, w 0.05: the gain 1/(2a) is attained", 5, 21, RHO, 0.05, 0.05), ("small Y, w 0.02", 5, 21, RHO, 0.05, 0.02)):
+         om = omv; c0 = cS = cT = 0.0; H = M + 2 + 2 * My + 10; Y = np.zeros((n, 2 * H + 1), complex)
+         for (j, mu), (a, b) in Yd.items():
+-- 
+2.53.0
+
