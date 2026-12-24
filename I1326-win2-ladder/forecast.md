@@ -220,3 +220,6 @@ Newton ends at |F| 1e-31, degree 8, step at most 0.27. Forecast: 3 to 4 Newton s
 19:20 and 20:10 UTC.
 
 2026-12-24 18:14 score: own-ratio Delta at D 63, round 1, is 1.7192816478718 = first-ties value minus 1.37e-6: forecast (5e-7 to 9e-7) too small. Time 1 h 19 min against 1 h.
+
+## 2026-12-24 18:44 first-order meeting point of the ties at D 63
+Forecast: check passes; Delta moves from 1.7192816478718 by 3e-8 to 3e-7. 5 to 15 min.
