@@ -1,0 +1,88 @@
+start 2026-12-24 06:29:46
+=== controls --box=/home/nathan/Source/out-360s5/boxes/box_M5_s2b_1e-16.json
+C0 clean: expected pass, got pass (relative margins +9.69e-01, +9.85e-01, +9.91e-01, +9.91e-01, +9.89e-01, +9.90e-01)  OK
+C1 jump sign flipped, D_nu + conj D_-nu: expected fail, got fail (relative margins -3.00e+16, -1.40e+16, -1.94e+14, -1.40e+14, -2.03e+14, -1.64e+14)  OK
+C2 conjugation dropped, D_nu - D_-nu: expected fail, got fail (relative margins -3.42e+16, -1.43e+16, -2.14e+14, -1.58e+13, -2.32e+14, -3.06e+13)  OK
+C3 -conj J (null: same zeros): expected pass, got pass (relative margins +9.69e-01, +9.85e-01, +9.91e-01, +9.91e-01, +9.89e-01, +9.90e-01); zero enclosure overlaps C0's: True  OK
+C4 J_nu -> (nu + 1) J_nu (null: same zeros): expected pass, got pass (relative margins +9.69e-01, +9.85e-01, +9.91e-01, +9.91e-01, +9.89e-01, +9.90e-01); zero enclosure overlaps C0's: True  OK
+C5 zero planted outside, moved by 2h in A: expected fail, got fail (relative margins -1.03e+00, +9.85e-01, +9.91e-01, +9.91e-01, +9.89e-01, +9.90e-01)  OK
+C6 zero planted inside, moved by (h/2, -3h/10, w/4, ...): expected pass, got pass (relative margins +4.69e-01, +6.85e-01, +7.41e-01, +7.41e-01, +7.39e-01, +7.40e-01)  OK
+C6b zero planted inside, moved by half the clean margins (alternating signs): expected pass, got pass (relative margins +4.85e-01, +4.92e-01, +4.95e-01, +4.95e-01, +4.95e-01, +4.95e-01)  OK
+C7 g(p^) widened by 1e3 h |S| in the outer components: expected fail, got fail (relative margins -1.34e+03, -4.47e+02, +9.91e-01, +9.91e-01, +9.89e-01, +9.90e-01)  OK
+C8 zero planted outside in the first higher-harmonic coordinate, moved by 2w: expected fail, got fail (relative margins +9.69e-01, +9.85e-01, -1.01e+00, +9.91e-01, +9.89e-01, +9.90e-01)  OK
+CONTROLS ALL AS EXPECTED
+exit 0
+=== d2check --box=/home/nathan/Source/out-360s5/boxes/box_M5_s2b_1e-16.json --fd=/home/nathan/Source/choptuik-360s5/solver/proof/data/A_M2_fd_M5_s2b.json
+D2 check M = 5 (no mutation): Y l W(X) contains Y D^2 gt(0) from the finite differences: True; its midpoint is within 3 err + 1e-10 |FD| of them: False; worst |dev| / tolerance 1.25e-06, worst midpoint ratio 1.22e+02, worst relative deviation 3.31e+04
+   (Y D^2 gt)_0,55: FD -3.230646e+31  enclosure -3.230646e+31 +- 2.8e+26  (FD error 2.2e+20)
+   (Y D^2 gt)_0,44: FD +3.230609e+31  enclosure +3.230609e+31 +- 2.8e+26  (FD error 2.2e+20)
+   (Y D^2 gt)_1,45: FD +1.302849e+31  enclosure +1.302849e+31 +- 1.2e+26  (FD error 9.9e+19)
+   (Y D^2 gt)_0,24: FD -3.510822e+30  enclosure -3.510822e+30 +- 3.0e+25  (FD error 2.4e+19)
+   (Y D^2 gt)_0,35: FD +3.500852e+30  enclosure +3.500852e+30 +- 3.0e+25  (FD error 2.4e+19)
+   (Y D^2 gt)_1,55: FD -3.423541e+30  enclosure -3.423541e+30 +- 1.2e+26  (FD error 1.3e+20)
+exit 1
+=== d2check --box=/home/nathan/Source/out-360s5/boxes/box_M5_s2b_1e-16.json --fd=/home/nathan/Source/choptuik-360s5/solver/proof/data/A_M2_fd_M5_s2b.json --mutate=fd
+D2 check M = 5 (no mutation, FD scaled): Y l W(X) contains Y D^2 gt(0) from the finite differences: False; its midpoint is within 3 err + 1e-10 |FD| of them: False; worst |dev| / tolerance 1.29e+00, worst midpoint ratio 9.84e+03, worst relative deviation 3.31e+04
+   (Y D^2 gt)_0,55: FD -3.230650e+31  enclosure -3.230646e+31 +- 2.8e+26  (FD error 2.2e+20)
+   (Y D^2 gt)_0,44: FD +3.230613e+31  enclosure +3.230609e+31 +- 2.8e+26  (FD error 2.2e+20)
+   (Y D^2 gt)_1,45: FD +1.302850e+31  enclosure +1.302849e+31 +- 1.2e+26  (FD error 9.9e+19)
+   (Y D^2 gt)_0,24: FD -3.510825e+30  enclosure -3.510822e+30 +- 3.0e+25  (FD error 2.4e+19)
+   (Y D^2 gt)_0,35: FD +3.500855e+30  enclosure +3.500852e+30 +- 3.0e+25  (FD error 2.4e+19)
+   (Y D^2 gt)_1,55: FD -3.423545e+30  enclosure -3.423541e+30 +- 1.2e+26  (FD error 1.3e+20)
+exit 1
+=== krawczyk --box=/home/nathan/Source/out-360s5/boxes/box_M5_s2b_1e-16.json --hier
+[[1.32e-16 9.50e-08 1.64e-10 4.63e-10 5.65e-05 5.63e-05 5.18e-05 5.18e-05 3.22e-10 6.98e-05 6.96e-05 6.41e-05 6.41e-05 3.80e-03 9.52e-04 7.02e-03 5.07e-04 3.78e-03 4.72e-04 7.00e-03 3.23e-03
+  9.37e-05 3.23e-03]
+ [6.85e-17 5.41e-08 7.54e-11 2.16e-10 2.51e-05 2.50e-05 2.30e-05 2.30e-05 1.51e-10 3.10e-05 3.09e-05 2.84e-05 2.84e-05 5.81e-04 2.97e-03 9.08e-04 2.79e-03 5.63e-04 2.79e-03 8.92e-04 3.42e-04
+  2.61e-03 3.42e-04]
+ [1.36e-15 7.99e-07 4.61e-12 1.51e-11 1.28e-06 1.27e-06 1.17e-06 1.17e-06 1.22e-11 1.59e-06 1.58e-06 1.45e-06 1.45e-06 3.92e-04 1.86e-03 6.20e-04 1.75e-03 3.80e-04 1.75e-03 6.09e-04 2.38e-04
+  1.64e-03 2.38e-04]
+ [2.98e-15 7.98e-07 4.73e-12 1.48e-11 1.30e-06 1.30e-06 1.20e-06 1.20e-06 1.12e-11 1.61e-06 1.61e-06 1.48e-06 1.48e-06 9.36e-04 7.45e-04 1.76e-03 5.95e-04 9.34e-04 5.84e-04 1.75e-03 8.20e-04
+  4.52e-04 8.20e-04]
+ [2.06e-15 7.41e-06 4.94e-12 1.62e-11 1.37e-06 1.37e-06 1.26e-06 1.26e-06 1.31e-11 1.70e-06 1.69e-06 1.56e-06 1.56e-06 4.80e-04 1.98e-03 7.74e-04 1.87e-03 4.67e-04 1.87e-03 7.63e-04 3.05e-04
+  1.75e-03 3.06e-04]
+ [2.48e-15 7.41e-06 5.03e-12 1.56e-11 1.39e-06 1.39e-06 1.27e-06 1.27e-06 1.18e-11 1.72e-06 1.72e-06 1.58e-06 1.58e-06 9.91e-04 9.25e-04 1.87e-03 7.55e-04 9.89e-04 7.43e-04 1.86e-03 8.75e-04
+  5.93e-04 8.75e-04]]
+   A        in [3.66191024059821, 3.66191024059822]  (radius 3.06e-18)
+   w/w_inf  in [1.10297418270146, 1.10297418270147]  (radius 1.50e-18)
+   B3       in [0.280635197338967, 0.280635197338968]  (radius 1.24e-18)
+   C3       in [0.0194598009346244, 0.0194598009346245]  (radius 6.49e-20)
+   B5       in [0.0224339798865557, 0.0224339798865558]  (radius 1.83e-19)
+   C5       in [0.00279824463107907, 0.00279824463107908]  (radius 2.01e-20)
+hier.py check M = 5: (a) inside the hull of p(X): False (per solve [False, False]); (b) agreement within 3x hier's spread: False
+   A        |hier - certified| <= 9.43e-01   hier spread 1.7e-11   hull half-width 1.0e-16
+   w/w_inf  |hier - certified| <= 1.04e-01   hier spread 1.6e-11   hull half-width 1.0e-16
+   B3       |hier - certified| <= 1.31e-01   hier spread 6.9e-12   hull half-width 6.2e-17
+   C3       |hier - certified| <= 4.74e-03   hier spread 7.7e-13   hull half-width 3.7e-18
+   B5       |hier - certified| <= 1.40e-02   hier spread 7.3e-13   hull half-width 9.5e-18
+   C5       |hier - certified| <= 1.33e-03   hier spread 1.4e-13   hull half-width 1.1e-18
+exit 1
+=== krawczyk --box=/home/nathan/Source/out-360s5/boxes/box_M5_s2b_1e-16.json --mutate=hier --hier
+[[1.32e-16 9.50e-08 1.64e-10 4.63e-10 5.65e-05 5.63e-05 5.18e-05 5.18e-05 3.22e-10 6.98e-05 6.96e-05 6.41e-05 6.41e-05 3.80e-03 9.52e-04 7.02e-03 5.07e-04 3.78e-03 4.72e-04 7.00e-03 3.23e-03
+  9.37e-05 3.23e-03]
+ [6.85e-17 5.41e-08 7.54e-11 2.16e-10 2.51e-05 2.50e-05 2.30e-05 2.30e-05 1.51e-10 3.10e-05 3.09e-05 2.84e-05 2.84e-05 5.81e-04 2.97e-03 9.08e-04 2.79e-03 5.63e-04 2.79e-03 8.92e-04 3.42e-04
+  2.61e-03 3.42e-04]
+ [1.36e-15 7.99e-07 4.61e-12 1.51e-11 1.28e-06 1.27e-06 1.17e-06 1.17e-06 1.22e-11 1.59e-06 1.58e-06 1.45e-06 1.45e-06 3.92e-04 1.86e-03 6.20e-04 1.75e-03 3.80e-04 1.75e-03 6.09e-04 2.38e-04
+  1.64e-03 2.38e-04]
+ [2.98e-15 7.98e-07 4.73e-12 1.48e-11 1.30e-06 1.30e-06 1.20e-06 1.20e-06 1.12e-11 1.61e-06 1.61e-06 1.48e-06 1.48e-06 9.36e-04 7.45e-04 1.76e-03 5.95e-04 9.34e-04 5.84e-04 1.75e-03 8.20e-04
+  4.52e-04 8.20e-04]
+ [2.06e-15 7.41e-06 4.94e-12 1.62e-11 1.37e-06 1.37e-06 1.26e-06 1.26e-06 1.31e-11 1.70e-06 1.69e-06 1.56e-06 1.56e-06 4.80e-04 1.98e-03 7.74e-04 1.87e-03 4.67e-04 1.87e-03 7.63e-04 3.05e-04
+  1.75e-03 3.06e-04]
+ [2.48e-15 7.41e-06 5.03e-12 1.56e-11 1.39e-06 1.39e-06 1.27e-06 1.27e-06 1.18e-11 1.72e-06 1.72e-06 1.58e-06 1.58e-06 9.91e-04 9.25e-04 1.87e-03 7.55e-04 9.89e-04 7.43e-04 1.86e-03 8.75e-04
+  5.93e-04 8.75e-04]]
+   A        in [3.66191024059821, 3.66191024059822]  (radius 3.06e-18)
+   w/w_inf  in [1.10297418270146, 1.10297418270147]  (radius 1.50e-18)
+   B3       in [0.280635197338967, 0.280635197338968]  (radius 1.24e-18)
+   C3       in [0.0194598009346244, 0.0194598009346245]  (radius 6.49e-20)
+   B5       in [0.0224339798865557, 0.0224339798865558]  (radius 1.83e-19)
+   C5       in [0.00279824463107907, 0.00279824463107908]  (radius 2.01e-20)
+hier.py check M = 5 [mutated]: (a) inside the hull of p(X): False (per solve [False, False]); (b) agreement within 3x hier's spread: False
+   A        |hier - certified| <= 9.43e-01   hier spread 1.7e-11   hull half-width 1.0e-16
+   w/w_inf  |hier - certified| <= 1.04e-01   hier spread 1.6e-11   hull half-width 1.0e-16
+   B3       |hier - certified| <= 1.31e-01   hier spread 6.9e-12   hull half-width 6.2e-17
+   C3       |hier - certified| <= 4.74e-03   hier spread 7.7e-13   hull half-width 3.7e-18
+   B5       |hier - certified| <= 1.40e-02   hier spread 7.3e-13   hull half-width 9.5e-18
+   C5       |hier - certified| <= 1.33e-03   hier spread 1.4e-13   hull half-width 1.1e-18
+exit 1
+end 2026-12-24 06:29:47
+rc 0

@@ -1,0 +1,18 @@
+start 2026-12-24 02:51:47
+M = 5 discs by row radius: 0:2:50
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-360s5/solver/proof/lemma6b1_cover_M5_discs.py", line 44, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/choptuik-360s5/solver/proof/lemma6b1_cover_M5_discs.py", line 40, in main
+    C.main()
+    ~~~~~~^^
+  File "/home/nathan/Source/choptuik-360s5/solver/proof/lemma6b1_cover_M.py", line 1014, in main
+    row_run(M, rw["j"], h)
+    ~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-360s5/solver/proof/lemma6b1_cover_M.py", line 689, in row_run
+    assert ray["h"] == h and ray["rho"] == [x["rho"] for x in rows], "ray.json made with another design or box"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ray.json made with another design or box
+end 2026-12-24 02:51:47
+rc 1
