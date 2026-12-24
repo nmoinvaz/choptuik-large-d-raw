@@ -1,0 +1,11 @@
+b8_alg_check: draws per op 300, seed 1, flint prec 53, mutate 'dropkey'
+op      draws  refused violations       min(b/t)-1
+refuse    300        0          0             none   must refuse 300, did 300
+mono      300        2          0         5.85e-17
+sum       300        4     103694             -1.0
+mul       300        6     157300             -1.0
+quot      300       56      56214             -1.0
+inv       300        9      26615      -2.332e+215
+desc      300        0          0        6.505e-17
+q         300       50     207022             -1.0
+FAIL: a bound below the true value

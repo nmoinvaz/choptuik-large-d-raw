@@ -1,0 +1,38 @@
+[0] gap_count.py selftest :: selftest: 84 points, 12 leaves, 2 ZERO cells, windings add to 2, box 2: PASS
+[1] gap_count.py selftest --mutate=corners :: selftest: 70 points, 45 leaves, 3 ZERO cells, windings add to 3, box 2: FAIL [mutated: corners]
+[0] hf_points.py selftest :: SELFTEST PASS
+[1] hf_points.py selftest --mutate=predictor :: SELFTEST FAIL [mutated: predictor]
+[0] path_check compare r06 0.750000_2.050000 :: |dr1|/|r1| 1.736e-18 at most 1e-10: PASS
+[0] path_check compare r09 0.750000_2.050000 :: |dr1|/|r1| 3.435e-14 at most 1e-10: PASS
+[0] path_check compare phi2 0.750000_2.050000 :: |dr1|/|r1| 2.658e-24 at most 1e-10: PASS
+[0] path_check compare phi3 0.750000_2.050000 :: |dr1|/|r1| 6.046e-24 at most 1e-10: PASS
+[0] path_check compare rho10 0.750000_2.050000 :: |dr1|/|r1| 7.875e-24 at most 1e-10: PASS
+[0] path_check compare rate1e9 0.750000_2.050000 :: |dr1|/|r1| 0.000e+00 at most 1e-10: PASS
+[0] path_check compare rho08p256 0.750000_2.050000 :: |dr1|/|r1| 1.058e-21 at most 1e-10: PASS
+[0] path_check compare ccw 0.750000_2.050000 --differ=1e-3 :: |dr1|/|r1| 2.000e+00 must exceed 0.001: PASS
+[1] path_check compare r06 0.750000_2.050000 --mutate=shift :: |dr1|/|r1| 1.000e-06 at most 1e-10: FAIL
+[0] path_check compare r06 1.250000_1.950000 :: |dr1|/|r1| 4.781e-19 at most 1e-10: PASS
+[0] path_check compare r09 1.250000_1.950000 :: |dr1|/|r1| 3.205e-14 at most 1e-10: PASS
+[0] path_check compare phi2 1.250000_1.950000 :: |dr1|/|r1| 2.822e-23 at most 1e-10: PASS
+[0] path_check compare phi3 1.250000_1.950000 :: |dr1|/|r1| 9.358e-22 at most 1e-10: PASS
+[0] path_check compare rho10 1.250000_1.950000 :: |dr1|/|r1| 4.872e-23 at most 1e-10: PASS
+[0] path_check compare rate1e9 1.250000_1.950000 :: |dr1|/|r1| 0.000e+00 at most 1e-10: PASS
+[0] path_check compare ccw 1.250000_1.950000 --differ=1e-3 :: |dr1|/|r1| 2.000e+00 must exceed 0.001: PASS
+[1] path_check compare r06 1.250000_1.950000 --mutate=shift :: |dr1|/|r1| 1.000e-06 at most 1e-10: FAIL
+[1] path_check compare rho08 (128 bits) 0.75,2.05 (expected FAIL: precision) :: |dr1|/|r1| 1.372e-06 at most 1e-10: FAIL
+[0] path_check compare rho07p512 :: |dr1|/|r1| 6.452e-23 at most 1e-10: PASS
+[0] gap_count.py cells --dir=D (areas 7, 8, 9) :: CELLS PASS: largest sheet residual 4.21e-04
+[1] gap_count.py cells --dir=D --mutate=sheet :: CELLS FAIL: largest sheet residual 6.80e-02 [mutated: sheet]
+[0] gap_count.py plant --dir=D --gaps=7,8,9 :: PLANT PASS
+[1] gap_count.py plant --dir=D --gaps=7,8,9 --mutate=noplant :: PLANT FAIL [mutated: noplant]
+[0] gap_count.py noise --dir=D :: NOISE PASS: 15 points, largest |dr1|/|r1| 4.05e-06
+[1] gap_count.py noise --dir=D --mutate=noise :: NOISE FAIL: 15 points, largest |dr1|/|r1| 1.00e-02 [mutated: noise]
+[0] hf_series.py series --w=0.5 :: SERIES w 0.5 PASS: largest relative error of the held-out nodes 1.62e-04
+[0] hf_series.py series --w=1.0 :: SERIES w 1.0 PASS: largest relative error of the held-out nodes 8.71e-04
+[0] hf_series.py series --w=2.0 :: SERIES w 2.0 PASS: largest relative error of the held-out nodes 1.52e-03
+[0] hf_series.py series --w=2.55 :: SERIES w 2.55 PASS: largest relative error of the held-out nodes 2.77e-03
+[0] hf_series.py series --w=3.0 :: SERIES w 3.0 PASS: largest relative error of the held-out nodes 1.63e-03
+[0] hf_series.py series --w=3.05 :: SERIES w 3.05 PASS: largest relative error of the held-out nodes 9.01e-04
+[0] hf_series.py series --w=3.55 :: SERIES w 3.55 PASS: largest relative error of the held-out nodes 1.14e-04
+[0] hf_series.py series --w=4.0 :: SERIES w 4.0 PASS: largest relative error of the held-out nodes 5.63e-08
+[1] hf_series.py series --w=2.0 --mutate=bound :: SERIES w 2.0 FAIL: largest relative error of the held-out nodes 1.01e-03 [mutated: bound]

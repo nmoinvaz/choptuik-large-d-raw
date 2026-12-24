@@ -1,0 +1,38 @@
+mutation rho2: 14 of 17 values move by more than 1e-6 relative (exact mode)
+M = 1, ln n_0 = 73.89, exact sums |coef| eps^j |x|^m (at most the certificate): the certificate's value, this implementation's, their ratio
+  S/N0     cert      3801.99 mine     0.258548 ratio 6.80032570163e-5   (below the forecast 0.15)
+  b/N0     cert      21.4766 mine      15.0692 ratio 0.701656276775
+  loc/N0   cert      1318.31 mine  2.39099e-25 ratio 1.81367983702e-28   (below the forecast 0.15)
+  int/N0   cert      2655.22 mine     0.276404 ratio 0.000104098520005   (below the forecast 0.15)
+  S/Na     cert      50995.9 mine     2.118e-8 ratio 4.15328139078e-13   (below the forecast 0.15)
+  b/Na     cert      37073.9 mine      4731.21 ratio 0.127615869713   (below the forecast 0.15)
+  loc/Na   cert      50995.9 mine  1.15594e-22 ratio 2.26672490708e-27   (below the forecast 0.15)
+  int/Na   cert   5.95548e+6 mine   5.69201e+6 ratio 0.955760039617
+  S/Nb     cert     168038.0 mine   1.68983e-8 ratio 1.00562824448e-13   (below the forecast 0.15)
+  b/Nb     cert     194604.0 mine     135119.0 ratio 0.694330229151
+  loc/Nb   cert     168038.0 mine   1.0373e-21 ratio 6.17303127802e-27   (below the forecast 0.15)
+  int/Nb   cert    6.0948e+6 mine   4.53206e+6 ratio 0.743594555208
+  S/F      cert   3.99775e+7 mine   3.59994e+7 ratio 0.900490778824
+  b/F      cert   4.08003e+6 mine   3.87773e+6 ratio 0.95041853895
+  loc/F    cert   5.49156e+6 mine    4.9643e+6 ratio 0.903987130763
+  int/F    cert   8.30899e+7 mine   7.47754e+7 ratio 0.899934018086
+  GL       cert      2038.33 mine  1.23572e-24 ratio 6.06239123896e-28   (below the forecast 0.15)
+mutation rho2: 14 of 17 values move by more than 1e-6 relative (Lemma W mode)
+M = 1, ln n_0 = 73.89, Lemma W discounts of the certificate (must equal it): the certificate's value, this implementation's, their ratio
+  S/N0     cert      3801.99 mine     0.258548 ratio 6.80032570163e-5   <-- DIFFERS
+  b/N0     cert      21.4766 mine      21.4766 ratio 1.0
+  loc/N0   cert      1318.31 mine  2.39099e-25 ratio 1.81367983702e-28   <-- DIFFERS
+  int/N0   cert      2655.22 mine     0.276404 ratio 0.000104098520005   <-- DIFFERS
+  S/Na     cert      50995.9 mine     2.118e-8 ratio 4.15328139078e-13   <-- DIFFERS
+  b/Na     cert      37073.9 mine      37073.9 ratio 1.0
+  loc/Na   cert      50995.9 mine  1.15594e-22 ratio 2.26672490708e-27   <-- DIFFERS
+  int/Na   cert   5.95548e+6 mine   5.69201e+6 ratio 0.955760039617   <-- DIFFERS
+  S/Nb     cert     168038.0 mine   1.68983e-8 ratio 1.00562824448e-13   <-- DIFFERS
+  b/Nb     cert     194604.0 mine     194604.0 ratio 1.0
+  loc/Nb   cert     168038.0 mine   1.0373e-21 ratio 6.17303127802e-27   <-- DIFFERS
+  int/Nb   cert    6.0948e+6 mine   4.53206e+6 ratio 0.743594555208   <-- DIFFERS
+  S/F      cert   3.99775e+7 mine    3.6017e+7 ratio 0.900931873102
+  b/F      cert   4.08003e+6 mine   3.88081e+6 ratio 0.951171883354
+  loc/F    cert   5.49156e+6 mine   4.96588e+6 ratio 0.904276292137
+  int/F    cert   8.30899e+7 mine   7.48141e+7 ratio 0.900399306231
+  GL       cert      2038.33 mine  1.23577e-24 ratio 6.06265492629e-28   <-- DIFFERS

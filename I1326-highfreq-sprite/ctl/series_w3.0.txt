@@ -1,0 +1,31 @@
+w 3.0: 25 nodes A 0.05..1.6; the series is interpolated on the 6 lowest without A = [0.25]: A 0.05..0.35
+  s_k = coefficients of x^k in r1/A (x = A^2), k = 0..5
+   s_0 = 3.9076986e-8   5.3883407e-9i   |s_0| 3.94467e-8
+   s_1 = -1.293332e-8 -5.5924445e-10i   |s_1| 1.29454e-8   |s_1/s_0| 0.32817
+   s_2 = 2.1978532e-9 -9.6190579e-11i   |s_2| 2.19996e-9   |s_2/s_1| 0.16994
+   s_3 = -2.5882915e-10  3.6092403e-11i   |s_3| 2.61333e-10   |s_3/s_2| 0.11879
+   s_4 = 2.3680001e-11 -6.3107228e-12i   |s_4| 2.45065e-11   |s_4/s_3| 0.093775
+   s_5 = -1.7225089e-12  7.7856203e-13i   |s_5| 1.89029e-12   |s_5/s_4| 0.077134
+  s_0, s_1 move by 1.45e-12 (relative) when a seventh node is added
+  q = 0.32817 (the largest |s_k/s_(k-1)|, the tail's assumed ratio); A_0(w) = 1.4417 (|s_0| = the bound of the rest)
+   held out A 0.25: |r1/A - series| 6.13e-22 (relative 1.59e-14), bound of the omitted terms 3.77e-20: PASS
+   held out A 0.4: |r1/A - series| 1.32e-19 (relative 3.52e-12), bound of the omitted terms 1.1e-17: PASS
+   held out A 0.45: |r1/A - series| 1.3e-18 (relative 3.52e-11), bound of the omitted terms 4.58e-17: PASS
+   held out A 0.5: |r1/A - series| 7.39e-18 (relative 2.03e-10), bound of the omitted terms 1.65e-16: PASS
+   held out A 0.6: |r1/A - series| 1.1e-16 (relative 3.13e-9), bound of the omitted terms 1.53e-15: PASS
+   held out A 0.7: |r1/A - series| 9.1e-16 (relative 2.71e-8), bound of the omitted terms 1.02e-14: PASS
+   held out A 0.8: |r1/A - series| 5.28e-15 (relative 1.65e-7), bound of the omitted terms 5.4e-14: PASS
+   held out A 0.85: |r1/A - series| 1.15e-14 (relative 3.7e-7), bound of the omitted terms 1.16e-13: PASS
+   held out A 0.9: |r1/A - series| 2.39e-14 (relative 7.9e-7), bound of the omitted terms 2.39e-13: PASS
+   held out A 0.95: |r1/A - series| 4.74e-14 (relative 1.61e-6), bound of the omitted terms 4.76e-13: PASS
+   held out A 0.975: |r1/A - series| 6.58e-14 (relative 2.27e-6), bound of the omitted terms 6.65e-13: PASS
+   held out A 1.0: |r1/A - series| 9.03e-14 (relative 3.17e-6), bound of the omitted terms 9.23e-13: PASS
+   held out A 1.05: |r1/A - series| 1.66e-13 (relative 6.02e-6), bound of the omitted terms 1.75e-12: PASS
+   held out A 1.1: |r1/A - series| 2.96e-13 (relative 1.11e-5), bound of the omitted terms 3.23e-12: PASS
+   held out A 1.15: |r1/A - series| 5.12e-13 (relative 1.99e-5), bound of the omitted terms 5.86e-12: PASS
+   held out A 1.2: |r1/A - series| 8.64e-13 (relative 3.49e-5), bound of the omitted terms 1.05e-11: PASS
+   held out A 1.25: |r1/A - series| 1.42e-12 (relative 5.99e-5), bound of the omitted terms 1.85e-11: PASS
+   held out A 1.4: |r1/A - series| 5.65e-12 (relative 0.00027), bound of the omitted terms 9.86e-11: PASS
+   held out A 1.6: |r1/A - series| 2.82e-11 (relative 0.00163), bound of the omitted terms 1.09e-9: PASS
+  observed |r1/A - s_0| / |s_0|: 0.471 at A 1.4 (nearest node to A_0); first node at 1 or more: None
+SERIES w 3.0 PASS: largest relative error of the held-out nodes 1.63e-03

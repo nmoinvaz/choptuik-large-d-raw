@@ -1,0 +1,24 @@
+w 2.0: 18 nodes A 0.05..1.6; the series is interpolated on the 6 lowest without A = [0.25]: A 0.05..0.35
+  s_k = coefficients of x^k in r1/A (x = A^2), k = 0..5
+   s_0 = 1.963361e-11 -7.0970069e-11i   |s_0| 7.36358e-11
+   s_1 = 2.2420704e-12  4.7530709e-11i   |s_1| 4.75836e-11   |s_1/s_0| 0.6462
+   s_2 = -5.9952159e-12 -1.4599596e-11i   |s_2| 1.57826e-11   |s_2/s_1| 0.33168
+   s_3 = 2.3823541e-12  2.6043346e-12i   |s_3| 3.52961e-12   |s_3/s_2| 0.22364
+   s_4 = -5.1695677e-13 -2.6461728e-13i   |s_4| 5.80747e-13   |s_4/s_3| 0.16454
+   s_5 = 7.0573858e-14  7.0514188e-15i   |s_5| 7.09253e-14   |s_5/s_4| 0.12213
+  s_0, s_1 move by 2.13e-11 (relative) when a seventh node is added
+  q = 0.6462 (the largest |s_k/s_(k-1)|, the tail's assumed ratio); A_0(w) = 1.0307 (|s_0| = the bound of the rest)
+   held out A 0.25: |r1/A - series| 7.09e-14 (relative 0.000999), bound of the omitted terms 2.85e-21: FAIL
+   held out A 0.4: |r1/A - series| 6.67e-14 (relative 0.000999), bound of the omitted terms 8.58e-19: FAIL
+   held out A 0.45: |r1/A - series| 6.5e-14 (relative 0.000999), bound of the omitted terms 3.64e-18: FAIL
+   held out A 0.5: |r1/A - series| 6.32e-14 (relative 0.000999), bound of the omitted terms 1.33e-17: FAIL
+   held out A 0.6: |r1/A - series| 5.9e-14 (relative 0.000999), bound of the omitted terms 1.3e-16: FAIL
+   held out A 0.7: |r1/A - series| 5.45e-14 (relative 0.000998), bound of the omitted terms 9.28e-16: FAIL
+   held out A 0.8: |r1/A - series| 4.95e-14 (relative 0.000995), bound of the omitted terms 5.37e-15: FAIL
+   held out A 0.9: |r1/A - series| 4.39e-14 (relative 0.000979), bound of the omitted terms 2.72e-14: FAIL
+   held out A 1.0: |r1/A - series| 3.66e-14 (relative 0.000917), bound of the omitted terms 1.3e-13: PASS
+   held out A 1.2: |r1/A - series| 3.09e-14 (relative 0.00101), bound of the omitted terms 5.88e-12: PASS
+   held out A 1.4: |r1/A - series| 2.83e-13 (relative 0.0127), bound of the omitted terms +inf: void (q A^2 >= 1)
+   held out A 1.6: |r1/A - series| 1.47e-12 (relative 0.0957), bound of the omitted terms +inf: void (q A^2 >= 1)
+  observed |r1/A - s_0| / |s_0|: 0.48 at A 1.0 (nearest node to A_0); first node at 1 or more: None
+SERIES w 2.0 FAIL: largest relative error of the held-out nodes 1.01e-03 [mutated: bound]
