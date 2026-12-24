@@ -250,3 +250,60 @@ retried through D 88.9 and then solved D 80 from a start of 1.1e-7.
 raised to 400 where shorter, with no Newton step. At kc 600 every state checked has max |F| <= 2.3e-27
 (`kc_check/summary.txt`, `summary54.txt`). D 47, 50 and 58 give the same |F| at kc 220 and 600. The control, kc 40 at
 D 58, gives 2.1e-9. So no state was re-solved.
+
+## Harmonics 13 and 15 free (h13_z1/, h15_z1/)
+
+Full solves by `h13full.sh D STATE` and `h15full.sh D STATE`. Each stops at its floor above `--tol`, so none says
+"converged". The first-order bound gain x |F| is not usable at several D (it reaches 6e-2 at D 80): the Jacobian's gain
+for Delta jumps by many orders between steps. The table is `hp/data/third_solution.csv` on branch `wip/i1326-third-solve`.
+
+| D | Delta, harmonic 13 free | minus held | harmonic 15 free minus that |
+| --- | --- | --- | --- |
+| 47 | 1.850787777220 | +5.89e-08 | +7.0e-09 |
+| 58 | 1.762413879010 | -1.68e-08 | +3.8e-09 |
+| 80 | 1.659070975157 | -2.50e-08 | -1.9e-10 |
+| 250 | 1.473591158616 | +6.96e-10 | -2.8e-18 |
+| 300 (out of line) | 1.458946857310 | +3.14e-09 | +2.6e-09 |
+| 360 | 1.446724379823 | +5.79e-10 | -2.1e-16 |
+| 425.1 | 1.437353003791 | +4.69e-10 | -3.4e-17 |
+| 519 | 1.427965185660 | +3.49e-10 | 0 |
+| 896 | 1.410047909001 | +1.46e-10 | +3.1e-21 |
+| 1291 (out of line) | 1.402486272951 | +1.79e-09 | +8.7e-19 |
+
+"Held" is the row with harmonics to 11 released. From D 250 up the harmonic 13 shift falls as D grows, except at 300 and
+1291. The cause is not known. Those rows have error "open" in the table.
+
+- D 1291: the release run passed harmonic 11 by its rule without applying the step (dDelta -5.1e-11). That is far
+  smaller than the 1.8e-9 in question. A quad-double release of harmonic 13 there gave -9.7e-10 for its first step.
+- D 300: a harmonic 15 solve straight from the held state (`h15held.sh`, `h15_from_held/`) did not converge in 12 steps.
+  It decides nothing.
+
+## Against t5's values
+
+t5's values come from `ladder_reduce.py` and another start. The two share form S, the crates and the kernel. They were
+sent after the walk's values at D 58 and 47 were on the branch.
+
+| D | t5 | t5 free to | here, held | here, 13 free | here, 15 free |
+| --- | --- | --- | --- | --- | --- |
+| 58 | 1.76241389528146 | 11 | +5.5e-10 | -1.6e-08 | -1.2e-08 |
+| 47 | 1.8507877840 | 23 | -6.6e-08 | -6.8e-09 | +2.7e-10 |
+
+The last three columns are here minus t5. t5 has no value at D 80. t5 also gave D 46 (1.8609550370) and D 45
+(1.8715837528), which were not solved here.
+
+## The limit at D = infinity (limit/)
+
+`hp/third_solution_limit.py`: polynomial in 1/(D - 2) through the 4 to 7 points of largest D. No D = infinity number goes
+in. The +- is the spread over those fits, not a bound.
+
+| rows | Delta | +- | w/w_inf | A | left-out test (1e-9) |
+| --- | --- | --- | --- | --- | --- |
+| harmonic 13 held, 23 points | 1.38529862 | 1.3e-7 | 1.186671 | 4.3651655 | PASS |
+| harmonic 13 free, 10 points | 1.38529868 | 2.0e-7 | 1.186671 | 4.3651656 | FAIL |
+
+With the held rows the known solution's limit on the same code is off by at most 9.2e-9 and the second's by 3.8e-8. The
+table `hp/data/third_solution_limit.csv` holds the held fit only.
+
+The free rows fail at D 58 and 80 (3.2e-5, 8.8e-6), where their spacing is too coarse for the test, and at D 250, 300 and
+896 (2.1e-8, 2.5e-9, 3.8e-9). On D >= 250 alone, without D 300, the left-out points still miss by up to 1.5e-9
+(`limit/without_D300.txt`). The bars were not changed.
