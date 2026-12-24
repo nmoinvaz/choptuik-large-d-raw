@@ -1,0 +1,23 @@
+[    0 s] code nk_point.py bf3ee92e4a03, nk_fixed.py d3f3b95bd18e, nk_cert.py cca0c4c491c7; /home/sprite/out361cutrev/in/START_M3.npz inf 8 1 --Jc=20 --Mc=3 --dN=10 --d1=6 --dm=6 --dL=10 --rho=41/1024 --goal=1e-14 --cut=3 --M2=3
+[    0 s] inverse of the block: 19
+[    0 s] centre 0: |F| 4.5e-07  Delta 1.6186379879339297
+[    1 s] centre 1: |F| 3.8e-07  Delta 1.6186379879339297
+[    1 s] centre 2: |F| 3.1e-07  Delta 1.6186379879339292
+[    1 s] centre 3: |F| 2.7e-07  Delta 1.6186379879339294
+[    1 s] centre 4: |F| 2.3e-07  Delta 1.6186379879339294
+[    2 s] centre 5: |F| 2.0e-07  Delta 1.6186379879339294
+[    2 s] centre 6: |F| 1.8e-07  Delta 1.6186379879339301
+[    2 s] centre 7: |F| 1.7e-07  Delta 1.6186379879339301
+[    2 s] centre 8: |F| 1.6e-07  Delta 1.6186379879339303
+[    3 s] centre 9: |F| 1.7e-07  Delta 1.6186379879339312
+Traceback (most recent call last):
+  File "/home/sprite/out361cutrev/old/nk_point.py", line 311, in <module>
+    if __name__ == "__main__": sys.exit(main())
+                                        ~~~~^^
+  File "/home/sprite/out361cutrev/old/nk_point.py", line 302, in main
+    o = s.bounds(); st, mt, b0 = s.st, s.mt, o["b0"]; jj, mc = mt.cols; R = o["R"]
+  File "/home/sprite/out361cutrev/old/nk_point.py", line 282, in bounds
+    wide = 0.0 if CUT and M2 >= 2 * CUT + 2 else min(beyond(k) for k in range(4, M2 + 2 - M)) + err if far.q < 1 else np.inf       # --cut: past 2 CUT + 2 the derivative has no column left
+                                                 ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() iterable argument is empty
+exit 1

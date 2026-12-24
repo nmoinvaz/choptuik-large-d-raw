@@ -1,0 +1,21 @@
+table_against	0	/home/sprite/venv/bin/python trunc_cut_table.py /home/sprite/out361cutrev/tablelogs /home/sprite/out361cutrev/my_trunc_cut.csv --against=data/theorem_A_frequencies.csv
+table_unit	1	/home/sprite/venv/bin/python trunc_cut_table.py /home/sprite/out361cutrev/tablelogs --against=data/theorem_A_frequencies.csv --mutate=unit
+zero_compare	0	/home/sprite/venv/bin/python trunc_cut_zero_compare.py /home/sprite/out361cutrev/centres/centre_M1.json /home/sprite/out361cutrev/centres/centre_M3.json /home/sprite/out361cutrev/centres/centre_M5.json /home/sprite/out361cutrev/centres/centre_M7.json
+zero_conj	1	/home/sprite/venv/bin/python trunc_cut_zero_compare.py --mutate=conj /home/sprite/out361cutrev/centres/centre_M5.json /home/sprite/out361cutrev/centres/centre_M7.json
+propagator	0	/home/sprite/venv/bin/python trunc_cut_propagator.py
+propagator_mut	1	/home/sprite/venv/bin/python trunc_cut_propagator.py --mutate=ratio
+round_a	0	/home/sprite/venv/bin/python merge_rounding_check.py /home/sprite/out361cutrev/in/START_M9.npz inf 24 3 --Mc=9 --M2=15 --dL=10
+round_a_mut	1	/home/sprite/venv/bin/python merge_rounding_check.py /home/sprite/out361cutrev/in/START_M9.npz inf 24 3 --Mc=9 --M2=15 --dL=10 --mutate=gam
+round_b	0	/home/sprite/venv/bin/python merge_rounding_check.py /home/sprite/out361cutrev/in/START_M9.npz inf 24 3 --cut=9 --Mc=9 --M2=15 --dL=10
+round_c	0	/home/sprite/venv/bin/python merge_rounding_check.py /home/sprite/out361cutrev/in/D1000m3_3_70_1000.npz 1000 24 3 --Mc=3 --M2=15 --dL=30
+landing	0	/home/sprite/venv/bin/python landing_check.py /home/sprite/out361cutrev/in/inf130.json 41/1024 10 5 15
+landing_mut	1	/home/sprite/venv/bin/python landing_check.py /home/sprite/out361cutrev/in/inf130.json 41/1024 10 5 15 --mutate=land
+rounding2	0	/home/sprite/venv/bin/python rounding_check.py /home/sprite/out361cutrev/in/inf130.json 41/1024 10 5 15
+check2	0	/home/sprite/venv/bin/python trunc_cut_check2.py /home/sprite/out361cutrev/in/START_M11.npz
+check2_B_refc	1	/home/sprite/venv/bin/python trunc_cut_check2.py /home/sprite/out361cutrev/in/START_M11.npz --part=B --mutate=refc
+check2_B_refpi	1	/home/sprite/venv/bin/python trunc_cut_check2.py /home/sprite/out361cutrev/in/START_M11.npz --part=B --mutate=refpi
+check2_B_planted	1	/home/sprite/venv/bin/python trunc_cut_check2.py /home/sprite/out361cutrev/in/START_M11.npz --part=B --mutate=plantedtruth
+check2_A_bounds	1	/home/sprite/venv/bin/python trunc_cut_check2.py /home/sprite/out361cutrev/in/START_M11.npz --part=A --mutate=bounds
+check2_A_nopropref	1	/home/sprite/venv/bin/python trunc_cut_check2.py /home/sprite/out361cutrev/in/START_M11.npz --part=A --mutate=nopropref
+faults_nofault	1	/home/sprite/venv/bin/python trunc_cut_faults2.py /home/sprite/out361cutrev/in/START_M11.npz /home/sprite/out361cutrev/faults2_nofault --only=pi_low,no_propagator --procs=2 --mutate=nofault
+check_old	0	/home/sprite/venv/bin/python trunc_cut_check.py /home/sprite/out361cutrev/in/START_M9.npz

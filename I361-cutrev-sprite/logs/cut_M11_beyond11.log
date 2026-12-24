@@ -1,0 +1,29 @@
+[    0 s] code nk_point.py 653ff95e8380, nk_fixed.py d3f3b95bd18e, nk_cert.py cca0c4c491c7; /home/sprite/out361cutrev/in/START_M11.npz inf 60 11 --Jc=130 --Mc=11 --cut=11 --M2=11 --rho=41/1024 --goal=1e-20 --goal=1e-30 --dN=70 --mutate=beyond
+[    9 s] inverse of the block: 733
+[    9 s] centre 0: |F| 6.7e-15  Delta 1.643893737290244
+[   14 s] centre 1: |F| 1.3e-21  Delta 1.6438937372901707
+[   19 s] centre 2: |F| 2.7e-22  Delta 1.6438937372901707
+[   24 s] centre 3: |F| 5.8e-23  Delta 1.6438937372901707
+[   30 s] centre 4: |F| 1.3e-23  Delta 1.6438937372901707
+[   35 s] centre 5: |F| 2.8e-24  Delta 1.6438937372901707
+[   40 s] centre 6: |F| 6.1e-25  Delta 1.6438937372901707
+[   48 s] centre 7: |F| 1.4e-25  Delta 1.6438937372901707
+[   54 s] centre 8: |F| 3.1e-26  Delta 1.6438937372901707
+[   60 s] centre 9: |F| 7.3e-27  Delta 1.6438937372901707
+[   67 s] centre 10: |F| 1.7e-27  Delta 1.6438937372901707
+[   73 s] centre 11: |F| 4.1e-28  Delta 1.6438937372901707
+[   78 s] centre 12: |F| 9.5e-29  Delta 1.6438937372901707
+[   83 s] centre 13: |F| 2.1e-29  Delta 1.6438937372901707
+[   88 s] centre 14: |F| 4.0e-30  Delta 1.6438937372901707
+[   93 s] centre 15: |F| 7.1e-31  Delta 1.6438937372901707
+Traceback (most recent call last):
+  File "/home/sprite/w361cutrev/solver/inner_conv/nk_point.py", line 339, in <module>
+    if __name__ == "__main__": sys.exit(main())
+                                        ~~~~^^
+  File "/home/sprite/w361cutrev/solver/inner_conv/nk_point.py", line 330, in main
+    o = s.bounds(); st, mt, b0 = s.st, s.mt, o["b0"]; jj, mc = mt.cols; R = o["R"]
+  File "/home/sprite/w361cutrev/solver/inner_conv/nk_point.py", line 310, in bounds
+    wide = 0.0 if CUT and M2 >= (2 * CUT + 2 if mutate == "beyond" else CUT) else min(beyond(k) for k in range(4, M2 + 2 - M)) + errf if far.q < 1 else np.inf       # --cut: every column of the subspace |mu| <= CUT is in the matrices
+                                                                                  ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() iterable argument is empty
+exit 1

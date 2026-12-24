@@ -1,0 +1,27 @@
+[    0 s] code nk_point.py bf3ee92e4a03, nk_fixed.py d3f3b95bd18e, nk_cert.py cca0c4c491c7; /home/sprite/out361cutrev/in/D1000_9_70_1000.npz 1000 8 3 --Jc=20 --Mc=5 --dN=10 --d1=6 --dm=6 --dL=10 --rho=41/1024 --goal=1e-14 --M2=9
+[    0 s] inverse of the block: 37
+[    0 s] centre 0: |F| 4.4e-02  Delta 1.6542418961542753
+[    1 s] centre 1: |F| 4.0e-02  Delta 1.6565471179719862
+[    1 s] centre 2: |F| 2.2e-02  Delta 1.624329296500046
+[    1 s] centre 3: |F| 1.1e-02  Delta 1.6382530635570729
+[    1 s] centre 4: |F| 1.5e-02  Delta 1.6194606864250372
+[    1 s] centre 5: |F| 6.9e-03  Delta 1.629172977844966
+[    2 s] centre 6: |F| 8.5e-03  Delta 1.6173858751825188
+[    2 s] centre 7: |F| 1.2e-02  Delta 1.6348682551643585
+[    2 s] centre 8: |F| 1.1e-02  Delta 1.618378559308697
+[    2 s] centre 9: |F| 1.1e-02  Delta 1.6356946105338759
+Traceback (most recent call last):
+  File "/home/sprite/out361cutrev/old/nk_point.py", line 311, in <module>
+    if __name__ == "__main__": sys.exit(main())
+                                        ~~~~^^
+  File "/home/sprite/out361cutrev/old/nk_point.py", line 300, in main
+    s.defect(s.Ya, s.w + arb(1e-6) if mutate == "shift" else s.w, s.st.Eh, True)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/out361cutrev/old/nk_point.py", line 228, in defect
+    L, Mc = s.L, s.Mc; s.Ya, s.w = Ya, w; s.st = State(Fld.of(Ya, Mc), w, s.e, s.rho, s.N, L, Eh, rigorous=rig, its=its if rig else 0); s.r = s.st.AG.rows(); s.big = [[(y - v) for y, v in zip(p, q[L - Mc:L + Mc + 1])] for p, q in zip(Ya, s.r)]
+                                                 ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/out361cutrev/old/nk_point.py", line 73, in __init__
+    s.d = add(new, E, 1, -1); d = s.d.norm(); r = up(rho); q = 1.02 * up(e1) * r * (add(P, E, 1, -2).norm() + E.norm() * up(e) * r * Z.norm() * W.norm() / 2) + 1.02 * up(e) * r * Z.norm() * W.norm() / 2; eps = d / (1 - q); assert q < 0.9 and eps < most, (q, eps)
+                                                                                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (np.float64(0.02516536898697211), np.float64(0.00010004525445714357))
+exit 1

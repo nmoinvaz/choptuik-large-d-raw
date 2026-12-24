@@ -1,0 +1,37 @@
+[  86 s] my fields: |c| 1.536359 |Y| 12.886282 |E| 55.5155; the program's: |c| 1.536359 |Y| 12.886282 |E| 55.5155
+ok   A1 field c: largest difference / largest entry 2.8e-17
+ok   A1 field E: largest difference / largest entry 1.2e-16
+ok   A1 field W: largest difference / largest entry 4.1e-17
+ok   A1 field Z: largest difference / largest entry 1.2e-16
+ok   A1 field Y: largest difference / largest entry 1.0e-39
+ok   A1 field G: 1.7e-16
+ok   A1 A G: 1.9e-16
+ok   A1 matrices: 372 columns, largest relative difference of the entries 3.9e-16
+ok   A2 columns: 0 of 372 above the bound z; largest actual / bound 0.6940193901 (at column 366: j 61, mu 1)
+ok   A2 column of w: actual 2.746e-12 <= zw 2.5e-05
+ok   A3 columns of power J + 2 .. J + 8: actual 0.4125 <= high 0.5701
+     A4 M2 11 >= CUT 11: no column of harmonic <= CUT is outside the matrices (wide 0); the columns above CUT reach 0.09673 and are not needed
+     pieces of high: c^2 / rho 0.4793, d0 back / (J + 3) 0.09085; of wide: landing term 0 of 0; of the column bounds: tail beyond the box (cut) 0.228, errors 0.000129 of 0.7462
+ok   A5 Norms n[c] at (sigma 0.0, x 1.0): program 1.536359, mine 1.536359
+ok   A5 Norms n[Y] at (sigma 0.0, x 1.0): program 12.886282, mine 12.886282
+ok   A5 Norms n[Z] at (sigma 0.0, x 1.0): program 90.073369, mine 90.073368
+ok   A5 Norms n[E] at (sigma 0.0, x 1.0): program 55.515538, mine 55.515538
+ok   A5 Lemma D at (sigma 0.0, x 1.0): |Pi(Y dc)|/(r/2) 13.2 <= n[W] 60.16; |Pi(Z dc)|/(r/2) 93.8 <= n[G] 420.5
+ok   A5 n[W], n[G] at (sigma 0.0, x 1.0) are e^(r |E| / 2) |c| |Y|, |c| |Z|: 1.000000, 1.000000
+ok   A5 Norms n[c] at (sigma 0.3, x 1.0): program 2.1225604, mine 2.1225604
+ok   A5 Norms n[Y] at (sigma 0.3, x 1.0): program 23.588268, mine 23.588268
+ok   A5 Norms n[Z] at (sigma 0.3, x 1.0): program 218.89947, mine 218.89947
+ok   A5 Norms n[E] at (sigma 0.3, x 1.0): program 138.68615, mine 138.68615
+ok   A5 Lemma D at (sigma 0.3, x 1.0): |Pi(Y dc)|/(r/2) 29.43 <= n[W] 804.2; |Pi(Z dc)|/(r/2) 271.6 <= n[G] 7463
+ok   A5 n[W], n[G] at (sigma 0.3, x 1.0) are e^(r |E| / 2) |c| |Y|, |c| |Z|: 1.000000, 1.000000
+ok   A5 Norms n[c] at (sigma 0.0, x 1.3): program 2.0172228, mine 2.0172228
+ok   A5 Norms n[Y] at (sigma 0.0, x 1.3): program 20.089267, mine 20.089267
+ok   A5 Norms n[Z] at (sigma 0.0, x 1.3): program 186.60483, mine 186.60483
+ok   A5 Norms n[E] at (sigma 0.0, x 1.3): program 116.48642, mine 116.48642
+ok   A5 Lemma D at (sigma 0.0, x 1.3): |Pi(Y dc)|/(r/2) 23.73 <= n[W] 840.1; |Pi(Z dc)|/(r/2) 217.8 <= n[G] 7803
+ok   A5 n[W], n[G] at (sigma 0.0, x 1.3) are e^(r |E| / 2) |c| |Y|, |c| |Z|: 1.000000, 1.000000
+ok   A6 remainder of E: 4.872e-35 <= what its factors give 6.816e-37 (+ 1e-24)
+ok   A6 remainder of W: 2.470e-31 <= what its factors give 2.469e-31 (+ 1e-24)
+ok   A6 remainder of G: 1.120e-29 <= what its factors give 1.120e-29 (+ 1e-24)
+     A6 size of what Pi drops from Y^2/2: 5.005e-02 (a fault that keeps it as a remainder adds that to E, which is 4.9e-35); the powers of Y^2/2 above N: 0.0e+00
+ok   A7 R of the program 9.730e-10 >= my residual of the center 9.710e-10
