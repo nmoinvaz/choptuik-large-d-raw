@@ -147,3 +147,14 @@ Forecast: walks as before (next step over 1 and growing), no zero at kf 5 in 40 
 
 ## 2026-12-24 12:54 6 at D 59 on M 64 from its M 48 state, before the run
 Forecast: |Delta(M 64) - 1.7576248133470| is 3e-8 (between 3e-9 and 3e-7); 2 h on 2 threads.
+
+## 2026-12-24 13:24 full Newton for 6 at D 74 on M 48, no held direction
+Forecast: converges to |F| 1e-31 in under 30 steps, |Delta - 1.6359689697732| below 1e-5. 1 h on 2 threads. Even odds: the
+full system's condition number is about 1e25, which the walk exists to avoid.
+
+## 2026-12-24 13:29 score of the full Newton for 6 at D 74, and the march in D
+Full Newton: miss. First step 5.0e-2, damped by 256, still moves Delta by 8.0e-6: stopped by the rule (logs/w6.log).
+
+## 2026-12-24 13:29 march of 6 on M 48 from D 59, one solve to time it
+Forecast: not solved at D 59.25. The line through D 50 and 59 is off by about 1e-3 there, and full Newton's steps are not
+small on this system. 10 min.
