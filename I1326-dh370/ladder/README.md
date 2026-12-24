@@ -10,5 +10,7 @@ Code: branch wip/i1326-ladder of the code repository (solver/inner_stokes/third_
   records, pts/ the tunes, points*.out the drivers' logs, pts.csv, cells.csv and need.txt the first count).
 - loc5/: `third_zero.py locate` at M = 5, 160 bits, on the fifth zero (locate.jsonl; e*.json are the tunes).
 - cheap/: the test of the 128-bit numerics against 160 bits at one point.
-- m7/: M = 7 tunes at the fifth zero (t0 at 256 bits, c0 at 128 bits; t0_untuned_start is a killed first start).
+- m7/: M = 7 tunes at the fifth zero, none finished (killed): t0 and c0 from the M = 5 harmonics (256 and 128 bits),
+  x0 from harmonics extrapolated from Z1 and Z2, s1 the same at A 5.2; *_killed.log are their logs.
 - forecast.md: the forecasts and their scores, written before the runs.
+- grid2/points3.out, cells_final.out, checks.out: the last refinement pass, the final count and the check script's output.

@@ -76,3 +76,24 @@ Z2's M 5 -> 7 changes (log m7/t0.log). Forecast: first evaluation under 40 min, 
 2026-12-24 01:52 UTC: second M = 7 tune in parallel at 128 bits, order 18, local tolerance 1e-24 (m7/c0.*), same start, to
 compare with the 256-bit one (m7/t0.*). Forecast: 3x faster per evaluation, r1 equal to the 256-bit value in 6 digits at every
 evaluation; the grid refinement is cut to 3 processes to pay for it.
+
+## Grid2 third pass (written 2026-12-24 03:10 UTC, before it finishes)
+Run: 70 midpoints of the 17 REFINE + 2 INCOMPLETE leaf cells, 4 processes, 128-bit numerics, ordered by distance from the zero.
+Forecast: about 12 min per point under load 11, so 70 points take ~3.5 h (finish ~06:45 UTC, close to the 07:26 cap). Result: the
+one ZERO cell stays the only one (the located zero 5.455003, 1.362651 lies in it); the REFINE cells far from it become CLEAR.
+Located M = 5 fifth zero: A 5.455002685, w 1.362650708 (inside the forecast box A 5.449-5.466, w 1.360-1.367: scored hit;
+the bilinear grid estimate 5.4656, 1.3424 was off by 0.02 in w).
+
+## M = 7 restart (2026-12-24 03:13 UTC)
+Both pilots (starts from the M = 5 harmonics with Z2's M5->M7 shifts) were killed: 128-bit run at 4900 s still in its first
+evaluation (arc t 0.0236 at h 3.7e-6, would need ~3e5 steps); 256-bit run at ray t 0.977. Forecast I made (first evaluation
+within ~1 h) was wrong. New starts: x0 = harmonics extrapolated linearly in A from the tuned M = 7 Z1 and Z2 vectors to
+A = 5.455 (128-bit); s1 = same extrapolation to A 5.20, w 1.308 (a continuation stop). Forecast: each evaluation 10-20 min under
+load if the ray steps are ~300; if the first one has more than 1500 steps it is the same failure and I stop M = 7 and report it.
+03:33 UTC: x0 first evaluation at 1083 s still in the arc at t 0.13 (h 1.2e-4); s1 (A 5.2) at arc t 0.76 after 1072 s. Score: forecast of
+10-20 min per evaluation was wrong. A tune of ~13 evaluations would take over 4 h each, so a tuned M = 7 point cannot come before the
+07:26 cap. Killed s1; kept x0 for its first evaluation (harmonic step, r1) only; grid2 gets 5 processes.
+04:12 UTC: x0 (extrapolated M = 7 harmonics at the M = 5 zero, 128 bit) after 3543 s: arc t 0.697, h 1.6e-5 and falling (h was 3e-4 at t 0.36),
+so the ray runs into a singularity before t = 1 and the evaluation does not finish. Killed. An M = 7 tune at A 5.455 from a start
+extrapolated from Z1 and Z2 (harmonics off by a few 1e-4 to 1e-3) is not feasible; no M = 7 value of the fifth zero was obtained.
+Grid2 gets 6 processes.
