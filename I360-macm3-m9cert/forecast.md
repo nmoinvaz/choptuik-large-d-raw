@@ -65,3 +65,9 @@ seconds a step; about 7 hours a box run on dh610.
 - growth28 (as growth32 at 28/16, to 05:30): forecast centre |q| about 1e7 times growth32's at the same t, V0 about
   4e3 times, W and state the same, about 6.6 s/step.
 - one finite-difference point (k = 0, s = +1, delta 1e-12, centre9_r15): forecast it runs, 300 to 900 s.
+- kit centre check (m7_zero_mp.py check --M=9 --mixed, rho = xi1 = 0.15), 01:15 UTC: forecast CHECK PASS, 900 to 1800 s.
+## 01:31 UTC
+- score fd9_k0_s1: ran, 533 steps, 998 s (forecast 300 to 900: just above).
+- score kit centre check: CHECK PASS, full step 6.2e-54, 953 s (forecast pass, 900 to 1800).
+- M = 7 main box with growth.py (28/16, rho 0.15, stored chart, h 1e-14), for M = 7's centre |q|(t): forecast it
+  reproduces the stored V0 and W at the same t within 1%, takes about 12,000 s, ends with centre |q| 1e-35 to 1e-33.
