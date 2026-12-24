@@ -1,2 +1,27 @@
 start 2026-12-24 10:20:13
 Waiting for unit i360s5-h3c24 to stop
+Unit i360s5-h3c24 is gone, after 9m37s at 10:29 UTC
+Thu Dec 24 10:29:50 AM UTC 2026
+centre x = ['3.6619102405982119575875662826913567955637521845533', '1.1029741827014623191050008129098276796501232525890', '0.28063519733896711679484899875302484912405532206108', '0.019459800934624459070132756464213250259377933141130', '0.022433979886555778539392759282427651908692203221011', '0.0027982446310790794640752194491909834897040321701445'] (--x)
+lemma S (M = 5) on D (R+ = 0.08^2 = 0.0064, U0 = sqrt2/R+ = 221.0), parameters x^ +- 1e-6: N = 86, k = 20 (forcing allows 85), a_eff = 0.2896
+M = 5, r0 = [0.080000 +/- 1e-10] (R = r0^2), arg xi = 1.178097, kernel rate a = 0.28955, splitting plain: N = 86 terms, weight exponent k = 20 (forcing allows 85)
+  residual numerators: lower coefficients all contain 0: True; first nonzero orders [85, 86] (structural, N for p and v and N - 1 for c: True)
+  forcing ||T(0)||_w <= 7.980e+39
+  largest Lipschitz entries (unweighted): v+5<-p+5 7.59, v-5<-p-5 7.59, v+3<-p+3 3.59, v-3<-p-3 3.59, v+1<-p+1 1.22, v-1<-p-1 1.22
+  contraction constant (weighted max norm) <= 0.9155
+  ball rho = 3.776e+41: ||T(0)|| + Lip rho = 3.537e+41 < rho: True
+  => fixed point exists and is unique in the ball: True; |eta| <= 3.29e-03 at |z| = R (p, v, c variables)
+  D covers the real segment 0 < xi <= 0.06727, and directions arg z <= 3pi/4 - 0.4 up to |xi| = 0.04992 (|u| >= 401.2)
+old sector lemma (M = 5, rays |arg xi - 3pi/8| <= 0.2, |xi| <= 0.07, diag): contraction 0.5348, F + Lip rho < rho: True, ok True
+old sector radius rO = 0.07 reaches lemma S's radius (rO^2 >= R+ sin 0.4): True
+flat estimate (M = 5) on 0 < z <= Z = 0.004489 (xi <= 0.06700), plain, a_r = 0.4102: ||T0|| <= Lambda = 0.5263 < 1: True; largest entries v+5<-p+5 3.66, v-5<-p-5 3.66, v+3<-p+3 1.71, v-3<-p-3 1.71
+flat estimate (M = 5) on 0 < z <= Z = 0.004489 (xi <= 0.06700), diag, a_r = 0.4035: ||T0|| <= Lambda = 0.3925 < 1: True; largest entries v+5<-p+5 3.72, v-5<-p-5 3.72, v+3<-p+3 1.74, v-3<-p-3 1.74
+ALL CHECKS PASS (M = 5): True
+H1 rc 0
+centre x = ['3.6619102405982119575875662826913567955637521845533', '1.1029741827014623191050008129098276796501232525890', '0.28063519733896711679484899875302484912405532206108', '0.019459800934624459070132756464213250259377933141130', '0.022433979886555778539392759282427651908692203221011', '0.0027982446310790794640752194491909834897040321701445'] (--x)
+MUTATION series (top harmonic's coefficient off by 1e-6): lemma S holds: False (must be False)
+H1 mutate=series rc 0
+Thu Dec 24 10:30:00 AM UTC 2026
+Thu Dec 24 10:30:00 AM UTC 2026
+review_1079/perturb_box_M2.py: REVIEW_PERTURB=qr, seed 1, relative size 2.220e-16; python-flint 0.9.0, FLINT 3.6.0
+start data (C^2): N = 135, sup|eta| on the Cauchy box <= 4.93e-20, second-derivative bound of eta 1.97e-13, consistency with the lemma ok; 151 s

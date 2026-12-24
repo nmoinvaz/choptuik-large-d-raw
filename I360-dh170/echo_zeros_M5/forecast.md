@@ -89,3 +89,14 @@ Command: `certify_M.py refine 5 --p=<raw I1272 zero, 59 digits> --iters=2 --tag=
 ## Frame test plan (10:20 UTC 24 Dec)
 - Frame test: review_1079/perturb_box_M2.py (new; perturb_box.py's patches, then certify_M2.main), six box runs (qr perturbation, seeds 1-6, same h 1e-16, w 1e-24/1e-25 as the certificate), each then krawczyk on the whole box and on the sub-box. One run costs a box run, about 4.4 h at nice 19 (M = 3: 35-40 min). Six runs are 26 process-hours.
 - Slots: F1 (after h3c24, about 10:57): H1 at final p^, then seed 1, seed 5. F2 (after rowsD, about 12:10): seeds 2, 6. Seeds 3 and 4 go on the slots of h3rows (about 12:40) and rowsC (about 13:00), after the covering checks. Forecast: seeds 1-5 done by 20:00 UTC (75%); seed 6 by the cap 21:15 (45%). If seed 6 is not done, report 5 of 6 and say so. All margins stay within +0.96..+1.00 of the unperturbed run (80%).
+
+## H0 scored (10:23 UTC 24 Dec)
+- H0 (h0M5.py, start data over p^ +- 1e-9 at r0 0.0622): N 135, contraction 0.4356 (Cauchy box 0.4370), sup eta 3.14e-24, rc 0; the 0.5-wide real box fails ('fixed point not verified'), rc 1. A shift of p^ by 0.5 in A still verifies (N 137, 0.5149), so it is not a control.
+
+## Sets check, maker and H0 (10:25 UTC 24 Dec)
+- theorem_A_sets_M5_s2.py (X_c 9e-25, 1e-30, 1e-31; ball = Krawczyk sub-box): HOLD, rc 0; selftest PASS (null mutations HOLD; wide, centre, kbox, six_a FAIL), rc 0. Forecast was HOLD with the ball inside X_b by 1e-16: met.
+- excited_echo_zeros_M3.py --M=5 written (90f00f02); M = 3 table byte for byte unchanged, its four mutations exit 1. The M = 5 row is not testable until frame, covering and sets logs are stored.
+
+## Covering checks, mutate --j=11 (13:02 UTC 24 Dec)
+- Scored: all 22 rows (476 discs) done by 12:54 UTC (forecast 13:00 at 60%). check PASS rc 0 (6 s). check --drop=5,6 rc 3; --mutate=droprow:0 rc 3 (C8: bands reach b_1 = 392.76 < g0 402). c1check PASS (largest excess 8.1e-15, inflation 1e-11); --mutate=far fires (off-centre points outside); --mutate=nov does not fire at h = 1e-16 (smallest excess 4.8e-16 < inflation), as the script's help says below h = 1e-13: report, far is the control.
+- Forecast mutate --j=11: certifies 0 discs, 20-60 min on one process. Frame seed 4 starts after it.
