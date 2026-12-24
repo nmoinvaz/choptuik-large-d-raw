@@ -184,13 +184,37 @@ Newton solve from the predicted state fails (first step 7.4e-7), so the solve is
 
 One more round moves the last by -9.6e-12 (`logs/ck63.log`, exit 0). Its mutation, the derivatives' sign turned, exits 1.
 
-TIES_74
+### At D 74
+
+A march in the ties from the D 74 state fails past x = 0.064 of the way (the next steps x = 0.095, 0.132 and 0.2 do not
+converge: first step 6e-11, then 2e-8). The mixture of the D 59 ratios and the D 74 ratios has a near double root there.
+
+So the march went in D again, from the own-tied D 63 state (`states/own_march`, `logs/om*.log`):
+
+- Each solved D whose ties are over 1e-11 from the rule's is tied to them and solved again, so only own states enter the
+  predictor.
+- Points close together spoil a high degree. Degree 3 to 5 is used, chosen by the miss on solved states
+  (`diag_deg_own.py`).
+- The step test asked by the coordinator, ten times shorter per Newton step, rejects all 38 solved points of the first march,
+  whose second step is longer than the first. What runs is: first step below 1e-6, and from the fourth step on each at most
+  half the one before.
+
+OWN_74
 
 ## M 64 at D 59
 
 The walk of 6 on M 64 from its M 48 state: its first point has Δ 1.7576248133469616 (|s| 1.4e-25), the M 48 state's value to
 all 17 digits printed. It was stopped there. Only `s`, `t` and Δ of that point were stored; the state on disk is a later walk
 point.
+
+## Solution 7 on M 48
+
+The forecast at D 74, written before any solve (`forecast7.py`, `logs/forecast7.log`): Δ 1.6328 ± 6e-4, A 7.655 ± 0.015.
+The bar is the spread over fit choices; leave-one-out of 6 misses by -8e-4 to -2.1e-3.
+
+The walk from the M 32 state at D 66, resampled, with 6's ratios (`states/seven`, `logs/w766.log`):
+
+SEVEN_WALK
 
 ## Solutions 6 and 7 at D 74, M 32
 
