@@ -1,0 +1,23 @@
+tube 1e-9, clean: exit 0 (want 0): COMPLEX TUBE x +- 1e-9(1+i): True   rho_box / centre 8040.25   [38 s]
+tube 1e-9, real corners at complex points: exit 1 (want 1): MUTATION corners: the tube must FAIL: caught
+tube 1e-9, lemma6_tube_box --mutate=jet: exit 1 (want 1): MUTATION jet: the tube must FAIL: caught
+tube 1.5e-6 (1000 x 1.5e-9): the tube alone: exit 0 (want 0): COMPLEX TUBE x +- 1.5e-6(1+i): True   rho_box / centre 1.21018e+07   [37 s]
+label flow 1.5e-6 (1000 x 1.5e-9): exit 1 (want 1): FAIL: lemma S does not close
+label flow M = 1, 2e-3 (1000 x 2e-6): exit 1 (want 1): FAIL: lemma S does not close
+reflect, clean: exit 0 (want 0): PASS
+reflect, conj y+ kept at complex p: exit 1 (want 1): MUTATION conj: must FAIL: caught
+growth eta = 5.7e-9, clean: exit 0 (want 0): PASS
+growth eta = 1e-2, clean: exit 0 (want 0): PASS
+growth eta = 1e-2, factor left out: exit 1 (want 1): MUTATION nogrowth: must FAIL: caught
+M = 1 start vs record, clean: exit 0 (want 0): M = 1 PLANTED: every ratio <= 1.01: True   (largest 1.000006, smallest 0.702939)
+M = 1 start vs record, bar 0.999: exit 1 (want 1): M = 1 PLANTED: every ratio <= 0.999: False   (largest 1.000006, smallest 0.702939)
+points vs the complex record: exit 0 (want 0): 0 violations
+points vs the REAL record: exit 1 (want 1): 4 violations: seg_pt1.json:TF 1.000000001, seg_pt2.json:frame_mu_hi 1.000000001, seg_pt5.json:TF 1.000000001, seg_pt5.json:frame_mu_hi 1.000000002
+flow at points vs the complex record: exit 0 (want 0): largest entry distance / (sum of radii) = 0.0008004; spread of the points' raw matrices 1.41e-09 against the record's radius 5.12e-06; 0 violations
+flow at points, record radii x 1e-4: exit 1 (want 1): largest entry distance / (sum of radii) = 7.476; spread of the points' raw matrices 1.41e-09 against the record's radius 5.12e-06; 23 violations: [('flow_pt2.js
+H2 paths (targets 0.0045, 0.00855) at points vs the complex records: exit 0 (want 0): 128 leaves compared; largest point / record = 1.000000000; 0 violations
+H2 paths at points vs the REAL records: exit 1 (want 1): 128 leaves compared; largest point / record = 1.000000001; 2 violations: [('path_pt5.json', 0.0045, '/sups/R_C', 1.0000000009744345), ('path_pt5.json', 0.0045, 
+b7cx at ln n = 128.4, clean: exit 0 (want 0): kappa (complex bound / real bound): E 1.000001, l 1.0000011, inv 1.0000027, rho_Rk 1.0000133, Q 1.0000048
+b7cx at ln n = 128.4, C_E x 1e6: exit 1 (want 1): MUTATION E1e6: no ln n may pass: caught
+b7cx at ln n = 128.3, clean (no n passes below 128.4): exit 1 (want 1): MUTATION clean: no ln n may pass: caught
+controls as wanted: 22 of 22

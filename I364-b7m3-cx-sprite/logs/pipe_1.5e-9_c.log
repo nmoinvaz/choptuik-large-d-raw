@@ -1,0 +1,18 @@
+skip /home/sprite/out364cx/raw/I364-b7m3-cx-sprite/tube_cx_1.5e-9.json
+skip /home/sprite/out364cx/raw/I364-b7m3-cx-sprite/seg_cx_1.5e-9_0.00855.json
+skip /home/sprite/out364cx/raw/I364-b7m3-cx-sprite/eps_cx_1.5e-9.json
+run nice -n 10 /home/sprite/venv/bin/python b7_M3_complex.py exec j1_labelflow_M3_rev.py flow --M=3 --ustar=0.00855 --z1=5.042898757493765e-4 --U_far=1900 --piece_far=0.05 --box=1.5e-9 --tubefac=12060 --json=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/flow_cx_1.5e-9_0.00855.json
+skip /home/sprite/out364cx/raw/I364-b7m3-cx-sprite/path_cx_1.5e-9_J1.json
+skip /home/sprite/out364cx/raw/I364-b7m3-cx-sprite/path_cx_1.5e-9_U.json
+skip /home/sprite/out364cx/raw/I364-b7m3-cx-sprite/peak_cx_1.5e-9.json
+skip /home/sprite/out364cx/raw/I364-b7m3-cx-sprite/h2_cx_1.5e-9.json
+skip /home/sprite/out364cx/raw/I364-b7m3-cx-sprite/inputs_cx_1.5e-9.json
+skip /home/sprite/out364cx/raw/I364-b7m3-cx-sprite/start_cx_1.5e-9.json
+skip /home/sprite/out364cx/raw/I364-b7m3-cx-sprite/region_cx_1.5e-9_L82.json
+skip /home/sprite/out364cx/raw/I364-b7m3-cx-sprite/region_cx_1.5e-9_L100.json
+run nice -n 10 /home/sprite/venv/bin/python b7_M3_complex.py exec j1_close_M3.py close --seg=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/seg_cx_1.5e-9_0.00855.json --flows=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/flow_cx_1.5e-9_0.00855.json --eps=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/eps_cx_1.5e-9.json --inputs=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/inputs_cx_1.5e-9.json --h2=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/h2_cx_1.5e-9.json --peak=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/peak_cx_1.5e-9.json --jarc=b8m3_lcj_arc_M3_L82.json --path=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/path_cx_1.5e-9_J1.json,/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/path_cx_1.5e-9_U.json --ustar=0.00855 --lnn=82,100 --out=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/close_cx_1.5e-9.json
+skip /home/sprite/out364cx/raw/I364-b7m3-cx-sprite/h2chain_cx_1.5e-9_U.json
+skip /home/sprite/out364cx/raw/I364-b7m3-cx-sprite/region_cx_1.5e-9_U.json
+run nice -n 10 /home/sprite/venv/bin/python b7_M3_complex.py exec j1_close_M3.py close --seg=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/seg_cx_1.5e-9_0.00855.json --flows=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/flow_cx_1.5e-9_0.00855.json --eps=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/eps_cx_1.5e-9.json --inputs=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/inputs_cx_1.5e-9.json --h2=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/h2chain_cx_1.5e-9_U.json --peak=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/peak_cx_1.5e-9.json --jarc=b8m3_lcj_arc_M3_L82.json --path=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/path_cx_1.5e-9_J1.json,/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/path_cx_1.5e-9_U.json --ustar=0.00855 --lnn=100 --out=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/close_cx_1.5e-9_U.json
+run nice -n 10 /home/sprite/venv/bin/python b7_M3_complex.py b7cx --work=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/work_1.5e-9 --box=1.5e-9 --tubefac=12060 --lnmin=100 --out=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/b7cx_1.5e-9_J1chain.json
+run nice -n 10 /home/sprite/venv/bin/python b7_M3_complex.py b7cx --work=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/work_1.5e-9 --box=1.5e-9 --tubefac=12060 --lnmin=100 --chain=0.0033,0.0048,0.00855 --chain_lnn=100 --chain_anchor=0.0026 --paths_real=b7_M3_path_far.json --out=/home/sprite/out364cx/raw/I364-b7m3-cx-sprite/b7cx_1.5e-9_Uchain.json

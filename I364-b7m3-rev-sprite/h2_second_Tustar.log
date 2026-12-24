@@ -1,0 +1,11 @@
+B5 start at Z = 0.0020935: Perron 0.8537, strict inequality True; x_Phi [52681.8 15347.  15099.1 51026.8]
+path t = 0.00330: c 0.0050 D-ratio 0.5791, E_vol 11.60, sum x_Phi 6.68e+06, xP 550, xC 16.1
+path t = 0.00480: c 0.0050 D-ratio 0.8424, E_vol 12.70, sum x_Phi 1.964e+07, xP 2.04e+03, xC 21.3
+path t = 0.00855: c 0.2301 D-ratio 0.9993, E_vol 18.60, sum x_Phi 7.301e+09, xP 5.07e+05, xC 338
+B5 anchor Z = 0.0026: Perron 0.9656, ok True
+bridge from ('B5', 0.0026) at 0.00248: reach 0.003495
+bridge from ('path', 0.0033) at 0.00330: reach 0.005212
+bridge from ('path', 0.0048) at 0.00480: reach 0.008550  (reaches u*)
+bridge from ('path', 0.00855) at 0.00855: reach 0.008550  (reaches u*)
+the real segment (0, 0.00855] lies in D (r_p = 0.110): True, U0 u* = 0.99930
+ln n = 100.0, pad 1e-12: closes with 2 targets: B5 0.00248, path 0.00330, path 0.00480
