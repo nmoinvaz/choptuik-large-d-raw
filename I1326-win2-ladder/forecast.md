@@ -223,3 +223,7 @@ Newton ends at |F| 1e-31, degree 8, step at most 0.27. Forecast: 3 to 4 Newton s
 
 ## 2026-12-24 18:44 first-order meeting point of the ties at D 63
 Forecast: check passes; Delta moves from 1.7192816478718 by 3e-8 to 3e-7. 5 to 15 min.
+
+## 2026-12-24 19:10 march of D 63 to the first-order ties
+Predicted Delta 1.7192818724493 (moved +2.246e-7, error of that about 1e-9). Forecast: the solved value is within 1e-9 of
+it, about 1 h on 1 thread.
