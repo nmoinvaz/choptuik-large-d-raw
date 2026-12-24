@@ -51,3 +51,8 @@ Solution 5: kf7 - kf5 below 1e-6 at every D and falling. All fifteen D solve, 1.
 Correction stalls at 2e-37 (2^-93, as before), 2e-41 (2^-80), 2e-44 (2^-70), 2e-47 (2^-60): rounding goes as 1/h.
 max |S^-1 e| from refinement 3 below 1e-3 at 2^-80 and beyond. S agrees between 2^-80 and 2^-70 to 1e-3; 2^-60 may be shifted by truncation.
 The kf 11 stage with that h still does not finish in 20 steps: S was only 8% off, which cannot make the steps shrink by 0.7 to 0.98.
+
+## Scored 05:52 UTC: solution 4 with the tail
+Kf 7 within 1e-7 of plain at D 140 to 519: FALSE, 3.2e-7 at D 140 and 3.2e-6 at D 519 (plain held junk above harmonic 7, which kf7 - kf5 did not show).
+All eleven D solve: TRUE. 1 to 1.5 h: FALSE, 1 h 40 min (04:10 to 05:50).
+Limit Delta 1.2962 [1.2950, 1.2975]: FALSE, 1.298614, above the range by 1.1e-3. A 4.942 [4.935, 4.950]: TRUE, 4.939749.
