@@ -1,0 +1,17 @@
+first_40_21 inf130.json spectrum --J=40 --M=21 --cond=4
+first_40_21_t inf130.json spectrum --J=40 --M=21 --tj=0.7 --cond=4
+first_60_31 inf130.json spectrum --J=60 --M=31 --cond=4
+first_60_31_t inf130.json spectrum --J=60 --M=31 --tj=0.7 --cond=4
+tail_second centre_36_big.json tail --J=80
+tail_first inf130.json tail --J=80
+mut_check_omega centre_36_big.json check --mutate=omega
+mut_check_scale centre_36_big.json check --mutate=scale
+mut_check_drop centre_36_big.json check --mutate=drop
+mut_omega centre_36_big.json spectrum --J=60 --M=31 --claim=5 --tj=0.7 --mutate=omega
+mut_scale centre_36_big.json spectrum --J=60 --M=31 --claim=5 --tj=0.7 --mutate=scale
+mut_drop centre_36_big.json spectrum --J=60 --M=31 --claim=5 --tj=0.7 --mutate=drop
+mut_line centre_36_big.json spectrum --J=60 --M=31 --claim=5 --tj=0.7 --mutate=line
+mut_claim4 centre_36_big.json spectrum --J=60 --M=31 --claim=4 --tj=0.7
+mut_claim6 centre_36_big.json spectrum --J=60 --M=31 --claim=6 --tj=0.7
+floquet_J40 centre_36_big.json floquet --J=40 --N=48 --K=36 --NU=70 --ld=0
+floquet_J52 centre_36_big.json floquet --J=52 --N=48 --K=36 --NU=70 --ld=0

@@ -1,0 +1,33 @@
+# 2026-12-24 21:16:03 UTC: mode_second.py inputs/centre_36_big.json floquet --J=40 --N=48 --K=36 --NU=70 --ld=0
+floquet: J=40 n=82 harmonics |nu| <= 70, 48 steps of order 36; theta-form built in 1 s
+monodromy in 12 s: |M|_2 = 4443; |M - M_float|_2 <= 2.883e-07 (residual per unit theta 7.3e-09 = rounding 1.1e-09 + Taylor tail 1.2e-16 + phases 1.4e-12; log-norm bound mu = 3.512)
+multipliers and the modes they belong to (|Im| <= omega):
+  nu = -3.28748611+4.04361982i   |nu| = 5.211375   lambda = 2.20697666-1.18738194i
+  nu = -3.28748611-4.04361983i   |nu| = 5.211375   lambda = 2.20697666+1.18738194i
+  nu = -4.46389954-0.00000001i   |nu| = 4.463900   lambda = 1.99999992+0.00000000i
+  nu = -2.11281874+0.00000001i   |nu| = 2.112819   lambda = 1.00001546-0.00000001i
+  nu = -0.99999251+0.00000004i   |nu| = 0.999993   lambda = -0.00001001-0.00000005i
+  nu = +0.52050819+0.00010625i   |nu| = 0.520508   lambda = -0.87291402-4.19965333i
+  harmonics beyond |nu| = 70: entries below 1.8e-10, allowance 1.5e-03 added to the bound
+Traceback (most recent call last):
+  File "C:\Users\nathan\Source\choptuik-361ms2\solver\inner_conv\mode_second.py", line 490, in <module>
+    if __name__ == "__main__": sys.exit(main())
+                                        ~~~~^^
+  File "C:\Users\nathan\Source\choptuik-361ms2\solver\inner_conv\mode_second.py", line 487, in main
+    F = fld(arg[0]); return dict(check=cmd_check, spectrum=cmd_spectrum, quotient=cmd_quotient, floquet=cmd_floquet, blocks=cmd_blocks, tail=cmd_tail, resolvent=cmd_resolvent)[arg[1]](F)
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\nathan\Source\choptuik-361ms2\solver\inner_conv\mode_second.py", line 429, in cmd_floquet
+    sc = np.exp(-LINE * np.pi / om); R, rtail = sel_vectors(F, J, s); q = quotient_certificate(F, M, eM, R, sc, J, float(kw.get("eps", 2.15e-15)), info["mu"], rtail)
+                                                                          ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\choptuik-361ms2\solver\inner_conv\mode_second.py", line 397, in quotient_certificate
+    val, nC, nCi, rnd, eta = contraction(Mq, delta, float(kw.get("rho_p", 0.9)))
+                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\choptuik-361ms2\solver\inner_conv\mode_second.py", line 380, in contraction
+    C = np.linalg.cholesky(X).conj().T; Ci = np.linalg.inv(C); F = np.eye(n) - C @ Ci; eta = float(np.linalg.norm(F, 2)) + (n + 4) * 4 * 2.0 ** -53 * float(np.linalg.norm(np.abs(C) @ np.abs(Ci), 2))
+        ~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\nathan\Source\venv-i1326u\Lib\site-packages\numpy\linalg\_linalg.py", line 887, in cholesky
+    r = gufunc(a, signature=signature)
+  File "C:\Users\nathan\Source\venv-i1326u\Lib\site-packages\numpy\linalg\_linalg.py", line 147, in _raise_linalgerror_nonposdef
+    raise LinAlgError("Matrix is not positive definite")
+numpy.linalg.LinAlgError: Matrix is not positive definite
+# exit 1

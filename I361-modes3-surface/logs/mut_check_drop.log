@@ -1,0 +1,13 @@
+# 2026-12-24 21:08:18 UTC: mode_second.py inputs/centre_36_big.json check --mutate=drop
+center: max |(2j+1+i mu w) Y - c Z| for j < 100, |mu| <= 150: 6.040e-15
+mode 0: closed-form eigenvector, relative residual of lambda h - L(h, k) for j < 90, |mu| <= 120: 1.063e+01
+mode 1: closed-form eigenvector, relative residual of lambda h - L(h, k) for j < 90, |mu| <= 120: 1.095e+01
+mode 2: closed-form eigenvector, relative residual of lambda h - L(h, k) for j < 90, |mu| <= 120: 9.026e+00
+control: h of mode 0 at lambda = 0.37: |h - K h| / |h| = 1.572e-01 (must be large)
+mode 0: |h - K(lambda) h| / |h| = 9.380e-16
+mode 1: |h - K(lambda) h| / |h| = 1.314e-15
+mode 2: |h - K(lambda) h| / |h| = 8.254e-16
+random lambda: |(lambda - L)(h, B h)_h - (lambda + D1)(1 - K(lambda)) h| / size = 1.622e-16
+the block (20, 11) built by matrices and by the theta-form agree: 1.709e-16
+FAIL check (mutation drop)
+# exit 1
