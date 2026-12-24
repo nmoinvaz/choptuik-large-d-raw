@@ -1,0 +1,43 @@
+  states: 0 form A, 1 form S (D 8)
+guess at D 8 from 1 states, D 8.0000 .. 8.0000, degree 0 in 1/n; degree -1 differs by 1.67e-16 (unknowns), 0.00e+00 (Delta)
+  347 Taylor steps; the guess's max |F| per block 1.1e-30 1.5e-35 1.1e-35 6.1e-36 3.7e-36 1.3e-36 8.1e-37 4.2e-37 2.7e-37 1.9e-13 4.3e-49
+  start: max |F| 1.860e-13, Delta 3.764130288258163376894627528842926401058
+  it 0 starts 23:43:57 UTC
+  it 0: |F| 1.860e-13 -> 1.631e+01, |dz| 1.49e-01, dDelta -6.061e-04, lam 0.5, Delta's gain 1.34e+12, gain |F| 2.18e+13, 225.3 s (J and solves 73 s), Delta 3.763827224289030196891989183142575390864
+  it 1 starts 23:47:42 UTC, predicted end 23:51 UTC (225 s)
+  it 1: |F| 1.631e+01 -> 5.288e+00, |dz| 3.70e-02, dDelta +7.909e-04, lam 1, Delta's gain 1.69e+12, gain |F| 8.93e+12, 2.9 s (J and solves 0 s), Delta 3.764618156364719917277498646108338112059
+  it 2 starts 23:47:45 UTC, predicted end 23:47 UTC (3 s)
+  it 2: |F| 5.288e+00 -> 8.196e-01, |dz| 4.71e-01, dDelta -1.090e-04, lam 0.5, Delta's gain 2.44e+11, gain |F| 2.00e+11, 160.7 s (J and solves 81 s), Delta 3.764563653330874821464305623156475877083
+  it 3 starts 23:50:26 UTC, predicted end 23:53 UTC (161 s)
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1326h/hp/form_s.py", line 2103, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/nathan/Source/choptuik-1326h/hp/form_s.py", line 2097, in main
+    return dict(check=cmd_check, cond=cmd_cond, jump=cmd_jump, planted=cmd_planted, release=cmd_release,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                release_ls=cmd_release_ls, release_joint=cmd_release_joint, mobcheck=cmd_mobcheck,
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                relayout=cmd_relayout, regrid=cmd_regrid)[cmd](sys.argv[2:])
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1326h/hp/form_s.py", line 1143, in cmd_jump
+    z8, conv, recs = newton_o_s(s, z8, float(o["tol"]), int(o["it_max"]), int(o["halvings"]), log, o["mutate"],
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                junk_w=int(o["junk"]), tol_dz=float(o["tol_dz"]), jac=o["jac"],
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                delta_tol=float(o["delta_tol"]), jscale=float(o["jscale"]), res=o["res"],
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                own=bool(int(o["own"])))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1326h/hp/form_s.py", line 910, in newton_o_s
+    dt, gain_own = qj_step(s, zt, Ft, gain=True, jscale=jscale, parts=2 if jac == "dd" else 4, jstore=js,
+                   ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           solve="qd" if jac == "qq" else "dd")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1326h/hp/form_s.py", line 779, in qj_step
+    g = np.asarray(dd_solve(np.ascontiguousarray(Jh.T), np.ascontiguousarray(Jl.T), eD, np.zeros(L))[0])
+                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/venv-1326m/lib/python3.14/site-packages/multidouble/__init__.py", line 208, in dd_solve
+    return _md.dd_solve(_f64(ah, "ah"), _f64(al, "al"), _f64(bh, "bh"), _f64(bl, "bl"), int(max_steps), str(control))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: A: entry (2, 111) is not finite

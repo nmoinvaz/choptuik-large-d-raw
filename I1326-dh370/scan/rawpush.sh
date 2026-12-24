@@ -2,7 +2,7 @@
 # rawpush.sh MSG DIRGLOB...: copy logs and scripts, add the finished lift dirs (globs under scan/full/lift), commit and push the raw repo
 MSG=$1; shift
 S=~/Source/rawpush.1326d/I1326-dh370/scan; cd $S
-cp -n ~/Source/out-1326d/logs/* logs/ 2>/dev/null; cp ~/Source/out-1326d/{rtable.py,kchain.sh,dfree.sh,th_M4.py,free.sh,rawpush.sh} . 2>/dev/null
+cp -n ~/Source/out-1326d/logs/* logs/ 2>/dev/null; cp ~/Source/out-1326d/logs/lift_all.log logs/; cp ~/Source/out-1326d/{rtable.py,kchain.sh,dfree.sh,th_M4.py,free.sh,rawpush.sh,kc_check.py,ratios.py,ratio_start.py,rsolve.sh,lift.sh,solve.sh} . 2>/dev/null
 for L in logs/*; do :; done
 cd ~/Source/rawpush.1326d
 find I1326-dh370/scan -type f | tr 'A-Z' 'a-z' | sort | uniq -d | head -2

@@ -33,3 +33,13 @@ Form S, fourth part (2026-12-23, 16:50 to 19:00 UTC): D 7 on M 48 and M 64, and 
 - lift/M48_knone_direct_D7: TRIAL, NOT converged (k 13 straight to none at M 48: first step no progress, |dz| 117). lift/M48_k29_D7: TRIAL, NOT converged (from k21, killed at |F| 1e4, folder not kept; log only), logs/solve_M48_k29_D7.log, and from k25 (killed, stalled at |F| 5e-5). lift/M64_k29_D7: TRIAL, stalled (|F| 0.16) from k21, killed. lift/M96_k13_D8.5: TRIAL, NOT converged.
 
 Form S, fifth part (2026-12-23, 19:00 to 21:00 UTC): all free (kfreeze none) states at D 12, 10, 9.5, 9 ... on M 48 and M 64, each D from the M 32 mob 1 row of its own D lifted at k13, then the ladder k21, 29, 37, 45, none (dfree.sh, kchain.sh). The form S kernel takes M 32, 48, 64 only. Trials, NOT converged: lift/M96_knone_D10 (kernel), and logs free_M48_D9.5, free_M48_D9.75 (all-free jump in D from D 10 and D 12 states: first step |dz| 1e5 to 1e6, lam 0), solve_M48_k13_D9.5 and solve_M64_k13_D9.5 (k13 jump from the D 10 state, |dz| 7e2). free/ holds their dirs, and lift/M48_knone_D12, lift/M64_knone_D12 are the D 12 states (M 64 lifted from M 48 none).
+
+## Sixth part (2026-12-24 00:00 to 01:30 UTC): kc 600, NOT USED states, ratio starts
+- kc check (`kc_check.py`): |F| at the same z with kc 260, the state's own kc and twice it. The kc 330 states with free p1 harmonics above k21 are wrong
+  (M64_k25_D8.5, M64_k27_D8.5, M48_k21_D8, M48_k29_D8: dirs without suffix) and are NOT USED. Their kc 600 reruns carry the suffix `c600`.
+- `M48_knone_D8.5` and every M 48 and M 64 none state at D 9 and above pass at kc 330 (|F| unchanged at 2x kc).
+- Ratio starts (`ratio_start.py`, `rsolve.sh`): harmonics above the base state's set from z(k+2)/z(k), `--ref=A,B` takes that ratio per k from all-free states at other D.
+  `M48_k21rs_D8c600` (converged, same state as the ladder's k21), `M64_k37rs_D8.5c600` (converged; kc 1200 check fails at 4.1e-17, so NOT USED),
+  `M64_knone_rs_D8.5c600` (converged, passes kc 260/600/1200 at 8.3e-27).
+- FAILED or killed trials, not data: `M48_k37_D8c600` (non-finite Jacobian), `M48_k33_D8c600`, `M64_k29_D8.5c600` (stalled), `M48_k33rs_D8c600` (start |F| 5e31),
+  `M48_k37rs_D8c600` (diverged), `M48_k33_D8`, `M48_k37q_D8`, `M96_k13_D8.5` (kernel limit M 32/48/64), `free/` (all-free extrapolations, fail at step 0).
