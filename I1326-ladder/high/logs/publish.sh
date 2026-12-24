@@ -6,7 +6,7 @@ cd $P
 git fetch -q && git checkout -q --detach origin/main
 mkdir -p $H/logs
 cp $O/README_raw.md $H/README.md
-for d in fourth_77 fourth_q9 fourth_kf9 fifth_kf9 fifth_q9 fourth_M48 fourth_M64 restart restart_1e-4 restart_mutate third third_250b third_kf13 third_left fourth fifth fourth_plain fifth_plain old/fourth_tail; do
+for d in fourth_77 fourth_q9 fourth_kf9 fifth_kf9 fifth_kf11 fifth_M48 fifth_q9 fourth_M48 fourth_M64 restart restart_1e-4 restart_mutate third third_250b third_kf13 third_left fourth fifth fourth_plain fifth_plain old/fourth_tail; do
   s=$O/$d; [ $d = third_left ] && s=$O/old/third_left
   [ -d $s ] && mkdir -p $H/$d && rsync -a --exclude __pycache__ $s/ $H/$d/
 done

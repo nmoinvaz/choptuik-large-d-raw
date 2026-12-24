@@ -187,3 +187,43 @@ to M 48 at the same number of stages is -4.0e-12 (run/d250_M.txt), far below t5'
 ## D 155 and 185 through kf 5 and 7 first (written 11:43 UTC, before)
 Forecast: both solve kf 5,7,9,9 within 30 min; D 155 and 185 on the curve of the others within 1e-7. If kf 9 still
 crawls from the same D's kf 7 state, the node idea is dropped.
+
+11:57 UTC score: D 155 solved kf 5,7,9,9 in 14 min: right so far.
+
+## D 212 through kf 5 and 7 (written 11:57 UTC, before)
+D 155 shows that kf 5 and 7 first gets a kf 9 row from an interpolated start. D 212 and 225 were only tried straight at
+kf 9. Forecast: D 212 solves all four stages within 25 min; if a stage crawls it is stopped and the fit ends at D 200.
+
+## Step 4: two more harmonics, and M 48 (written 12:16 UTC, before)
+Solution 5: kf 11,11 at M 32 moves Delta from the kf 9 row by less than 1e-9 at D 105, 140, 200 (10 min each).
+M 48 at kf 9 moves D 140 and 200 by less than 1e-10, and M 48 at kf 7 moves solution 4 at D 140 by less than 1e-10
+(30 to 50 min each, cap 55).
+
+## D 250 of solution 5, asked by t5 (written 12:17 UTC, before)
+The start is now extrapolated from the converged kf 9 rows at D 140 to 200 and freed to kf 7 first, in place of the
+kf 5 state that crawled. Forecast: solves in 30 min, Delta within 2e-6 of 1.350936 (the degree 4 curve), and then the
+worst left-out miss at K 7 is below 1e-9. M 48 of solution 5 was stopped for it, and solution 4 at D 140 and M 48 dropped.
+
+## M 48 of solution 5, restarted 12:35 UTC beside D 250, D 200 first
+Same forecast as before: M 48 at kf 9 moves D 140 and 200 by less than 1e-10, 30 to 50 min each, cap 55.
+kf 11 score so far: D 105 moved -7.5e-9 and D 140 did not solve, so the 1e-9 forecast is wrong at D 105.
+
+## D 250 score and kf 11 at D 92 and 120 (written 12:36 UTC, before)
+D 250 missed: it solved at kf 7 (Delta 1.350919081867) and crawled at kf 9 for 15 min, |s| 5e-30 to 3.7e-29 with no
+fall, Delta drifting to 1.35048. Stopped. Log scratch/s5_D250_from_rows_crawl.log.
+kf 11 moved D 105 by -7.5e-9, more than the fit's worst left-out miss 5.09e-9 (at D 105). Forecast: D 92 moves by
+1e-8 to 5e-8, D 120 by 5e-10 to 5e-9, 10 min each, and with --side=kf11 the worst left-out miss at K 6 falls below 2e-9.
+
+## kf 11 score, and D 155 and 170 (written 12:48 UTC, before)
+D 92 moved -6.6e-9 and D 120 -9.1e-9 (two stages; the last stage still moves -3e-10 to -1e-9). D 92 was forecast at
+1e-8 to 5e-8 (wrong, smaller) and D 120 at 5e-10 to 5e-9 (wrong, larger). With D 92 to 120 at kf 11 and D 140 to 170
+at kf 9 the worst left-out miss grew to 3.05e-8 at K 6: the rows are not cut alike.
+Forecast: D 155 moves by -2e-9 to -8e-9, D 170 by -5e-10 to -4e-9, 15 min together; with D 140 also at kf 11 the worst
+left-out miss at K 6 is below 3e-9.
+
+## D 155 kf 11 with the inner solve in qd (written 12:57 UTC, before)
+D 155 and 170 missed: kf 11 stalled at t ~ 1e-7 as D 140 did. M 48 at D 200 gave no point at t = 0 (rc 1).
+Forecast: with --inner=qd D 155 solves within 25 min and moves by -2e-9 to -8e-9; about even odds that it solves.
+Score (13:09 UTC): D 155 and 170 did not solve at kf 11, and the qd inner solve stalled the same way at D 155
+(scratch/s5_D155_kf11_qd_stall.log), so both forecasts are wrong. M 48 of solution 5 gave no point at t = 0 at D 200
+and D 140, so the 1e-10 forecast is untested. D 140 to 170 stay at kf 9. Table: run/step4.txt.
