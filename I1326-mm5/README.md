@@ -224,3 +224,29 @@ extrapolated from them), the state above has 2.7e-5 and 8.8e-6 (`p1_harm.py`).
 `third/full_z1/pilot200_*/`: the same at D 200 with `--mob 8 --ks 504` and `--mob 1 --ks 300`, stopped at step 4 from a
 poor guess. Steps 1 to 3 agree in Delta to 3e-22. No ks+200 line, so the mob comparison is still to do.
 
+
+## The walk from D 88.9 to D 47
+
+Harmonics to 11 free, 13 held, each forecast in its folder before the solve. The walk was to stop at D 47 and did.
+
+| D | 88.9 | 80 | 73 | 68 | 63 |
+| --- | --- | --- | --- | --- | --- |
+| Delta | 1.631829915639 | 1.659071000181 | 1.685168516615 | 1.707109449975 | 1.732551382496 |
+| miss | 3.7e-8 | 3.3e-8 | 2.4e-8 | 1.2e-8 | 1.0e-8 |
+| spread | 2.7e-7 | 2.2e-7 | 1.6e-7 | 8.4e-8 | 7.4e-8 |
+
+| D | 58 | 54 | 50 | 47 |
+| --- | --- | --- | --- | --- |
+| Delta | 1.762413895833 | 1.790327701646 | 1.822769827030 | 1.850787718315 |
+| miss | 1.3e-8 | 1.2e-8 | 1.6e-8 | 1.3e-8 |
+| spread | 9.9e-8 | 9.4e-8 | 1.3e-7 | 1.0e-7 |
+
+The first try at D 80, straight from D 100, did not release harmonic 11 (start |F| 9.2e-7; `walk_z1p/D80_first/`). The walk
+retried through D 88.9 and then solved D 80 from a start of 1.1e-7.
+
+## Series length (kc_check/)
+
+`kc600.sh KC D KFREEZE STATE` evaluates |F| of a stored state at the same z with the centre series cut at KC terms, ks
+raised to 400 where shorter, with no Newton step. At kc 600 every state checked has max |F| <= 2.3e-27
+(`kc_check/summary.txt`, `summary54.txt`). D 47, 50 and 58 give the same |F| at kc 220 and 600. The control, kc 40 at
+D 58, gives 2.1e-9. So no state was re-solved.
