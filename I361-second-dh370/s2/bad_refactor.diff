@@ -1,0 +1,77 @@
+diff --git a/solver/inner_conv/nk_point.py b/solver/inner_conv/nk_point.py
+index 30ccadec2..b2cc11a36 100644
+--- a/solver/inner_conv/nk_point.py
++++ b/solver/inner_conv/nk_point.py
+@@ -51,45 +51,53 @@ class State:
+ 
+ 
+ class Matrices:
++    cdt, nopabs = complex, False
+     """the derivative dK on the box j <= N1 + 1, |mu| <= Lm for the unit columns j <= J + 1, 0 < mu <= M2 and for w, by float64 products"""
+     def __init__(s, st, J, M2, Lm, N1, tol):
+         s.st, s.N1, s.Lm = st, N1, Lm; mu = lambda l, p: (lambda v: v[v % 2 == p])(np.arange(-l, l + 1)); s.o, s.v = mu(Lm, 1), mu(Lm, 0); s.mi = mu(M2, 1); s.mi = s.mi[s.mi > 0]; s.J1 = J + 1
+         s.f, s.err = {}, {}
+         for k in ("c", "W", "G", "Y1", "Z1", "R1", "Z", "Y", "E", "P"): s.f[k], s.err[k] = getattr(st, k).floats()
+         w, e = float(st.w), float(st.e); s.w0, s.e0 = w, e; s.rf = r = float(st.rho); j = np.arange(N1 + 2)[:, None]; e1 = e / (1 - e)
+-        s.b = 2 * (j + 1) / (2 * j + 2 + 1j * s.o[None] * w) / r; s.a = (1 + e * (2 * j + 1)) / (2 * j + 1 + 1j * s.o[None] * w); s.h = 1 / (1 + e1 * (2 * j + 2)); nc = (J + 2) * len(s.mi) + 1; s.nc = nc
+-        s.cols = (np.repeat(np.arange(J + 2), len(s.mi)), np.tile(s.mi, J + 2)); s.m_it, s.rem = 0, 0.0; q = Norms(s, extra=True).q if e else 0; s.V = V = np.empty((N1 + 1, len(s.o), nc), complex); step = int(kw.get("chunk", 12)); c0 = 0
+-        for j0 in list(range(0, J + 2, step)) + [None]:                                      # the columns in pieces of step powers, then w's: the pieces are independent and the largest array is one piece's
+-            j1 = None if j0 is None else min(j0 + step, J + 2); nk = 1 if j0 is None else (j1 - j0) * len(s.mi); S_Z = np.zeros((N1 + 2, len(s.o), nk), complex); S_Y = np.zeros((N1 + 2, len(s.v), nk), complex)
++        s.b = 2 * (j + 1) / (2 * j + 2 + 1j * s.o[None] * fl(w)) / fl(r); s.a = (1 + e * (2 * j + 1)) / (2 * j + 1 + 1j * s.o[None] * fl(w)); s.h = 1 / (1 + e1 * (2 * j + 2)); nc = (J + 2) * len(s.mi) + 1; s.nc = nc
++        s.ab = False; s.cols = (np.repeat(np.arange(J + 2), len(s.mi)), np.tile(s.mi, J + 2)); s.q = Norms(s, extra=True).q if e else 0; s.step = int(kw.get("chunk", 12)); s.tol = tol
++        s.V, s.m_it, s.rem = s.build(); s.V = s.V.reshape((N1 + 1) * len(s.o), nc); s.pabs = None
++        if not e and not s.nopabs: s.ab = True; s.pabs = s.build()[0].reshape((N1 + 1) * len(s.o), nc); s.ab = False                   # the same chain on the moduli: what each row's rounding error is relative to
++        s.jr, s.mr = np.repeat(np.arange(N1 + 1), len(s.o)), np.tile(s.o, N1 + 1); s.ar = np.abs(s.a[:N1 + 1]).ravel()
++    def build(s):
++        """the columns of dK in pieces of s.step powers and then w's, by the chain of dK's equations; s.ab: the same chain on the moduli, without the last factor a"""
++        N1, o, v, e, w, j, q, tol = s.N1, s.o, s.v, s.e0, s.w0, np.arange(s.N1 + 2)[:, None], s.q, s.tol; nc = s.nc; dt = np.float64 if s.ab else s.cdt; V = np.empty((N1 + 1, len(o), nc), dt); m_it, rem, c0 = 0, 0.0, 0
++        for j0 in list(range(0, s.J1 + 1, s.step)) + [None]:                                 # the pieces are independent and the largest array is one piece's
++            j1 = None if j0 is None else min(j0 + s.step, s.J1 + 1); nk = 1 if j0 is None else (j1 - j0) * len(s.mi); S_Z = np.zeros((N1 + 2, len(o), nk), dt); S_Y = np.zeros((N1 + 2, len(v), nk), dt)
+             if j0 is None:
+-                zf = s.box(s.f["Z"], s.o); S_Z[:, :, -1] = zf * (-1j * s.o[None] / (2 * j + 2 + 1j * s.o[None] * w)); S_Z[N1 + 1] = 0
+-            else: S_Z = s.B(s.unit("c", s.o, j0, j1)); S_Y = s.unit("Y1", s.v, j0, j1)
+-            H = s.h[:, :, None]; d = H * S_Y; m_it = 0
+-            def rest(d): k = s.I(d); return k, S_Z + s.B(s.mul("W", s.o, s.v, k))
++                zf = s.box(s.f["Z"], o); fz = -1j * o[None] / (2 * j + 2 + 1j * o[None] * w); S_Z[:, :, -1] = np.abs(zf) * np.abs(fz) if s.ab else zf * fz; S_Z[N1 + 1] = 0
++            else: S_Z = s.B(s.unit("c", o, j0, j1)); S_Y = s.unit("Y1", v, j0, j1)
++            H = s.h[:, :, None]; d = H * S_Y; k_it, r_it = 0, 0.0
++            def rest(d): k = s.I(d); return k, S_Z + s.B(s.mul("W", o, v, k))
+             while e:                                                                         # what is left after the last step is at most q/(1 - q) times that step
+-                k, dZ = rest(d); new = H * (S_Y + s.mul("Z1", s.v, s.o, dZ) + s.mul("R1", s.v, s.v, d)); rem = float(np.abs(new - d).sum((0, 1)).max()) * q / (1 - q) * 1.001 if q < 1 else np.inf; d = new; m_it += 1
+-                if rem < tol or m_it >= 12: break
+-            k, dZ = rest(d); P = s.mul("G", s.o, s.v, k) + s.mul("c", s.o, s.o, dZ); P *= s.a[:, :, None]
+-            if j0 is None: gf = s.box(s.f["G"], s.o); P[:, :, -1] += -1j * s.o[None] / (2 * j + 1 + 1j * s.o[None] * w) * s.a * gf
+-            V[:, :, c0:c0 + nk] = P[:N1 + 1]; c0 += nk; s.m_it = max(s.m_it, m_it); s.rem = max(s.rem, rem if e else 0.0)
+-        s.V = V.reshape((N1 + 1) * len(s.o), nc)
+-        s.jr, s.mr = np.repeat(np.arange(N1 + 1), len(s.o)), np.tile(s.o, N1 + 1); s.ar = np.abs(s.a[:N1 + 1]).ravel()
++                k, dZ = rest(d); new = H * (S_Y + s.mul("Z1", v, o, dZ) + s.mul("R1", v, v, d)); r_it = float(np.abs(new - d).sum((0, 1)).max()) * q / (1 - q) * 1.001 if q < 1 else np.inf; d = new; k_it += 1
++                if r_it < tol or k_it >= 12: break
++            k, dZ = rest(d); P = s.mul("G", o, v, k) + s.mul("c", o, o, dZ)
++            if not s.ab: P *= s.a[:, :, None]
++            if j0 is None:
++                gf = s.box(s.f["G"], o); P[:, :, -1] += np.abs(o[None] / (2 * j + 1 + 1j * o[None] * w)) * np.abs(gf) if s.ab else -1j * o[None] / (2 * j + 1 + 1j * o[None] * w) * s.a * gf
++            V[:, :, c0:c0 + nk] = P[:N1 + 1]; c0 += nk; m_it = max(m_it, k_it); rem = max(rem, r_it)
++        return V, m_it, rem
+     def box(s, f, r):
+         h = f.shape[1] // 2; out = np.zeros((s.N1 + 2, len(r)), complex); n = min(s.N1 + 2, len(f)); ok = abs(r) <= h; out[:n, ok] = f[:n][:, r[ok] + h]; return out
+     def toep(s, name, ra, rb):
+-        f = s.f[name]; h = f.shape[1] // 2; m = ra[:, None] - rb[None]; ok = abs(m) <= h; n = min(s.N1 + 2, len(f)); return [np.where(ok, f[d][np.clip(m + h, 0, 2 * h)], 0) for d in range(n)]
++        f = np.abs(s.f[name]) if s.ab else s.f[name]; h = f.shape[1] // 2; m = ra[:, None] - rb[None]; ok = abs(m) <= h; n = min(s.N1 + 2, len(f)); return [np.where(ok, f[d][np.clip(m + h, 0, 2 * h)], 0) for d in range(n)]
+     def unit(s, name, ra, j0=0, j1=None):
+         """the products with the unit columns of powers j0 to j1 - 1"""
+-        j1 = s.J1 + 1 if j1 is None else j1; T = s.toep(name, ra, s.mi); out = np.zeros((s.N1 + 2, len(ra), j1 - j0, len(s.mi)), complex)
++        j1 = s.J1 + 1 if j1 is None else j1; T = s.toep(name, ra, s.mi); out = np.zeros((s.N1 + 2, len(ra), j1 - j0, len(s.mi)), np.float64 if s.ab else s.cdt)
+         for j in range(j0, j1):
+             for d in range(min(len(T), s.N1 + 2 - j)): out[j + d, :, j - j0] = T[d]
+         return out.reshape(s.N1 + 2, len(ra), -1)
+     def mul(s, name, ra, rb, X):
+-        T = s.toep(name, ra, rb); out = np.zeros((s.N1 + 2, len(ra), X.shape[2]), complex)
++        T = s.toep(name, ra, rb); out = np.zeros((s.N1 + 2, len(ra), X.shape[2]), np.float64 if s.ab else s.cdt)
+         for d, t in enumerate(T):
+             if t.any(): out[d:] += np.matmul(t, X[:s.N1 + 2 - d])
+         return out
+-    def B(s, X): out = np.zeros_like(X); out[:-1] = s.b[:-1, :, None] * X[1:]; return out
++    def B(s, X): out = np.zeros(X.shape, np.float64 if s.ab else s.cdt); out[:-1] = (np.abs(s.b) if s.ab else s.b)[:-1, :, None] * X[1:]; return out
+     def I(s, X): out = np.zeros_like(X); out[1:] = X[:-1] * (s.rf / 2 / np.arange(1, s.N1 + 2))[:, None, None]; return out
+ 
+ 
