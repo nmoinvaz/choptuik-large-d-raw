@@ -1,0 +1,69 @@
+start 2026-12-24 21:43:51 args interval 6 --probe=12 --probe_mutate=noinverse --cut=7 --Jw=130 --L=151 --centre=/Users/nathan/Source/out-361box3/centre_r1.json.gz --out=/Users/nathan/Source/out-361box3/box_r1
+21:43:52 interval [83/70000, 13/10000], block J = 60 M = 51 (n = 3173), nu1 = 91, L = 151, Jw = 130, mutate = None
+21:43:52 products of the centre polynomial
+21:43:54 the triple product E (P - E)
+21:43:59 defects: |dc| 1.27e-17 |dZ| 8.75e-14 |dE| 9.35e-15
+21:43:59 disc: r 35 q 0.013 d 1.68 M 143 Mw 76.3 tau 6.55e-11
+21:43:59 field errors: low E 2.22e-22, all E 2.85e-14, at rho' E 5.16e-08
+21:43:59 column bound at rho: 71.8, at rho': 161; field error in a column: low 2.9e-13 all 7.6e-13
+21:44:15 node 1/8 e = 1.298902e-03 omega = 3.7912449772
+21:44:31 node 2/8 e = 1.290370e-03 omega = 3.7914450535
+21:44:45 node 3/8 e = 1.274604e-03 omega = 3.7918148436
+21:45:01 node 4/8 e = 1.254005e-03 omega = 3.7922981881
+21:45:17 node 5/8 e = 1.231709e-03 omega = 3.7928215998
+21:45:33 node 6/8 e = 1.211110e-03 omega = 3.7933053942
+21:45:49 node 7/8 e = 1.195345e-03 omega = 3.7936758204
+21:46:05 node 8/8 e = 1.186812e-03 omega = 3.7938763465
+21:46:16 approximate inverse: a = 4.413e+06
+21:46:16 absolute recursion, near columns
+21:46:51 largest tail 0.3310, largest lost 1.76e-12, largest A x (rounding) 1.74e-04, A x (field error + lost) 9.03e-06
+21:46:51 block products
+21:47:20   block    largest 0.3931
+21:47:20   rounding largest 1.442e-05
+21:47:20   interp   largest 0.0009519
+21:47:20   node     largest 0.0004018
+21:47:20   tail     largest 0.331
+21:47:20 near columns: Z = 0.7250 at (61, 1)
+21:47:20   omega column 0.000955, block columns 0.1928, beside the block 0.725
+21:47:21 far harmonics: Z = 0.0810 at power 0 (tail 0.0772, A x block 3.87e-03)
+21:47:21 far powers: Z = 0.5804
+21:47:21 Y0 = 7.891e-13  (main 3.27e-23, omega 1.42e-20, low 1.37e-14, tail 1.81e-16, all 7.75e-13)
+21:47:21 Z2 = 4.040e+09 (Cauchy radius 0.5)
+21:47:33 probe block      q= 43 nu= 19 t=-0.572 measured 0.39049 bound 0.0010287 FAIL
+21:47:44 probe block low  q=  0 nu=  1 t=-0.274 measured 5.3529 bound 0.00096416 FAIL
+21:47:56 probe omega      q=  0 nu=  0 t=+0.415 measured 6.3851 bound 0.00095501 FAIL
+21:48:07 probe worst      q= 61 nu=  1 t=-0.572 measured 0.47902 bound 0.72498 ok
+21:48:18 probe block      q= 53 nu= 25 t=-0.274 measured 0.30559 bound 0.0058025 FAIL
+21:48:29 probe beside_mu  q=  8 nu= 55 t=+0.415 measured 0.024519 bound 0.0453 ok
+21:48:40 probe beside_j   q= 62 nu=  5 t=-0.572 measured 0.46214 bound 0.58037 ok
+21:48:51 probe far_mu     q=  7 nu=103 t=-0.274 measured 0.0076114 bound 0.023708 ok
+21:49:03 probe far_j      q= 72 nu= 23 t=+0.415 measured 0.30744 bound 0.58037 ok
+21:49:14 probe block      q= 28 nu= 23 t=-0.572 measured 0.29562 bound 0.00095599 FAIL
+21:49:25 probe beside_mu  q=  5 nu= 55 t=-0.274 measured 0.019433 bound 0.044026 ok
+21:49:36 probe beside_j   q= 62 nu= 11 t=+0.415 measured 0.42813 bound 0.58037 ok
+21:49:36 probe: 12 columns, 5 above their bound
+21:49:36 Z = 0.7250  Y0 = 7.891e-13  Z2 = 4.040e+09
+21:49:36 closes: exactly one zero within [2.932e-12, 6.800e-11] of the centre
+21:49:36 Delta(83/70000) = [1.65612739922 +/- 3.06e-12]
+21:49:36 Delta(13/10000) = [1.65729938601 +/- 3.52e-12]
+21:49:36 wrote /Users/nathan/Source/out-361box3/box_r1/interval_6_of_7_probe_noinverse.json after 345 s
+      345.52 real       343.21 user         2.25 sys
+          7355121664  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1334744  page reclaims
+                  44  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                1569  involuntary context switches
+       3690409417794  instructions retired
+        960558559338  cycles elapsed
+          7313971608  peak memory footprint
+exit 1
+end 2026-12-24 21:49:36

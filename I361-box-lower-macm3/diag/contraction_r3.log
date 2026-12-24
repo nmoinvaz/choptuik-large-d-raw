@@ -1,0 +1,40 @@
+J 60 rdisc 1/1000 e up to 0.003488: q = 0.8947  d = 2.227  three tries close  200 tries give eps_E 1.99e-11
+Traceback (most recent call last):
+  File "/Users/nathan/Source/out-361box3/diag/contraction.py", line 51, in <module>
+    s.bounds()
+    ~~~~~~~~^^
+  File "/Users/nathan/Source/choptuik-361box3/solver/inner_conv/nk_box_second.py", line 664, in bounds
+    eps_d = enclose(s.N, rho, r, J + 1, cd)
+  File "/Users/nathan/Source/out-361box3/diag/contraction.py", line 34, in enclose
+    eps = ns["longer"](N, rho, r, level, c)["E"]
+          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 18, in longer
+  File "<string>", line 10, in chain
+OverflowError: math range error
+J 60 rdisc 1/2000 e up to 0.003488: q = 0.6809  d = 1.955  three tries close  200 tries give eps_E 2.64e-14
+J 60 rdisc 1/2000 e up to 0.004000: q = 0.8672  d = 2.235  three tries close  200 tries give eps_E 6.85e-14
+Traceback (most recent call last):
+  File "/Users/nathan/Source/out-361box3/diag/contraction.py", line 51, in <module>
+    s.bounds()
+    ~~~~~~~~^^
+  File "/Users/nathan/Source/choptuik-361box3/solver/inner_conv/nk_box_second.py", line 664, in bounds
+    eps_d = enclose(s.N, rho, r, J + 1, cd)
+  File "/Users/nathan/Source/out-361box3/diag/contraction.py", line 34, in enclose
+    eps = ns["longer"](N, rho, r, level, c)["E"]
+          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 18, in longer
+  File "<string>", line 10, in chain
+OverflowError: math range error
+J 72 rdisc 1/2000 e up to 0.003488: q = 0.8353  d = 2.398  three tries close  200 tries give eps_E 7.50e-14
+Traceback (most recent call last):
+  File "/Users/nathan/Source/out-361box3/diag/contraction.py", line 51, in <module>
+    s.bounds()
+    ~~~~~~~~^^
+  File "/Users/nathan/Source/choptuik-361box3/solver/inner_conv/nk_box_second.py", line 664, in bounds
+    eps_d = enclose(s.N, rho, r, J + 1, cd)
+  File "/Users/nathan/Source/out-361box3/diag/contraction.py", line 34, in enclose
+    eps = ns["longer"](N, rho, r, level, c)["E"]
+          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 18, in longer
+  File "<string>", line 10, in chain
+OverflowError: math range error

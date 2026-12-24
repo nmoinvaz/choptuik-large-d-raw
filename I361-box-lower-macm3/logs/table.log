@@ -1,0 +1,22 @@
+== table 
+wrote data/nk_box_second.csv: 32 rows, e in [0, 9/2500], D from 2518/9
+exit 0
+== table --check
+data/nk_box_second.csv: matches the records, 32 rows
+exit 0
+== table --check --mutate=value
+data/nk_box_second.csv: DIFFERS from the records, 32 rows
+exit 1
+== table --mutate=stale
+[0, 1/8000] was made by another program
+exit 1
+== table --mutate=gap
+gap or overlap: rows reach e = 81/42500, the next starts at 1723/850000
+exit 1
+| e | D | intervals | Z | Y0 | Z2 | r_min | r_max | Delta at the lower e | Delta at the upper e |
+|---|---|---|---|---|---|---|---|---|---|
+| [0, 1/2000] | 2002.0000 to inf | 4 | 0.7501 | 8.09E-13 | 2.46E+9 | 3.29E-12 | 1.01E-10 | [1.64389374513 +/- 5.86e-12] | [1.64906914538 +/- 3.45e-12] |
+| [1/2000, 13/10000] | 771.2308 to 2002.0000 | 7 | 0.7250 | 7.96E-13 | 4.05E+9 | 2.94E-12 | 6.80E-11 | [1.64906914538 +/- 3.05e-12] | [1.65729938601 +/- 3.52e-12] |
+| [13/10000, 21/6250] | 299.6190 to 771.2308 | 17 | 0.9568 | 4.18E-14 | 1.64E+10 | 1.27E-12 | 2.64E-12 | [1.6572993860078 +/- 7.87e-14] | [1.67821421736 +/- 4.09e-12] |
+| [21/6250, 9/2500] | 279.7778 to 299.6190 | 4 | 0.8445 | 1.62E-14 | 1.86E+10 | 1.05E-13 | 8.36E-12 | [1.6782142173635 +/- 4.99e-14] | [1.6806254686986 +/- 5.76e-14] |
+exit 0
