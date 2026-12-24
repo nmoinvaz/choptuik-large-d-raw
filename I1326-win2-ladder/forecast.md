@@ -232,3 +232,15 @@ it, about 1 h on 1 thread.
 Marched to 74 at 19:48 (forecast 19:20 to 20:10): Delta 1.635938949962196 with the D 59 ties. Forecast for the own-ratio value:
 1.635938949962 minus 1e-6 to 2e-5 (the D 63 shift was -1.15e-6), done by 20:40 UTC. It will not equal the M 32 value
 1.6359689697732: M 32 is off by 1e-4 order for this solution.
+
+2026-12-24 19:49 t5: new part (solution 7 at M 48, then 8), cap 02:00 UTC 25 Dec.
+
+## 2026-12-24 19:51 forecast of solution 7 at D 74 on M 48 (logs/forecast7.log)
+Delta 1.6328 +- 6e-4, A 7.655 +- 0.015. The bar is the spread over fit choices: polynomials in 1/(n + c), c 0 to 3, on
+solutions 3 to 6 and 1. Leave-one-out of 6 misses by -8e-4 to -2.1e-3 in Delta, -0.02 to -0.09 in A.
+
+## 2026-12-24 19:57 walk of 7 on M 48 at D 66, 1 thread
+Forecast: at least 1 h a few points at 1 thread; near double roots as for 6. Whether it reaches s = 0 is open: 50%.
+
+## 2026-12-24 19:57 walk of 7 on M 48 at D 66, 1 thread
+Forecast: at least 1 h a few points at 1 thread; near double roots as for 6. Whether it reaches s = 0 is open: 50%.

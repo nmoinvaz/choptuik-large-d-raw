@@ -1,0 +1,8 @@
+### D:/choptuik-ladder8/hp/ladder_8up_ties.py D:/choptuik-ladder8-out/states/own63b/at_ties.npz --before=D:/choptuik-ladder8-out/states/boot6/D63.0.npz --out=D:/choptuik-ladder8-out/states/own63b/ties.json --threads=1 
+D 63.0: Delta 1.71928187234148608253256720004; the rule's ties are 2.02e-8 from the state's, 214 s
+tied to its own ratios, first order: Delta 1.71928187233188414046476953463, moved -9.602e-12, |G| 0.156
+from D63.0.npz: the Jacobian gives Delta moved -1.15767e-6, the states -1.14305e-6; u off by 0.000245: ok
+### D:/choptuik-ladder8/hp/ladder_8up_ties.py D:/choptuik-ladder8-out/states/own63b/at_ties.npz --before=D:/choptuik-ladder8-out/states/boot6/D63.0.npz --mutate=sign --threads=1 
+D 63.0: Delta 1.71928187234148608253256720004; the rule's ties are 2.02e-8 from the state's, 205 s
+tied to its own ratios, first order: Delta 1.71928187235484809510476954112, moved 1.336e-11, |G| 0.156
+from D63.0.npz: the Jacobian gives Delta moved 1.15767e-6, the states -1.14305e-6; u off by 2.0: FAIL
