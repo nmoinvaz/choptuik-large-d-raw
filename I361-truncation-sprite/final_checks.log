@@ -1,0 +1,140 @@
+### trunc_fm M=3
+cmd: /home/sprite/venv/bin/python trunc_fm.py 3 30
+exit: 0
+ok   wrong cut 'nocutc': max |F| 1.16e-03 (must be above 1e-7)
+ok   wrong cut 'end': max |F| 1.31e-02 (must be above 1e-7)
+PASS
+
+### trunc_fm M=5
+cmd: /home/sprite/venv/bin/python trunc_fm.py 5 30
+exit: 0
+ok   wrong cut 'end': max |F| 5.24e-03 (must be above 1e-7)
+PASS
+
+### trunc_fm M=7
+cmd: /home/sprite/venv/bin/python trunc_fm.py 7 30
+exit: 0
+ok   wrong cut 'end': max |F| 2.95e-03 (must be above 1e-7)
+PASS
+
+### trunc_fm mutate=cutE
+cmd: /home/sprite/venv/bin/python trunc_fm.py 3 30 --mutate=cutE
+exit: 1
+ok   wrong cut 'end': max |F| 1.31e-02 (must be above 1e-7)
+1 FAILED
+
+### trunc_fm mutate=nocutc
+cmd: /home/sprite/venv/bin/python trunc_fm.py 3 30 --mutate=nocutc
+exit: 1
+ok   wrong cut 'end': max |F| 1.31e-02 (must be above 1e-7)
+1 FAILED
+
+### trunc_fm mutate=end
+cmd: /home/sprite/venv/bin/python trunc_fm.py 3 30 --mutate=end
+exit: 1
+ok   wrong cut 'end': max |F| 1.31e-02 (must be above 1e-7)
+1 FAILED
+
+### trunc_fm mutate=wrongM
+cmd: /home/sprite/venv/bin/python trunc_fm.py 3 30 --mutate=wrongM
+exit: 1
+ok   wrong cut 'end': max |F| 1.31e-02 (must be above 1e-7)
+1 FAILED
+
+### trunc_check
+cmd: /home/sprite/venv/bin/python trunc_check.py
+exit: 0
+largest ratio actual / bound: {'V': '2.10e-02', 'VL': '1.84e-04', 'N': '1.68e-02', 'W': '1.85e-03', 'D': '5.14e-04'}
+PASS
+
+### trunc_check mutate=nosource
+cmd: /home/sprite/venv/bin/python trunc_check.py --mutate=nosource
+exit: 1
+largest ratio actual / bound: {'V': '1.11e+00', 'VL': '3.03e-03', 'N': '9.81e-02', 'W': '9.80e-02', 'D': '5.14e-04'}
+1 ratios above 1
+
+### trunc_check mutate=colshift
+cmd: /home/sprite/venv/bin/python trunc_check.py --mutate=colshift
+exit: 1
+largest ratio actual / bound: {'V': '2.10e-02', 'VL': '1.84e-04', 'N': '5.01e+01', 'W': '1.85e-03', 'D': '5.14e-04'}
+47 ratios above 1
+
+### trunc_norms
+cmd: /home/sprite/venv/bin/python trunc_norms.py /home/sprite/rawtrunc/r/I361-modes/center/inf130.json /tmp/fc_norms.json
+exit: 0
+[  12 s] sigma 0 norms: Y 12.8953 E 55.6075 c 1.53675 W 13.232 Z 90.3137 G 94.3269
+self check: ok
+
+### trunc_norms mutate=unweighted
+cmd: /home/sprite/venv/bin/python trunc_norms.py /home/sprite/rawtrunc/r/I361-modes/center/inf130.json /tmp/fc_norms_mut.json --mutate=unweighted
+exit: 1
+self check: FAILED
+
+### trunc_bound
+cmd: /home/sprite/venv/bin/python trunc_bound.py /home/sprite/rawtrunc/r/I361-modes/single_D/inf130.log data/trunc_norms.json /tmp/fc_bounds.csv --Mmax=701
+exit: 0
+{'M': 1000001, 'sigma': '0.3', 'tau': '0.25', 'm0': 193, 'sigma_direct': '0.3', 'shift': 70, 'Z_near': '0.5204', 'Z_high_wide': '0.5001', 'Z_direct': '0.9225', 'Z_omega': '0.00012', 'Z_M': '0.9225', 'R_M': '5.15e-16', 'C_M': '2.17e+09', 'r': '1.329e-14', 'r_bi
+{'M': 'inf', 'sigma': '0.3', 'tau': '0.25', 'm0': 193, 'sigma_direct': '0.3', 'shift': 70, 'Z_near': '0.5204', 'Z_high_wide': '0.5001', 'Z_direct': '0.9225', 'Z_omega': '0.00012', 'Z_M': '0.9225', 'R_M': '5.15e-16', 'C_M': '2.17e+09', 'r': '1.329e-14', 'r_big'
+Z_M does not grow with M, all rows close: True
+
+### trunc_bound zcap 0.99
+cmd: /home/sprite/venv/bin/python trunc_bound.py /home/sprite/rawtrunc/r/I361-modes/single_D/inf130.log data/trunc_norms.json /tmp/fc_bounds99.csv --Mmax=701 --zcap=0.99
+exit: 0
+{'M': 'inf', 'sigma': '0.3', 'tau': '0.25', 'm0': 187, 'sigma_direct': '0.3', 'shift': 70, 'Z_near': '0.5204', 'Z_high_wide': '0.5001', 'Z_direct': '0.9689', 'Z_omega': '0.00012', 'Z_M': '0.9689', 'R_M': '5.15e-16', 'C_M': '2.17e+09', 'r': '3.315e-14', 'r_big'
+Z_M does not grow with M, all rows close: True
+
+### trunc_bound mutate=XA
+cmd: /home/sprite/venv/bin/python trunc_bound.py /home/sprite/rawtrunc/r/I361-modes/single_D/inf130.log data/trunc_norms.json /tmp/fc_bx.csv --Mmax=401 --mutate=XA
+exit: 1
+log: {'R': 5.149999999999999e-16, 'XA': 59600.0, 'block': 0.0945, 'near': 0.5204, 'high': 0.5001, 'wide': 0.43429999999999996, 'omega': 0.00012000000000000003, 'Z': 0.5204, 'C': 242999999.99999997, 'Op': 214.5, 'J': 60, 'Mb': 31, 'M2': 101}
+no odd M up to 401 closes with Z_M <= 0.95
+
+### trunc_bound mutate=noprop (informational)
+cmd: /home/sprite/venv/bin/python trunc_bound.py /home/sprite/rawtrunc/r/I361-modes/single_D/inf130.log data/trunc_norms.json /tmp/fc_b_noprop.csv --Mmax=701 --mutate=noprop
+exit: 0
+{'M': 1000001, 'sigma': '0.3', 'tau': '0.5', 'm0': 127, 'sigma_direct': '0.3', 'shift': 60, 'Z_near': '0.5204', 'Z_high_wide': '0.5001', 'Z_direct': '0.7582', 'Z_omega': '0.00012', 'Z_M': '0.7582', 'R_M': '5.15e-16', 'C_M': '2.17e+09', 'r': '4.259e-15', 'r_big
+{'M': 'inf', 'sigma': '0.3', 'tau': '0.5', 'm0': 127, 'sigma_direct': '0.3', 'shift': 60, 'Z_near': '0.5204', 'Z_high_wide': '0.5001', 'Z_direct': '0.7582', 'Z_omega': '0.00012', 'Z_M': '0.7582', 'R_M': '5.15e-16', 'C_M': '2.17e+09', 'r': '4.259e-15', 'r_big':
+Z_M does not grow with M, all rows close: True
+
+### trunc_bound mutate=notail (informational)
+cmd: /home/sprite/venv/bin/python trunc_bound.py /home/sprite/rawtrunc/r/I361-modes/single_D/inf130.log data/trunc_norms.json /tmp/fc_b_notail.csv --Mmax=701 --mutate=notail
+exit: 0
+{'M': 1000001, 'sigma': '0.3', 'tau': '0.25', 'm0': 139, 'sigma_direct': '0.25', 'shift': 20, 'Z_near': '0.5204', 'Z_high_wide': '0.5001', 'Z_direct': '0.9489', 'Z_omega': '0.00012', 'Z_M': '0.9489', 'R_M': '5.15e-16', 'C_M': '2.17e+09', 'r': '2.016e-14', 'r_b
+{'M': 'inf', 'sigma': '0.3', 'tau': '0.25', 'm0': 139, 'sigma_direct': '0.25', 'shift': 20, 'Z_near': '0.5204', 'Z_high_wide': '0.5001', 'Z_direct': '0.9489', 'Z_omega': '0.00012', 'Z_M': '0.9489', 'R_M': '5.15e-16', 'C_M': '2.17e+09', 'r': '2.016e-14', 'r_big
+Z_M does not grow with M, all rows close: True
+
+### trunc_bound mutate=nodouble (informational)
+cmd: /home/sprite/venv/bin/python trunc_bound.py /home/sprite/rawtrunc/r/I361-modes/single_D/inf130.log data/trunc_norms.json /tmp/fc_b_nodouble.csv --Mmax=701 --mutate=nodouble
+exit: 0
+{'M': 1000001, 'sigma': '0.35', 'tau': '0.5', 'm0': 193, 'sigma_direct': '0.25', 'shift': 70, 'Z_near': '0.5204', 'Z_high_wide': '0.5001', 'Z_direct': '0.9322', 'Z_omega': '0.00012', 'Z_M': '0.9322', 'R_M': '5.15e-16', 'C_M': '2.17e+09', 'r': '1.52e-14', 'r_bi
+{'M': 'inf', 'sigma': '0.35', 'tau': '0.5', 'm0': 193, 'sigma_direct': '0.25', 'shift': 70, 'Z_near': '0.5204', 'Z_high_wide': '0.5001', 'Z_direct': '0.9322', 'Z_omega': '0.00012', 'Z_M': '0.9322', 'R_M': '5.15e-16', 'C_M': '2.17e+09', 'r': '1.52e-14', 'r_big'
+Z_M does not grow with M, all rows close: True
+
+### trunc_cut_check
+cmd: /home/sprite/venv/bin/python trunc_cut_check.py /tmp/START_m9.npz
+exit: 0
+largest relative difference between nk_point.py's columns and central differences: 1.69e-08  (mutate None)
+PASS
+
+### trunc_cut_check mutate=leibniz
+cmd: /home/sprite/venv/bin/python trunc_cut_check.py /tmp/START_m9.npz --mutate=leibniz
+exit: 1
+largest relative difference between nk_point.py's columns and central differences: 1.45e-02  (mutate leibniz)
+FAIL
+
+### trunc_cut_check mutate=full
+cmd: /home/sprite/venv/bin/python trunc_cut_check.py /tmp/START_m9.npz --mutate=full
+exit: 1
+largest relative difference between nk_point.py's columns and central differences: 3.30e-02  (mutate full)
+FAIL
+
+### default of nk_point.py unchanged
+exit: 0 (0 = identical output of the file at 8abe8d769 and the file now)
+
+### conv.py check (zeros of the stored M = 1, 3 models)
+cmd: /home/sprite/venv/bin/python conv.py check
+exit: 0
+ok   second, M 3: |R| 3e-15, omega minus the stored zero's -4.8e-10
+ok   D 1000: Delta minus the direct solve at D 1000 -1.1e-08
+PASS
+
