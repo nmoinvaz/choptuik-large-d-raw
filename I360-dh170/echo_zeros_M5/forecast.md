@@ -100,3 +100,9 @@ Command: `certify_M.py refine 5 --p=<raw I1272 zero, 59 digits> --iters=2 --tag=
 ## Covering checks, mutate --j=11 (13:02 UTC 24 Dec)
 - Scored: all 22 rows (476 discs) done by 12:54 UTC (forecast 13:00 at 60%). check PASS rc 0 (6 s). check --drop=5,6 rc 3; --mutate=droprow:0 rc 3 (C8: bands reach b_1 = 392.76 < g0 402). c1check PASS (largest excess 8.1e-15, inflation 1e-11); --mutate=far fires (off-centre points outside); --mutate=nov does not fire at h = 1e-16 (smallest excess 4.8e-16 < inflation), as the script's help says below h = 1e-13: report, far is the control.
 - Forecast mutate --j=11: certifies 0 discs, 20-60 min on one process. Frame seed 4 starts after it.
+- Scored (13:39 UTC): mutate --j=11 took 37 min (forecast 20-60), certified 0 of 12 discs, rc 0. Frame seed 4 started 13:39 UTC (unit F4).
+
+## Crosscheck at p^ + 1e-3 in A (13:40 UTC 24 Dec)
+- Wrong-centre control of the covering: check with --x moved by 1e-12 in A: rc 3, "C1 centre: FAIL" (same centre: PASS rc 0).
+- Forecast: crosscheck 5 --p=p_cross.txt (A + 1e-3) AGREE (worst difference below 1e-9 max|y|), 40-90 min on one process; its --mutate DISAGREE, rc 1, similar time. Starts after unit F3 ends (about 17:20 UTC). Risk: the default point took over 81 CPU-min unfinished; if this one passes 120 min without a result I stop it (my own unit) and report it not done.
+- Update 17:56 UTC: the crosscheck at p_cross has run 122 min without a result (forecast 40-90, my stop rule 120). Two slots are free, so I do not stop it: the mutation run starts now in a second unit (Xm), and both get until 19:30 UTC, then are stopped and reported not done. Chain unit X's own mutation step is dropped (X stopped when its crosscheck ends).
