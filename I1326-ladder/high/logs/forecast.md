@@ -63,3 +63,16 @@ If it is the cause, the worst miss falls from 7.6e-9 to below 1e-9. The best tha
 with changes +1.5e-9 (300), +1.7e-9 (360), -4.1e-9 (519); those are the changes a pass needs.
 My forecast: changes of 1e-9 to 5e-9, worst miss 1e-9 to 4e-9, so not a pass, because the other eight rows keep ties from the plain
 walks' q7 (off the row's own by 3e-4 to 2e-3, jumping from D to D). With all rows redone this way: at or below 1e-9.
+
+## Solution 4 with a repeated kf 7 stage (written 05:57 UTC, before the run; t5: skip the kf 9 test first)
+Run: --kf=7,7 --tail=5 from each D's own state at D 140..519 (stage 1 repeats the old row, stage 2 ties from its own h7);
+--kf=5,7,7 at D 747, 896, 1291. The old quotient tables, so only the tie of the second stage differs.
+Forecast, Delta: the second stage moves each row by 1e-9 to 1e-8 (less than 2e-8 everywhere).
+Forecast, left-out misses (now 0.6 to 7.6e-9): every D from 170 to 519 falls below 1e-9, the worst of these near 4e-10.
+747 and 896: below 1e-9 if 747, 896 and 1291 all solve kf 7. I give that 1 in 3 (the slope's floor at h = 2^-93). If they do
+not, those rows keep the interpolated tie, the misses at 519 to 896 stay at 1e-9 to 5e-9, and the test still fails.
+Limit: Delta and A move by less than 2e-8 from 1.2986139802 and 4.9397487471. Time: 50 min to D 519, 45 min for the rest.
+
+## Solution 5 walk restarted at D 105 (written 06:14 UTC)
+From fifth_walk/D74 and fifth/D82, D92 (one state per D now). All D to 519 solve with --kf=5,7; 747 and up solve kf 5.
+Time 1.5 h.
