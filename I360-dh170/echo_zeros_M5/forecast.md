@@ -140,3 +140,10 @@ Tolerance test (2026-12-24 20:22 UTC): k = 5, delta 1e-20, s = +-1 only, numeric
 - delta 1e-20 forecast: deviation stays near 5e-7 |FD| (65%): hit (5.37e-7 at 1e-22 and 1e-20, same entry). Noise ~ 1/delta (25%): miss. Truncation spoils it (10%): partly (err/|FD| 1.9e-5 at 1e-20), but the check passed.
 - Tolerance test: quotient changes by under 1e-9 (45%): hit (2.4e-33). Changes by the 5e-7 deviation (40%): miss. More than 2x slower (60%): miss (728 s against 478 s, 1.5x).
 - I had also expected the hypothesis "FD below working precision at 1e-22" (t5's wording) to be the cause; the data refute it.
+
+## Box reruns for t5's two cuts (2026-12-24 20:52 UTC)
+Task: box (1e-16, 1e-24, 1e-25) rerun with (a) the second variation's Taylor order 16 -> 22 (CERTIFY_M_NJAC=22, NTAY 28), (b) start data N 135 -> 160 (run_M N_in=160), then d2check with the stored 1e-22 differences; deviation at entries (0,0,5), (0,1,5), (1,1,5), (1,1,4).
+Forecast: (a) makes the deviation fall at least 100x and d2check exit 0: 40%. (b): 15%. Neither: 45%. Either run fails to start or is refused (the N = 135 start is tied to a checked path): 20%. Each takes 12 to 20 min (box run was 737 s; order 22 costs more).
+
+### Scoring (2026-12-24 21:10 UTC)
+N 160 stopped by t5 at 21:10 UTC (no result). Order 22 pending. My "12 to 20 min each" was wrong by a factor of 15 to 20: I took 737 s (the resumed real leg's log) for the run; the stored log gives 15521 s. t5's "about 12 minutes" had the same error.
