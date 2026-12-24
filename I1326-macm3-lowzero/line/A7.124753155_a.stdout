@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1326x3/solver/inner_stokes/third_zero.py", line 460, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/nathan/Source/choptuik-1326x3/solver/inner_stokes/third_zero.py", line 456, in main
+    return W.main()
+           ~~~~~~^^
+  File "/Users/nathan/Source/choptuik-1326x3/solver/proof/m7_wind.py", line 545, in main
+    return {"tune": tune, "grid": grid, "read": read, "noise": noise}[argv[0]](opts_of(argv[1:]))
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1326x3/solver/proof/m7_wind.py", line 178, in tune
+    pstr, src = start_from(o, CM, M, A, w)
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1326x3/solver/proof/m7_wind.py", line 119, in start_from
+    with open(o["from"]) as fh:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'line/A7.087253155_c.json'

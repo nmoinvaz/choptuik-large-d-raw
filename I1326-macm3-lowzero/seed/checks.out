@@ -1,0 +1,71 @@
+$ bin/x2cells.sh
+40 points, 38 valued, 37 leaf cells: {'CLEAR': 12, 'INCOMPLETE': 18, 'REFINE': 5, 'ZERO': 2}; 36 midpoints to compute
+   ZERO cell A 3.4421-3.4515, w 0.2302-0.2334 (level 3): winding +1, largest step 164.6 deg
+   ZERO cell A 3.6015-3.6765, w 0.2115-0.2365 (level 0): winding -1, largest step 146.0 deg
+rc 0
+$ bin/x2cells.sh --plant=3.56,0.20 --expect=3
+40 points, 38 valued, 22 leaf cells: {'CLEAR': 3, 'INCOMPLETE': 10, 'ZERO': 3, 'REFINE': 6}; 31 midpoints to compute
+   ZERO cell A 3.3765-3.4515, w 0.2115-0.2365 (level 0): winding +1, largest step 156.0 deg
+   ZERO cell A 3.5265-3.6015, w 0.1865-0.2115 (level 0): winding +1, largest step 125.2 deg
+   ZERO cell A 3.6015-3.6765, w 0.2115-0.2365 (level 0): winding -1, largest step 117.7 deg
+rc 0
+$ bin/x2cells.sh --plant=3.56,0.20 --expect=3 --mutate=noplant
+40 points, 38 valued, 37 leaf cells: {'CLEAR': 12, 'INCOMPLETE': 18, 'REFINE': 5, 'ZERO': 2}; 36 midpoints to compute
+   ZERO cell A 3.4421-3.4515, w 0.2302-0.2334 (level 3): winding +1, largest step 164.6 deg
+   ZERO cell A 3.6015-3.6765, w 0.2115-0.2365 (level 0): winding -1, largest step 146.0 deg
+FAIL: expected 3 ZERO cells, found 2
+rc 1
+$ /Users/nathan/Source/venv-360n/bin/python third_zero.py cells --grid=/Users/nathan/Source/out-1326x3/new5/seed_grid.jsonl --grid=/Users/nathan/Source/out-1326x3/new5/grid.jsonl --A=6.862253155,0.075,5 --w=0.452467316,0.025,5 --max_move=0.03 --plant=6.98,0.465 --expect=1
+42 points, 42 valued, 31 leaf cells: {'REFINE': 11, 'CLEAR': 15, 'ZERO': 1, 'INCOMPLETE': 4}; 51 midpoints to compute
+   ZERO cell A 6.9373-7.0123, w 0.4525-0.4775 (level 0): winding +1, largest step 111.9 deg
+rc 0
+$ /Users/nathan/Source/venv-360n/bin/python third_zero.py cells --grid=/Users/nathan/Source/out-1326x3/new5/seed_grid.jsonl --grid=/Users/nathan/Source/out-1326x3/new5/grid.jsonl --A=6.862253155,0.075,5 --w=0.452467316,0.025,5 --max_move=0.03 --plant=6.98,0.465 --expect=1 --mutate=noplant
+42 points, 42 valued, 28 leaf cells: {'CLEAR': 19, 'REFINE': 9}; 37 midpoints to compute
+FAIL: expected 1 ZERO cells, found 0
+rc 1
+$ /Users/nathan/Source/venv-360n/bin/python -I boxcount.py --expect=0
+bottom edge: 12 points, 6.000000 to 7.300000
+top edge: 17 points, 6.000000 to 7.300000
+right edge: 5 points, 0.478435 to 0.530945
+left edge: 9 points, 0.467421 to 0.531206
+boundary: 43 points, winding +0.000000, largest phase step 143.4 deg
+rc 0
+$ /Users/nathan/Source/venv-360n/bin/python -I boxcount.py --plant=7.2,0.47 --expect=1
+bottom edge: 12 points, 6.000000 to 7.300000
+top edge: 17 points, 6.000000 to 7.300000
+right edge: 5 points, 0.478435 to 0.530945
+left edge: 9 points, 0.467421 to 0.531206
+boundary: 43 points, winding +1.000000, largest phase step 146.9 deg
+rc 0
+$ /Users/nathan/Source/venv-360n/bin/python -I boxcount.py --plant=7.2,0.47 --expect=1 --mutate=noplant
+bottom edge: 12 points, 6.000000 to 7.300000
+top edge: 17 points, 6.000000 to 7.300000
+right edge: 5 points, 0.478435 to 0.530945
+left edge: 9 points, 0.467421 to 0.531206
+boundary: 43 points, winding +0.000000, largest phase step 143.4 deg
+FAIL: expected winding 1, found 0
+rc 1
+$ /Users/nathan/Source/venv-360n/bin/python -I boxcount.py --expect=0 --mutate=top
+bottom edge: 12 points, 6.000000 to 7.300000
+top edge: 17 points, 6.000000 to 7.300000
+right edge: 5 points, 0.478435 to 0.530945
+left edge: 9 points, 0.467421 to 0.531206
+boundary: 43 points, winding -1.000000, largest phase step 180.0 deg
+FAIL: expected winding 0, found -1
+rc 1
+$ /Users/nathan/Source/venv-360n/bin/python solver/inner_stokes/low_zeros_by_M.py /Users/nathan/Source/out-1326x3 solver/inner_stokes/data/low_zeros_by_M.csv
+control x2 M = 5: A 3.447305765, w/w_inf 0.230840436; 4.0e-15 from hp/i1080/zeros.csv
+solver/inner_stokes/data/low_zeros_by_M.csv: 8 rows
+rc 0
+$ /Users/nathan/Source/venv-360n/bin/python solver/inner_stokes/low_zeros_by_M.py /Users/nathan/Source/out-1326x3 /Users/nathan/Source/out-1326x3/seed/mut.csv --mutate=step
+control x2 M = 5: A 3.447305765, w/w_inf 0.230840436; 4.0e-15 from hp/i1080/zeros.csv
+FAIL: x2 M = 5: full step 2.0e-08 above 1e-8; new_6.436 M = 3: full step 2.0e-08 above 1e-8; new_6.732 M = 3: full step 2.0e-08 above 1e-8; new M = 3: full step 2.0e-08 above 1e-8; new_6.793 M = 5: fu
+rc 1
+$ /Users/nathan/Source/venv-360n/bin/python solver/inner_stokes/low_zeros_by_M.py /Users/nathan/Source/out-1326x3 /Users/nathan/Source/out-1326x3/seed/mut.csv --mutate=radius
+control x2 M = 5: A 3.447305765, w/w_inf 0.230840436; 4.0e-15 from hp/i1080/zeros.csv
+FAIL: x2 M = 5: the radii differ by 2.0e-06 in (A, w/w_inf); new_6.436 M = 3: the radii differ by 2.0e-06 in (A, w/w_inf); new_6.732 M = 3: the radii differ by 2.0e-06 in (A, w/w_inf); new M = 3: the 
+rc 1
+$ /Users/nathan/Source/venv-360n/bin/python solver/inner_stokes/low_zeros_by_M.py /Users/nathan/Source/out-1326x3 /Users/nathan/Source/out-1326x3/seed/mut.csv --mutate=control
+control x2 M = 5: A 3.447305765, w/w_inf 0.230840436; 1.0e-04 from hp/i1080/zeros.csv
+FAIL: control x2 M = 5: 1.0e-04 from the stored zero
+rc 1
