@@ -2,6 +2,7 @@
 
 Machine: dh370 (dh370-fedora), session t2h's form S states converted by hp/second_form_a.py, walked with hp/scan_hp.py.
 Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1326
+Summary of the all-free walk to D 8.5 (resolved table, radius law, failed trials): the section 'Ninth part' at the end.
 Code: branch wip/i1326-scan. t2h's own form S output is in I1326-dh370/low/ and is not touched here.
 
 Contents (2026-12-23). The form A part (first list) is a negative result; the form S part is below.
@@ -53,3 +54,34 @@ Form S, fifth part (2026-12-23, 19:00 to 21:00 UTC): all free (kfreeze none) sta
 - `centre_radius.py` and `logs/centre_radius.jsonl`: radius of the centre series per state (first row is the --mutate control, window 100 to 50). Radius of p's first harmonic is 0.126 (D 12), 0.106 (10), 0.095 (9.5), 0.089 (9), 0.087 (8.5): about 0.0128 (D-2).
 - `fold_table_M64.csv` (M 64 none rows D 12 to 8.5) and `logs/second_fold_M64.log`: second_fold.py exits 0, no fold; --mutate=fold exits 1.
 - `logs/kc_check4.log`: kc 330 vs 660 checks of the M 64 none states D 12, 10, 9.5, 9: |F| unchanged.
+
+## Ninth part (2026-12-24, 05:00 to 06:00 UTC): summary of the all-free walk, and the centre data
+Resolved all-free (kfreeze none) states, mob 1, ks 200, nodes 0.07 (0.1 at D 12), 0.1, 0.15, ..., 0.7, eight-part, jump deg 0 with jac dd, res qd, tol 1e-26.
+dM = Delta(M 64) - Delta(M 48). No dk (the M 64 none state against a higher kfreeze at the same M) was done at D 8.5: its k37 state fails the kc 1200 check. Resolved means |dM| <= 1e-9.
+
+| D | M 48 none | M 64 none | dM | kc of the M 64 state | status |
+|---|---|---|---|---|---|
+| 12 | 2.9025592280325813 | 2.9025592280325340 | -4.7e-14 | 330 | resolved |
+| 10 | 3.2262121566594 | 3.2262121566561827 | -3.2e-12 | 330 | resolved |
+| 9.5 | 3.3337719766460658 | 3.3337719766372642 | -8.8e-12 | 330 | resolved |
+| 9 | 3.4566512645203294 | 3.4566512644954688 | -2.5e-11 | 330 | resolved |
+| 8.5 | 3.5984713564420196 | 3.5984713563563533 | -8.6e-11 | 600 | resolved |
+| 8.25 | k31 only (3.6779413703265624, kc 1200) | k27 only (3.6779407674099838, kc 1200) | not all free | 1200 | unresolved at M <= 64 |
+| 8 | k29 only (3.7641302883, kc 600) | not started (lifts fail) | | | unresolved |
+
+Every none state above passes the |F| check at twice its kc (logs/kc_check4.log; the M 48 ones in logs/kc_check*.log).
+Centre series radius (`centre_radius.py`, logs/centre_radius.jsonl; p's first harmonic, last 50 orders, estimator scatter about 4%, the control `--mutate` moves it 4%):
+0.1263 (D 12), 0.1061 (10), 0.0951 (9.5), 0.0891 (9), 0.0866 (8.5). Linear fit: 0.0119 D - 0.0158, zero at D 1.33 (median over fields and harmonics: zero at D 2.41).
+The radius is about 0.0128 (D - 2); it does not go to 0 near D 8. The first node over the radius rises (0.66 at D 10, 0.81 at D 8.5, 0.89 at D 8.25, 0.91 at D 8),
+which is why kc must grow as D falls. Fold watch on the M 64 rows (`fold_table_M64.csv`, logs/second_fold_M64.log): no fold called.
+FAILED, killed or not used (all marked as such above): the kc 330 states with free harmonics above k21 at D 8.5 and 8, the kc 600 states at D 8.25, `M64_k37rs_D8.5c600`,
+the M 64 lifts at D 8 (`_FAILED_fromM32`, `_fromM48`), `M48_k33rs_D8.25c600_FAILED`, the stalled M 64 k29 and k37 at D 8.25, all-free extrapolation starts (`free/`),
+single-ratio starts from a truncated base, M 96 (the form S kernel is built for M 32, 48 and 64 only: python.rs fs_sizes!, ValueError at the first residual call, 2026-12-24 05:01 UTC).
+
+`centre_M64.npz` (made by `centre_npz.py`, log logs/centre_npz.log): the centre data of the M 64 none states D 12, 10, 9, 8.5 (the D 9 and D 10 states are those above; D 8.5 is M64_knone_rs_D8.5c600). Keys per state, prefix `D12_` etc.:
+- `_y_x_harmonics` (42, 32) complex: coefficient of x^n (n = 0..41, row n) of y = p - m in the odd tau harmonic k = 1, 3, ..., 63 (key `harmonics_y`). Rows with n even are 0 (y is odd in x).
+  Convention: y(x, tau_j) = Re sum_k c_k(x) exp(+i pi k j / M), tau_j = pi j / M, j = 0..M-1, c_k = (2/M) sum_j y_j exp(-i pi k j / M). `_y_scaled_harmonics` is the same in powers of x / sigma, sigma = `_sigma` (0.0625; 0.125 at D 12).
+  `_y_tau` (42, 64): the same coefficients on the tau grid. `_series_scaled_pmac_tau` (42, 4, 64): the scaled series of p, m, a, c on the tau grid (multiply row n by sigma^-n).
+- `_omega` = 2 pi / Delta (`_omega_str` 30 digits, `_Delta_str`); omega is form S's own definition (form_s.s_to_a: om = 2 pi / Delta).
+- `_c0_tau` (64): c at the centre, form S's unknown c0 on the tau grid; `_c0_harmonics` (33) its even harmonics k = 0, 2, ..., 64 (`harmonics_c0`), c0_j = Re sum_k c_k exp(+i pi k j / M) with the k = 0 and Nyquist terms single-weighted (c_k = (2/M) sum for the others, 1/M for k = 0 and 64).
+- The series are the kernel's centre series, double-double summed to float64. The harmonics rebuild the tau values to 1e-14 (checked in the script; exit 1 otherwise; `--mutate` drops harmonic 1 and exits 1).
