@@ -76,3 +76,45 @@ Limit: Delta and A move by less than 2e-8 from 1.2986139802 and 4.9397487471. Ti
 ## Solution 5 walk restarted at D 105 (written 06:14 UTC)
 From fifth_walk/D74 and fifth/D82, D92 (one state per D now). All D to 519 solve with --kf=5,7; 747 and up solve kf 5.
 Time 1.5 h.
+
+## The harmonic cut: kf 9,9 at D 300, 360, 519 and 250 (written 06:29 UTC, before the run)
+Result of the repeated kf 7: worst left-out miss 1.99e-9 (D 250), 1.46e-9 (D 300), the rest below 3.6e-10. My forecast said all below
+1e-9 and a limit moving less than 2e-8: both wrong (the limit moved 1.3e-7).
+From each kf 7 state, --kf=9,9 --tail=5: harmonics 9 free, the tie above from the row's own h9. D 250 is added to t5's three.
+A pass with only 300, 360, 519 replaced needs kf 9 - kf 7 near -1.2e-9, -1.1e-9, +2.4e-10.
+My forecast: |kf 9 - kf 7| of 1e-10 to 5e-10 at 250 to 360 and not those values, so the worst miss stays above 1e-9 and the cut at
+h7 is not the cause. D 519 kf 9 may fail at the slope (gains near 1e33). Time 40 min.
+
+## Restart check with the new solver (s kept normalized, ef3fef6e), solution 4, --shift=0.01 (written 07:28 UTC, before)
+All 11 final states come back to their row's Delta within 1e-9 (D 140 to 519 with --tail=7 --kf=7, D 747 to 1291 with --tail=5 --kf=5).
+The likeliest miss is D 519 to 1291, where the gains are largest. --mutate=left at D 140 fails. Time 50 min.
+
+Scored 07:29 UTC (D 250, 300, 360): kf9-kf7 in Delta -2.34e-8, -4.14e-8, -5.88e-8, forecast 1e-10 to 5e-10: wrong by 100x.
+The left-out test with these rows mixed in (--side=kf9, run/limit_side_kf9.txt) gives 1.05e-6 at D 170, rc 1: mixing truncations, no test of the cause.
+
+## Own quotient 9 for solution 4 (written 07:32 UTC, before)
+t5's forecast: each new kf 7 Delta moves by -2.3e-8, -4.1e-8, -5.9e-8 at D 250, 300, 360, to within 10%, and the worst left-out
+error of the fit stays near 2e-9.
+One change from t5's plan: own kf 9 solves at D 140 and 200 are added as nodes, since the quadratic from D 250 to 360 gives
+q9 = 0.955 at D 74 against 1.060 there. Only D 425.1 and 519 are then extrapolated.
+Mine: the q9 left-out nodes are off by at most 3e-4; D 140 to 200 move by less than 2e-8; D 519 by about -1e-7. Time 45 min.
+
+Scored 08:48 UTC, shift 0.01: D 200 came back (7.2e-11); D 140, 170, 250 hit the step cap, D 250 then 4.2e-9 from its row;
+D 300 was stopped by me. Forecast "all 11 come back" wrong. The q9 forecast (left-out nodes within 3e-4) wrong: 4.1e-4 at D 200.
+## Restart of the old-solver rows D 747, 896, 1291 with --shift=1e-4 (written 08:48 UTC, before)
+All three come back within 1e-9. Time 30 min. --mutate=left at D 747 fails.
+
+## D 747, 1000, 1291 of solution 4 with its own q9 tie, kf 5,5 (written 08:50 UTC, before; t5's order)
+q9 from the kf 9 states at D 250, 300, 360, q7 from the walked states nearest each D. New minus old Delta, run/move_forecast.txt:
+-9.55e-8, -1.01e-7, -1.04e-7 (central: the move extrapolated from D 360, 425.1, 519; other node sets reach -1.15e-7 to -1.41e-7).
+D 1000 has no old row. Gate: D 747 within 10% of -9.55e-8. A second doubt: kf7-kf5 at D 250..519 is 2e-9 to 6e-9, so a kf 5 row
+may miss a 1e-9 left-out test by that much. Time 10 min for D 747, 35 min for all three.
+## Solution 5, own q9 nodes: kf 9,9 at D 105, 140, 200 (written 08:50 UTC, before)
+All three solve. q9 near 1.060-0.004i at D 105, falling with D as for solution 4; q9(74) = 1.060572-0.004206i. Time 20 min.
+
+Scored 08:57 UTC: D 747 moved -9.35e-8, 0.979 of the forecast (run/move_747.txt): gate passed. Time 6 min.
+
+## Solution 5, kf 9,9 upward at D 225, 250, 300, 360 (written 08:57 UTC, before)
+All four solve (225 is put in because the kf 7 walk at 250 hit the step cap). Delta at 250 near 1.355. Time 25 min.
+
+Scored 09:25 UTC: D 225 crawled at kf 9 for 18 min and I stopped it (scratch/s5_D225_crawl.log): forecast wrong. Now D 212 first, then as before.

@@ -1,0 +1,59 @@
+fourth control known limit_Delta K 4 from D 250: 1.6438938572, largest weight 8.9, off by 1.12e-7
+fourth control known limit_Delta K 5 from D 200: 1.6438937517005, largest weight 26.5, off by 6.58e-9
+fourth control known limit_Delta K 6 from D 170: 1.6438937456101, largest weight 60.8, off by 4.85e-10
+fourth control known limit_Delta K 7 from D 140: 1.6438937451702, largest weight 113.0, off by 4.49e-11
+fourth control second limit_Delta K 4 from D 250: 1.4960232265604, largest weight 8.9, off by 4.46e-7
+fourth limit_Delta K 4 from D 300: 1.2986153963579, largest weight 12.6
+fourth limit_Delta K 5 from D 250: 1.2986142285352, largest weight 41.1
+fourth limit_Delta K 6 from D 200: 1.2986140564152, largest weight 91.9
+fourth limit_Delta K 7 from D 170: 1.298613974075, largest weight 173.0
+fourth limit_freq K 4 from D 300: 4.838348354093, largest weight 12.6
+fourth limit_freq K 5 from D 250: 4.838374101196, largest weight 41.1
+fourth limit_freq K 6 from D 200: 4.8383772275794, largest weight 91.9
+fourth limit_freq K 7 from D 170: 4.8383778830736, largest weight 173.0
+fourth limit_A K 4 from D 300: 4.9397528640095, largest weight 12.6
+fourth limit_A K 5 from D 250: 4.9397488252661, largest weight 41.1
+fourth limit_A K 6 from D 200: 4.939748542504, largest weight 91.9
+fourth limit_A K 7 from D 170: 4.9397486453451, largest weight 173.0
+fourth left_out D 170: off by 1.19e-8
+fourth left_out D 200: off by -3.08e-9
+fourth left_out D 250: off by 9.95e-10
+fourth left_out D 300: off by -5.8e-10
+fourth left_out D 360: off by 6.67e-10
+fourth left_out D 425.1: off by -1.85e-9
+fourth skipped D 519: its Delta minus the curve of the points used 6.82e-10
+fourth skipped D 747: its Delta minus the curve of the points used 3.63e-11
+fourth skipped D 1000: its Delta minus the curve of the points used -8.85e-10
+fourth Z2 Delta: in, 0.00107 against 5e-3
+fourth Z2 A: in, 0.000919 against 1e-2
+fifth control known limit_Delta K 4 from D 140: 1.6438966861953, largest weight 86.2, off by 2.94e-6
+fifth control known limit_Delta K 5 from D 120: 1.6438940198688, largest weight 221.0, off by 2.75e-7
+fifth control known limit_Delta K 6 from D 105: 1.6438937763412, largest weight 572.0, off by 3.12e-8
+fifth control known limit_Delta K 7 from D 92: 1.6438937493066, largest weight 1.23e+3, off by 4.18e-9
+fifth limit_Delta K 4 from D 140: 1.2280325204505, largest weight 86.2
+fifth limit_Delta K 5 from D 120: 1.2277473909699, largest weight 221.0
+fifth limit_Delta K 6 from D 105: 1.2273908080566, largest weight 572.0
+fifth limit_Delta K 7 from D 92: 1.2269043894521, largest weight 1.23e+3
+fifth limit_freq K 4 from D 140: 5.1146809448121, largest weight 86.2
+fifth limit_freq K 5 from D 120: 5.1169071708322, largest weight 221.0
+fifth limit_freq K 6 from D 105: 5.1184271909891, largest weight 572.0
+fifth limit_freq K 7 from D 92: 5.1201707249123, largest weight 1.23e+3
+fifth limit_A K 4 from D 140: 5.4395793359685, largest weight 86.2
+fifth limit_A K 5 from D 120: 5.4392151585507, largest weight 221.0
+fifth limit_A K 6 from D 105: 5.4389881286384, largest weight 572.0
+fifth limit_A K 7 from D 92: 5.4387199349313, largest weight 1.23e+3
+fifth left_out D 92: off by 3.67e-6
+fifth left_out D 105: off by -9.87e-7
+fifth left_out D 120: off by 5.16e-7
+fifth left_out D 140: off by -4.69e-7
+fifth left_out D 170: off by 5.99e-7
+fifth left_out D 200: off by -1.21e-6
+solution,points,lowest_D,highest_D,left_out_D,Delta_inf,estimate,spread,w_over_winf,freq_estimate,freq_spread,A_estimate,A_spread,worst_left_out,control
+fourth,8,140,1291,519 (off 6.8e-10); 747 (off 3.6e-11); 1000 (off -8.9e-10),,1.2986146852165,1.42e-6,1.265882608,4.8383631185833,2.95e-5,4.93975070326,4.32e-6,1.19e-8,known fails, 1.1e-7 against 1e-7; second fails, 4.5e-7 against 1e-7
+fifth,8,82,250,,,1.2274684549513,0.00113,1.339255391,5.1174258348622,0.00549,5.43914963545,0.000859,3.67e-6,known fails, 2.9e-6 against 1e-7; second has fewer than 4 points
+FAIL fourth: the worst left-out point is off by 1.19e-8
+FAIL fourth control known fails, 1.1e-7 against 1e-7
+FAIL fourth control second fails, 4.5e-7 against 1e-7
+FAIL fifth: the worst left-out point is off by 3.67e-6
+FAIL fifth control known fails, 2.9e-6 against 1e-7
+FAIL fifth control second has fewer than 4 points
