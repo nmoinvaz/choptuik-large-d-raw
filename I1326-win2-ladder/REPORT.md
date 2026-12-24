@@ -69,10 +69,23 @@ Twice Newton's step alone cycles: it lands between the roots, and the next step 
 | planted 1e-14 | plain ratios 0.250 five times; rule 13 steps, plain over 24 | |
 | solution 3, M 32, t = 0.05 (no double root) | 4 steps, plain 4 | factor 2 always: exit 1 |
 | solution 3, M 48 (has the double root) | 9 steps, plain 13 | |
-| sign kept, from each root | SIGN_RESULT | SIGN_MUT |
+| sign kept, from each root | not decided (exit 1), see below | not run |
 
 Plants of 1e-10 and 1e-6 are outside the x² = a regime: at 1e-10, |F| is 4.7 and Newton damps by 0.002. No state of
 solution 1 in this form exists at D 74, so solution 3 stands in.
+
+**The sign test is not decided:** the planted root is nearer than 0.1 of the distance to neither root. Both roots solved to
+|F| 3.9e-47 and 5.4e-58 differ by 9.1e-22 in the largest weighted entry. From either side, the rule's point (|F| 7.2e-55
+from root p) is 1.5e-20 from both. So further directions are nearly double. The bar was not changed, and the flip
+mutation was not run, since it would prove nothing. Δ is not affected:
+
+| root | Δ |
+|---|---|
+| p | 1.632482890927637097795913597 |
+| m | 1.632482890927637097796440838 |
+
+The roots stored at |F| 1.2e-32 gave 1.632482890927637060693 and 1.632482890927637063706, so Δ is good to about 4e-17
+there.
 
 **The rule speeds up a point. It does not make a walk work.**
 
@@ -125,9 +138,43 @@ pins that) and not harmonics 9 and up.
 | 6, 59.000001, constant | 2.4e11 |
 | 3, 74.00625, constant | 1.7e8 |
 
+### The march built up from a tiny step
+
+A start must be within Newton's radius. `ladder_8up_march.py` now begins with a D step of 1e-8 and builds the predictor
+from the solved states: a secant, then higher degrees up to 5, the step kept where two degrees agree. Test first: solution
+1 on M 32 from D 74 reaches 74.25 in 5 solves (`logs/bt1.log`, exit 0).
+
+Two faults of the first run, both fixed:
+
+- The D 59 seed (|F| 1.7e-35) is 1.1e-15 off the quadratic through later points. With nodes 1e-8 apart the degree 3
+  weights are near 9e7. The march dropped that seed.
+- The floor test ended a solve at |F| 4.5e-30, above the 1e-31 needed. It now looks for a floor only below that.
+
+The states of 6 on M 48 are in `hp/data/ladder_8up_march.csv`. Their tail above harmonic 5 is tied by the D 59 state's
+ratios, so they are walk states, not values to quote.
+
+Solution 6 on M 48 reached D 63 from D 59 (`logs/bt6d.log` to `bt6i.log`):
+
+| D | Δ (tail tied by the D 59 ratios) | A |
+|---|---|---|
+| 59.00000001 | 1.757624813244316 | 7.3291 |
+| 60.229378389653 | 1.745274789801412 | 7.3014 |
+| 61.494093128258 | 1.733107331662344 | 7.2741 |
+| 63 | 1.719283015389956 | 7.2429 |
+
+- Each solve took 160 to 550 s on 4 threads. It reached |F| 1e-57 or below, but for two solves at 1.7e-57 and 1.5e-57.
+- The D step grew from 1e-8 to 0.2 to 0.9. Starts of degree 5 miss Δ by 4e-12 to 4e-11.
+- Newton's radius is near 5e-9 in the weighted unknowns. A first step of 6.6e-9 did not converge in 16 steps.
+- A test of the predictor's points (`diag_nodes.py`): at D 60.689 and 60.919 the last six states miss less than spread
+  sets of three to five points.
+
+MARCH_74
+
 ## M 64 at D 59
 
-M64_RESULT
+The walk of 6 on M 64 from its M 48 state: its first point has Δ 1.7576248133469616 (|s| 1.4e-25), the M 48 state's value to
+all 17 digits printed. It was stopped there. Only `s`, `t` and Δ of that point were stored; the state on disk is a later walk
+point.
 
 ## Solutions 6 and 7 at D 74, M 32
 

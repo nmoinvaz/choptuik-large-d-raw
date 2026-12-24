@@ -204,3 +204,11 @@ D 59.005 solved: 6 steps, first 5.8e-12, 499 s on 2 threads. The M 64 walk is st
 ## 2026-12-24 15:26 march of 6 without the D 59 seed
 The D 59 state (|F| 1.7e-35) is 1.1e-15 off the quadratic through the three clean points; nodes 1e-8 apart multiply that by
 9e7. Forecast: the degree 2 start at D 59.009 is solved in 6 steps or fewer.
+
+## 2026-12-24 16:14 re-tie of 6 at D 61.78 to its own ratios, a trial before D 63
+Forecast: round 1 moves Delta by 1e-7 to 1e-5, round 2 by under 1e-10. Each solve 10 min on 1 thread; 1 to 2 h.
+
+## 2026-12-24 16:55 march of 6 from D 63 to 74, and the re-tie at D 63
+Trial re-tie at D 61.78 (to x = 5e-3): Delta falls linearly, 6.83e-7 per unit of x. Forecast: at D 63 own-ratio Delta is
+1.719283015389955 minus 5e-7 to 9e-7, 1 h. March: 30 to 40 points of 4 to 8 min, D 74 between 19:40 and 21:30 UTC, so the cap
+at 21:00 UTC may cut it short.
