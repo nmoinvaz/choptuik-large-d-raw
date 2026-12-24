@@ -118,3 +118,72 @@ Scored 08:57 UTC: D 747 moved -9.35e-8, 0.979 of the forecast (run/move_747.txt)
 All four solve (225 is put in because the kf 7 walk at 250 hit the step cap). Delta at 250 near 1.355. Time 25 min.
 
 Scored 09:25 UTC: D 225 crawled at kf 9 for 18 min and I stopped it (scratch/s5_D225_crawl.log): forecast wrong. Now D 212 first, then as before.
+
+## Why D 170 misses its left-out test (written 09:26 UTC, before)
+D 170 at kf 9,9 and D 140 at kf 9,9 with ks 650 (in place of 504), in scratch. Forecast: D 140 moves by less than 2e-11 (the series
+is long enough); D 170 kf9 differs from the kf 7 row by 1e-9 to 3e-9 (q9 interpolated there, no node). Time 12 min.
+
+## The fit's K, fixed by t5 before the per-K left-out test was run (written 09:27 UTC)
+K is the one of 4..7 whose worst left-out miss on solution 4's own rows is smallest, each interior D predicted from the K nearest
+others; the controls 'known' and 'second' are judged at that K only. D 140 or D 170 leaves or changes only if a longer horizon
+series or kf 9 moves its value by about 1e-8 in the direction the miss asks for.
+Forecast: K 5 or 6 wins and D 170 still misses by 2e-9 to 8e-9, so the limit column stays empty.
+Also wrong before: "without D 140 the worst miss is 1.33e-9" does not clear D 170, which is then the end point and not tested.
+
+Scored 09:28 UTC (run/limit_K_skip519.txt): K = 6 (ok); D 170 misses by 6.8e-10, not 2e-9..8e-9 (wrong); the worst is
+D 250 at 1.73e-9, so the limit column stays empty (ok). The known solution left out at K 6 on the same D: 4.2e-11.
+D 519 is 5.3e-12 off the curve. With the kf 9 rows at D 140 to 360 (run/limit_K_side_kf9.txt) the worst is 1.52e-9.
+
+Scored 09:42 UTC: restart at 1e-4, D 1291 comes back, off by 1.2e-14 (ok, 852 s). Solution 5 at D 212 crawled (|s| flat at
+4e-29 to 7e-29 over more than 4 steps), stopped. D 250 next at kf 9 from fifth/D250_h5 (borrowed tie as a start only). Forecast:
+solves in 15 min, Delta within 2e-6 of fifth/D250_h5's.
+
+Scored 09:55 UTC (run/d170_test.txt): D 170 kf 9 minus its row -1.2e-9 (ok, 1e-9..3e-9); D 140 with ks 650 moves 4.6e-14
+(ok, below 2e-11). Neither moves by 1e-8, so both rows stay and the fit fails.
+
+## Solution 5 at D 82, 92, 120, 170 with its own quotient 9 (written 09:56 UTC, before)
+q9 from D 74, 105, 140, 200. Forecast: all four solve, 25 min; D 170 moves from the borrowed tie by +3e-8 to 6e-8.
+D 250 of the last forecast: wrong, it crawled like D 212 (scratch/s5_D250_crawl.log).
+
+## Solution 5 at D 170, 120, 92, 82, kf 9 (written 09:59 UTC, before)
+Replaces the interpolated quotient 9, whose node check failed (5.6e-4 against 3e-4). Forecast: all four solve, 20 min;
+D 170 at kf 9 lies within 3e-9 of its kf 7 row with the interpolated q9.
+
+## t5's harmonics test: solution 4 at D 250, M 48 from the M 32 row, then M 64 (written 10:10 UTC, before)
+Same stages and tie as the row. Forecast: Delta moves by less than 1e-11 from M 32 to M 48 and by less than 1e-13 from
+M 48 to M 64, so the harmonics are not the 1.7e-9 noise. Each solve under 30 min. Caps 60 and 75 min.
+10:28 UTC: the two-stage M 48 run was stopped after 20 min without finishing its first stage (its Jacobian takes 18
+times the M 32 time). Restarted as the row's last stage alone (--kf=7 --tail=7, tie from the state's own harmonic 7),
+cap 100 min. Forecast unchanged for M 32 to M 48; time 60 min. M 64 may not fit before the cap.
+10:42 UTC score: D 170, 120, 92 solved at kf 9 (491, 329, 445 s); D 82 did not (step cap, drifting at |s| 1e-24).
+D 170 kf 9 against its kf 7 row with the interpolated q9: see run/s5_low.txt.
+
+## Solution 5 at D 250, kf 9, from D 140, 170, 200 (written 10:42 UTC, before)
+Forecast: solves in 20 min; Delta within 2e-5 of the D 250 row with the borrowed tie (fifth/D250_h5).
+
+## More stages for solution 5 at kf 9, and a third M 32 stage for solution 4 at D 250 (written 10:44 UTC, before)
+Two stages leave the tie above harmonic 9 unconverged: kf 9 rows miss the curve of the others by 4e-8 to 8e-8.
+Forecast: after two more stages from their own states the last change is below 2e-9 at every D and each left-out miss
+falls below 1e-8. Solution 4's third stage at D 250 moves Delta by about 1e-10. Time 45 min after D 250 of solution 5.
+10:58 UTC score: M 48 solved in 27 min; Delta +9.5e-11 from the M 32 row (forecast below 1e-11: wrong; includes one
+more stage of the tie, measured next).
+
+## M 64 from the M 48 state (written 10:58 UTC, before)
+Forecast: Delta moves by less than 2e-11 from M 48; 70 min; cap 150 min.
+
+11:08 UTC score: D 250 kf 9 from the kf 9 states crawled (|s| 1.6e-29 flat, Delta drifting 1.35094 to 1.35115): wrong.
+Stopped under the 4-steps rule (scratch/s5_D250_crawl2.log).
+
+## Solution 5 at D 155 and 185, between solved rows (written 11:19 UTC, before)
+D 212, 225 and 250 crawl at kf 9, so the fit of solution 5 gets its seventh and eighth points inside D 140 to 200.
+Forecast: both solve with kf 9,9,9, 20 min, last change below 2e-9, and each lies within 1e-7 of the curve of the others.
+
+11:36 UTC score: M 64 did not solve (STOP: no point at t = 0 after 128 s, fourth_M64/D250.log); rc 1. Not retried: M 32
+to M 48 at the same number of stages is -4.0e-12 (run/d250_M.txt), far below t5's 5e-10. The third stage alone is +9.9e-11.
+
+11:43 UTC score: D 155 straight to kf 9 from an interpolated start crawled (|s| flat near 1e-29, step cap): wrong
+(scratch/s5_D155_direct_crawl.log). Every kf 9 row that solved started from its own D's kf 7 state.
+
+## D 155 and 185 through kf 5 and 7 first (written 11:43 UTC, before)
+Forecast: both solve kf 5,7,9,9 within 30 min; D 155 and 185 on the curve of the others within 1e-7. If kf 9 still
+crawls from the same D's kf 7 state, the node idea is dropped.
