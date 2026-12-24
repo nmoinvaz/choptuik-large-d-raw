@@ -1,0 +1,21 @@
+m7_wind tune M 3: A 7.05, w/w_inf 1.175; rho 0.15, xi1 0.15, prec 128, num_tol 1e-22; start {"from": "D:/choptuik-gapcount-out/gap2/pts\\p7.050000_1.200000_1.json", "from_A": "7.05", "from_w": "1.2", "dA": 0.0, "dw": -0.025}; 2026-12-24 11:09:05 UTC
+k 0: |g| 1.699e-12 (outer 1.57e-12, from 5 up 0.00e+00); H step 2.36e-04, H5 step 0.00e+00, full step in (A, w) 1.13e-02; r1 -1.843976e-16 +1.127610e-16; steps [137, 146], 14 s -> H
+k 1: |g| 2.550e-15 (outer 2.52e-15, from 5 up 0.00e+00); H step 3.88e-07, H5 step 0.00e+00, full step in (A, w) 7.96e-01; r1 -2.105522e-16 +1.216276e-16 (change 1.1e-01); steps [137, 146], 15 s -> H
+k 2: |g| 2.105e-16 (outer 2.11e-16, from 5 up 0.00e+00); H step 1.96e-12, H5 step 0.00e+00, full step in (A, w) 9.73e-01; r1 -2.105520e-16 +1.216276e-16 (change 9.8e-07); steps [137, 146], 13 s -> H
+Traceback (most recent call last):
+  File "D:\choptuik-gapcount\solver\inner_stokes\third_zero.py", line 460, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\choptuik-gapcount\solver\inner_stokes\third_zero.py", line 456, in main
+    return W.main()
+           ~~~~~~^^
+  File "D:\choptuik-gapcount\solver\proof\m7_wind.py", line 545, in main
+    return {"tune": tune, "grid": grid, "read": read, "noise": noise}[argv[0]](opts_of(argv[1:]))
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\choptuik-gapcount\solver\proof\m7_wind.py", line 228, in tune
+    save(out, d)
+    ~~~~^^^^^^^^
+  File "D:\choptuik-gapcount\solver\proof\m7_wind.py", line 251, in save
+    os.replace(tmp, out)
+    ~~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'D:/choptuik-gapcount-out/gap2/pts\\p7.050000_1.175000_1.json.tmp' -> 'D:/choptuik-gapcount-out/gap2/pts\\p7.050000_1.175000_1.json'

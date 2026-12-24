@@ -1,0 +1,28 @@
+$ python3 gap_count.py known --dir=D:/choptuik-gapcount-out/known 
+plain: 12 leaves, 1 ZERO cell(s), winding [1], box 1, 0 unresolved, holds the stored zero: True: PASS
+planted at (3.8285, 1.1861): 2 ZERO cells, 1 holding the plant, winding [1], box 2: PASS
+locate_r0.10: A 3.7705945802, w 1.1285925046, |r1| 9.17e-36; from hier.py's zero at xi1 0.2 2.7e-08, at 0.15 1.2e-06 (bar 2e-6 to the nearer: PASS)
+locate_r0.12: A 3.7705945804, w 1.1285925046, |r1| 1.89e-28; from hier.py's zero at xi1 0.2 2.7e-08, at 0.15 1.2e-06 (bar 2e-6 to the nearer: PASS)
+KNOWN PASS
+exit 0
+$ python3 gap_count.py known --dir=D:/choptuik-gapcount-out/known --mutate=noplant
+plain: 12 leaves, 1 ZERO cell(s), winding [1], box 1, 0 unresolved, holds the stored zero: True: PASS
+planted at (3.8285, 1.1861): 1 ZERO cells, 0 holding the plant, winding [], box 1: FAIL
+locate_r0.10: A 3.7705945802, w 1.1285925046, |r1| 9.17e-36; from hier.py's zero at xi1 0.2 2.7e-08, at 0.15 1.2e-06 (bar 2e-6 to the nearer: PASS)
+locate_r0.12: A 3.7705945804, w 1.1285925046, |r1| 1.89e-28; from hier.py's zero at xi1 0.2 2.7e-08, at 0.15 1.2e-06 (bar 2e-6 to the nearer: PASS)
+KNOWN FAIL [mutated: noplant]
+exit 1
+$ python3 gap_count.py known --dir=D:/choptuik-gapcount-out/known --mutate=nozero
+plain: 4 leaves, 0 ZERO cell(s), winding [], box 0, 0 unresolved, holds the stored zero: False: FAIL
+planted at (3.8285, 1.1861): 0 ZERO cells, 0 holding the plant, winding [], box 0: FAIL
+locate_r0.10: A 3.7705945802, w 1.1285925046, |r1| 9.17e-36; from hier.py's zero at xi1 0.2 2.7e-08, at 0.15 1.2e-06 (bar 2e-6 to the nearer: PASS)
+locate_r0.12: A 3.7705945804, w 1.1285925046, |r1| 1.89e-28; from hier.py's zero at xi1 0.2 2.7e-08, at 0.15 1.2e-06 (bar 2e-6 to the nearer: PASS)
+KNOWN FAIL [mutated: nozero]
+exit 1
+$ python3 gap_count.py known --dir=D:/choptuik-gapcount-out/known --mutate=place
+plain: 12 leaves, 1 ZERO cell(s), winding [1], box 1, 0 unresolved, holds the stored zero: True: PASS
+planted at (3.8285, 1.1861): 2 ZERO cells, 1 holding the plant, winding [1], box 2: PASS
+locate_r0.10: A 3.7705945802, w 1.1285925046, |r1| 9.17e-36; from hier.py's zero at xi1 0.2 1.0e-04, at 0.15 1.0e-04 (bar 2e-6 to the nearer: FAIL)
+locate_r0.12: A 3.7705945804, w 1.1285925046, |r1| 1.89e-28; from hier.py's zero at xi1 0.2 1.0e-04, at 0.15 1.0e-04 (bar 2e-6 to the nearer: FAIL)
+KNOWN FAIL [mutated: place]
+exit 1
