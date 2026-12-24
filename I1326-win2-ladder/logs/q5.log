@@ -1,0 +1,14 @@
+### ladder_reduce.py D:/choptuik-ladder8-out/restart/7_x500.npz D:/choptuik-ladder8-out/grid/m32_7c_74.npz --D=74 --ratios=D:/choptuik-ladder8-out/restart/R_7_corr.json --tail=5 --kf=5 --near=1e-10 --approach=held --dt=0.05 --dt_max=0.2 --steps=200 --ks=500 --threads=1 
+D 74, M 32, from 7_x500.npz: Delta 1.6324828910
+harmonics to 5 free, 6 directions held, from Delta 1.6324828910, A 7.662769; gains 8e+23 4e+23 2e+23 1e+23 5e+22 2e+21 4e+02, 12 s
+  directions taken again at Delta 1.6324828910; gains 4e+24 1e+24 4e+23 1e+23 4e+22 2e+21 4e+02, 38 s
+  |t| 0.000000: |s| 0.0e+00, next step 0.0e+00, Delta 1.6324828909535, A 7.6627690, h3/h1 0.2042, |F| 7e-39 in 0, 54 s
+  SOLVED D 74: Delta 1.632482890953462890063503124969072543099, A 7.6627690, h3/h1 0.2042, h13/h1 9.9e-04, |F| 7.1e-39, Delta's error by the gain 4.1e-15
+### D:/choptuik-ladder8/hp/ladder_8up_same.py D:/choptuik-1326c84-out/grid_6/D50.npz D:/choptuik-ladder8-out/restart/6_D50_m48.npz --D=50 --tail=5 --kf=5 --near=1e-10 --approach=newton --dt=0.05 --dt_max=0.2 --steps=60 --ks=500 --threads=1 --show=1 
+D 50, M 48, from D50.npz: Delta 1.8675537004
+harmonics to 5 free, 6 directions held, from Delta 1.8675537004, A 7.572188; gains 2e+22 1e+22 4e+20 2e+20 1e+19 6e+17 2e+02, 109 s
+      it 0: |F| 1.4e-32, |g| 0.0e+00, step 3.5e-38 times 1, the next 1.8e-20 of it
+  directions taken again at Delta 1.8675537004; gains 2e+22 1e+22 4e+20 2e+20 1e+19 6e+17 3e+02, 222 s
+      it 0: |F| 1.4e-32, |g| 0.0e+00, step 6.4e-47 times 1, the next 1.1e-14 of it
+  |t| 0.000000: |s| 8.5e-32, next step 2.2e-12, Delta 1.8675537003789, A 7.5721880, h3/h1 0.2237, |F| 2e-62 in 1, 426 s
+  SOLVED D 50: Delta 1.867553700378914790526193179974225466798, A 7.5721880, h3/h1 0.2237, h13/h1 1.9e-03, |F| 8.5e-32, Delta's error by the gain 7.9e-12

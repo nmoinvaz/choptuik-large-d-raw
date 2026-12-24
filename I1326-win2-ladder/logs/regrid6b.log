@@ -1,0 +1,26 @@
+### form_s.py regrid D:/choptuik-ladder8-out/states/test6/start6.npz D:/choptuik-ladder8-out/states/test6 --x 0.15 --kc 260 --threads 4 --allow_unraw
+Traceback (most recent call last):
+  File "D:\choptuik-ladder8\hp\form_s.py", line 2173, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\choptuik-ladder8\hp\form_s.py", line 2166, in main
+    return dict(check=cmd_check, cond=cmd_cond, jump=cmd_jump, planted=cmd_planted, release=cmd_release,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                release_ls=cmd_release_ls, release_joint=cmd_release_joint, mobcheck=cmd_mobcheck,
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                relayout=cmd_relayout, regrid=cmd_regrid, fit_check=cmd_fit_check,
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                floor_check=cmd_floor_check)[cmd](sys.argv[2:])
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\choptuik-ladder8\hp\form_s.py", line 1991, in cmd_regrid
+    zn, nodes, segs = with_node(zn, nodes, segs, float(o["x"]), 0)
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\choptuik-ladder8\hp\form_s.py", line 1984, in with_node
+    F = residual(put([np.zeros(3 * M)] * 8), M, new, trial)
+  File "D:\choptuik-ladder8\hp\form_s.py", line 1965, in residual
+    return make_solver_s(D, m, nodes, segs=segs, mob=mob, kfreeze=kf, **kw).residual_s(z)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\choptuik-ladder8\hp\form_s.py", line 110, in make_solver_s
+    s.set_segs(segs)
+    ~~~~~~~~~~^^^^^^
+ValueError: need 5 segments, got 6

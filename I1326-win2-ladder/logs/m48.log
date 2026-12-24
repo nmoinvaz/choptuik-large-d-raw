@@ -1,0 +1,17 @@
+### D:/choptuik-ladder8-out/diag48m.py D:/choptuik-ladder8-out/states/s7_36r/D74_h5.npz D:/choptuik-ladder8-out/states/s7_36r/R7.json 48 
+M 48 hmob 4 ks 400: horizon max |F| 3.0e-10
+M 48 hmob 4 ks 600: horizon max |F| 3.0e-10
+M 48 hmob 16 ks 400: horizon max |F| 4.6e+15
+M 48 hmob 16 ks 600: horizon max |F| 9.6e+24
+M 48 hmob 32 ks 400: horizon max |F| 1.0e+24
+M 48 hmob 32 ks 600: horizon max |F| 5.4e+37
+M 48 hmob 0 ks 400: horizon max |F| 3.0e-10
+M 48 hmob 0 ks 600: horizon max |F| 3.0e-10
+Traceback (most recent call last):
+  File "D:\choptuik-ladder8-out\diag48m.py", line 19, in <module>
+    v = np.asarray(c.F(z)[0])[3 * M_ * K:3 * M_ * (K + 1)]
+                   ~~~^^^
+  File "D:\choptuik-ladder8\hp\ladder_solve.py", line 82, in F
+    f = [C(np.asarray(q)) for q in self.s.residual_s(z, 0)]
+                                   ~~~~~~~~~~~~~~~~~^^^^^^
+ValueError: form S is built for M = 32, 48 and 64 only

@@ -1,0 +1,23 @@
+### D:/choptuik-ladder8-out/diag_tests.py planted 1e-14 D:/choptuik-ladder8-out/grid/vtx_7_state.npz D:/choptuik-ladder8-out/restart/R_7_corr.json D:/choptuik-ladder8-out/grid/dbl_7.npz 
+plain Newton from 1e-14 along the slow direction, none
+      it 0: |F| 4.7e-08, step 2.0e-14 times 1, then |F| 1.2e-08
+      it 1: |F| 1.2e-08, step 1.2e-14 times 1, then |F| 2.9e-09
+      it 2: |F| 2.9e-09, step 6.1e-15 times 1, then |F| 7.3e-10
+      it 3: |F| 7.3e-10, step 3.1e-15 times 1, then |F| 1.8e-10
+      it 4: |F| 1.8e-10, step 1.5e-15 times 1, then |F| 4.5e-11
+      it 5: |F| 4.5e-11, step 7.7e-16 times 1, then |F| 1.1e-11
+the rule from the same state
+      it 0: |F| 4.7e-08, step 2.0e-14 times 1, then |F| 1.2e-08
+      it 1: |F| 1.2e-08, step 1.2e-14 times 1, then |F| 2.9e-09
+      it 2: |F| 2.9e-09, step 6.1e-15 times 1, then |F| 7.3e-10
+      it 3: |F| 7.3e-10, step 3.1e-15 times 2, then |F| 2.5e-20, twice Newton's
+      it 4: |F| 2.5e-20, step 1.7e-16 times 0.000216, then |F| 3.0e-20, from between the roots
+      it 5: |F| 3.0e-20, step 2.1e-19 times 1, then |F| 5.6e-21
+      it 6: |F| 5.6e-21, step 7.8e-21 times 1, then |F| 1.2e-21
+      it 7: |F| 1.2e-21, step 3.0e-21 times 1, then |F| 1.8e-22
+      it 8: |F| 1.8e-22, step 7.1e-22 times 1, then |F| 9.4e-24
+      it 9: |F| 9.4e-24, step 4.7e-23 times 1, then |F| 4.1e-26
+      it 10: |F| 4.1e-26, step 2.3e-25 times 1, then |F| 9.2e-31
+      it 11: |F| 9.2e-31, step 5.4e-30 times 1, then |F| 5.1e-40
+      it 12: |F| 5.1e-40, step 3.2e-39 times 1, then |F| 3.5e-55
+planted 1e-14, none: plain Newton's |F| ratios 0.250 0.250 0.250 0.250 0.250; the rule converged in 13 steps, |F| 3.5e-55; plain needs over 24: ok

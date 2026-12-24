@@ -1,0 +1,15 @@
+### ladder_reduce.py D:/choptuik-ladder8-out/states/geo/g1.npz D:/choptuik-ladder8-out/states/ctl/g1.npz --D=74 --kf=5 --tail=5 --quot=D:/choptuik-ladder8-out/states/own/nullA.json --near=1e-10 --approach=newton --dt=0.05 --dt_max=0.2 --steps=60 --ks=500 --threads=2 
+D 74, M 32, from g1.npz: Delta 1.6329489010
+    near it 0: |F| 2.45e-04, steps center to horizon 4e-02 3e-02 2e-02 2e-02 1e-02 1e-02 9e-04, Delta 1.6329957644558, 3 s
+    near it 1: |F| 1.73e-07, steps center to horizon 2e-02 2e-02 1e-02 1e-02 8e-03 6e-03 1e-03, Delta 1.6330218555477, 3 s
+    near it 2: |F| 3.77e-08, steps center to horizon 6e-06 3e-06 2e-06 2e-06 1e-06 8e-07 1e-07, Delta 1.6330218496697, 2 s
+harmonics to 5 free, 6 directions held, from Delta 1.6330218497, A 7.665759; gains 5e+19 1e+19 5e+18 4e+18 2e+18 5e+16 3e+02, 13 s
+  directions taken again at Delta 1.6330218497; gains 2e+26 2e+25 3e+24 5e+24 2e+23 2e+22 3e+02, 28 s
+  directions taken again at Delta 1.6330218497; gains 2e+26 2e+25 3e+24 5e+24 2e+23 2e+22 3e+02, 41 s
+  |t| 0.000000: |s| 5.2e-25, next step 8.8e-02, Delta 1.6330218496697, A 7.6657588, h3/h1 0.2040, |F| 1e-55 in 1, 51 s
+  |t| 0.075000: |s| 5.5e-26, next step 9.3e-03, Delta 1.6325429277959, A 7.6629298, h3/h1 0.2042, |F| 6e-48 in 3, 70 s
+  directions taken again at Delta 1.6324588680; gains 5e+26 3e+25 8e+24 4e+24 1e+23 3e+22 3e+02, 94 s
+  |t| 0.000000: |s| 4.3e-28, next step 1.5e-04, Delta 1.6324588679840, A 7.6625988, h3/h1 0.2042, |F| 4e-51 in 1, 108 s
+  |t| 0.000148: |s| 1.0e-32, next step 6.5e-09, Delta 1.6324589129229, A 7.6626018, h3/h1 0.2042, |F| 6e-47 in 2, 131 s
+  |t| 0.000148: |s| 4.5e-42, next step 1.2e-17, Delta 1.6324589129174, A 7.6626018, h3/h1 0.2042, |F| 2e-56 in 2, 152 s
+  SOLVED D 74: Delta 1.632458912917440488359648537370232531694, A 7.6626018, h3/h1 0.2042, h13/h1 9.9e-04, |F| 4.5e-42, Delta's error by the gain 3.6e-19

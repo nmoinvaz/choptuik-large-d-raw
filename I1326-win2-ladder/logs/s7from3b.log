@@ -1,0 +1,15 @@
+### ladder_reduce.py D:/choptuik-ladder8-out/states/s7/start7_x0.15.npz D:/choptuik-ladder8-out/states/s7/from3b/D46_k3.npz --D=46 --kf=3 --tail=3 --ratios=D:/choptuik-ladder8-out/states/s7/R7.json --near=1e-10 --approach=held --dt=0.05 --dt_max=0.2 --ks=400 --threads=2 
+D 46, M 32, from start7_x0.15.npz: Delta 1.9653398293
+Traceback (most recent call last):
+  File "D:\choptuik-ladder8\hp\ladder_reduce.py", line 431, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "D:\choptuik-ladder8\hp\ladder_reduce.py", line 344, in main
+    D_str = stages([C(np.array(q)) for q in z8[:4]], meta, o["D"] or meta["D_str"], pos[1], os.path.basename(pos[0]), o)
+  File "D:\choptuik-ladder8\hp\ladder_reduce.py", line 385, in stages
+    z, q = with_tail(z, M, kfs[i - 1] if i else tail, top, ratios, quot)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\choptuik-ladder8\hp\ladder_reduce.py", line 358, in with_tail
+    q, dp = {n: c[n] / c[n - 2] for n in (k - 2, k)}, np.zeros(M)
+                       ~^^^^^^^
+KeyError: -1

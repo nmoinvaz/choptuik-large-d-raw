@@ -1,0 +1,9 @@
+### D:/choptuik-ladder8-out/diag_tests.py roots D:/choptuik-ladder8-out/grid/h0_7c_74.npz D:/choptuik-ladder8-out/restart/R_7_corr.json 
+Traceback (most recent call last):
+  File "D:\choptuik-ladder8-out\diag_tests.py", line 129, in <module>
+    c, z, meta = build(state, ratios)
+                 ~~~~~^^^^^^^^^^^^^^^
+  File "D:\choptuik-ladder8-out\diag_tests.py", line 36, in build
+    z, q = with_tail(z, M, 5, 23, json.load(open(ratios))[meta["D_str"]], None)
+                                  ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+KeyError: '74.0'
