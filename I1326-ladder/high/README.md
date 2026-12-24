@@ -17,7 +17,7 @@ with p1's harmonics up to k free; `<state>.jsonl` holds Delta, A and |F|. `logs/
 | fourth_q9 | solution 4 with quotient 9 from its own kf 9 states: D 140 to 519 with `--kf=7,7` (`quot/`, written by `hp/ladder_high_q9.py`), D 747 to 1291 with `--kf=5,5` (`quot_D<D>.json`) |
 | fifth_kf9 | solution 5 with harmonics to 9 free; `scratch/fifth_kf9_two_stages/` holds the states after two stages, which are not converged; `scratch/s5_D*crawl*` are the D that did not solve |
 | fifth_q9 | solution 5 at D 170 with quotient 9 interpolated from kf 9 states (the node check of that table fails) |
-| fourth_M48, fourth_M64 | solution 4 at D 250 (and 140 in M48) again at M 48 and M 64, one kf 7 stage from the row; M 64 did not solve |
+| fourth_M48, fourth_M64 | solution 4 at D 250 again at M 48 and M 64, one kf 7 stage from the row; M 64 did not solve |
 | fifth_kf11 | solution 5 at D 92 to 200 with harmonics to 11 free at M 32; D 140, 155 and 170 did not solve (`scratch/s5_D155_kf11_qd_stall.log` is D 155 again with the inner solve in qd) |
 | fifth_M48 | solution 5 at D 140 and 200 at M 48, which gave no point and did not solve |
 | restart_mutate | the D 747 restart with `--mutate=left`, which must fail and does |
