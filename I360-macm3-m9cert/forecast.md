@@ -57,3 +57,11 @@ seconds a step; about 7 hours a box run on dh610.
 - growth run (not a pilot): 32/18, rho = xi1 = 0.15, chart9, h 1e-18, widths as the pilots, checkpoint every 600 s,
   to run until about 05:30 UTC (chart9_r15: built from the rho 0.15 record; the box refuses a chart of another path). Forecast: start data 15 min, then 6.5 s/step, about 2400 steps (ray t about 0.45);
   centre |q| grows to about 1e-52..1e-46 there, V0 to 1e-28..1e-22.
+## 01:14 UTC
+- score m9 28/16 pilot: centre |q| 2.35e-49 at step 400 (forecast 1e-42: wrong, 7 orders smaller), V0 5.48e-28,
+  6.6 s/step without start data (forecast 5).
+- score m9 20/12 pilot: centre |q| 2.0e-34 (forecast 1e-28: wrong, 6 orders smaller), V0 4.55e-21, 4.2 s/step
+  without start data (forecast 4).
+- growth28 (as growth32 at 28/16, to 05:30): forecast centre |q| about 1e7 times growth32's at the same t, V0 about
+  4e3 times, W and state the same, about 6.6 s/step.
+- one finite-difference point (k = 0, s = +1, delta 1e-12, centre9_r15): forecast it runs, 300 to 900 s.
