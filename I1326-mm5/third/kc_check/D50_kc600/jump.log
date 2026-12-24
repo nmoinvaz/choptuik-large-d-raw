@@ -1,15 +1,6 @@
-Traceback (most recent call last):
-  File "/Users/nathan/Source/choptuik-1326t5/hp/form_s.py", line 2070, in <module>
-    sys.exit(main())
-             ~~~~^^
-  File "/Users/nathan/Source/choptuik-1326t5/hp/form_s.py", line 2064, in main
-    return dict(check=cmd_check, cond=cmd_cond, jump=cmd_jump, planted=cmd_planted, release=cmd_release,
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-                release_ls=cmd_release_ls, release_joint=cmd_release_joint, mobcheck=cmd_mobcheck,
-                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-                relayout=cmd_relayout, regrid=cmd_regrid)[cmd](sys.argv[2:])
-                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
-  File "/Users/nathan/Source/choptuik-1326t5/hp/form_s.py", line 1037, in cmd_jump
-    m0 = rows[-1][2]
-         ~~~~^^^^
-IndexError: list index out of range
+  states: 0 form A, 1 form S (D 50)
+guess at D 50 from 1 states, D 50.0000 .. 50.0000, degree 0 in 1/n; degree -1 differs by 1.11e-16 (unknowns), 0.00e+00 (Delta)
+  Taylor steps from /Users/nathan/Source/raw-1326t/I1326-mm5/third/walk_z1p/D50/rls/release_ls_h11_D50.0000.npz
+  87 Taylor steps; the guess's max |F| per block 7.5e-38 3.6e-88 2.8e-88 2.7e-88 2.5e-88 3.7e-28 4.2e-106
+  start: max |F| 3.724e-28, Delta 1.822769827030292662729446261327804749555
+  NOT converged; Delta 1.822769827030292662729446261327804749555; saved /Users/nathan/Source/raw-1326t/I1326-mm5/third/kc_check/D50_kc600/jump_s_D50.0000.npz
