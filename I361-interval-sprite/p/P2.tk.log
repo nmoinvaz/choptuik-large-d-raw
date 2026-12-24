@@ -1,0 +1,26 @@
+  facts: F1 r increasing for m >= 1 True; F2 r_m <= m + 1 for m >= 8 True; F3 kC falling True; F4 r_m >= m + 1/2 True; F5 degrees True
+  H     env 4.1722e+122   table max 3.8937e+122   closed 4.1722e+122
+  Sb    env 2.5869e+126   table max 2.2558e+126   closed 2.5869e+126
+  E     env 2.6939e+123   table max 6.8675e+110   closed 2.6939e+123
+  G     env 1.3718e+120   table max 3.4946e+107   closed 1.3718e+120
+  R     env 1.4297e+120   table max 3.6369e+107   closed 1.4297e+120
+  Sa    env 2.6412e+126   table max 2.2982e+116   closed 2.6412e+126
+  Gb    env 1.1060e+119   table max 2.8163e+106   closed 1.1060e+119
+  GbSa  env 8.5910e+123   table max 7.1827e+113   closed 8.5910e+123
+  kSL   env 8.7712e+123   table max 7.3272e+113   closed 8.7712e+123
+  bS    env 5.4241e+124   table max 4.5264e+114   closed 5.4241e+124
+  kHs   env 4.1546e+120   table max 3.4613e+110   closed 4.1546e+120
+  bHs   env 2.6252e+121   table max 2.1813e+111   closed 2.6252e+121
+  kC = 9.278e-214 (log10 -213.0); contractions d (Lam1 + Ph kC) of the recursions G, R, Gb: 2.08e-05, 0.0205, 2.08e-05
+  sup over l >= 500, r <= 99 of X_r(l)/(Y_r t_l) = 12.15 (r = 3, l = 500); X_r(l) <= Y_r t_l holds for every r from l = 2911 on (Crude beyond Lmax)
+  gate: worst table / envelope on (I0, L): H 0.933, Sb 0.872, E 0.000316, G 0.000108, R 0.000105, Sa 0.86, Gb 0.000107, GbSa 0.289, kSL 0.285, bS 0.288, kHs 0.103, bHs 0.102
+  B1/D' at nu = 1437, 1501, 3001, 10001, 100001: 0.2932, 0.2804, 0.1385, 0.04121, 0.004108
+  B2'/D' at nu = 1437, 1501, 3001, 10001, 100001, 1e13: 4.664e-24, 4.659e-24, 4.593e-24, 4.548e-24, 4.531e-24, 4.529e-24; B0/D' <= 10^-2263; nonincreasing: True
+  (B0 + B1 + B2)/D' <= 0.2932 for every odd nu >= 1437 and 2598 <= l < 1.81 nu  ->  closes
+  planted over-scale: the j' > 1200 part of B1 stays below the room up to envelope constants 10^593 times the computed ones
+  refined bound / direct B1/D' at nu = 553, l < 300: min 1.001 max 1.904
+  refined bound / direct B1/D' at nu = 1437, l < 120: min 1.001 max 1.92
+  Taylor / r at nu = 553, j' < 40: min 1.524; weighted / r_w: min 1.525
+  Taylor / r at nu = 1437, j' < 40: min 1.524; weighted / r_w: min 1.525
+  kernels against lz_eval at nu = 553, j < 60 (midpoints, radii): 7.22e-59, 2.72e-07
+  [4 s] PASS
