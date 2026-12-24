@@ -1,0 +1,45 @@
+M = 3: planted S at 13 points; D_k differs from i times a real function by 1.5e-28
+M = 3, all modes fitted at once (per pair: sine of F_0's row to D_k's, second/first singular value, size against the slow pair)
+  D>=0 terms=1,1: 11 points, 7 more than unknowns, residual 7.5e-02; slow 4.45e-02 / 5.3e-02 / 1.0e+00; second 5.13e-02 / 5.3e-02 / 1.2e+00
+  D>=0 terms=2,2: 11 points, 3 more than unknowns, residual 4.3e-03; slow 5.00e-03 / 5.5e-03 / 1.0e+00; second 1.34e-02 / 1.1e-02 / 1.0e+00
+  D>=0 terms=3,2: 11 points, 1 more than unknowns, residual 4.1e-04; slow 9.51e-04 / 3.3e-03 / 1.0e+00; second 7.05e-03 / 4.4e-03 / 1.0e+00
+  D>=0 terms=2,1: 11 points, 5 more than unknowns, residual 4.2e-02; slow 4.79e-03 / 3.3e-02 / 1.0e+00; second 4.67e-02 / 3.2e-02 / 1.1e+00
+  D>=50 terms=1,1: 10 points, 6 more than unknowns, residual 5.0e-02; slow 3.61e-02 / 1.9e-02 / 1.0e+00; second 4.45e-02 / 3.4e-02 / 1.1e+00
+  D>=50 terms=2,2: 10 points, 2 more than unknowns, residual 8.0e-04; slow 3.17e-03 / 2.9e-03 / 1.0e+00; second 8.36e-03 / 4.6e-03 / 1.0e+00
+  D>=50 terms=3,2: 10 points, 0 more than unknowns, residual 2.0e-76; slow 2.03e-03 / 3.9e-03 / 1.0e+00; second 7.01e-03 / 4.6e-03 / 1.0e+00
+  D>=50 terms=2,1: 10 points, 4 more than unknowns, residual 3.4e-02; slow 6.47e-03 / 1.7e-02 / 1.0e+00; second 4.49e-02 / 3.0e-02 / 1.1e+00
+  D>=80 terms=1,1: 8 points, 4 more than unknowns, residual 3.6e-02; slow 2.50e-02 / 9.2e-03 / 1.0e+00; second 3.87e-02 / 1.4e-02 / 1.1e+00
+  D>=80 terms=2,2: 8 points, 0 more than unknowns, residual 1.6e-76; slow 9.65e-04 / 1.1e-03 / 1.0e+00; second 3.89e-03 / 2.4e-03 / 1.0e+00
+  D>=80 terms=2,1: 8 points, 2 more than unknowns, residual 1.8e-02; slow 1.15e-02 / 4.7e-02 / 1.0e+00; second 3.79e-02 / 2.3e-02 / 1.0e+00
+M = 3, slow pair (Im lambda 3.888): two-point transfer, windows with phase separation at least 0.5
+  D 30 -> 50 (separation 1.89): row sine 1.224e-01, sine x n 4.49, exponent 1.964+3.701i
+  D 50 -> 63.246 (separation 1.80): row sine 7.765e-02, sine x n 4.21, exponent 2.073+3.790i; with the window before, to 1/n = 0: 2.017e-01
+  D 63.246 -> 80 (separation 1.79): row sine 5.034e-02, sine x n 3.48, exponent 2.108+3.818i; with the window before, to 1/n = 0: 1.110e-01
+  D 80 -> 93.138 (separation 1.15): row sine 4.494e-02, sine x n 3.79, exponent 2.130+3.834i; with the window before, to 1/n = 0: 9.425e-02
+  D 93.138 -> 108.432 (separation 1.15): row sine 4.416e-02, sine x n 4.35, exponent 2.145+3.844i; with the window before, to 1/n = 0: 7.765e-02
+  D 108.432 -> 120 (separation 0.76): row sine 3.955e-02, sine x n 4.43, exponent 2.155+3.851i; with the window before, to 1/n = 0: 6.587e-02
+  D 120 -> 200 (separation 1.57): row sine 2.186e-02, sine x n 3.34, exponent 2.173+3.861i; with the window before, to 1/n = 0: 6.758e-02
+  D 120 -> 300 (separation 0.56): row sine 5.792e-02, sine x n 10.86, exponent 2.182-2.916i; with the window before, to 1/n = 0: 2.637e-01
+  D 300 -> 400 (separation 1.89): row sine 1.033e-02, sine x n 3.56, exponent 2.199+3.877i; with the window before, to 1/n = 0: 5.725e-02
+  D 400 -> 500 (separation 1.66): row sine 8.357e-03, sine x n 3.72, exponent 2.203+3.880i; with the window before, to 1/n = 0: 1.698e-02
+  fit of the row over 8 points, D>=80 terms=3: sine to D_k's row 3.748e-02, relative residual 1.8e-02
+  fit of the row over 10 points, D>=50 terms=3: sine to D_k's row 3.869e-02, relative residual 3.0e-02
+  fit of the row over 8 points, D>=80 terms=2: sine to D_k's row 1.954e-02, relative residual 2.1e-02
+  fit of the row over 8 points, D>=80 terms=4: sine to D_k's row 5.714e-02, relative residual 1.3e-02
+  slow pair: fitted row within 0.001: False; sine x n of the last 4 windows 3.34 to 10.86, like 1/n (ratio under 2): False
+M = 3, second pair (Im lambda 11.279): two-point transfer, windows with phase separation at least 0.5
+  D 50 -> 63.246 (separation 0.79): row sine 9.363e-02, sine x n 5.08, exponent 2.419+11.212i
+  D 63.246 -> 80 (separation 0.83): row sine 7.649e-02, sine x n 5.29, exponent 2.384+11.228i; with the window before, to 1/n = 0: 7.385e-02
+  D 80 -> 93.138 (separation 1.15): row sine 6.461e-02, sine x n 5.45, exponent 2.359+11.236i; with the window before, to 1/n = 0: 6.605e-02
+  D 93.138 -> 108.432 (separation 1.15): row sine 5.412e-02, sine x n 5.33, exponent 2.341+11.242i; with the window before, to 1/n = 0: 2.359e-02
+  D 108.432 -> 120 (separation 0.76): row sine 4.558e-02, sine x n 5.11, exponent 2.328+11.247i; with the window before, to 1/n = 0: 2.540e-02
+  D 120 -> 200 (separation 0.89): row sine 3.142e-02, sine x n 4.80, exponent 2.305-0.884i; with the window before, to 1/n = 0: 5.238e-02
+  D 120 -> 300 (separation 0.56): row sine 3.396e-02, sine x n 6.37, exponent 2.293-2.305i; with the window before, to 1/n = 0: 1.517e-01
+  D 200 -> 400 (separation 1.12): row sine 2.221e-02, sine x n 6.24, exponent 2.274+2.267i; with the window before, to 1/n = 0: 9.251e-02
+  D 400 -> 500 (separation 1.23): row sine 1.238e-02, sine x n 5.51, exponent 2.261+11.271i; with the window before, to 1/n = 0: 3.038e-02
+  fit of the row over 8 points, D>=80 terms=3: sine to D_k's row 1.921e-02, relative residual 9.2e-03
+  fit of the row over 10 points, D>=50 terms=3: sine to D_k's row 1.961e-02, relative residual 1.7e-02
+  fit of the row over 8 points, D>=80 terms=2: sine to D_k's row 1.024e-02, relative residual 1.1e-02
+  fit of the row over 8 points, D>=80 terms=4: sine to D_k's row 3.554e-02, relative residual 7.4e-03
+  second pair: fitted row within 0.001: False; sine x n of the last 4 windows 4.80 to 6.37, like 1/n (ratio under 2): True
+M = 3: MISS slow pair, second pair

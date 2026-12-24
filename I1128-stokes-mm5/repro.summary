@@ -1,0 +1,23 @@
+mut_coupling exit=1 :: rows 3 --mutate=coupling
+rows exit=0 :: rows 3 5 --csv --json=/Users/nathan/Source/out-1128d/repro
+double exit=0 :: double --json=/Users/nathan/Source/out-1128d/repro
+mut_second exit=1 :: rows 3 --mutate=second
+double_mut exit=1 :: double --json=/Users/nathan/Source/out-1128d/repro --mutate=second
+real3 exit=1 :: compare 3 --blocks=/Users/nathan/Source/out-1128s/s --json=/Users/nathan/Source/out-1128d/repro
+planted3 exit=0 :: compare 3 --blocks=/Users/nathan/Source/out-1128s/s --json=/Users/nathan/Source/out-1128d/repro --planted
+planted3_s1 exit=0 :: compare 3 --blocks=/Users/nathan/Source/out-1128s/s --json=/Users/nathan/Source/out-1128d/repro --planted --second=1
+planted3_left1 exit=1 :: compare 3 --blocks=/Users/nathan/Source/out-1128s/s --json=/Users/nathan/Source/out-1128d/repro --planted --left=1 --second=1
+planted3_lambda exit=1 :: compare 3 --blocks=/Users/nathan/Source/out-1128s/s --json=/Users/nathan/Source/out-1128d/repro --planted --mutate=lambda
+real3_lambda exit=1 :: compare 3 --blocks=/Users/nathan/Source/out-1128s/s --json=/Users/nathan/Source/out-1128d/repro --mutate=lambda
+real5 exit=1 :: compare 5 --blocks=/Users/nathan/Source/out-1128s/s --json=/Users/nathan/Source/out-1128d/repro
+planted5 exit=0 :: compare 5 --blocks=/Users/nathan/Source/out-1128s/s --json=/Users/nathan/Source/out-1128d/repro --planted
+planted5_s1 exit=0 :: compare 5 --blocks=/Users/nathan/Source/out-1128s/s --json=/Users/nathan/Source/out-1128d/repro --planted --second=1
+planted5_left1 exit=1 :: compare 5 --blocks=/Users/nathan/Source/out-1128s/s --json=/Users/nathan/Source/out-1128d/repro --planted --left=1 --second=1
+planted5_lambda exit=1 :: compare 5 --blocks=/Users/nathan/Source/out-1128s/s --json=/Users/nathan/Source/out-1128d/repro --planted --mutate=lambda
+real5_lambda exit=1 :: compare 5 --blocks=/Users/nathan/Source/out-1128s/s --json=/Users/nathan/Source/out-1128d/repro --mutate=lambda
+second exit=0 :: rows 3 5 --at=second --json=/Users/nathan/Source/out-1128d/repro
+real3_second exit=1 :: compare 3 --blocks=/Users/nathan/Source/out-1128s/s --json=/Users/nathan/Source/out-1128d/repro --mutate=second
+planted3_second exit=1 :: compare 3 --blocks=/Users/nathan/Source/out-1128s/s --json=/Users/nathan/Source/out-1128d/repro --planted --mutate=second
+real5_second exit=1 :: compare 5 --blocks=/Users/nathan/Source/out-1128s/s --json=/Users/nathan/Source/out-1128d/repro --mutate=second
+planted5_second exit=1 :: compare 5 --blocks=/Users/nathan/Source/out-1128s/s --json=/Users/nathan/Source/out-1128d/repro --planted --mutate=second
+done=06:52:25
