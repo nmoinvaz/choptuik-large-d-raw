@@ -1,0 +1,38 @@
+v from v48_90_31_30_k5.npz: fill 9.05, max 7.53e+13
+  leaving block, worst Y column j 0 mu -31: Y->Y 0.001398, Y->c 0.2102
+   by j: 0:0.212 1:0.117 5:0.051 20:0.041 45:0.052 60:0.054 80:0.053 85:0.054 88:0.066 90:0.140
+  leaving block, worst c column j 90 mu 0: c->Y by Z 0.0698, c->Y by Y 0.342, c->c 0.02593
+   by j: 0:0.128 1:0.091 5:0.068 20:0.087 45:0.113 60:0.116 80:0.113 85:0.118 88:0.171 90:0.438
+  window, worst Y column j 16 mu 33: 1.081e+06
+   its parts: Y->Y 1.036e+06, Y->c 4.569e+04
+   by j (columns past the block's j): 91:0.732 92:0.545 93:0.539 94:0.534 95:0.528 ; by |mu| past the block (j <= JB): 32:0 33:1.08e+06 34:0 35:3.49e+05 36:0 37:1.13e+05
+  window, worst c column j 16 mu 32: 9.592e+06
+   its parts: c->Y by Z 2.215e+06, c->Y by Y 7.224e+06, c->c 1.524e+05
+   by j (columns past the block's j): 91:0.466 92:0.373 93:0.369 94:0.365 95:0.361 ; by |mu| past the block (j <= JB): 31:0 32:9.59e+06 33:0 34:3.12e+06 35:0 36:1.02e+06
+forecast block 90,31,30 kappa 5.0,4.0,16.0 Jw 130 Mw 1000 v 7.53e+13 (912 s)
+  leave 0.4377  leave_Y 0.2116  leave_c 0.4377  win_Y 1.081e+06  win_c 9.592e+06  farj_Y 0.3867  farj_c 0.2656  farm_Y 0.4506  farm_Y_cc 0.4203  farm_c 0.543  farm_c_cc 0.4578
+Command exited with non-zero status 1
+	Command being timed: "/home/nathan/Source/venv-1326m/bin/python /home/nathan/Source/choptuik-361s2rev/solver/inner_conv/second_forecast_361.py /home/nathan/Source/out-361s2rev/p13/centre_rho48.json --vfile=v48_90_31_30_k5.npz --blk=90,31,30 --kappa=5,4,16 --Mw=1000 --detail=1"
+	User time (seconds): 786.18
+	System time (seconds): 0.60
+	Percent of CPU this job got: 86%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 15:13.96
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 241184
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 48451
+	Voluntary context switches: 4
+	Involuntary context switches: 136347
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+exit 1

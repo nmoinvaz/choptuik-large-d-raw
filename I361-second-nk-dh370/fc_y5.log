@@ -1,0 +1,37 @@
+v from v48_merged_k5.npz: fill 2, max 7.53e+13
+  leaving block, worst Y column j 0 mu -81: Y->Y 0.00023, Y->c 0.2102
+   by j: 0:0.210 1:0.115 5:0.044 20:0.018 45:0.016 60:0.017 80:0.019 85:0.019 88:0.019 90:0.019
+  leaving block, worst c column j 100 mu 0: c->Y by Z 0.06303, c->Y by Y 0.3089, c->c 0.02339
+   by j: 0:0.108 1:0.069 5:0.037 20:0.028 45:0.033 60:0.037 80:0.041 85:0.042 88:0.042 90:0.043
+  window, worst Y column j 101 mu -1: 0.7356
+   its parts: Y->Y 0.7137, Y->c 0.02196
+   by j (columns past the block's j): 101:0.736 102:0.492 103:0.487 104:0.483 105:0.478 ; by |mu| past the block (j <= JB): 82:0 83:0.442 84:0 85:0.426 86:0 87:0.422
+  window, worst c column j 0 mu -82: 0.6237
+   its parts: c->Y by Z 0.09026, c->Y by Y 0.003866, c->c 0.5296
+   by j (columns past the block's j): 101:0.459 102:0.337 103:0.333 104:0.33 105:0.327 ; by |mu| past the block (j <= JB): 81:0 82:0.624 83:0 84:0.558 85:0 86:0.539
+forecast block 100,81,80 kappa 5.0,4.0,16.0 Jw 130 Mw 1000 v 7.53e+13 (446 s)
+  leave 0.3953  leave_Y 0.2104  leave_c 0.3953  win_Y 0.7356  win_c 0.6237  farj_Y 0.3867  farj_c 0.2656  farm_Y 0.4506  farm_Y_cc 0.4203  farm_c 0.543  farm_c_cc 0.4578
+	Command being timed: "/home/nathan/Source/venv-1326m/bin/python /home/nathan/Source/choptuik-361s2rev/solver/inner_conv/second_forecast_361.py /home/nathan/Source/out-361s2rev/p13/centre_rho48.json --vfile=v48_merged_k5.npz --blk=100,81,80 --kappa=5,4,16 --Mw=1000 --fill=2 --detail=1"
+	User time (seconds): 443.67
+	System time (seconds): 0.24
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:27.09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 241100
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 48265
+	Voluntary context switches: 8
+	Involuntary context switches: 3177
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
