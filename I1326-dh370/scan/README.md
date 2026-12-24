@@ -85,3 +85,8 @@ single-ratio starts from a truncated base, M 96 (the form S kernel is built for 
 - `_omega` = 2 pi / Delta (`_omega_str` 30 digits, `_Delta_str`); omega is form S's own definition (form_s.s_to_a: om = 2 pi / Delta).
 - `_c0_tau` (64): c at the centre, form S's unknown c0 on the tau grid; `_c0_harmonics` (33) its even harmonics k = 0, 2, ..., 64 (`harmonics_c0`), c0_j = Re sum_k c_k exp(+i pi k j / M) with the k = 0 and Nyquist terms single-weighted (c_k = (2/M) sum for the others, 1/M for k = 0 and 64).
 - The series are the kernel's centre series, double-double summed to float64. The harmonics rebuild the tau values to 1e-14 (checked in the script; exit 1 otherwise; `--mutate` drops harmonic 1 and exits 1).
+
+## Tenth part (2026-12-24 05:00 to 05:35 UTC): first node 0.035 and the D 8.375 half step (t5's order)
+- `lift/rg035_M64_D8.5`: the D 8.5 M 64 none state regridded to a first node at 0.035 (kc 330, `form_s.py regrid --x 0.035`): blocks <= 8.3e-27, PASS. `lift/rg035_M64_k13_D8.5`: the same for the M 64 kfreeze 13 state, PASS.
+- `lift/rg035_M64_D8.5_mob0`: control at D 8.5, hmob 0, ks 200, kc 330: converged with no step, Delta 3.598471356356353304103875908758890121849, equal to the hmob 1 state's to all 40 digits.
+- FAILED, not data: `lift/rg035_M64_D8.375_mob0` (jac dd, res qd), `rg035_M64_D8.375_mob0_j16` (the same with --junk 16, which changes nothing: no junk line in its log) and `rg035_M64_D8.375_mob0_qd` (jac qd, res od, 950 s per step): the D 8.5 all-free state stepped to D 8.375 has |F| 1.40e-2, a Newton step |dz| 2.00e6, dDelta -4.73e-3 in all three, and every trial lam 1 .. 1/128 gives |F| inf (a Taylor step goes NaN), so lam 0. The step is the linear solve itself, not rounding. The saved npz in each folder is the unchanged start.
