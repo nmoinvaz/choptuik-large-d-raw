@@ -106,3 +106,10 @@ Command: `certify_M.py refine 5 --p=<raw I1272 zero, 59 digits> --iters=2 --tag=
 - Wrong-centre control of the covering: check with --x moved by 1e-12 in A: rc 3, "C1 centre: FAIL" (same centre: PASS rc 0).
 - Forecast: crosscheck 5 --p=p_cross.txt (A + 1e-3) AGREE (worst difference below 1e-9 max|y|), 40-90 min on one process; its --mutate DISAGREE, rc 1, similar time. Starts after unit F3 ends (about 17:20 UTC). Risk: the default point took over 81 CPU-min unfinished; if this one passes 120 min without a result I stop it (my own unit) and report it not done.
 - Update 17:56 UTC: the crosscheck at p_cross has run 122 min without a result (forecast 40-90, my stop rule 120). Two slots are free, so I do not stop it: the mutation run starts now in a second unit (Xm), and both get until 19:30 UTC, then are stopped and reported not done. Chain unit X's own mutation step is dropped (X stopped when its crosscheck ends).
+
+## Frame test scored (18:25 UTC 24 Dec, times from file mtimes converted to UTC)
+- All six runs pass (box rc 0, Krawczyk rc 0, sub-box rc 0, margins as the record's). Forecast "6 of 6 pass with the same margins": right.
+- End times in UTC, with the forecast: seed 1 14:16 (3.7 h, forecast 4.4 h), seed 2 15:23 (forecast 14:30-15:00, 23 min late), seed 3 15:54 (17:00), seed 4 16:45 (18:00), seed 5 17:27 (18:30), seed 6 18:14 (19:00-20:30). Seeds 3-6 ended 65 to 165 min before the forecast: the load was lighter than I assumed once the covering rows had finished.
+
+## Crosscheck scored (19:28 UTC 24 Dec)
+- Forecast AGREE in 40-90 min: MISSED. The crosscheck at p_cross ran from 15:54 to about 19:30 UTC (3.6 h) with no result, and its mutation run (unit Xm, from 17:56) none in 1.6 h. I stopped both units, as written above. Not done; the M = 5 crosscheck at p^ gave DISAGREE 1.3e-5 earlier (chk16b.log), unexplained.
