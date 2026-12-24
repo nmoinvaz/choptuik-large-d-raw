@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The driver of I1326-surface-count: run.py known|pilot|count|plant. Each command and its exit code go to logs/steps.log.
-Stops itself (and writes STOP) when C: has less than 1.5 GB free."""
+Stops itself (and writes STOP) when C: has less than 0.8 GB free."""
 import glob
 import json
 import os
@@ -39,9 +39,9 @@ def step(log, *args):
         fh.flush()
         p = subprocess.Popen(cmd, cwd=CODE, stdout=fh, stderr=subprocess.STDOUT)
         while p.poll() is None:
-            if shutil.disk_usage("C:/").free < 1.5e9:
+            if shutil.disk_usage("C:/").free < 0.8 * 1024**3:
                 subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True)
-                note("STOP: C: below 1.5 GB")
+                note("STOP: C: below 0.8 GB")
                 open(OUT + "/STOP", "w").close()
                 sys.exit(9)
             time.sleep(5)
@@ -114,15 +114,174 @@ def valued(grid):
     return len(T.read_points([grid], {})[1])
 
 
-def march(log, gdir, lst):
-    """the listed points, outward from the valued ones, until a pass adds no valued point (six passes at most)"""
+def left_open(a, w):
+    """area 10's part where the tune fails (t5): no more tries below w = 0.4 from A = 5.65"""
+    return a >= 5.65 - 1e-9 and w < 0.4 - 1e-9
+
+
+def march(log, gdir, lst, passes=6, stones=True):
+    """the listed points, outward from the valued ones, until a pass adds no valued point. Without stones a point has
+    two tries a pass, from its nearest valued neighbors, and no halved steps"""
     grid = gdir + "/g_grid.jsonl"
-    for k in range(6):
+    if gdir.endswith("/gap10"):      # halved steps do not end below w = 0.45 (finish10)
+        passes, stones = 2, False
+        kept = [x for x in lines(lst) if not left_open(*(float(v) for v in x.split(",")))]
+        lst = gdir + "/march.txt"
+        with open(lst, "w") as fh:
+            fh.writelines(x + "\n" for x in kept)
+    for k in range(passes):
         before = valued(grid)
-        points(log, gdir, lst, ["--sa=0.1", "--sw=0.1", "--reach=1.5", "--stones=0.05"])
+        points(log, gdir, lst, ["--sa=0.1", "--sw=0.1", "--reach=1.5"] + (["--stones=0.05"] if stones else []))
         note(f"{log}: pass {k}: points, converged, no value = {state(grid)}, valued {valued(grid)}")
         if valued(grid) == before:
             break
+
+
+def finish10():
+    """area 10 after its first pass was stopped at 12:09 UTC: the base points left, then the midpoints the cells ask
+    for, without halved steps; no new round starts after 13:20 UTC"""
+    gdir = D + "/gap10"
+    grid = gdir + "/g_grid.jsonl"
+    march("gap10", gdir, gdir + "/list.txt")
+    for k in range(12):
+        step("gap10_cells", "gap_count.py", "cells", f"--dir={D}", f"--need={D}")
+        need = lines(f"{D}/need10.txt")
+        done = {(float(r["A"]), float(r["w"])) for r in records(grid) if r["status"] == "no value"}
+        asked = {(float(r["A"]), float(r["w"])) for r in records(grid)}
+        todo = [x for x in need if tuple(float(v) for v in x.split(",")) not in done | asked]
+        note(f"gap10 round {k}: {len(need)} midpoints asked, {len(todo)} not tried yet")
+        if not todo or time.strftime("%H:%M", time.gmtime()) > "13:20":
+            break
+        with open(f"{gdir}/round.txt", "w") as fh:
+            fh.writelines(x + "\n" for x in todo)
+        march("gap10", gdir, gdir + "/round.txt")
+    note("gap10 done")
+
+
+def flips():
+    """the midpoints of area 10's cells that wind with a phase step near 180 deg, on 3 processes"""
+    gdir = D + "/gap10"
+    grid = gdir + "/g_grid.jsonl"
+    step("flips", "third_zero.py", "points", *SEEDS, f"--seed={D}/radius12/g_grid.jsonl", f"--grid={grid}",
+         f"--list={gdir}/flips.txt", f"--out={grid}", f"--dir={gdir}/pts", "--sa=0.1", "--sw=0.1", "--reach=1.5",
+         "--rho=0.15", "--procs=3", "--cpu_limit=360", *OPT)
+
+
+def locate10():
+    """Newton on r1 from the one place where r1's part across the line of its phases changes sign too"""
+    gdir = D + "/gap10"
+    rec = [r for r in records(gdir + "/g_grid.jsonl")
+           if (float(r["A"]), float(r["w"])) == (7.0, 0.5) and r["status"] == "converged"][-1]
+    step("locate10", "third_zero.py", "locate", "--start=7.02,0.5", f"--from={rec['file']}", f"--dir={gdir}/zero_a",
+         "--rho=0.15", "--iters=8", *OPT)
+
+
+ZERO_A = ("7.012253155", "0.502467316")        # located at radius 0.15 by locate10
+
+
+def repeat12():
+    """the zero again at radius 0.12, from the 0.15 record"""
+    gdir = D + "/gap10"
+    step("locate10", "third_zero.py", "locate", f"--start={ZERO_A[0]},{ZERO_A[1]}", f"--from={gdir}/zero_a/e8.json",
+         f"--dir={gdir}/zero_a12", "--rho=0.12", "--iters=8", *OPT)
+
+
+def check10():
+    """the zero at 192 bits, order 30, tolerance 1e-30; and one tune there at radius 0.10 with 25 minutes of CPU"""
+    gdir = D + "/gap10"
+    a, w = ZERO_A
+    out = f"{gdir}/zero_a/b192"
+    step("check10", "third_zero.py", "tune", f"--A={a}", f"--w={w}", f"--from={gdir}/zero_a/e8.json",
+         f"--out={out}.json", f"--log={out}.log", "--rho=0.15", "--M=3", "--h_lin=1e30", "--prec=192",
+         "--num_tol=1e-30", "--num_n=30", "--cpu_limit=1800")
+
+
+def radius10_zero():
+    gdir = D + "/gap10"
+    a, w = ZERO_A
+    out = f"{gdir}/zero_a/r10"
+    step("check10", "third_zero.py", "tune", f"--A={a}", f"--w={w}", f"--from={gdir}/zero_a/e8.json",
+         f"--out={out}.json", f"--log={out}.log", "--rho=0.10", "--cpu_limit=1500", *OPT)
+
+
+def locate_b(rho="0.15", tag="zero_b", start="6.278,0.4744", frm=None):
+    gdir = D + "/gap10"
+    if frm is None:
+        frm = [r for r in records(gdir + "/edge.jsonl") + records(gdir + "/g_grid.jsonl")
+               if (float(r["A"]), float(r["w"])) == (6.275, 0.475) and r["status"] == "converged"][-1]["file"]
+    step("locate_b", "third_zero.py", "locate", f"--start={start}", f"--from={frm}", f"--dir={gdir}/{tag}",
+         f"--rho={rho}", "--iters=8", *OPT)
+
+
+def repeat_b():
+    """the second zero at radius 0.12 (locate), 0.10 (one tune) and at 192 bits (one tune), side by side"""
+    gdir = D + "/gap10"
+    with open(gdir + "/zero_b/locate.jsonl") as fh:
+        z = [json.loads(line) for line in fh][-1]
+    a, w, frm = f"{z['A']:.9f}", f"{z['w']:.9f}", z["file"]
+
+    def tune(tag, *args):
+        out = f"{gdir}/zero_b/{tag}"
+        step("repeat_b", "third_zero.py", "tune", f"--A={a}", f"--w={w}", f"--from={frm}", f"--out={out}.json",
+             f"--log={out}.log", *args)
+
+    jobs = [lambda: locate_b("0.12", "zero_b12", f"{a},{w}", frm),
+            lambda: tune("r10", "--rho=0.10", "--cpu_limit=700", *OPT),
+            lambda: tune("b192", "--rho=0.15", "--M=3", "--h_lin=1e30", "--prec=192", "--num_tol=1e-30", "--num_n=30",
+                         "--cpu_limit=700")]
+    with ThreadPoolExecutor(3) as pool:
+        list(pool.map(lambda j: j(), jobs))
+
+
+def last_round(until="16:45"):
+    """one more round of area 10's midpoints, the REFINE cells with the smallest phase step first, the open part left
+    out; stopped at `until` UTC. procs_file holds the number of processes"""
+    import gap_count as G
+    gdir = D + "/gap10"
+    grid = gdir + "/g_grid.jsonl"
+    key, val, why = G.read(grid)
+    leaves, need, _ = G.count(val, G.GAPS["10"], why)
+    tried = {(float(r["A"]), float(r["w"])) for r in records(grid)}
+    order = []
+    for a0, a1, w0, w1, lev, wd, big, pts, cl, reason in sorted((x for x in leaves if x[8] == "REFINE"),
+                                                                 key=lambda x: (x[6], -x[2])):
+        am, wm = (a0 + a1) / 2, (w0 + w1) / 2
+        for k in ((am, wm), (am, w0), (a1, wm), (am, w1), (a0, wm)):
+            k = (round(k[0], 9), round(k[1], 9))
+            if k in need and k not in val and k not in tried and k not in order and not left_open(*k):
+                order.append(k)
+    with open(gdir + "/last.txt", "w") as fh:
+        fh.writelines(f"{a},{w}\n" for a, w in order)
+    note(f"last round: {len(order)} midpoints, smallest step first, until {until} UTC")
+    cmd = [sys.executable, "-u", "third_zero.py", "points", *SEEDS, f"--seed={D}/radius12/g_grid.jsonl",
+           f"--grid={grid}", f"--list={gdir}/last.txt", f"--out={grid}", f"--dir={gdir}/pts", "--sa=0.1", "--sw=0.1",
+           "--reach=1.5", "--rho=0.15", "--ordered", f"--procs_file={gdir}/procs.txt", "--procs=4", "--cpu_limit=360", *OPT]
+    with open(f"{OUT}/logs/last_round.log", "a") as fh:
+        p = subprocess.Popen(cmd, cwd=CODE, stdout=fh, stderr=subprocess.STDOUT)
+        while p.poll() is None:
+            if time.strftime("%H:%M", time.gmtime()) >= until or shutil.disk_usage("C:/").free < 0.8 * 1024**3:
+                subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True)
+                note("last round: stopped at the time or disk limit")
+                break
+            time.sleep(5)
+    note("last round done")
+
+
+def plantpts():
+    """the midpoints plant10.py asks for"""
+    gdir = D + "/gap10"
+    grid = gdir + "/g_grid.jsonl"
+    for _ in range(6):
+        before = valued(grid)
+        step("plant10", "third_zero.py", "points", *SEEDS, f"--seed={D}/radius12/g_grid.jsonl", f"--grid={grid}",
+             f"--list={gdir}/plant_need.txt", f"--out={grid}", f"--dir={gdir}/pts", "--sa=0.1", "--sw=0.1",
+             "--reach=1.5", "--rho=0.15", "--procs=6", "--cpu_limit=360", *OPT)
+        subprocess.run([sys.executable, "plant10.py", f"--need={gdir}/plant_need.txt"], cwd=OUT)
+        if not lines(gdir + "/plant_need.txt") or valued(grid) == before:
+            break
+    for mut in ((), ("--mutate=noplant",), ("--mutate=corners",)):
+        step("plant10_checks", "-c", f"import runpy,sys;sys.argv[1:]={list(mut)!r};"
+             f"runpy.run_path({OUT + '/plant10.py'!r},run_name='__main__')")
 
 
 def area(n):
@@ -235,6 +394,7 @@ if __name__ == "__main__":
     os.makedirs(OUT + "/logs", exist_ok=True)
     note(f"phase {sys.argv[1]} begins, pid {os.getpid()}")
     {"known": known, "pilot": pilot, "count": count, "radius": radius, "area10": lambda: area(10),
-     "plant5": lambda: plant(5), "plant10": lambda: plant(10), "noise": noise}[sys.argv[1]]()
+     "plant5": lambda: plant(5), "plant10": lambda: plant(10), "noise": noise, "repeat_b": repeat_b, "locate_b": locate_b, "resolve": lambda: step("resolve10", OUT + "/resolve10.py", "--until=17:25"), "finish10": finish10, "flips": flips, "locate10": locate10, "repeat12": repeat12, "check10": check10,
+     "radius10_zero": radius10_zero, "last_round": last_round, "plantpts": plantpts}[sys.argv[1]]()
     note(f"phase {sys.argv[1]} done")
     open(f"{OUT}/done_{sys.argv[1]}", "w").close()

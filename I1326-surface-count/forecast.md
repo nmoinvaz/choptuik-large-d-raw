@@ -40,3 +40,12 @@ Expected: the three radii give the same tuned B3, C3 to 1e-6 and sheet residuals
 - Zeros: none expected. r1 changes sign along rows w = 1.0 and 1.1 (between A 6.45-6.55 and 6.75-6.85), so the cells
   there will ask for midpoints.
 - Every point valued, sheet residual below 5e-3.
+
+## Noise check at 192 bits (written 16:51 UTC, before the run)
+- About 11 points on 6 processes, 4 min a point at 192 bits (the zero took 3.7 min): 8 to 15 min.
+- Every |dr1|/|r1| under gap_count.py's NOISE bar; --mutate=noise exits 1.
+
+## Edge bisection of the winding leaves (written 17:01 UTC, before the run)
+- 15 leaves wind, one of them at the zero. 2 to 4 rounds of about 15 to 30 midpoints: 10 to 30 min.
+- The pairs cancel or move: no leaf but the zero's keeps a winding. Stop at 17:25.
+- Scored: missed. 27 min, 8 leaves keep a winding, one of them a second zero (A 6.275-6.3, w 0.45-0.475).

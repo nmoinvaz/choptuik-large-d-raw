@@ -1,0 +1,22 @@
+--- 2026-12-24 17:00:45 gap_count.py noise --dir=$OUT/count
+gap 5 A 3.95 w 1.45: |r1| 9.012e-18, at 192 bits |dr1|/|r1| 0.00e+00 (bar 0.001): PASS
+gap 5 A 3.95 w 2.45: |r1| 4.186e-12, at 192 bits |dr1|/|r1| 0.00e+00 (bar 0.001): PASS
+gap 5 A 5.55 w 1.45: |r1| 2.818e-21, at 192 bits |dr1|/|r1| 0.00e+00 (bar 0.001): PASS
+gap 5 A 5.55 w 1.95: |r1| 1.991e-18, at 192 bits |dr1|/|r1| 0.00e+00 (bar 0.001): PASS
+gap 5 A 5.55 w 2.45: |r1| 9.134e-15, at 192 bits |dr1|/|r1| 0.00e+00 (bar 0.001): PASS
+gap 10 A 5.55 w 0.3: |r1| 9.531e-18, at 192 bits |dr1|/|r1| 9.10e-12 (bar 0.001): PASS
+gap 10 A 5.55 w 1.1: |r1| 1.056e-14, at 192 bits |dr1|/|r1| 0.00e+00 (bar 0.001): PASS
+gap 10 A 7.15 w 0.7: |r1| 1.147e-18, at 192 bits |dr1|/|r1| 6.93e-11 (bar 0.001): PASS
+gap 10 A 7.15 w 1.1: |r1| 4.757e-17, at 192 bits |dr1|/|r1| 3.13e-15 (bar 0.001): PASS
+NOISE PASS: 9 points, largest |dr1|/|r1| 6.93e-11
+--- 2026-12-24 17:00:50 gap_count.py noise --dir=$OUT/count --mutate=noise
+gap 5 A 3.95 w 1.45: |r1| 9.012e-18, at 192 bits |dr1|/|r1| 1.00e-02 (bar 0.001): FAIL
+gap 5 A 3.95 w 2.45: |r1| 4.186e-12, at 192 bits |dr1|/|r1| 1.00e-02 (bar 0.001): FAIL
+gap 5 A 5.55 w 1.45: |r1| 2.818e-21, at 192 bits |dr1|/|r1| 1.00e-02 (bar 0.001): FAIL
+gap 5 A 5.55 w 1.95: |r1| 1.991e-18, at 192 bits |dr1|/|r1| 1.00e-02 (bar 0.001): FAIL
+gap 5 A 5.55 w 2.45: |r1| 9.134e-15, at 192 bits |dr1|/|r1| 1.00e-02 (bar 0.001): FAIL
+gap 10 A 5.55 w 0.3: |r1| 9.531e-18, at 192 bits |dr1|/|r1| 1.00e-02 (bar 0.001): FAIL
+gap 10 A 5.55 w 1.1: |r1| 1.056e-14, at 192 bits |dr1|/|r1| 1.00e-02 (bar 0.001): FAIL
+gap 10 A 7.15 w 0.7: |r1| 1.147e-18, at 192 bits |dr1|/|r1| 1.00e-02 (bar 0.001): FAIL
+gap 10 A 7.15 w 1.1: |r1| 4.757e-17, at 192 bits |dr1|/|r1| 1.00e-02 (bar 0.001): FAIL
+NOISE FAIL: 9 points, largest |dr1|/|r1| 1.00e-02 [mutated: noise]

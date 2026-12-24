@@ -1,0 +1,8 @@
+--- 2026-12-24 14:33:23 -c import runpy,sys;sys.argv[1:]=[];runpy.run_path('$OUT/plant10.py',run_name='__main__')
+   ZERO cell A 6.45-6.55, w 0.5-0.6: winding +1, largest step 47.9 deg
+PLANT10 PASS: block A 6.05-6.85 x w 0.5-0.6, plant at (6.48, 0.53): 1 ZERO cell(s), leaf windings 1, block 1, 0 unresolved, 0 midpoints not valued
+--- 2026-12-24 14:33:28 -c import runpy,sys;sys.argv[1:]=['--mutate=noplant'];runpy.run_path('$OUT/plant10.py',run_name='__main__')
+PLANT10 FAIL: block A 6.05-6.85 x w 0.5-0.6, plant at (6.48, 0.53): 0 ZERO cell(s), leaf windings 0, block 0, 0 unresolved, 0 midpoints not valued [mutated: noplant]
+--- 2026-12-24 14:33:33 -c import runpy,sys;sys.argv[1:]=['--mutate=corners'];runpy.run_path('$OUT/plant10.py',run_name='__main__')
+   ZERO cell A 6.45-6.55, w 0.5-0.6: winding +1, largest step 148.9 deg
+PLANT10 PASS: block A 6.05-6.85 x w 0.5-0.6, plant at (6.48, 0.53): 1 ZERO cell(s), leaf windings 1, block 1, 0 unresolved, 0 midpoints not valued [mutated: corners]
