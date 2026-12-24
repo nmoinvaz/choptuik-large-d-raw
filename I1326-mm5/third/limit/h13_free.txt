@@ -1,0 +1,33 @@
+  solution        kind      points        used    lowest_D           D       value       error  largest_weight  w_over_winf    released
+     third  limit_Delta          10           4       425.1              1.3852987804899                    10.2  1.186670896          13
+     third  limit_Delta          10           5         360              1.3852986283109                    17.0  1.186671026          13
+     third  limit_Delta          10           6         300              1.3852986125958                    43.5  1.18667104          13
+     third  limit_Delta          10           7         250              1.3852985822599                   105.0  1.186671066          13
+     third  range_Delta          10           4                          1.3852986813749     1.98e-7              1.186670981          13
+     third     limit_A          10           4       425.1              4.3651657842936                    10.2                      13
+     third     limit_A          10           5         360              4.3651653432407                    17.0                      13
+     third     limit_A          10           6         300              4.3651653353855                    43.5                      13
+     third     limit_A          10           7         250              4.3651654351749                   105.0                      13
+     third     range_A          10           4                          4.3651655598396     4.49e-7                                  13
+     known  limit_Delta           7           4         360              1.6438937640036     1.89e-8        8.95  0.9999999885          13
+     known  limit_Delta           7           5         300              1.6438937458804    7.55e-10        13.4  0.9999999995          13
+     known  limit_Delta           7           6         250              1.6438937451642    3.88e-11        18.6         1.0          13
+     known  limit_Delta           7           7          80              1.6438937451313    5.94e-12        20.4         1.0          13
+     known  range_Delta           7           4                          1.6438937545675     1.89e-8              0.9999999943          13
+    second  limit_Delta           6           4         360              1.4960228580385      7.7e-8        8.95  1.098842666          13
+    second  limit_Delta           6           5         300              1.4960227856127     4.61e-9        13.4  1.098842719          13
+    second  limit_Delta           6           6         250              1.4960227813636    3.64e-10        18.6  1.098842722          13
+    second  range_Delta           6           3                          1.496022819701     7.67e-8              1.098842694          13
+     third    left_out          10           7                      58  1.762445939166262     3.21e-5     2.17e+4                      13
+     third    left_out          10           7                      80  1.659062175257527     -8.8e-6     5.95e+3                      13
+     third    left_out          10           7                     250  1.473591179266681     2.07e-8        38.8                      13
+     third    left_out          10           7                     300  1.458946854835709    -2.47e-9        4.64                      13
+     third    left_out          10           7                     360  1.446724380558718    7.36e-10        1.38                      13
+     third    left_out          10           7                   425.1  1.437353003258059   -5.33e-10       0.724                      13
+     third    left_out          10           7                     519  1.427965186614763    9.55e-10        1.79                      13
+     third    left_out          10           7                     896  1.410047905248729    -3.75e-9        7.04                      13
+FAIL third: D 58 left out is off by 3.21e-5
+FAIL third: D 80 left out is off by -8.8e-6
+FAIL third: D 250 left out is off by 2.07e-8
+FAIL third: D 300 left out is off by -2.47e-9
+FAIL third: D 896 left out is off by -3.75e-9
