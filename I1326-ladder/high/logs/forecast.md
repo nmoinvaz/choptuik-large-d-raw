@@ -56,3 +56,10 @@ The kf 11 stage with that h still does not finish in 20 steps: S was only 8% off
 Kf 7 within 1e-7 of plain at D 140 to 519: FALSE, 3.2e-7 at D 140 and 3.2e-6 at D 519 (plain held junk above harmonic 7, which kf7 - kf5 did not show).
 All eleven D solve: TRUE. 1 to 1.5 h: FALSE, 1 h 40 min (04:10 to 05:50).
 Limit Delta 1.2962 [1.2950, 1.2975]: FALSE, 1.298614, above the range by 1.1e-3. A 4.942 [4.935, 4.950]: TRUE, 4.939749.
+
+## t5: is the harmonic cut the cause of solution 4's left-out misses? (written 05:54 UTC, before the run)
+Run: --kf=9,9 --tail=5 from the kf 7 states at D 300, 360, 519 (the second stage ties from the solved h9), refit with those three rows.
+If it is the cause, the worst miss falls from 7.6e-9 to below 1e-9. The best that new values at these three D alone can give is 5.0e-10,
+with changes +1.5e-9 (300), +1.7e-9 (360), -4.1e-9 (519); those are the changes a pass needs.
+My forecast: changes of 1e-9 to 5e-9, worst miss 1e-9 to 4e-9, so not a pass, because the other eight rows keep ties from the plain
+walks' q7 (off the row's own by 3e-4 to 2e-3, jumping from D to D). With all rows redone this way: at or below 1e-9.
