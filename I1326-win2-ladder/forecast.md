@@ -214,3 +214,7 @@ Trial re-tie at D 61.78 (to x = 5e-3): Delta falls linearly, 6.83e-7 per unit of
 at 21:00 UTC may cut it short.
 
 2026-12-24 16:56 t5: cap moved to 22:30 UTC; at D 74 re-tie, then compare with M 32 value 1.6359689697732.
+
+## 2026-12-24 17:32 march restarted faster
+Newton ends at |F| 1e-31, degree 8, step at most 0.27. Forecast: 3 to 4 Newton steps and 140 to 220 s a point, D 74 between
+19:20 and 20:10 UTC.
