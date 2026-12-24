@@ -11,8 +11,9 @@ The work on the way found that the grid is a limit for the higher solutions.
 
 1. **M 32 is too coarse for solution 6** at D 50 and D 59: Δ is off by -8.8e-4 and +2.6e-4. At D 50, M 64 agrees with
    M 48 to 2.0e-8.
-2. **At D 74, neither 6 nor 7 is solved at M 48.** The system there has near double roots. **7 stands as "M 32, not
-   confirmed at M 48"**, its uncertainty 2.6e-4, taken from 6 at D 59.
+2. **6 at M 48 is solved at D 50 and 59 only; 7 at no D.** At D 74 the walk meets near double roots. **7 stands as
+   "M 32, not confirmed at M 48"**, its uncertainty 2.6e-4, taken from 6 at D 59. No march in D with all harmonics free
+   reaches 74: Newton's radius there is far too small, on M 32 as on M 48.
 3. `ladder_reduce.py` could stop off its zero, by up to 4.2e-7 in Δ. t5 fixed it (ef3fef6e).
 
 ## Grid
@@ -91,6 +92,43 @@ start is the M 32 state put on M 48 (|F| 1.0e-8, Δ 1.6359689617). Newton's step
 band, and a state saved only at a floor of 1e-31. Its control, the reference moved by 10 bands on a solved M 32 state, exits
 1; without it, 0.
 
+## A march in D with no harmonic held
+
+`hp/ladder_8up_march.py` starts each D from a polynomial through the last solved states and takes Newton on the whole tied
+system. Runs of 6 from the M 48 states at D 50 and 59, and from the M 32 states there:
+
+| M | D step tried | outcome |
+|---|---|---|
+| 48 | 0.25, 0.01, 0.002, 0.001 | not solved; 0.001 ends the march (exit 1) |
+| 32 | 0.25, 0.125 | not solved |
+| 32 | 1e-6, constant start | not solved |
+
+Newton gains two quadratic steps and then asks for a step that no damping accepts.
+
+**The script is sound** (status: numerical evidence).
+
+- Solution 1 on M 32, D 74 to 74.000001 from one stored state: solved quadratically to |F| 3.6e-63 (`logs/mc1c.log`).
+- The full solve of 6's stored M 48 state at D 59 passes (`logs/x59.log`).
+- With a D step of 0.25 solution 1 fails too (`logs/mc1.log`, `mc1b.log`). That start is constant, off by about 1e-3.
+  dh370's march of solution 2 is a different method: `form_s.py release_ls`, octo-double, the upper harmonics held and
+  released one at a time, from degree-5 starts good to 1e-7.
+- The Jacobian, in multiple precision against central differences, is off by about 1e-15 in the horizon's m rows. That
+  is 0.2% of its action along the weakest step of one run, so it is not what stops Newton (`logs/df3.log`).
+
+**The jumping step** (`logs/dj.log`, `dj2.log`) is a weak direction, mostly the metric field: c and c0 carry 84% to 87%
+of its square, p1 about 8%, mostly harmonics 0 to 8. It is not the time shift (cosine 0.19 or less, and the phase row
+pins that) and not harmonics 9 and up.
+
+| solution, D, start | largest weighted step / \|F\| |
+|---|---|
+| 6, 59.25, line through D 50 and 59 | 3.0e13 |
+| 6, 59.000001, constant | 2.4e11 |
+| 3, 74.00625, constant | 1.7e8 |
+
+## M 64 at D 59
+
+M64_RESULT
+
 ## Solutions 6 and 7 at D 74, M 32
 
 | solution | kf | ks | Δ | A |
@@ -120,7 +158,9 @@ All of these ran on M 32 before the fix of `ladder_reduce.py`. The residue it le
   7 from a start with first step 13, only reached lam 0.79 in 25 steps. So the method is not validated.
 - kf 7, and quotients extrapolated from 4 to 7, walked too.
 
-EIGHT_RERUN
+**The 3 to 7, c = 1 start run again with the fixed `ladder_reduce.py`** (kf 5, Newton approach, `logs/s8h.log`): the walk
+takes points, with the next step growing 0.35, 0.58, 1.0, 1.5, 3.6, 7.4, 31, 120, and ends with "no shorter next step".
+Δ went from 1.63095 to 1.63233. No zero.
 
 ## The fault in ladder_reduce.py
 
@@ -159,7 +199,9 @@ CHECKS
 ## Not done
 
 - Solution 8 at any D, and 9 and 10.
-- 6 and 7 at D 74 on M 48.
+- 6 and 7 at D 74 on M 48; 7 on M 48 at any D.
+- The centre series at kc 260 against 520 on the near double root.
+- The stall of the plain run at 1.7e-20 was not reproduced from its own route.
 - Solution 7 at kf 13.
 - The checks the task asks of a new solution: there is none.
 

@@ -158,3 +158,45 @@ Full Newton: miss. First step 5.0e-2, damped by 256, still moves Delta by 8.0e-6
 ## 2026-12-24 13:29 march of 6 on M 48 from D 59, one solve to time it
 Forecast: not solved at D 59.25. The line through D 50 and 59 is off by about 1e-3 there, and full Newton's steps are not
 small on this system. 10 min.
+
+## 2026-12-24 13:41 march of 6 on M 48, one step of 0.01 from D 59
+Step 0.25 missed the forecast's "off by 1e-3" the other way: two quadratic steps, |F| 1.2e-4 to 5.4e-15, then a step of 7e-3
+in a weak direction that damping cannot take (NOT SOLVED, 692 s). Forecast for 0.01: solved in 3 to 6 steps, even odds.
+
+## 2026-12-24 13:57 two controls for the march in D
+A: full Newton at D 59 from the solved M 48 state of 6 there. Forecast: a floor at step 0 or 1, exit 0.
+B: the same march of 6 on M 32 from D 50 and 59, step 0.25, two solves. Forecast: both solved in 3 to 5 steps.
+
+## 2026-12-24 14:17 score of the march controls, and one that should pass
+A: hit (step 0, exit 0). B: miss. The M 32 march of 6 stalls exactly as on M 48 (third step / |F| is 3e13, logs/dm.log).
+C: the same march of solution 2 on M 32, from D 47 and 48 (kf 13). Forecast: solves D 48.25 in 3 to 6 steps.
+C missed: the stored solution 2 states are "short: good for a start only" and Newton wanders from them (first step 1e-1).
+D: one solved state of solution 3 (D 74, M 32, kf 15), constant predictor, step 0.05. Forecast: solved in 3 to 6 steps.
+D missed (kf 15 is too ill-conditioned). E: the same with kf 5. Forecast: solved, first step under 0.1.
+E missed. F: D 59.000001 from the solved M 32 state of 6, constant predictor. Forecast: solved, exit 0.
+
+## 2026-12-24 14:23 control asked by t5: solution 1 on M 32, D 74 to 74.25, the same full Newton
+Forecast: solved in 3 to 5 steps (the script is not at fault).
+
+## 2026-12-24 14:31 solution 1, D step 1e-6, the same full Newton
+Forecast: solved (then the script is sound and the failures are the radius of Newton).
+
+## 2026-12-24 14:34 sign test again, with its roots solved below 1e-36 first (bar unchanged)
+Forecast: both roots reach 1e-40 or below, and each planted start returns to its root: exit 0. Odds 0.6. 70 min.
+
+## 2026-12-24 14:34 score of 8's rerun
+Hit: walks as before, the next step 0.35 to 120, STOP after 5 min (logs/s8h.log).
+
+## 2026-12-24 14:36 bootstrapped march, test on solution 1 at M 32 from D 74 to 74.25
+Forecast: reaches 74.25 (exit 0) in under 12 solves, 10 min.
+
+## 2026-12-24 14:39 bootstrapped march of 6 on M 48 from D 59 to 63
+Forecast: passes D 59.001, step grows past 0.1, reaches 63 (exit 0) in 2 to 3 h. 4 to 8 min a solve. Odds 0.6.
+
+## 2026-12-24 15:09 march of 6 restarted with up to 16 steps a D
+Score so far: two points solved (413 s, 685 s), D 59.0015 not solved in 8 steps with a first step of 1.8e-12. Forecast:
+the degree 3 starts after the next point converge in 5 steps or fewer and the D step grows. Odds 0.5.
+
+## 2026-12-24 15:18 march of 6 on 4 threads
+D 59.005 solved: 6 steps, first 5.8e-12, 499 s on 2 threads. The M 64 walk is stopped (t5). Forecast: degree 3 starts take
+6 steps or fewer, about 5 min each on 4 threads.
