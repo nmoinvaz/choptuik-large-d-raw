@@ -1,0 +1,81 @@
+--- 2026-12-24 05:51:12 third_zero.py cells --grid=$OUT/count/gap5/g_grid.jsonl --A=3.95,0.1,17 --w=1.45,0.1,11 --depth=4 --plant=4.73,1.93 --expect=1 --cells=$OUT/count/gap5/plant_cells.csv --need=$OUT/count/gap5/plant_need.txt
+338 points, 338 valued, 253 leaf cells: {'CLEAR': 251, 'ZERO': 2}; 0 midpoints to compute
+   ZERO cell A 4.7000-4.7500, w 1.9000-1.9500 (level 1): winding +1, largest step 164.8 deg
+   ZERO cell A 4.7500-4.8500, w 1.8500-1.9500 (level 0): winding +1, largest step 156.2 deg
+FAIL: expected 1 ZERO cells, found 2
+--- 2026-12-24 05:51:17 third_zero.py cells --grid=$OUT/count/gap5/g_grid.jsonl --A=3.95,0.1,17 --w=1.45,0.1,11 --depth=4 --plant=4.73,1.93 --expect=1 --cells=$OUT/count/gap5/plant_cells.csv --need=$OUT/count/gap5/plant_need.txt --mutate=noplant
+338 points, 338 valued, 214 leaf cells: {'CLEAR': 214}; 0 midpoints to compute
+FAIL: expected 1 ZERO cells, found 0
+--- 2026-12-24 05:51:22 gap_count.py plant --dir=$OUT/count --gap=5 --at=4.73,1.93 --need=$OUT/count/gap5/plant_need.txt
+PLANT FAIL: gap 5 at (4.73, 1.93): 0 ZERO cell(s), leaf windings 0, box None, 8 unresolved, 6 midpoints not valued
+--- 2026-12-24 05:51:27 third_zero.py points --seed=$OUT/seed/full/c_grid.jsonl --seed=$OUT/seed/full/r_grid.jsonl --seed=$OUT/seed/full/n_grid.jsonl --grid=$OUT/count/gap5/g_grid.jsonl --list=$OUT/count/gap5/plant_need.txt --out=$OUT/count/gap5/g_grid.jsonl --dir=$OUT/count/gap5/pts --sa=0.1 --sw=0.1 --reach=1.5 --stones=0.05 --procs=6 --cpu_limit=360 --M=3 --h_lin=1e30 --prec=128 --num_tol=1e-22 --num_n=20
+6 points to tune, procs 6
+05:52:46 (4.725, 1.9) from (4.7, 1.9): converged evals 2 78.0 s
+05:52:46 (4.725, 1.925) from (4.7, 1.925): converged evals 2 78.0 s
+05:52:49 (4.725, 1.95) from (4.7, 1.95): converged evals 2 81.0 s
+05:53:16 (4.8, 1.85) from (4.75, 1.85): converged evals 3 108.0 s
+05:53:19 (4.8, 1.9) from (4.75, 1.9): converged evals 3 111.0 s
+05:53:22 (4.75, 1.925) from (4.75, 1.95): converged evals 3 114.0 s
+--- 2026-12-24 05:53:23 third_zero.py points --seed=$OUT/seed/full/c_grid.jsonl --seed=$OUT/seed/full/r_grid.jsonl --seed=$OUT/seed/full/n_grid.jsonl --grid=$OUT/count/gap5/g_grid.jsonl --list=$OUT/count/gap5/plant_need.txt --out=$OUT/count/gap5/g_grid.jsonl --dir=$OUT/count/gap5/pts --sa=0.1 --sw=0.1 --reach=1.5 --stones=0.05 --procs=6 --cpu_limit=360 --M=3 --h_lin=1e30 --prec=128 --num_tol=1e-22 --num_n=20
+0 points to tune, procs 6
+--- 2026-12-24 05:53:28 gap_count.py plant --dir=$OUT/count --gap=5 --at=4.73,1.93 --need=$OUT/count/gap5/plant_need.txt
+   ZERO cell A 4.65-4.75, w 1.85-1.95: winding +1, largest step 104.5 deg
+PLANT FAIL: gap 5 at (4.73, 1.93): 1 ZERO cell(s), leaf windings 1, box None, 8 unresolved, 7 midpoints not valued
+--- 2026-12-24 05:53:33 third_zero.py points --seed=$OUT/seed/full/c_grid.jsonl --seed=$OUT/seed/full/r_grid.jsonl --seed=$OUT/seed/full/n_grid.jsonl --grid=$OUT/count/gap5/g_grid.jsonl --list=$OUT/count/gap5/plant_need.txt --out=$OUT/count/gap5/g_grid.jsonl --dir=$OUT/count/gap5/pts --sa=0.1 --sw=0.1 --reach=1.5 --stones=0.05 --procs=6 --cpu_limit=360 --M=3 --h_lin=1e30 --prec=128 --num_tol=1e-22 --num_n=20
+7 points to tune, procs 6
+05:54:54 (4.825, 1.9) from (4.85, 1.9): converged evals 2 81.0 s
+05:54:54 (4.825, 1.925) from (4.85, 1.925): converged evals 2 81.0 s
+05:54:54 (4.825, 1.95) from (4.85, 1.95): converged evals 2 81.0 s
+05:55:27 (4.775, 1.9) from (4.8, 1.9): converged evals 3 114.0 s
+05:55:30 (4.775, 1.95) from (4.8, 1.95): converged evals 3 117.0 s
+05:55:30 (4.8, 1.925) from (4.8, 1.95): converged evals 3 117.0 s
+05:55:54 (4.775, 1.925) from (4.75, 1.925): converged evals 2 60.0 s
+--- 2026-12-24 05:55:58 third_zero.py points --seed=$OUT/seed/full/c_grid.jsonl --seed=$OUT/seed/full/r_grid.jsonl --seed=$OUT/seed/full/n_grid.jsonl --grid=$OUT/count/gap5/g_grid.jsonl --list=$OUT/count/gap5/plant_need.txt --out=$OUT/count/gap5/g_grid.jsonl --dir=$OUT/count/gap5/pts --sa=0.1 --sw=0.1 --reach=1.5 --stones=0.05 --procs=6 --cpu_limit=360 --M=3 --h_lin=1e30 --prec=128 --num_tol=1e-22 --num_n=20
+0 points to tune, procs 6
+--- 2026-12-24 05:56:03 gap_count.py plant --dir=$OUT/count --gap=5 --at=4.73,1.93 --need=$OUT/count/gap5/plant_need.txt
+   ZERO cell A 4.65-4.75, w 1.85-1.95: winding +1, largest step 104.5 deg
+PLANT FAIL: gap 5 at (4.73, 1.93): 1 ZERO cell(s), leaf windings 1, box 1, 3 unresolved, 13 midpoints not valued
+--- 2026-12-24 05:56:08 third_zero.py points --seed=$OUT/seed/full/c_grid.jsonl --seed=$OUT/seed/full/r_grid.jsonl --seed=$OUT/seed/full/n_grid.jsonl --grid=$OUT/count/gap5/g_grid.jsonl --list=$OUT/count/gap5/plant_need.txt --out=$OUT/count/gap5/g_grid.jsonl --dir=$OUT/count/gap5/pts --sa=0.1 --sw=0.1 --reach=1.5 --stones=0.05 --procs=6 --cpu_limit=360 --M=3 --h_lin=1e30 --prec=128 --num_tol=1e-22 --num_n=20
+13 points to tune, procs 6
+05:58:06 (4.7875, 1.925) from (4.775, 1.925): converged evals 3 117.0 s
+05:58:06 (4.7875, 1.95) from (4.775, 1.95): converged evals 3 117.0 s
+05:58:06 (4.75, 1.9125) from (4.75, 1.925): converged evals 3 117.0 s
+05:58:06 (4.75, 1.9375) from (4.75, 1.925): converged evals 3 117.0 s
+05:58:06 (4.775, 1.9125) from (4.775, 1.925): converged evals 3 117.0 s
+05:58:06 (4.775, 1.9375) from (4.775, 1.925): converged evals 3 117.0 s
+06:00:03 (4.7875, 1.9375) from (4.775, 1.9375): converged evals 3 117.0 s
+06:00:03 (4.7625, 1.9) from (4.75, 1.9): converged evals 3 117.0 s
+06:00:03 (4.7625, 1.9125) from (4.75, 1.9125): converged evals 3 117.0 s
+06:00:03 (4.7625, 1.925) from (4.75, 1.925): converged evals 3 117.0 s
+06:00:06 (4.8, 1.9375) from (4.8, 1.925): converged evals 3 120.0 s
+06:00:06 (4.7625, 1.9375) from (4.75, 1.9375): converged evals 3 120.0 s
+--- 2026-12-24 06:01:02 third_zero.py cells --grid=$OUT/count/gap5/g_grid.jsonl --A=3.95,0.1,17 --w=1.45,0.1,11 --depth=4 --plant=4.73,1.93 --expect=1 --cells=$OUT/count/gap5/plant_cells.csv --need=$OUT/count/gap5/plant_need.txt
+363 points, 363 valued, 253 leaf cells: {'CLEAR': 251, 'ZERO': 2}; 0 midpoints to compute
+   ZERO cell A 4.7000-4.7500, w 1.9000-1.9500 (level 1): winding +1, largest step 164.8 deg
+   ZERO cell A 4.7500-4.8500, w 1.8500-1.9500 (level 0): winding +1, largest step 156.2 deg
+FAIL: expected 1 ZERO cells, found 2
+--- 2026-12-24 06:01:07 third_zero.py cells --grid=$OUT/count/gap5/g_grid.jsonl --A=3.95,0.1,17 --w=1.45,0.1,11 --depth=4 --plant=4.73,1.93 --expect=1 --cells=$OUT/count/gap5/plant_cells.csv --need=$OUT/count/gap5/plant_need.txt --mutate=noplant
+363 points, 363 valued, 214 leaf cells: {'CLEAR': 214}; 0 midpoints to compute
+FAIL: expected 1 ZERO cells, found 0
+--- 2026-12-24 06:01:12 gap_count.py plant --dir=$OUT/count --gap=5 --at=4.73,1.93 --need=$OUT/count/gap5/plant_need.txt
+   ZERO cell A 4.65-4.75, w 1.85-1.95: winding +1, largest step 70.9 deg
+PLANT FAIL: gap 5 at (4.73, 1.93): 1 ZERO cell(s), leaf windings 1, box None, 3 unresolved, 6 midpoints not valued
+--- 2026-12-24 06:01:17 third_zero.py points --seed=$OUT/seed/full/c_grid.jsonl --seed=$OUT/seed/full/r_grid.jsonl --seed=$OUT/seed/full/n_grid.jsonl --grid=$OUT/count/gap5/g_grid.jsonl --list=$OUT/count/gap5/plant_need.txt --out=$OUT/count/gap5/g_grid.jsonl --dir=$OUT/count/gap5/pts --sa=0.1 --sw=0.1 --reach=1.5 --stones=0.05 --procs=6 --cpu_limit=360 --M=3 --h_lin=1e30 --prec=128 --num_tol=1e-22 --num_n=20
+6 points to tune, procs 6
+06:03:15 (4.75625, 1.925) from (4.75, 1.925): converged evals 3 117.0 s
+06:03:15 (4.75625, 1.9375) from (4.75, 1.9375): converged evals 3 117.0 s
+06:03:15 (4.75, 1.93125) from (4.75, 1.925): converged evals 3 117.0 s
+06:03:15 (4.7625, 1.93125) from (4.7625, 1.925): converged evals 3 117.0 s
+06:03:15 (4.75625, 1.93125) from (4.75, 1.925): converged evals 3 117.0 s
+06:03:15 (4.7625, 1.95) from (4.7625, 1.9375): converged evals 3 117.0 s
+--- 2026-12-24 06:03:17 third_zero.py points --seed=$OUT/seed/full/c_grid.jsonl --seed=$OUT/seed/full/r_grid.jsonl --seed=$OUT/seed/full/n_grid.jsonl --grid=$OUT/count/gap5/g_grid.jsonl --list=$OUT/count/gap5/plant_need.txt --out=$OUT/count/gap5/g_grid.jsonl --dir=$OUT/count/gap5/pts --sa=0.1 --sw=0.1 --reach=1.5 --stones=0.05 --procs=6 --cpu_limit=360 --M=3 --h_lin=1e30 --prec=128 --num_tol=1e-22 --num_n=20
+0 points to tune, procs 6
+--- 2026-12-24 06:03:23 gap_count.py plant --dir=$OUT/count --gap=5 --at=4.73,1.93 --need=$OUT/count/gap5/plant_need.txt
+   ZERO cell A 4.65-4.75, w 1.85-1.95: winding +1, largest step 41.3 deg
+PLANT PASS: gap 5 at (4.73, 1.93): 1 ZERO cell(s), leaf windings 1, box 1, 0 unresolved, 0 midpoints not valued
+--- 2026-12-24 06:03:28 gap_count.py plant --dir=$OUT/count --gap=5 --at=4.73,1.93 --need=$OUT/count/gap5/plant_need.txt --mutate=noplant
+PLANT FAIL: gap 5 at (4.73, 1.93): 0 ZERO cell(s), leaf windings 0, box 0, 0 unresolved, 0 midpoints not valued [mutated: noplant]
+--- 2026-12-24 06:03:33 gap_count.py plant --dir=$OUT/count --gap=5 --at=4.73,1.93 --need=$OUT/count/gap5/plant_need.txt --mutate=corners
+   ZERO cell A 4.7-4.75, w 1.9-1.95: winding +1, largest step 164.8 deg
+   ZERO cell A 4.75-4.85, w 1.85-1.95: winding +1, largest step 156.2 deg
+PLANT FAIL: gap 5 at (4.73, 1.93): 2 ZERO cell(s), leaf windings 2, box 1, 0 unresolved, 0 midpoints not valued [mutated: corners]

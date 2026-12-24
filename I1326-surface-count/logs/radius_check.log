@@ -1,0 +1,12 @@
+--- 2026-12-24 07:10:02 radius.py
+radius 0.12: 24 points above A 6, 34 steps, sheet residual max 2.06e-04, median 7.61e-05 (bar 0.005): PASS
+radius 0.15: 24 points above A 6, 34 steps, sheet residual max 7.67e-05, median 8.90e-07 (bar 0.005): PASS; against 0.12 at 24 points: |B3, C3| differ by at most 6.80e-05, arg r1 by 1.57e+02 deg, |r1| by 3.19e+08 of itself
+radius 0.10: no point above A 6 valued, 24 with no value at the time limit
+RADIUS PASS
+rc 0
+--- --mutate=shift
+radius 0.12: 24 points above A 6, 34 steps, sheet residual max 6.81e-02, median 7.89e-05 (bar 0.005): FAIL
+radius 0.15: 24 points above A 6, 34 steps, sheet residual max 6.80e-02, median 9.73e-07 (bar 0.005): FAIL; against 0.12 at 24 points: |B3, C3| differ by at most 6.80e-05, arg r1 by 1.57e+02 deg, |r1| by 3.19e+08 of itself
+radius 0.10: no point above A 6 valued, 24 with no value at the time limit
+RADIUS FAIL [mutated: shift]
+rc 1

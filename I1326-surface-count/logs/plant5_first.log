@@ -1,0 +1,103 @@
+--- 2026-12-24 05:19:56 third_zero.py cells --grid=$OUT/count/gap5/g_grid.jsonl --A=3.95,0.1,17 --w=1.45,0.1,11 --depth=4 --plant=4.73,1.93 --expect=1 --cells=$OUT/count/gap5/plant_cells.csv --need=$OUT/count/gap5/plant_need.txt
+259 points, 259 valued, 205 leaf cells: {'CLEAR': 174, 'REFINE': 14, 'ZERO': 1, 'INCOMPLETE': 16}; 69 midpoints to compute
+   ZERO cell A 4.7500-4.8500, w 1.8500-1.9500 (level 0): winding +1, largest step 156.2 deg
+--- 2026-12-24 05:20:01 third_zero.py points --seed=$OUT/seed/full/c_grid.jsonl --seed=$OUT/seed/full/r_grid.jsonl --seed=$OUT/seed/full/n_grid.jsonl --grid=$OUT/count/gap5/g_grid.jsonl --list=$OUT/count/gap5/plant_need.txt --out=$OUT/count/gap5/g_grid.jsonl --dir=$OUT/count/gap5/pts --sa=0.1 --sw=0.1 --reach=1.5 --stones=0.05 --procs=6 --cpu_limit=360 --M=3 --h_lin=1e30 --prec=128 --num_tol=1e-22 --num_n=20
+69 points to tune, procs 6
+05:21:50 (5.525, 1.6) from (5.55, 1.6): converged evals 3 108.1 s
+05:21:50 (5.5, 1.575) from (5.5, 1.55): converged evals 3 108.1 s
+05:21:50 (5.525, 1.575) from (5.525, 1.55): converged evals 3 108.0 s
+05:21:50 (5.55, 1.575) from (5.55, 1.55): converged evals 3 108.0 s
+05:21:53 (5.525, 1.65) from (5.55, 1.65): converged evals 3 111.1 s
+05:22:29 (5.5, 1.625) from (5.5, 1.6): converged evals 4 147.1 s
+05:23:38 (5.55, 1.625) from (5.55, 1.6): converged evals 3 108.1 s
+05:23:41 (5.525, 1.625) from (5.525, 1.6): converged evals 3 111.1 s
+05:23:47 (4.7, 1.85) from (4.65, 1.85): converged evals 3 114.1 s
+05:23:50 (4.65, 2.0) from (4.65, 2.05): converged evals 3 120.1 s
+05:24:29 (4.65, 1.9) from (4.65, 1.85): converged evals 4 159.1 s
+05:24:29 (4.7, 1.95) from (4.65, 1.95): converged evals 3 120.1 s
+05:25:41 (4.7, 2.05) from (4.65, 2.05): converged evals 3 123.1 s
+05:25:41 (4.75, 1.9) from (4.75, 1.85): converged evals 3 120.1 s
+05:25:53 (4.7, 2.0) from (4.65, 2.0): converged evals 3 123.1 s
+05:26:23 (4.7, 1.9) from (4.7, 1.85): converged evals 4 156.1 s
+05:26:26 (4.8, 1.95) from (4.75, 1.95): converged evals 3 117.1 s
+05:26:29 (4.75, 2.0) from (4.75, 2.05): converged evals 3 120.1 s
+05:27:38 (4.8, 2.05) from (4.75, 2.05): converged evals 3 117.1 s
+05:28:11 (4.85, 1.9) from (4.85, 1.85): converged evals 4 150.1 s
+05:28:11 (4.9, 1.75) from (4.95, 1.75): converged evals 3 108.1 s
+05:28:17 (4.9, 1.85) from (4.95, 1.85): converged evals 3 111.1 s
+05:28:26 (4.8, 2.0) from (4.75, 2.0): converged evals 3 117.1 s
+05:28:29 (4.85, 2.0) from (4.85, 2.05): converged evals 4 156.1 s
+05:29:35 (4.9, 1.95) from (4.95, 1.95): converged evals 3 117.1 s
+05:30:14 (4.9, 2.05) from (4.95, 2.05): converged evals 3 123.1 s
+05:30:17 (5.0, 1.75) from (4.95, 1.75): converged evals 3 108.0 s
+05:30:47 (4.95, 1.9) from (4.95, 1.85): converged evals 4 156.1 s
+05:30:53 (4.9, 1.9) from (4.9, 1.85): converged evals 4 156.1 s
+05:31:08 (4.95, 2.0) from (4.95, 2.05): converged evals 4 162.1 s
+05:31:32 (5.0, 1.85) from (4.95, 1.85): converged evals 3 117.1 s
+05:32:20 (5.0, 1.95) from (4.95, 1.95): converged evals 3 123.1 s
+05:32:47 (5.0, 1.9) from (4.95, 1.9): converged evals 3 120.1 s
+05:32:59 (4.9, 2.0) from (4.9, 2.05): converged evals 4 165.1 s
+05:32:59 (5.0, 2.05) from (4.95, 2.05): converged evals 3 126.1 s
+05:33:11 (5.0, 2.0) from (4.95, 2.0): converged evals 3 123.1 s
+05:34:08 (5.05, 1.9) from (5.05, 1.85): converged evals 4 156.1 s
+05:34:20 (5.05, 2.0) from (5.05, 2.05): converged evals 3 120.1 s
+05:34:35 (5.1, 1.75) from (5.05, 1.75): converged evals 3 108.1 s
+05:34:53 (5.1, 1.85) from (5.05, 1.85): converged evals 3 114.1 s
+05:34:56 (5.1, 1.95) from (5.05, 1.95): converged evals 3 117.1 s
+05:35:05 (5.15, 1.9) from (5.15, 1.85): converged evals 3 114.1 s
+05:36:02 (5.1, 1.9) from (5.05, 1.9): converged evals 3 114.1 s
+05:36:14 (5.2, 1.9) from (5.2, 1.85): converged evals 3 114.1 s
+05:36:32 (5.2, 1.95) from (5.15, 1.95): converged evals 3 117.1 s
+05:36:47 (5.25, 1.9) from (5.25, 1.85): converged evals 3 114.1 s
+05:36:56 (5.4, 1.75) from (5.45, 1.75): converged evals 3 111.1 s
+05:37:53 (5.35, 2.3) from (5.35, 2.25): converged evals 4 177.1 s
+05:38:00 (5.4, 1.85) from (5.45, 1.85): converged evals 3 117.1 s
+05:38:30 (5.4, 2.25) from (5.45, 2.25): converged evals 3 135.1 s
+05:38:51 (5.5, 1.75) from (5.45, 1.75): converged evals 3 114.0 s
+05:38:54 (5.4, 2.35) from (5.45, 2.35): converged evals 3 141.1 s
+05:39:51 (5.45, 2.3) from (5.45, 2.25): converged evals 4 183.1 s
+05:39:54 (5.5, 1.85) from (5.45, 1.85): converged evals 3 120.1 s
+05:40:18 (5.5, 2.25) from (5.45, 2.25): converged evals 3 138.1 s
+05:41:12 (5.5, 2.35) from (5.45, 2.35): converged evals 3 141.0 s
+05:41:33 (5.4, 2.3) from (5.4, 2.25): converged evals 4 183.1 s
+05:41:57 (5.55, 2.3) from (5.55, 2.25): converged evals 4 183.1 s
+05:42:09 (5.5, 2.3) from (5.45, 2.3): converged evals 3 138.1 s
+05:42:24 (4.85, 1.8) from (4.85, 1.75): converged evals 4 150.1 s
+05:42:48 (4.9, 1.8) from (4.9, 1.75): converged evals 4 150.1 s
+05:43:42 (4.95, 1.8) from (4.95, 1.75): converged evals 4 150.1 s
+05:44:03 (5.0, 1.8) from (5.0, 1.75): converged evals 4 150.0 s
+05:44:24 (5.05, 1.8) from (5.05, 1.75): converged evals 4 147.0 s
+05:44:39 (5.1, 1.8) from (5.1, 1.75): converged evals 4 150.0 s
+05:44:57 (5.4, 1.8) from (5.4, 1.75): converged evals 4 153.0 s
+05:45:18 (5.45, 1.8) from (5.45, 1.75): converged evals 4 150.0 s
+05:46:00 (5.5, 1.8) from (5.5, 1.75): converged evals 4 138.0 s
+05:46:15 (5.55, 1.8) from (5.55, 1.75): converged evals 4 132.0 s
+--- 2026-12-24 05:46:16 third_zero.py points --seed=$OUT/seed/full/c_grid.jsonl --seed=$OUT/seed/full/r_grid.jsonl --seed=$OUT/seed/full/n_grid.jsonl --grid=$OUT/count/gap5/g_grid.jsonl --list=$OUT/count/gap5/plant_need.txt --out=$OUT/count/gap5/g_grid.jsonl --dir=$OUT/count/gap5/pts --sa=0.1 --sw=0.1 --reach=1.5 --stones=0.05 --procs=6 --cpu_limit=360 --M=3 --h_lin=1e30 --prec=128 --num_tol=1e-22 --num_n=20
+0 points to tune, procs 6
+--- 2026-12-24 05:46:22 third_zero.py cells --grid=$OUT/count/gap5/g_grid.jsonl --A=3.95,0.1,17 --w=1.45,0.1,11 --depth=4 --plant=4.73,1.93 --expect=1 --cells=$OUT/count/gap5/plant_cells.csv --need=$OUT/count/gap5/plant_need.txt
+328 points, 328 valued, 247 leaf cells: {'CLEAR': 243, 'REFINE': 2, 'ZERO': 2}; 10 midpoints to compute
+   ZERO cell A 4.7000-4.7500, w 1.9000-1.9500 (level 1): winding +1, largest step 164.8 deg
+   ZERO cell A 4.7500-4.8500, w 1.8500-1.9500 (level 0): winding +1, largest step 156.2 deg
+FAIL: expected 1 ZERO cells, found 2
+--- 2026-12-24 05:46:27 third_zero.py points --seed=$OUT/seed/full/c_grid.jsonl --seed=$OUT/seed/full/r_grid.jsonl --seed=$OUT/seed/full/n_grid.jsonl --grid=$OUT/count/gap5/g_grid.jsonl --list=$OUT/count/gap5/plant_need.txt --out=$OUT/count/gap5/g_grid.jsonl --dir=$OUT/count/gap5/pts --sa=0.1 --sw=0.1 --reach=1.5 --stones=0.05 --procs=6 --cpu_limit=360 --M=3 --h_lin=1e30 --prec=128 --num_tol=1e-22 --num_n=20
+10 points to tune, procs 6
+05:48:24 (4.675, 1.9) from (4.65, 1.9): converged evals 3 117.0 s
+05:48:24 (4.675, 1.95) from (4.65, 1.95): converged evals 3 117.0 s
+05:48:24 (4.7, 1.925) from (4.7, 1.95): converged evals 3 117.0 s
+05:48:24 (4.85, 1.925) from (4.85, 1.95): converged evals 3 117.0 s
+05:48:27 (4.65, 1.925) from (4.65, 1.95): converged evals 3 120.0 s
+05:48:27 (4.9, 1.925) from (4.9, 1.95): converged evals 3 120.0 s
+05:50:18 (4.675, 1.925) from (4.675, 1.95): converged evals 3 114.0 s
+05:50:18 (4.875, 1.9) from (4.85, 1.9): converged evals 3 114.0 s
+05:50:18 (4.875, 1.925) from (4.85, 1.925): converged evals 3 114.0 s
+05:50:18 (4.875, 1.95) from (4.85, 1.95): converged evals 3 114.0 s
+--- 2026-12-24 05:50:22 third_zero.py points --seed=$OUT/seed/full/c_grid.jsonl --seed=$OUT/seed/full/r_grid.jsonl --seed=$OUT/seed/full/n_grid.jsonl --grid=$OUT/count/gap5/g_grid.jsonl --list=$OUT/count/gap5/plant_need.txt --out=$OUT/count/gap5/g_grid.jsonl --dir=$OUT/count/gap5/pts --sa=0.1 --sw=0.1 --reach=1.5 --stones=0.05 --procs=6 --cpu_limit=360 --M=3 --h_lin=1e30 --prec=128 --num_tol=1e-22 --num_n=20
+0 points to tune, procs 6
+--- 2026-12-24 05:50:27 third_zero.py cells --grid=$OUT/count/gap5/g_grid.jsonl --A=3.95,0.1,17 --w=1.45,0.1,11 --depth=4 --plant=4.73,1.93 --expect=1 --cells=$OUT/count/gap5/plant_cells.csv --need=$OUT/count/gap5/plant_need.txt
+338 points, 338 valued, 253 leaf cells: {'CLEAR': 251, 'ZERO': 2}; 0 midpoints to compute
+   ZERO cell A 4.7000-4.7500, w 1.9000-1.9500 (level 1): winding +1, largest step 164.8 deg
+   ZERO cell A 4.7500-4.8500, w 1.8500-1.9500 (level 0): winding +1, largest step 156.2 deg
+FAIL: expected 1 ZERO cells, found 2
+--- 2026-12-24 05:50:32 third_zero.py cells --grid=$OUT/count/gap5/g_grid.jsonl --A=3.95,0.1,17 --w=1.45,0.1,11 --depth=4 --plant=4.73,1.93 --expect=1 --cells=$OUT/count/gap5/plant_cells.csv --need=$OUT/count/gap5/plant_need.txt --mutate=noplant
+338 points, 338 valued, 214 leaf cells: {'CLEAR': 214}; 0 midpoints to compute
+FAIL: expected 1 ZERO cells, found 0
