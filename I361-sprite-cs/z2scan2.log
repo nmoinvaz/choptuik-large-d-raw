@@ -1,0 +1,20 @@
+lam 0.17 J 70 nit 4 step 2.9e-14 A 4.763865800 wf 1.401880020 dA -2.4e-01 dw -1.8e-03
+lam 0.17 J 80 nit 4 step 8.7e-14 A 4.727355878 wf 1.395868583 dA -2.8e-01 dw -7.8e-03
+/home/sprite/w361cs/solver/inner_conv/series_second.py:222: RuntimeWarning: overflow encountered in multiply
+  Js = Jm * cs[None, :]
+/home/sprite/w361cs/solver/inner_conv/series_second.py:225: RuntimeWarning: invalid value encountered in multiply
+  lu = sla.lu_factor(Js * rs[:, None])
+Traceback (most recent call last):
+  File "/home/sprite/out361cs/z2scan2.py", line 9, in <module>
+    v,r,h=S.newton(v,verbose=False,maxit=40)
+          ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w361cs/solver/inner_conv/series_second.py", line 225, in newton
+    lu = sla.lu_factor(Js * rs[:, None])
+  File "/home/sprite/venv/lib/python3.14/site-packages/scipy/_lib/_util.py", line 1138, in wrapper
+    return f(*arrays, *other_args, **kwargs)
+  File "/home/sprite/venv/lib/python3.14/site-packages/scipy/linalg/_decomp_lu.py", line 107, in lu_factor
+    a1 = asarray_chkfinite(a)
+  File "/home/sprite/venv/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 685, in asarray_chkfinite
+    raise ValueError(
+        "array must not contain infs or NaNs")
+ValueError: array must not contain infs or NaNs

@@ -1,0 +1,23 @@
+[    0 s] planted /home/sprite/out361fd/plant_f.json: scale 0.5, noise 0.05
+[    5 s] inverse of the block: 121
+[   11 s] D inf rho 0.040039 J 14 M 7, centre 14, 7: |Y| 6.738 |c| 1.1624 |E| 15.47 |X'| 6.29e+04 |X'A| 2.43e+03; q 0.00e+00 (0 steps, 0e+00 left), E within 0e+00; Op 66.4; defect outside the block 7.16e-03; R 6.37e+02
+[   11 s] columns: block 0.1184 at j 14, mu 1; next to it 52188.6082 at j 15, mu 1 (cuts 4.5e-05, errors 9.8e-07); j > 15: 1.1505; |mu| > 25: 14.1626; w: 3.6e-03   Z = 52188.6082
+[   11 s] |X' F''| <= inf (r2 0.02); r 1.27e+06: R + (Z - 1) r + C r^2/2 = inf, Z + C r = inf
+DOES NOT CLOSE: D inf J 14 M 7 rho 41/1024: one solution within 1.3e+06 of the centre; Delta = nan
+[   11 s] nk_point ran
+[   11 s] J 14 M 7 M2 25 Lm 55 N1 38; box N2 68 L2 85; e 0 w 3.563517; code: Z 52188.6082 R 6.37e+02 C inf r 1.27e+06
+[   11 s] reference: 1 iterations, last step 0.0e+00
+[   11 s] field errors, actual / claimed: c 8.3e-15/7.6e-15, W 4.0e-13/3.9e-13, Z 7.5e-12/9.8e-12, G 2.5e-11/2.9e-11, Y1 0.0e+00/0.0e+00, Z1 0.0e+00/0.0e+00, R1 0.0e+00/0.0e+00
+[   11 s] fields: |c - c_ref| 8.3e-15, |Z - Z_ref| 7.5e-12, |E - E_ref| 6.9e-14 (eps claimed 0.0e+00)
+[   26 s] 208 columns done
+[   26 s] cols: max exact/bound 1.0000 (-mu: 1.0000), max dist/slack 0.0008, mu-symmetry |diff| 1.5e-11
+[   26 s] omega: exact 3.566e-03 bound 3.567e-03 ratio 0.9998; difference quotient vs dual: 4.1e-09 of 3.7e+00
+[   27 s] high: max exact/bound 0.9036;  wide: max exact/bound 0.0072
+[   44 s] rounding: float64 against long double, max column l1 difference 5.83e-16; allowance g4(2 m_it+6)Op = 3.91e-10 (Op 66.4, 0 inner steps, 0 in long double)
+[   49 s] E at 200 bits (1 iterations, 6 s): |E - E_State| 3.83e-38, eps 0.00e+00
+[   64 s] sup on the complex ball: x 0.01: 1.07e+02 / 5.59e+05, x 0.03: 1.39e+02 / 5.70e+05, x 0.1: 7.71e+02 / 6.11e+05, x 0.3: 5.79e+03 / 7.48e+05, x 1: 3.37e+03 / 1.64e+06; infinite for []
+[   64 s] the code's C is infinite (Z > 1): C at the radius 1e-06 from its sup instead: 2.809e+06
+[   71 s] sup(x w) for x = 0.5, 0.9, 1.1, 2: {'0.5': 4820650.105792781, '0.9': 238266357.35364375, '1.1': 342598883.2944905, '2': 21519412.07750493}
+[   71 s] second: max |X' F''(h,h)| 5.415e+02 against C 2.809e+06
+[   71 s] largest ratios: {'cols': 1.0, 'cols_neg': 1.0, 'dist': 0.0008, 'omega': 0.9998, 'high': 0.9036, 'wide': 0.0072, 'E': 0.0, 'fields': 0.8646, 'round': 0.0, 'second': 0.0002, 'sup': 0.0077, 'omega_dist': 0.0}
+PASS (mutate None)

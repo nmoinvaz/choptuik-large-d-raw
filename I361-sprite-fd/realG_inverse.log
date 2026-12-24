@@ -1,0 +1,8 @@
+[  214 s] inverse of the block: 1429
+[  214 s] centre 0: |F| 2.1e-15  Delta 1.6490743137452892
+[  442 s] D 2000 rho 0.040039 J 50 M 27, centre 90, 51: |Y| 12.865 |c| 1.5346 |E| 55.20 |X'| 4.87e+06 |X'A| 1.50e+05; q 1.30e-02 (3 steps, 1e-10 left), E within 1e-20; Op 216.0; defect outside the block 1.01e-11; R 1.97e-11
+[  443 s] columns: block 1.2601 at j 50, mu 1; next to it 1.2440 at j 51, mu 1 (cuts 6.6e-02, errors 1.8e-03); j > 51: 0.6326; |mu| > 105: 0.5315; w: 1.1e+00   Z = 1.2601
+/home/sprite/rev/nk_point_dev.py:162: RuntimeWarning: overflow encountered in exp
+  y, k = nY + r2, 1 / (1 - r2 / w0); p = lambda y, z: y * y / 2 + ee * rf * z * z / 2; maj = lambda y, z, E: p(y, z) + e1 * rf * E * (p(y, z) + E); base = maj(nY, nZ, nE); step = lambda d: maj(y, nc * np.exp(rf * d / 2) * y / rf * k, nE + d) - base; d = 0.0
+[  443 s] |X' F''| <= 1.38e+09 (r2 0.85); r 3.95e-08: R + (Z - 1) r + C r^2/2 = 1.08e-06, Z + C r = 55.5964
+DOES NOT CLOSE: D 2000 J 50 M 27 rho 41/1024: one solution within 3.9e-08 of the centre; Delta = [1.6490743 +/- 3.09e-8]

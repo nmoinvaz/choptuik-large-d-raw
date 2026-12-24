@@ -1,0 +1,17 @@
+D 100.0 M 15 J 160 nit 12 step 8.1e-17 Delta 1.7450264844538 R2 0.0817 eps/R2 0.125 t 659.4s
+D 90.0 M 15 J 160 nit 11 step 8.7e-14 Delta 1.7559673679925 R2 0.0792 eps/R2 0.144 t 1.3s
+D 80.0 M 15 J 160 nit 17 step 1.9e-14 Delta 1.7695679143007 R2 0.0831 eps/R2 0.154 t 362.4s
+D 70.0 M 15 J 160 nit 17 step 1.9e-15 Delta 1.7869347649523 R2 0.0798 eps/R2 0.184 t 314.4s
+D 60.0 M 15 J 160 nit 18 step 1.2e-14 Delta 1.8098894599800 R2 0.0812 eps/R2 0.212 t 259.7s
+D 50.0 M 15 J 160 nit 17 step 8.6e-15 Delta 1.8416595029974 R2 0.0808 eps/R2 0.258 t 244.5s
+D 45.0 M 15 J 160 nit 19 step 1.2e-14 Delta 1.8626143890757 R2 0.0790 eps/R2 0.294 t 360.0s
+D 40.0 M 15 J 160 nit 14 step 4.4e-15 Delta 1.8885681978698 R2 0.0793 eps/R2 0.332 t 1.0s
+D 37.0 M 15 J 160 nit 11 step 7.0e-13 Delta 1.9073466701570 R2 0.0797 eps/R2 0.359 t 341.0s
+D 34.0 M 15 J 160 nit 15 step 1.3e-13 Delta 1.9292728793914 R2 0.0794 eps/R2 0.394 t 110.6s
+D 32.0 M 15 J 160 nit 14 step 9.5e-14 Delta 1.9460563190797 R2 0.0796 eps/R2 0.419 t 226.1s
+D 30.0 M 15 J 160 nit 17 step 8.5e-13 Delta 1.9649578992461 R2 0.0820 eps/R2 0.436 t 328.7s
+D 28.0 M 15 J 160 nit 40 step 4.0e-08 Delta 1.9864095991533 R2 0.0854 eps/R2 0.450 t 1449.6s
+D 26.0 M 15 J 160 nit 40 step 2.1e-09 Delta 2.0109705255769 R2 0.0778 eps/R2 0.535 t 1118.0s
+D 24.0 M 15 J 160 nit 40 step 1.1e-04 Delta 2.0393777866257 R2 0.0752 eps/R2 0.604 t 997.1s
+D 22.0 M 15 J 160 nit 40 step 6.5e-09 Delta 2.0726238981700 R2 0.0745 eps/R2 0.671 t 1177.6s
+Terminated                 nice -n 10 ~/venv/bin/python solver/inner_conv/series_second.py finite --M 15 --J0 $J --D "$DL" --lam 0.2646 --chord 1 --state ~/out361cs/states/inf_M15_J46.npy --out ~/out361cs/finite_scaled_J$J.csv
