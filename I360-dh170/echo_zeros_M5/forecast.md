@@ -113,3 +113,30 @@ Command: `certify_M.py refine 5 --p=<raw I1272 zero, 59 digits> --iters=2 --tag=
 
 ## Crosscheck scored (19:28 UTC 24 Dec)
 - Forecast AGREE in 40-90 min: MISSED. The crosscheck at p_cross ran from 15:54 to about 19:30 UTC (3.6 h) with no result, and its mutation run (unit Xm, from 17:56) none in 1.6 h. I stopped both units, as written above. Not done; the M = 5 crosscheck at p^ gave DISAGREE 1.3e-5 earlier (chk16b.log), unexplained.
+
+## Crosscheck follow-up for t5 (written 19:33 UTC 24 Dec, before any run)
+Task: find the cause of crosscheck 5's 1.3e-5 at p-hat. Cap 21:45 UTC. At most 4 threads.
+- Step 1 (inner_np at p-hat, J1/J3/J5 at xi 0.2, 0.25, 0.3; variants rtol/atol x10 and /10, A + 1 ulp, A + 1e-13, r0 x0.95, x1.05): rounding hypothesis. Forecast: base J as in chk16b.log (J1 1e-6, J3 5e-6, J5 1.2e-5 at 0.2). If rounding, the variants (b)-(d) move J by order its own size (not 1e-9 of it). My probability: rounding 65%; a systematic (the variants all give the same J to 3+ digits: inner_np is stable and differs from the exact zero) 35%. If systematic, the cause is a model difference or the series start at r0, not rounding.
+- The crosscheck's docstring says it is for a point near, not at, the zero (J natural size). At p-hat the exact J is 1e-41 and the comparison is of rounding noise with zero, so the AGREE bar 1e-9 max|y| is a test of inner_np's absolute noise, not of the model.
+- Step 2 (value_mp.py at 30 and 40 digits at p-hat; bar |J|/max|y| <= 1e-20 at both; at A + 1e-3 the two codes' J agree to 1e-10; control A + 1e-6 must fail the first bar). Forecast: bar met at both digits with 70% (p-hat from the rigorous box is a zero to 1e-30); if value_mp's own floor is above 1e-20 at M = 5 (value_mp_floor_check.py exists), it fails with 30%. Time 10-40 min per run on one process (guess; value_mp at M = 5 is untried by me).
+- Step 3 (d2check): the finite difference is below the working precision at h 1e-16..1e-20 (a ratio of 122 identical at three h means the difference is not h-limited, so more likely the derivative or the comparison is wrong, not rounding). Forecast: not solved by smaller h: 60%; solved at h 1e-8..1e-12: 40%.
+
+### Scored at 19:35 UTC: inner_np variants (step 1)
+Forecast: rounding 65%. Result: J moves by its own size or more in every variant (table in cc/*.json). Hit.
+
+### Added 19:46 UTC, before the next runs
+- value_mp step 2 scored: p-hat J at 30 digits max 3.7e-21 rel, at 40 digits 5.4e-31; bar 1e-20 met; control A + 1e-6 gives 3e-3..7e-2 (fires). Forecast 70% met: hit; my time forecast 10-40 min: hit (5-6 min).
+- Forecast now: mp code at p-hat rounded to float64 (all six parameters) gives J1,J3,J5 at 0.2 of order 1e-6..1e-5, matching inner_np base to about 1 digit (60%); the 1.3e-5 is then the rounding of p-hat to doubles, not a defect of inner_np's integrator (but integrator noise from rtol is comparable, 1e-7..1e-6, per the tight variant).
+- d2check: the failing entries all involve direction k = 4 or 5, where delta was 1e-22. Forecast: with delta 1e-18 the worst midpoint ratio falls below 1 (55%); else the derivative or the chart conversion is wrong.
+
+## d2check at delta 1e-18 and the 1e-20 run (2026-12-24 20:21 UTC)
+Measured before this block: at delta 1e-18 for k = 4, 5 (k 0-3 as before) d2check exits 0 (worst midpoint ratio 0.067), --mutate=fd exits 1; but the Richardson err/|FD| rose from 2e-9 to 0.19 and the deviation from the box midpoint did not fall (5.4e-7 -> 1.1e-6 of |FD|, worst entry).
+Forecast for delta 1e-20 (k = 4, 5): if the deviation is rounding noise ~ 1/delta, it falls to about 5e-9 of |FD| and the worst ratio is below 1 (25%). If it stays near 5e-7 of |FD|, it is not noise in the FD and the midpoint form is judging something else (box variation or a small error in D2) (65%). Truncation at 1e-20 spoils it (10%).
+
+Tolerance test (2026-12-24 20:22 UTC): k = 5, delta 1e-20, s = +-1 only, numerics tol 1e-42 and order 36 (stored runs: 1e-32 and 30), against the fd20 points. Forecast: the central quotient of Dg changes by a relative amount that matches the 5e-7 deviation, if the deviation is integration error (40%); it changes by under 1e-9 (45%); the run is more than 2x slower (60%).
+
+## Scores of the d2check block (2026-12-24 20:48 UTC)
+- "delta 1e-18: worst midpoint ratio below 1 (55%)": it fell (0.067), but because the Richardson error grew 10^8-fold, not because the deviation fell. Right on the number, wrong on the reason.
+- delta 1e-20 forecast: deviation stays near 5e-7 |FD| (65%): hit (5.37e-7 at 1e-22 and 1e-20, same entry). Noise ~ 1/delta (25%): miss. Truncation spoils it (10%): partly (err/|FD| 1.9e-5 at 1e-20), but the check passed.
+- Tolerance test: quotient changes by under 1e-9 (45%): hit (2.4e-33). Changes by the 5e-7 deviation (40%): miss. More than 2x slower (60%): miss (728 s against 478 s, 1.5x).
+- I had also expected the hypothesis "FD below working precision at 1e-22" (t5's wording) to be the cause; the data refute it.
