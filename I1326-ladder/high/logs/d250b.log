@@ -1,0 +1,20 @@
+cwd /Users/nathan/Source/choptuik-1326hi/hp
+cmd /Users/nathan/Source/venv-1326t/bin/python -u ladder_reduce.py /Users/nathan/Source/out-1326hi/third/D250_h7.npz /Users/nathan/Source/out-1326hi/third_250b/D250.npz --D=250 --kf=9,11 --ks=504 --near=1e-10 --approach=held --dt=0.05 --dt_max=0.2 --threads=4
+D 250, M 32, from D250_h7.npz: Delta 1.4735911584
+harmonics to 9 free, 10 directions held, from Delta 1.4735911584, A 4.538321; gains 1e+29 5e+28 1e+27 1e+27 9e+22 9e+22 2e+19 2e+19 2e+17 2e+15 1e+03, 6 s
+  directions taken again at Delta 1.4735911584; gains 1e+30 2e+28 1e+27 1e+27 9e+22 9e+22 2e+19 2e+19 2e+17 2e+15 1e+03, 23 s
+  |t| 0.000000: |s| 7.7e-30, next step 4.6e-06, Delta 1.4735911583862, A 4.5383209, h3/h1 0.1056, |F| 3e-60 in 1, 40 s
+  |t| 0.000005: |s| 9.7e-30, next step 2.2e-07, Delta 1.4735911580290, A 4.5383209, h3/h1 0.1056, |F| 2e-55 in 2, 64 s
+  |t| 0.000005: |s| 1.6e-32, next step 1.3e-08, Delta 1.4735911580421, A 4.5383209, h3/h1 0.1056, |F| 4e-58 in 2, 84 s
+  |t| 0.000005: |s| 6.8e-35, next step 1.2e-12, Delta 1.4735911580438, A 4.5383209, h3/h1 0.1056, |F| 4e-60 in 2, 110 s
+  SOLVED D 250: Delta 1.473591158043767381727756231522008081388, A 4.5383209, h3/h1 0.1056, h13/h1 3.3e-06, |F| 6.8e-35, Delta's error by the gain 6.8e-09
+harmonics to 11 free, 12 directions held, from Delta 1.4735911580, A 4.538321; gains 4e+29 6e+28 5e+28 3e+28 1e+27 1e+27 9e+22 9e+22 2e+19 2e+19 2e+17 2e+15 1e+03, 116 s
+  directions taken again at Delta 1.4735911580; gains 4e+29 6e+28 5e+28 3e+28 1e+27 1e+27 9e+22 9e+22 2e+19 2e+19 2e+17 2e+15 1e+03, 138 s
+  |t| 0.000000: |s| 6.8e-35, next step 2.1e-06, Delta 1.4735911580438, A 4.5383209, h3/h1 0.1056, |F| 2e-61 in 1, 160 s
+  half the step (the next one is 187.80 of it), 186 s
+  half the step (the next one is 23.64 of it), 209 s
+  half the step (the next one is 3.24 of it), 230 s
+  half the step (the next one is 1.04 of it), 251 s
+  |t| 0.000000: |s| 1.3e-32, next step 1.8e-06, Delta 1.4735911580359, A 4.5383209, h3/h1 0.1056, |F| 8e-61 in 2, 272 s
+  half the step (the next one is 98.17 of it), 293 s
+ended by me 2026-12-24 03:07:11: kf 11 stage crawls, kf 9 solved
