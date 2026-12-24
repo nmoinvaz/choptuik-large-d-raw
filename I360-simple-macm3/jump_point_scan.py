@@ -15,3 +15,6 @@ g,jj=Z.jump_jacobian(3,p,w,1e-7,0.2)
 import numpy as np, lateral_np as LN
 R,JD,_,_=LN.jump(3,p[1]*w,LN.Fharm(p[0],p[2],p[3]),r1=0.3)
 print("lateral_np.jump r1=0.3 (turn at 0.3) at the zero: J1",complex(JD[1]),"J3",complex(JD[3]))
+for r1 in (0.25,0.2):
+    R,JD,_,_=LN.jump(3,p[1]*w,LN.Fharm(p[0],p[2],p[3]),r1=r1)
+    print("lateral_np.jump r1",r1,"at the zero: J1",complex(JD[1]),"J3",complex(JD[3]))
