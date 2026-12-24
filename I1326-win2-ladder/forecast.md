@@ -200,3 +200,7 @@ the degree 3 starts after the next point converge in 5 steps or fewer and the D 
 ## 2026-12-24 15:18 march of 6 on 4 threads
 D 59.005 solved: 6 steps, first 5.8e-12, 499 s on 2 threads. The M 64 walk is stopped (t5). Forecast: degree 3 starts take
 6 steps or fewer, about 5 min each on 4 threads.
+
+## 2026-12-24 15:26 march of 6 without the D 59 seed
+The D 59 state (|F| 1.7e-35) is 1.1e-15 off the quadratic through the three clean points; nodes 1e-8 apart multiply that by
+9e7. Forecast: the degree 2 start at D 59.009 is solved in 6 steps or fewer.
