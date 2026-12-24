@@ -1,0 +1,66 @@
+start 2026-12-24 07:10:42
+Waiting for unit i360s5-chk16c to stop
+Unit i360s5-chk16c is gone, after 1h00m at 08:11 UTC
+Thu Dec 24 08:11:07 AM UTC 2026
+exported the state box at xi1 = 0.3 (max radius 3.90e-07) to /home/nathan/Source/out-360s5/h3/export6a_s2b.json
+export6a rc 0
+box centre x = 3.6619102405982119575875662826913567955637521845533,1.1029741827014623191050008129098276796501232525890,0.28063519733896711679484899875302484912405532206108,0.019459800934624459070132756464213250259377933141130,0.022433979886555778539392759282427651908692203221011,0.0027982446310790794640752194491909834897040321701445 (the file's p, given as --x); lemma centre x^ = 3.6619102405982119575875662826913567955637521845533,1.1029741827014623191050008129098276796501232525890,0.28063519733896711679484899875302484912405532206108,0.019459800934624459070132756464213250259377933141130,0.022433979886555778539392759282427651908692203221011,0.0027982446310790794640752194491909834897040321701445; half-width h = 1e-16
+centre accepted
+check-centre rc 0
+Thu Dec 24 08:11:07 AM UTC 2026
+box centre x = 3.6619102405982119575875662826913567955637521845533,1.1029741827014623191050008129098276796501232525890,0.28063519733896711679484899875302484912405532206108,0.019459800934624459070132756464213250259377933141130,0.022433979886555778539392759282427651908692203221011,0.0027982446310790794640752194491909834897040321701445 (the file's p, given as --x); lemma centre x^ = 3.6619102405982119575875662826913567955637521845533,1.1029741827014623191050008129098276796501232525890,0.28063519733896711679484899875302484912405532206108,0.019459800934624459070132756464213250259377933141130,0.022433979886555778539392759282427651908692203221011,0.0027982446310790794640752194491909834897040321701445; half-width h = 1e-16
+lemma S (M = 5, rp = 0.08, k = 20): contraction 0.9155; flat estimate on 0 < z <= Z = 0.004489: Lambda = 0.5263
+start box at xi1 = 0.3 (y+ and sigma(y+)): radius 3.91e-07
+backward integration failed (step size underflow at t = 0.9943809378892183; last rejection: no a priori enclosure (h too large)): lemma 6a NOT established
+lemma6a rc 2
+Thu Dec 24 08:51:51 AM UTC 2026
+box centre x = 3.6619102405982119575875662826913567955637521845533,1.1029741827014623191050008129098276796501232525890,0.28063519733896711679484899875302484912405532206108,0.019459800934624459070132756464213250259377933141130,0.022433979886555778539392759282427651908692203221011,0.0027982446310790794640752194491909834897040321701445 (the file's p, given as --x); lemma centre x^ = 3.6619102405982119575875662826913567955637521845533,1.1029741827014623191050008129098276796501232525890,0.28063519733896711679484899875302484912405532206108,0.019459800934624459070132756464213250259377933141130,0.022433979886555778539392759282427651908692203221011,0.0027982446310790794640752194491909834897040321701445; half-width h = 1e-16
+lemma S (M = 5, rp = 0.08, k = 20): contraction 0.9155; flat estimate on 0 < z <= Z = 0.004489: Lambda = 0.5263
+start box at xi1 = 0.3 (y+ and sigma(y+)): radius 3.91e-07
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-360s5/solver/proof/lemma6_jump_M.py", line 869, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/nathan/Source/choptuik-360s5/solver/proof/lemma6_jump_M.py", line 755, in main
+    sb, V, X = load_B(opts["load-B"], reload)
+               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-360s5/solver/proof/lemma6_jump_M.py", line 273, in load_B
+    with open(path) as fh:
+         ~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/nathan/Source/out-360s5/h3/B_s2b.json'
+partial rc 1
+box centre x = 3.6619102405982119575875662826913567955637521845533,1.1029741827014623191050008129098276796501232525890,0.28063519733896711679484899875302484912405532206108,0.019459800934624459070132756464213250259377933141130,0.022433979886555778539392759282427651908692203221011,0.0027982446310790794640752194491909834897040321701445 (the file's p, given as --x); lemma centre x^ = 3.6619102405982119575875662826913567955637521845533,1.1029741827014623191050008129098276796501232525890,0.28063519733896711679484899875302484912405532206108,0.019459800934624459070132756464213250259377933141130,0.022433979886555778539392759282427651908692203221011,0.0027982446310790794640752194491909834897040321701445; half-width h = 1e-16
+lemma S (M = 5, rp = 0.08, k = 20): contraction 0.9155; flat estimate on 0 < z <= Z = 0.004489: Lambda = 0.5263
+start box at xi1 = 0.3 (y+ and sigma(y+)): radius 4.01e-01
+backward integration failed (step size underflow at t = 0.041763137094676495; last rejection: no a priori enclosure (h too large)): lemma 6a NOT established   [MUTATION swap: failure expected]
+swap rc 0
+Thu Dec 24 09:06:36 AM UTC 2026
+M = 5 discs by row radius: 115:24:70,65:12:60,45:8:50,36:6:50,27:4:50,0:2:50
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 0/20: ok True, Lam 0.197, box radius 1.0e-15, sup|y - y0| 0.416, 0 Lohner steps [7 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 1/20: ok True, Lam 0.200, box radius 1.0e-15, sup|y - y0| 0.411, 132 Lohner steps [129 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 2/20: ok True, Lam 0.202, box radius 1.1e-15, sup|y - y0| 0.406, 291 Lohner steps [248 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 3/20: ok True, Lam 0.205, box radius 1.0e-15, sup|y - y0| 0.401, 418 Lohner steps [378 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 4/20: ok True, Lam 0.207, box radius 9.0e-16, sup|y - y0| 0.395, 547 Lohner steps [577 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 5/20: ok True, Lam 0.208, box radius 7.5e-16, sup|y - y0| 0.389, 667 Lohner steps [708 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 6/20: ok True, Lam 0.209, box radius 6.4e-16, sup|y - y0| 0.384, 780 Lohner steps [858 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 7/20: ok True, Lam 0.210, box radius 5.4e-16, sup|y - y0| 0.378, 885 Lohner steps [986 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 8/20: ok True, Lam 0.211, box radius 4.8e-16, sup|y - y0| 0.373, 988 Lohner steps [1133 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 9/20: ok True, Lam 0.211, box radius 4.7e-16, sup|y - y0| 0.367, 1102 Lohner steps [1291 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 10/20: ok True, Lam 0.211, box radius 4.4e-16, sup|y - y0| 0.362, 1232 Lohner steps [1441 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 11/20: ok True, Lam 0.210, box radius 4.1e-16, sup|y - y0| 0.358, 1372 Lohner steps [1625 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 12/20: ok True, Lam 0.209, box radius 4.0e-16, sup|y - y0| 0.353, 1518 Lohner steps [1808 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 13/20: ok True, Lam 0.208, box radius 4.1e-16, sup|y - y0| 0.35, 1662 Lohner steps [1987 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 14/20: ok True, Lam 0.206, box radius 4.3e-16, sup|y - y0| 0.346, 1807 Lohner steps [2175 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 15/20: ok True, Lam 0.204, box radius 4.4e-16, sup|y - y0| 0.343, 1954 Lohner steps [2390 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 16/20: ok True, Lam 0.202, box radius 4.5e-16, sup|y - y0| 0.341, 2092 Lohner steps [2584 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 17/20: ok True, Lam 0.199, box radius 4.7e-16, sup|y - y0| 0.339, 2224 Lohner steps [2771 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 18/20: ok True, Lam 0.196, box radius 4.8e-16, sup|y - y0| 0.338, 2352 Lohner steps [2948 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 19/20: ok True, Lam 0.193, box radius 4.9e-16, sup|y - y0| 0.337, 2465 Lohner steps [3059 s]
+M = 5 row 7 (|u| = 218.52, r = 24, n = 70) disc 20/20: ok True, Lam 0.191, box radius 5.1e-16, sup|y - y0| 0.337, 2561 Lohner steps [3190 s]
+M = 5 row 8 (|u| = 191.88, r = 24, n = 70) disc 0/18: ok True, Lam 0.203, box radius 1.3e-15, sup|y - y0| 0.557, 0 Lohner steps [6 s]
+M = 5 row 8 (|u| = 191.88, r = 24, n = 70) disc 1/18: ok True, Lam 0.207, box radius 1.5e-15, sup|y - y0| 0.548, 142 Lohner steps [183 s]
+M = 5 row 8 (|u| = 191.88, r = 24, n = 70) disc 2/18: ok True, Lam 0.210, box radius 1.4e-15, sup|y - y0| 0.539, 298 Lohner steps [386 s]
+M = 5 row 8 (|u| = 191.88, r = 24, n = 70) disc 3/18: ok True, Lam 0.213, box radius 1.3e-15, sup|y - y0| 0.53, 436 Lohner steps [581 s]
+M = 5 row 8 (|u| = 191.88, r = 24, n = 70) disc 4/18: ok True, Lam 0.215, box radius 1.0e-15, sup|y - y0| 0.52, 574 Lohner steps [777 s]
+M = 5 row 8 (|u| = 191.88, r = 24, n = 70) disc 5/18: ok True, Lam 0.216, box radius 8.0e-16, sup|y - y0| 0.51, 708 Lohner steps [957 s]
+M = 5 row 8 (|u| = 191.88, r = 24, n = 70) disc 6/18: ok True, Lam 0.217, box radius 6.6e-16, sup|y - y0| 0.501, 819 Lohner steps [1103 s]

@@ -1,0 +1,63 @@
+start 2026-12-24 06:31:40
+=== /home/nathan/Source/venv-m937/bin/python certify_M_recheck.py /home/nathan/Source/out-360s5/boxes/box_M5_s2b_1e-16.json
+   A        in [3.661910240598212, 3.661910240598212]
+   w/w_inf  in [1.1029741827014623, 1.1029741827014623]
+   B3       in [0.28063519733896712, 0.28063519733896712]
+   C3       in [0.019459800934624459, 0.019459800934624459]
+   B5       in [0.022433979886555778, 0.022433979886555779]
+   C5       in [0.0027982446310790794, 0.0027982446310790795]
+exit 0
+=== /home/nathan/Source/venv-m937/bin/python certify_M_recheck.py /home/nathan/Source/out-360s5/boxes/box_M5_s2b_1e-16.json --mutate
+   A        in [6.6649346338614455, 6.6649346338614455]
+   w/w_inf  in [2.4998216555228667, 2.4998216555228667]
+   B3       in [0.40886790835466236, 0.40886790835466237]
+   C3       in [0.033090843715597739, 0.033090843715597739]
+   B5       in [0.03761788177392546, 0.037617881773925463]
+   C5       in [0.0080654870070992875, 0.0080654870070992877]
+exit 1
+=== /home/nathan/Source/venv-m937/bin/python certify_M_sys.py selftest
+M = 3: lin_unit vs lin on all unit vectors (series): 8.1e-72  ok
+M = 5: lin_unit vs lin on all unit vectors (series): 1.1e-71  ok
+M = 7: lin_unit vs lin on all unit vectors (series): 1.5e-71  ok
+M = 1: one step of LohnerM vs validated_int.Lohner: both ok True, overlap True, midpoints differ 0.0e+00, radii 9.7e-34 vs 9.7e-34  ok
+M = 1: the same step with NJ = 12: ok True, overlaps validated_int's True, radius 9.7e-34  ok
+SELFTEST PASS
+exit 0
+=== /home/nathan/Source/venv-m937/bin/python certify_M_sys.py selftest --mutate=coupling
+M = 3: lin_unit vs lin on all unit vectors (series): 8.2e-72  ok
+M = 5: lin_unit vs lin on all unit vectors (series): 1.1e-71  ok
+M = 7: lin_unit vs lin on all unit vectors (series): 1.6e-71  ok
+M = 1: one step of LohnerM vs validated_int.Lohner: both ok True, overlap False, midpoints differ 1.4e-04, radii 9.6e-34 vs 9.7e-34  MISMATCH
+M = 1: the same step with NJ = 12: ok True, overlaps validated_int's False, radius 9.6e-34  MISMATCH
+SELFTEST FAIL
+exit 1
+=== env CERTIFY_M_PREC=512 /home/nathan/Source/venv-m937/bin/python certify_M.py startcheck 5
+start check M = 5: fixed_point_M.start_data_M (rigorous given that lemma; fixed_point_M.py, sha256 24f385393086c3a8), arg 5pi/16, diag splitting
+   contains this file's series values: True (max difference 3.0e-95, radius 1.5e-63); derivatives: True
+exit 0
+=== env CERTIFY_M_PREC=512 /home/nathan/Source/venv-m937/bin/python certify_M.py startcheck 5 --mutate
+start check M = 5 [mutated]: fixed_point_M.start_data_M (rigorous given that lemma; fixed_point_M.py, sha256 24f385393086c3a8), arg 5pi/16, diag splitting
+   contains this file's series values: False (max difference 3.0e-95, radius 1.5e-63); derivatives: True
+exit 1
+=== env CERTIFY_M_PREC=512 /home/nathan/Source/venv-m937/bin/python /home/nathan/Source/out-360s5/startcheck_p.py
+start check M = 5: fixed_point_M.start_data_M (rigorous given that lemma; fixed_point_M.py, sha256 24f385393086c3a8), arg 5pi/16, diag splitting
+   contains this file's series values: True (max difference 3.2e-95, radius 6.3e-95); derivatives: True
+exit 0
+=== env CERTIFY_M_PREC=512 /home/nathan/Source/venv-m937/bin/python /home/nathan/Source/out-360s5/startcheck_p.py --mutate
+start check M = 5 [mutated]: fixed_point_M.start_data_M (rigorous given that lemma; fixed_point_M.py, sha256 24f385393086c3a8), arg 5pi/16, diag splitting
+   contains this file's series values: False (max difference 3.2e-95, radius 6.3e-95); derivatives: True
+exit 1
+=== /home/nathan/Source/venv-m937/bin/python certify_M.py crosscheck 5 --p=3.6619102405982119575875662826913567955637521845533,1.1029741827014623191050008129098276796501232525890,0.28063519733896711679484899875302484912405532206108,0.019459800934624459070132756464213250259377933141130,0.022433979886555778539392759282427651908692203221011,0.0027982446310790794640752194491909834897040321701445
+   J_1(0.2): this code 4.295679952740e-42-5.273498929166e-43j, inner_np -1.052754832476e-06+1.493206787107e-07j, |difference| / max|y| = 9.0e-07
+   J_3(0.2): this code -8.934978783671e-42+2.208842780528e-41j, inner_np 2.074650120598e-06-5.446761090238e-06j, |difference| / max|y| = 5.0e-06
+   J_5(0.2): this code -3.747249071547e-41-4.996247718654e-41j, inner_np 9.413323505548e-06+1.203075878435e-05j, |difference| / max|y| = 1.3e-05
+crosscheck M = 5: worst |difference| / max|y| 1.3e-05 -> DISAGREE (inner_np r0 0.0622, its series to 135 terms)
+exit 1
+=== /home/nathan/Source/venv-m937/bin/python certify_M.py crosscheck 5 --p=3.6619102405982119575875662826913567955637521845533,1.1029741827014623191050008129098276796501232525890,0.28063519733896711679484899875302484912405532206108,0.019459800934624459070132756464213250259377933141130,0.022433979886555778539392759282427651908692203221011,0.0027982446310790794640752194491909834897040321701445 --mutate
+   J_1(0.2): this code 4.295679952740e-42-5.273498929166e-43j, inner_np -4.541008680566e+00-1.160051404514e+01j, |difference| / max|y| = 1.1e+01
+   J_3(0.2): this code -8.934978783671e-42+2.208842780528e-41j, inner_np 1.947076126861e+02+1.034054242314e+02j, |difference| / max|y| = 1.9e+02
+   J_5(0.2): this code -3.747249071547e-41-4.996247718654e-41j, inner_np -7.748132183373e+02+8.674945143971e+02j, |difference| / max|y| = 9.9e+02
+crosscheck M = 5 [mutated: inner_np at wf + 1e-6]: worst |difference| / max|y| 9.9e+02 -> DISAGREE (inner_np r0 0.0622, its series to 135 terms)
+exit 1
+end 2026-12-24 06:49:18
+rc 0

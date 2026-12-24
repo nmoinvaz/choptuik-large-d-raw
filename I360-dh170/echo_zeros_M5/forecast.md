@@ -62,3 +62,30 @@ Command: `certify_M.py refine 5 --p=<raw I1272 zero, 59 digits> --iters=2 --tag=
 ## Scored 06:30 UTC 24 Dec
 - Box forecast: Y Dgt radius <= 0.5 at h 1e-20 (65%), 1e-18 (35%), 1e-16 (10%). Result: all three pass, margins +1.000 (1e-20, 1e-18) and +0.969..+0.991 (1e-16, w 1e-24/1e-25). Forecast too pessimistic. The box needed 2336+999+117 steps; ray leg 3.0 h, arc 1.3 h, real 8 min at load 11. Resume from the checkpoint took 12 min.
 - Next: controls, d2check (+mutation), hier at h 1e-16 (unit chk16); row 0 pilot (unit rowC0), forecast for 38 discs at r 24 n 70: 38 x 600 s = 6.3 h (guess from the 3x cost of n 70 vs 50 times the larger r).
+
+## Covering rows, scored and re-forecast (07:10 UTC 24 Dec)
+- Measured (cumulative per row): row 13 17 discs 52 min, row 18 15 discs 54 min, row 19 18 discs 56 min, row 20 16 discs about 58 min, row 0 (r 24, n 70) 38 discs about 60 min. Disc cost 90-220 s, not the 220-240 s of the first forecast for all rows; the 14 h estimate was 3x too high.
+- Remaining rows 1-12, 15-17, 21 plus the tails: about 15 rows x 55 min = 14 process-hours; on 4 processes at load 11, done by about 13:00 UTC (70%), by the cap 21:15 UTC (95%). All rows certified at first try: 40% (the far arc ends are not scanned); a failing row costs a new table and ray (60-80 min) plus the rows made with the old one.
+
+## H3 (written 07:11 UTC 24 Dec)
+- export6a + lemma6_jump_M.py --M=5 --rp=0.08 --k=20 (default xia 0.067), then the partial and swap mutations. Forecast: rho_6a < 1 with 55% (M = 3 gave 0.04-0.07 with xia chosen per zero; M = 5 has 12 harmonic rows and the default xia is untuned); time 1-3 h (unknown; M = 3 took under an hour). If rho_6a >= 1, retry with other xia and rp before any other change.
+- The rows 7-12 chain (formerly rowsD) follows H3 in the same unit.
+
+## Crosscheck at the default point (scored 08:11 UTC 24 Dec)
+- `certify_M.py crosscheck 5` at XCHECK[5] (2.7, 1.0, 0.149, ...) ran 81 CPU-minutes without finishing (started 06:49:39, stopped 08:11). No forecast was written for it; the p^ run took under 10 min. It held a slot and delayed H3 by 60 min. Stopped by me. Replace by a crosscheck at p^ with A shifted by 1e-3 (near, not at, the zero), written down before running.
+
+## H3 first run and retry (08:52 UTC 24 Dec)
+- Scored: lemma6a on the full box (state radius 3.9e-7 at xi1, rp 0.08, k 20, xia 0.067) failed: step size underflow at t = 0.9944 ('no a priori enclosure'), 40 min; not rho_6a >= 1. Forecast 55% pass, missed.
+- Cause: the state box of the full box is dominated by the inner widths w (3.9e-7 at w 1e-24/1e-25); the sub-box (h 1e-20, w 1e-26/1e-27) passes Krawczyk with margins +0.970..+1.000 and gives a state radius of 3.8e-9. Retry on that export (unit h3b). Forecast: passes with 60%, 40 min.
+
+## H3 second retry (09:35 UTC 24 Dec)
+- Scored: lemma6a on the sub-box (1e-20, 1e-26, 1e-27), state radius 3.8e-9: the backward flow now runs (697 steps, final state radius 3.2e-6) but G_slow is not proved invertible (max radius of B 0.31, ||I - R G_slow|| <= 4.05); partial mutation fails as it must. Forecast 60% pass: missed.
+- Retry on sub-boxes (1e-22, 1e-28, 1e-29) and (1e-24, 1e-30, 1e-31) (both pass Krawczyk, margins +1.000; state radius 3.8e-11 and 3.8e-13; units h3c22, h3c24). B's radius should scale with the state box: forecast ||I - R G|| < 1 at 3.8e-11 with 55%, at 3.8e-13 with 80%; 40 min each.
+
+## H3 scored (10:17 UTC 24 Dec)
+- lemma 6a passes on the sub-box (1e-22, 1e-28, 1e-29): rho_6a 0.187 (2429 s), and on (1e-24, 1e-30, 1e-31): rho_6a 0.127 (2481 s), partial mutation fails as it must. The first retry (1e-20, 1e-26, 1e-27) missed (G_slow not invertible, B radius 0.31). Forecast 55% / 80%: met. The state-box radius must be below about 1e-10 here; B's radius scales with it (3.1e-1, 3.1e-3, 3.1e-5 for 3.8e-9, 3.8e-11, 3.8e-13). I take the (1e-24, 1e-30, 1e-31) ball as the certificate's sub-box; h3c22 stopped after its lemma 6a (its swap mutation is not needed).
+- Rows: 14 of 22 done at 10:17 UTC; unit rowsD runs rows 11 and 12 beside the chains (rowsC: 4,5,6; h3rows: 8-12, skipping rows already saved). Forecast: all 22 by about 13:00 UTC (60%), by 15:00 (90%).
+
+## Frame test plan (10:20 UTC 24 Dec)
+- Frame test: review_1079/perturb_box_M2.py (new; perturb_box.py's patches, then certify_M2.main), six box runs (qr perturbation, seeds 1-6, same h 1e-16, w 1e-24/1e-25 as the certificate), each then krawczyk on the whole box and on the sub-box. One run costs a box run, about 4.4 h at nice 19 (M = 3: 35-40 min). Six runs are 26 process-hours.
+- Slots: F1 (after h3c24, about 10:57): H1 at final p^, then seed 1, seed 5. F2 (after rowsD, about 12:10): seeds 2, 6. Seeds 3 and 4 go on the slots of h3rows (about 12:40) and rowsC (about 13:00), after the covering checks. Forecast: seeds 1-5 done by 20:00 UTC (75%); seed 6 by the cap 21:15 (45%). If seed 6 is not done, report 5 of 6 and say so. All margins stay within +0.96..+1.00 of the unperturbed run (80%).
