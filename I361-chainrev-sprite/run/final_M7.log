@@ -1,0 +1,9 @@
+[   14 s] ok   A gamma covers every path length: gamma 1.319e-12, my Gamma 8.793e-14 (step 6.36e-14, post 6.83e-14), at p = 1; margin 15.0
+[   16 s] sample of 48 columns, 256 bits; weights: real (1 to 6e+10), unit, random
+[   45 s] reference done
+[   77 s] weights real: error / (gamma * weighted): max 1.26e-04 at column (55, 3), median 4.36e-05; / (my Gamma * my chain) max 1.88e-03; with the exact rho: max 1.23e-04; error / weighted max 1.66e-16; w's column 1.99e-05
+[   80 s] weights unit: error / (gamma * weighted): max 1.09e-04 at column (100, 3), median 5.40e-05; / (my Gamma * my chain) max 1.64e-03; with the exact rho: max 1.21e-04; error / weighted max 1.44e-16; w's column 5.23e-05
+[   84 s] weights random: error / (gamma * weighted): max 1.37e-04 at column (100, 3), median 4.03e-05; / (my Gamma * my chain) max 2.06e-03; with the exact rho: max 1.08e-04; error / weighted max 1.81e-16; w's column 6.55e-05
+[   84 s] ok   B the true error of 40+ columns is below the bound: largest ratio 1.37e-04 (program's bound), 2.06e-03 (mine); with rho exact (not float64) 1.23e-04
+[   84 s] ok   B the rounding of rho and w costs less than the bound's slack: 1.23e-04
+[   84 s] ok   C my chain equals Matrices.weighted: largest relative difference 5.6e-16

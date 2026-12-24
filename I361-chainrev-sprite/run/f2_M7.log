@@ -1,0 +1,12 @@
+[   13 s] ok   A gamma covers every path length: gamma 1.319e-12, my Gamma 8.793e-14 (step 6.36e-14, post 6.83e-14), at p = 1; margin 15.0
+[   14 s] sample of 48 columns, 256 bits; weights: real (1 to 6e+10), unit, random
+[   43 s] reference done
+[   76 s] weights real: error / (gamma * weighted): max 1.26e-04 at column (55, 3), median 4.36e-05; / (my Gamma * my chain) max 1.88e-03; with the exact rho: max 1.23e-04; error / weighted max 1.66e-16; w's column 1.99e-05
+[   80 s] weights unit: error / (gamma * weighted): max 1.09e-04 at column (100, 3), median 5.40e-05; / (my Gamma * my chain) max 1.64e-03; with the exact rho: max 1.21e-04; error / weighted max 1.44e-16; w's column 5.23e-05
+[   83 s] weights random: error / (gamma * weighted): max 1.37e-04 at column (100, 3), median 4.03e-05; / (my Gamma * my chain) max 2.06e-03; with the exact rho: max 1.08e-04; error / weighted max 1.81e-16; w's column 6.55e-05
+[   83 s] ok   B the true error of 40+ columns is below the bound: largest ratio 1.37e-04 (program's bound), 2.06e-03 (mine); with rho exact (not float64) 1.23e-04
+[   83 s] ok   B the rounding of rho and w costs less than the bound's slack: 1.23e-04
+[   83 s] ok   C my chain equals Matrices.weighted: largest relative difference 5.6e-16
+[  214 s] ok   D every column's Z is charged gamma * my chain with the real weights: 0 of 508 columns differ by more than 1e-6 of the charge plus Z's rounding; largest relative difference 1.2e-08 where the charge is above 1e-9 (214 columns); the largest charge 1.3343e-01
+[  214 s] ok   D w's column is charged gamma * my chain with the real weights: charged 3.7397e-05, gamma chain 3.7397e-05
+PASS (214 s)

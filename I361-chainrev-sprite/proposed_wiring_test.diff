@@ -1,0 +1,32 @@
+--- /home/sprite/w361chainrev/solver/inner_conv/nk_point.py	2026-12-24 20:51:19.757269292 +0000
++++ nk_point.py	2026-12-24 21:15:25.842250496 +0000
+@@ -315,7 +315,7 @@
+             return 0.0 if mutate == "land_zero" else sum(aw[m] * moved(M2 + 2 + m if mutate == "land_sign" else M2 + 2 - m, sigf, sgf) for m in range(1, M - 1 if mutate == "land_m" else M + 1, 2))
+         def beyond(k, M2=M2): x = (M2 + 2 - k) * wf; g = 1 / (2 * x) + 1 / x ** 2; return g * (far.n["c"] ** 2 / rf + far.d0 * far.n["c"] * far.n["W"] / 2) + far.d0 * rf * far.n["G"] / (2 * x) + ef * min(far.op, ((2 * J + 3) * far.op + lift) / x) + Af * moved(k, sigf, sgf) + s.reach[2] * land(M2)
+         wide = 0.0 if CUT and M2 >= (2 * CUT + 2 if mutate == "beyond" else CUT) else min(beyond(k) for k in range(4, M2 + 2 - M)) + errf if far.q < 1 else np.inf       # --cut: every column of the subspace |mu| <= CUT is in the matrices
+-        o.update(z=Zc[:-1], zw=zw, high=high, wide=wide, cut=cut.max(), err=err, far=far, beyond=beyond, land=land, aw=aw); return o
++        o.update(z=Zc[:-1], zw=zw, high=high, wide=wide, cut=cut.max(), err=err, far=far, beyond=beyond, land=land, aw=aw, errV=errV, wt=wt); return o
+ 
+     reach = (0.0, 1.0, 1.0)
+ 
+--- /home/sprite/w361chainrev/solver/inner_conv/rounding_check.py	2026-12-24 20:51:19.757269292 +0000
++++ rounding_check.py	2026-12-24 21:15:25.842250496 +0000
+@@ -16,7 +16,7 @@
+ if np.finfo(np.longdouble).nmant < 63:
+     print("no 80-bit longdouble on this platform"); sys.exit(2)
+ centre, rho, J, M, M2 = a[0], Fraction(a[1]), int(a[2]), int(a[3]), int(a[4])
+-sys.argv = ["nk_point.py", centre, "inf", str(J), str(M), f"--rho={rho}", "--Jc=40", "--Mc=31", "--dN=20", "--dL=30", f"--M2={M2}", "--dm=10", "--d1=8"] + [v for v in sys.argv[1:] if v.startswith("--")]
++sys.argv = ["nk_point.py", centre, "inf", str(J), str(M), f"--rho={rho}", "--chain=1", "--Jc=40", "--Mc=31", "--dN=20", "--dL=30", f"--M2={M2}", "--dm=10", "--d1=8"] + [v for v in sys.argv[1:] if v.startswith("--")]
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ import nk_point as P
+ 
+@@ -32,6 +32,8 @@
+     wt = rng.random(len(mt.jr)) * 10.0 ** rng.integers(0, 10, len(mt.jr)) if k else np.ones(len(mt.jr))
+     err = (wt[:, None] * np.abs(mt.V.astype(np.clongdouble) - hi.V)).sum(0).astype(float); bound = gam * mt.weighted(wt)
+     worst = max(worst, float((err / bound).max())); print(f"weights {k}: largest error / bound {float((err / bound).max()):.3e}", flush=True)
+-ok = worst < 1
++o = s.bounds()                                                       # what bounds() charges, with the weights it uses: --mutate=gam_drop and wt_one change it
++charged = np.allclose(o["errV"], s.mt.gamma() * s.mt.weighted(o["wt"]), rtol=1e-9, atol=0); print(f"bounds() charges gamma * weighted(its weights): {'ok' if charged else 'FAIL'}")
++ok = worst < 1 and charged
+ print(f"{'PASS' if ok else 'FAIL'}: rho {rho} J {J} M {M} M2 {M2}, gam {gam:.2e}, largest error / bound {worst:.3e}")
+ sys.exit(0 if ok else 1)

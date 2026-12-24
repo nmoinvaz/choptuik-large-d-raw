@@ -1,0 +1,8 @@
+[   11 s] sample of 48 columns, 256 bits; weights: real (1 to 5e+10), unit, random
+[   30 s] reference done
+[   51 s] weights real: error / (gamma * weighted): max 1.18e+10 at column (21, 1), median 2.54e+09; / (my Gamma * my chain) max 1.18e+10; with the exact rho: max 1.18e+10; error / weighted max 1.54e-02; w's column 2.94e-05
+[   54 s] weights unit: error / (gamma * weighted): max 4.97e+10 at column (2, 1), median 8.03e+09; / (my Gamma * my chain) max 4.97e+10; with the exact rho: max 4.97e+10; error / weighted max 6.50e-02; w's column 5.38e-05
+[   56 s] weights random: error / (gamma * weighted): max 9.07e+10 at column (2, 1), median 5.82e+09; / (my Gamma * my chain) max 9.07e+10; with the exact rho: max 9.07e+10; error / weighted max 1.18e-01; w's column 7.11e-05
+[   56 s] FAIL B the true error of 40+ columns is below the bound: largest ratio 9.07e+10 (program's bound), 9.07e+10 (mine); with rho exact (not float64) 9.07e+10
+[   56 s] FAIL B the rounding of rho and w costs less than the bound's slack: 9.07e+10
+FAIL: B the true error of 40+ columns is below the bound, B the rounding of rho and w costs less than the bound's slack (56 s)
