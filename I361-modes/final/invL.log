@@ -1,0 +1,30 @@
+[   66 s] block 1952, 4092 columns, 6930 rows; |Y| 12.895 |c| 1.5367 |cY| 13.232 |cZ| 94.327, errors 4e-15 1e-15 2e-14 1e-12; w 3.822135904958050
+[  106 s]   too long at -0.10000+0.04500j: r 0.0450; nu 1.24, slope 3.1, X 5.44e+07, D 7, near 9, high 0, wide 0
+[  148 s]   too long at -0.10000+0.05850j: r 0.0315; nu 1.2, slope 3.12, X 5.25e+07, D 7, near 9, high 0, wide 0
+[  185 s]   too long at -0.10000+0.06795j: r 0.0221; nu 1.17, slope 3.12, X 5.1e+07, D 6, near 9, high 0, wide 0
+[  222 s]   too long at -0.10000+0.07456j: r 0.0154; nu 1.15, slope 3.13, X 4.99e+07, D 6, near 9, high 0, wide 0
+[  246 s]   too long at -0.10000+0.07920j: r 0.0108; nu 1.13, slope 3.13, X 4.91e+07, D 5, near 9, high 0, wide 0
+[  272 s]   too long at -0.10000+0.08244j: r 0.0076; nu 1.12, slope 3.14, X 4.85e+07, D 5, near 9, high 0, wide 0
+[  304 s]   too long at -0.10000+0.08471j: r 0.0053; nu 1.12, slope 3.14, X 4.82e+07, D 5, near 9, high 0, wide 0
+[  332 s]   too long at -0.10000+0.08629j: r 0.0037; nu 1.11, slope 3.14, X 4.79e+07, D 4, near 9, high 0, wide 0
+[  360 s]   too long at -0.10000+0.08741j: r 0.0026; nu 1.11, slope 3.14, X 4.77e+07, D 4, near 9, high 0, wide 0
+[  388 s]   too long at -0.10000+0.08818j: r 0.0018; nu 1.11, slope 3.14, X 4.76e+07, D 4, near 9, high 0, wide 0
+[  411 s]   too long at -0.10000+0.08873j: r 0.0013; nu 1.1, slope 3.14, X 4.75e+07, D 4, near 9, high 0, wide 0
+[  432 s]   too long at -0.10000+0.08911j: r 0.0009; nu 1.1, slope 3.14, X 4.74e+07, D 4, near 9, high 0, wide 0
+[  453 s]   too long at -0.10000+0.08938j: r 0.0006; nu 1.1, slope 3.14, X 4.74e+07, D 3, near 9, high 0, wide 0
+[  474 s]   too long at -0.10000+0.08956j: r 0.0004; nu 1.1, slope 3.14, X 4.73e+07, D 3, near 9, high 0, wide 0
+[  496 s]   too long at -0.10000+0.08969j: r 0.0003; nu 1.1, slope 3.14, X 4.73e+07, D 3, near 9, high 0, wide 0
+[  517 s]   too long at -0.10000+0.08979j: r 0.0002; nu 1.1, slope 3.14, X 4.73e+07, D 3, near 9, high 0, wide 0
+[  538 s]   too long at -0.10000+0.08985j: r 0.0001; nu 1.1, slope 3.14, X 4.73e+07, D 3, near 9, high 0, wide 0
+[  560 s]   too long at -0.10000+0.08990j: r 0.0001; nu 1.1, slope 3.14, X 4.73e+07, D 3, near 9, high 0, wide 0
+Traceback (most recent call last):
+  File "/Users/nathan/Source/out-361w/code15/mode_cert.py", line 265, in <module>
+    if __name__ == "__main__": sys.exit(main())
+                                        ~~~~^^
+  File "/Users/nathan/Source/out-361w/code15/mode_cert.py", line 262, in main
+    def main(): a = [v for v in sys.argv[1:] if not v.startswith("--")]; return run(a[1], int(a[2]), int(a[3])) if a[0] == "run" else join(a[1:]) if a[0] == "join" else right(a[1])
+                                                                                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/out-361w/code15/mode_cert.py", line 239, in run
+    if ok is None: r = min(0.7 * h, best); calm = 5; say(f"  too long at {p + u * (t + h):.5f}: r {h:.4f}; " + ", ".join(f"{k} {v:.3g}" for k, v in i.items() if not isinstance(v, list))); assert r > 1e-4; continue
+                                                                                                                                                                                                   ^^^^^^^^
+AssertionError
