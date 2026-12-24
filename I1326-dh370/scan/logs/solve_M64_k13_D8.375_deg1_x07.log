@@ -1,0 +1,11 @@
+  states: 0 form A, 2 form S (D 8.5, 9)
+guess at D 8.375 from 2 states, D 8.5000 .. 9.0000, degree 1 in 1/n; degree 0 differs by 2.97e-01 (unknowns), 1.10e-01 (Delta)
+  382 Taylor steps; the guess's max |F| per block 3.3e-04 1.3e-04 1.8e-04 2.5e-04 3.9e-04 2.5e-04 1.4e-04 2.0e-04 2.7e-04 4.8e-04 3.0e-45
+  start: max |F| 4.850e-04, Delta 3.637437048928500581606357234276663624367
+  it 0 starts 06:13:55 UTC
+  it 0: |F| 4.850e-04 -> 1.687e+01, |dz| 1.23e+01, dDelta -3.066e-03, lam 0.125, Delta's gain 5.60e+05, gain |F| 9.45e+06, 503.6 s (J and solves 97 s), Delta 3.637053751079495331622474740111979673544
+  it 1 starts 06:22:19 UTC, predicted end 06:30 UTC (504 s)
+
+thread '<unnamed>' (3620516) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
