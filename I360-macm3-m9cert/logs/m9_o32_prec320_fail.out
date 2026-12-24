@@ -1,0 +1,24 @@
+start 2026-12-23 23:25:49
+commit: ad1afde682
+env: CERTIFY_M_NJAC=18 CERTIFY_M_NTAY=32 CERTIFY_M_RHO=0.11 CERTIFY_M_XI1=0.11 
+cmd: certify_M2.py box 9 --chart=/Users/nathan/Source/out-360c9/pilots/chart9.json --h=1e-18 --w=1e-40,1e-43,1e-45,1e-46 --pilot=400 --out=/Users/nathan/Source/out-360c9/pilots/m9_ord32.json --log=/Users/nathan/Source/out-360c9/pilots/m9_ord32.steps.log
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-360c9/solver/proof/certify_M2.py", line 868, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/nathan/Source/choptuik-360c9/solver/proof/certify_M2.py", line 806, in main
+    box2_run(M, o["chart"], o["h"], ws, o["out"], log=o.get("log"),
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             max_steps=int(o["pilot"]) if "pilot" in o else None, verbose="verbose" in o)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-360c9/solver/proof/certify_M2.py", line 250, in box2_run
+    vals, cols, wcol, W0cols, info = start_data2(M, pstr, Cm, G, widths)
+                                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-360c9/solver/proof/certify_M2.py", line 182, in start_data2
+    _, vals_c, ders_c, eta_c = FPM.start_data_M([arb(v) for v in p], M, r0, arg, +1, CAUCHY, centre=centre, diag=diag)
+                               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-360c9/solver/proof/fixed_point_M.py", line 493, in start_data_M
+    raise RuntimeError(f"fixed point not verified (box {outX['ok']}, Cauchy box {outC['ok']})")
+RuntimeError: fixed point not verified (box False, Cauchy box False)
+exit 1
+end 2026-12-23 23:26:09
