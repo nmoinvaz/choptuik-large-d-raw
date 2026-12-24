@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1326n/hp/low_series_check.py", line 58, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/choptuik-1326n/hp/low_series_check.py", line 40, in main
+    st = mc.setup(path, kf=kf, fmax=fmax, log=lambda m: None)
+  File "/home/nathan/Source/choptuik-1326n/hp/modecount_common.py", line 248, in setup
+    raise RuntimeError(f"background not converged in this layout: |F| = {F:.1e} > {fmax:.0e} (M = {M})")
+RuntimeError: background not converged in this layout: |F| = 1.3e-19 > 1e-20 (M = 32)
+exit 1
