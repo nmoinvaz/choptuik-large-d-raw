@@ -1,0 +1,12 @@
+start da_in 2026-12-24 10:31:48 planted --method da --family kummer --fit D:/choptuik-s1zeros-out/step4/k45/fit_kummer.json --x0 19+0.1j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/x0_19/third_zero_planted.csv --ncoef 23 --wp 1.187 --label k45_da_kummer_x0_19_in --out D:/choptuik-s1zeros-out/step4/k45/x0_19/da_in.json
+da_in exit 0 2026-12-24 10:32:30
+start da_out 2026-12-24 10:32:30 planted --method da --family kummer --fit D:/choptuik-s1zeros-out/step4/k45/fit_kummer.json --x0 19+0.1j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/x0_19/third_zero_planted.csv --ncoef 23 --wp 1.23 --label k45_da_kummer_x0_19_out --out D:/choptuik-s1zeros-out/step4/k45/x0_19/da_out.json
+da_out exit 0 2026-12-24 10:33:15
+start da_mut_wshift 2026-12-24 10:33:15 planted --method da --family kummer --fit D:/choptuik-s1zeros-out/step4/k45/fit_kummer.json --x0 19+0.1j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/x0_19/third_zero_planted.csv --ncoef 23 --wp 1.187 --mutate=wshift:0.005 --seeds 1,2,3 --label k45_da_kummer_x0_19_mut_wshift
+da_mut_wshift exit 1 2026-12-24 10:33:28
+start da_mut_noise 2026-12-24 10:33:28 planted --method da --family kummer --fit D:/choptuik-s1zeros-out/step4/k45/fit_kummer.json --x0 19+0.1j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/x0_19/third_zero_planted.csv --ncoef 23 --wp 1.187 --mutate=noise:1e-6 --seeds 1,2,3 --label k45_da_kummer_x0_19_mut_noise
+da_mut_noise exit 1 2026-12-24 10:33:39
+start lapl_in 2026-12-24 10:33:39 planted --method lapl --family kummer --fit D:/choptuik-s1zeros-out/step4/k45/fit_kummer.json --x0 19+0.1j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/x0_19/third_zero_planted.csv --ncoef 23 --wp 1.187 --label k45_lapl_kummer_x0_19_in --out D:/choptuik-s1zeros-out/step4/k45/x0_19/lapl_in.json
+lapl_in exit 0 2026-12-24 10:38:03
+start lapl_out 2026-12-24 10:38:04 planted --method lapl --family kummer --fit D:/choptuik-s1zeros-out/step4/k45/fit_kummer.json --x0 19+0.1j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/x0_19/third_zero_planted.csv --ncoef 23 --wp 1.23 --label k45_lapl_kummer_x0_19_out --out D:/choptuik-s1zeros-out/step4/k45/x0_19/lapl_out.json
+lapl_out exit 0 2026-12-24 10:42:27

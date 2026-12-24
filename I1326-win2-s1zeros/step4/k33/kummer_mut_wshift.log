@@ -1,0 +1,26 @@
+MUTATED: wshift:0.005
+family kummer, w_p 1.187 (planted at 1.192), inside the nodes; w_nat 1.2645363, shift -0.0725363; x1(w_p) (19.59981927 + 9.932911262e-47j), A 4.427168; noise 1e-12
+  true x1(1.18) = 19.423441 +0.153236i
+  true x1(1.19) = 19.570183 +0.025760i
+  true x1(1.20) = 19.719348 -0.103919i
+    100/231 approximants [10s]
+    200/231 approximants [22s]
+  ncoef 17 seed 1: w* 1.18819 (err +1.2e-03), A err -7.4e-03, dw -, dx 1.4e-01, covered False, max x1 err 1.4e-01: FAIL
+    100/231 approximants [10s]
+    200/231 approximants [22s]
+  ncoef 17 seed 2: w* 1.18444 (err -2.6e-03), A err -9.9e-03, dw -, dx 9.9e-02, covered False, max x1 err 3.7e-01: FAIL
+    100/231 approximants [10s]
+    200/231 approximants [22s]
+  ncoef 17 seed 3: {'why': 'no approximant admitted at a node', 'x1_err_max': 0.06649135344824843}, max x1 err 6.6e-02: FAIL
+  ncoef 17: 0/3 pass; max |w err| 2.6e-03, max |A err| 9.9e-03, median dw nan, covered 0/2
+    100/210 approximants [15s]
+    200/210 approximants [33s]
+  ncoef 23 seed 1: {'why': 'no approximant admitted at a node', 'x1_err_max': 0.0028851360753069334}, max x1 err 2.9e-03: FAIL
+    100/210 approximants [15s]
+    200/210 approximants [33s]
+  ncoef 23 seed 2: {'why': 'no approximant admitted at a node', 'x1_err_max': 0.0031526550661106364}, max x1 err 3.2e-03: FAIL
+    100/210 approximants [15s]
+    200/210 approximants [33s]
+  ncoef 23 seed 3: {'why': 'no approximant admitted at a node', 'x1_err_max': 0.004778684156842171}, max x1 err 4.8e-03: FAIL
+  ncoef 23: 0/3 pass
+planted kummer w_p 1.187 wshift:0.005: n 17 0/3, n 23 0/3: FAIL

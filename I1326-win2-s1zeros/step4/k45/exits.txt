@@ -1,0 +1,52 @@
+start fit_kummer 2026-12-24 10:02:10 fit --family kummer --data D:/choptuik-s1zeros-out/step4/k45/data --ncoef 23 --out D:/choptuik-s1zeros-out/step4/k45/fit_kummer.json
+fit_kummer exit 0 2026-12-24 10:02:28
+start fit_arc 2026-12-24 10:02:28 fit --family arc --data D:/choptuik-s1zeros-out/step4/k45/data --ncoef 23 --out D:/choptuik-s1zeros-out/step4/k45/fit_arc.json
+fit_arc exit 0 2026-12-24 10:02:34
+start da_kummer_in 2026-12-24 10:02:34 planted --method da --family kummer --fit D:/choptuik-s1zeros-out/step4/k45/fit_kummer.json --x0 19.6+0j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_planted.csv --wp 1.187 --ncoef 23 --label k45_da_kummer_in --out D:/choptuik-s1zeros-out/step4/k45/da_kummer_in.json
+da_kummer_in exit 0 2026-12-24 10:03:19
+start da_kummer_out 2026-12-24 10:03:19 planted --method da --family kummer --fit D:/choptuik-s1zeros-out/step4/k45/fit_kummer.json --x0 19.6+0j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_planted.csv --wp 1.23 --ncoef 23 --label k45_da_kummer_out --out D:/choptuik-s1zeros-out/step4/k45/da_kummer_out.json
+da_kummer_out exit 1 2026-12-24 10:04:04
+start da_kummer_mut_wshift 2026-12-24 10:04:04 planted --method da --family kummer --fit D:/choptuik-s1zeros-out/step4/k45/fit_kummer.json --x0 19.6+0j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_planted.csv --wp 1.187 --mutate=wshift:0.005 --ncoef 23 --seeds 1,2,3 --label k45_da_kummer_mut_wshift
+da_kummer_mut_wshift exit 1 2026-12-24 10:04:16
+start da_kummer_mut_noise 2026-12-24 10:04:16 planted --method da --family kummer --fit D:/choptuik-s1zeros-out/step4/k45/fit_kummer.json --x0 19.6+0j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_planted.csv --wp 1.187 --mutate=noise:1e-6 --ncoef 23 --seeds 1,2,3 --label k45_da_kummer_mut_noise
+da_kummer_mut_noise exit 1 2026-12-24 10:04:28
+start da_arc_in 2026-12-24 10:04:28 planted --method da --family arc --fit D:/choptuik-s1zeros-out/step4/k45/fit_arc.json --x0 19+0.1j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_planted.csv --wp 1.187 --ncoef 23 --label k45_da_arc_in --out D:/choptuik-s1zeros-out/step4/k45/da_arc_in.json
+da_arc_in exit 0 2026-12-24 10:05:25
+start da_arc_out 2026-12-24 10:05:25 planted --method da --family arc --fit D:/choptuik-s1zeros-out/step4/k45/fit_arc.json --x0 19+0.1j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_planted.csv --wp 1.23 --ncoef 23 --label k45_da_arc_out --out D:/choptuik-s1zeros-out/step4/k45/da_arc_out.json
+da_arc_out exit 0 2026-12-24 10:06:21
+start da_arc_mut_wshift 2026-12-24 10:06:21 planted --method da --family arc --fit D:/choptuik-s1zeros-out/step4/k45/fit_arc.json --x0 19+0.1j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_planted.csv --wp 1.187 --mutate=wshift:0.005 --ncoef 23 --seeds 1,2,3 --label k45_da_arc_mut_wshift
+da_arc_mut_wshift exit 1 2026-12-24 10:06:52
+start da_arc_mut_noise 2026-12-24 10:06:52 planted --method da --family arc --fit D:/choptuik-s1zeros-out/step4/k45/fit_arc.json --x0 19+0.1j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_planted.csv --wp 1.187 --mutate=noise:1e-6 --ncoef 23 --seeds 1,2,3 --label k45_da_arc_mut_noise
+da_arc_mut_noise exit 1 2026-12-24 10:07:25
+start da_arcq_in 2026-12-24 10:07:25 planted --method da --family arcq --fit D:/choptuik-s1zeros-out/step4/k45/fit_arc.json --x0 19.6+0j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_planted.csv --wp 1.187 --ncoef 23 --label k45_da_arcq_in --out D:/choptuik-s1zeros-out/step4/k45/da_arcq_in.json
+da_arcq_in exit 0 2026-12-24 10:08:19
+start da_arcq_out 2026-12-24 10:08:19 planted --method da --family arcq --fit D:/choptuik-s1zeros-out/step4/k45/fit_arc.json --x0 19.6+0j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_planted.csv --wp 1.23 --ncoef 23 --label k45_da_arcq_out --out D:/choptuik-s1zeros-out/step4/k45/da_arcq_out.json
+da_arcq_out exit 0 2026-12-24 10:09:15
+start da_arcq_mut_wshift 2026-12-24 10:09:15 planted --method da --family arcq --fit D:/choptuik-s1zeros-out/step4/k45/fit_arc.json --x0 19.6+0j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_planted.csv --wp 1.187 --mutate=wshift:0.005 --ncoef 23 --seeds 1,2,3 --label k45_da_arcq_mut_wshift
+da_arcq_mut_wshift exit 1 2026-12-24 10:09:44
+start da_arcq_mut_noise 2026-12-24 10:09:44 planted --method da --family arcq --fit D:/choptuik-s1zeros-out/step4/k45/fit_arc.json --x0 19.6+0j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_planted.csv --wp 1.187 --mutate=noise:1e-6 --ncoef 23 --seeds 1,2,3 --label k45_da_arcq_mut_noise
+da_arcq_mut_noise exit 1 2026-12-24 10:10:17
+start lapl_kummer_in 2026-12-24 10:10:17 planted --method lapl --family kummer --fit D:/choptuik-s1zeros-out/step4/k45/fit_kummer.json --x0 19.6+0j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_planted.csv --wp 1.187 --ncoef 23 --label k45_lapl_kummer_in --out D:/choptuik-s1zeros-out/step4/k45/lapl_kummer_in.json
+lapl_kummer_in exit 0 2026-12-24 10:14:55
+start lapl_kummer_out 2026-12-24 10:14:55 planted --method lapl --family kummer --fit D:/choptuik-s1zeros-out/step4/k45/fit_kummer.json --x0 19.6+0j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_planted.csv --wp 1.23 --ncoef 23 --label k45_lapl_kummer_out --out D:/choptuik-s1zeros-out/step4/k45/lapl_kummer_out.json
+lapl_kummer_out exit 1 2026-12-24 10:19:35
+start lapl_arc_in 2026-12-24 10:19:35 planted --method lapl --family arc --fit D:/choptuik-s1zeros-out/step4/k45/fit_arc.json --x0 19+0.1j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_planted.csv --wp 1.187 --ncoef 23 --label k45_lapl_arc_in --out D:/choptuik-s1zeros-out/step4/k45/lapl_arc_in.json
+lapl_arc_in exit 0 2026-12-24 10:24:17
+start lapl_arc_out 2026-12-24 10:24:17 planted --method lapl --family arc --fit D:/choptuik-s1zeros-out/step4/k45/fit_arc.json --x0 19+0.1j --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_planted.csv --wp 1.23 --ncoef 23 --label k45_lapl_arc_out --out D:/choptuik-s1zeros-out/step4/k45/lapl_arc_out.json
+lapl_arc_out exit 0 2026-12-24 10:29:02
+start zero_da_19+0.1j 2026-12-24 10:29:02 zero --method da --data D:/choptuik-s1zeros-out/step4/k45/data --nodes 1.18,1.19,1.20 --x0 19+0.1j --ncoef 17,18,19,20,21,22,23 --cache D:/choptuik-s1zeros-out/cache --procs 4 --out D:/choptuik-s1zeros-out/step4/k45/zero_da_19+0.1j.json --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_results.csv --label k45_da_x0_19+0.1j
+zero_da_19+0.1j exit 0 2026-12-24 10:29:06
+start zero_da_18.7+0.1j 2026-12-24 10:29:06 zero --method da --data D:/choptuik-s1zeros-out/step4/k45/data --nodes 1.18,1.19,1.20 --x0 18.7+0.1j --ncoef 17,18,19,20,21,22,23 --cache D:/choptuik-s1zeros-out/cache --procs 4 --out D:/choptuik-s1zeros-out/step4/k45/zero_da_18.7+0.1j.json --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_results.csv --label k45_da_x0_18.7+0.1j
+zero_da_18.7+0.1j exit 0 2026-12-24 10:29:11
+start zero_da_19.3+0.1j 2026-12-24 10:29:11 zero --method da --data D:/choptuik-s1zeros-out/step4/k45/data --nodes 1.18,1.19,1.20 --x0 19.3+0.1j --ncoef 17,18,19,20,21,22,23 --cache D:/choptuik-s1zeros-out/cache --procs 4 --out D:/choptuik-s1zeros-out/step4/k45/zero_da_19.3+0.1j.json --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_results.csv --label k45_da_x0_19.3+0.1j
+zero_da_19.3+0.1j exit 0 2026-12-24 10:29:16
+start zero_da_19.6+0j 2026-12-24 10:29:16 zero --method da --data D:/choptuik-s1zeros-out/step4/k45/data --nodes 1.18,1.19,1.20 --x0 19.6+0j --ncoef 17,18,19,20,21,22,23 --cache D:/choptuik-s1zeros-out/cache --procs 4 --out D:/choptuik-s1zeros-out/step4/k45/zero_da_19.6+0j.json --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_results.csv --label k45_da_x0_19.6+0j
+zero_da_19.6+0j exit 0 2026-12-24 10:29:21
+start zero_lapl_19+0.1j 2026-12-24 10:29:21 zero --method lapl --data D:/choptuik-s1zeros-out/step4/k45/data --nodes 1.18,1.19,1.20 --x0 19+0.1j --ncoef 17,18,19,20,21,22,23 --cache D:/choptuik-s1zeros-out/cache --procs 4 --out D:/choptuik-s1zeros-out/step4/k45/zero_lapl_19+0.1j.json --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_results.csv --label k45_x0_19+0.1j
+zero_lapl_19+0.1j exit 0 2026-12-24 10:29:48
+start zero_lapl_18.7+0.1j 2026-12-24 10:29:48 zero --method lapl --data D:/choptuik-s1zeros-out/step4/k45/data --nodes 1.18,1.19,1.20 --x0 18.7+0.1j --ncoef 17,18,19,20,21,22,23 --cache D:/choptuik-s1zeros-out/cache --procs 4 --out D:/choptuik-s1zeros-out/step4/k45/zero_lapl_18.7+0.1j.json --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_results.csv --label k45_x0_18.7+0.1j
+zero_lapl_18.7+0.1j exit 0 2026-12-24 10:30:16
+start zero_lapl_19.3+0.1j 2026-12-24 10:30:16 zero --method lapl --data D:/choptuik-s1zeros-out/step4/k45/data --nodes 1.18,1.19,1.20 --x0 19.3+0.1j --ncoef 17,18,19,20,21,22,23 --cache D:/choptuik-s1zeros-out/cache --procs 4 --out D:/choptuik-s1zeros-out/step4/k45/zero_lapl_19.3+0.1j.json --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_results.csv --label k45_x0_19.3+0.1j
+zero_lapl_19.3+0.1j exit 0 2026-12-24 10:30:43
+start zero_lapl_19.6+0j 2026-12-24 10:30:43 zero --method lapl --data D:/choptuik-s1zeros-out/step4/k45/data --nodes 1.18,1.19,1.20 --x0 19.6+0j --ncoef 17,18,19,20,21,22,23 --cache D:/choptuik-s1zeros-out/cache --procs 4 --out D:/choptuik-s1zeros-out/step4/k45/zero_lapl_19.6+0j.json --csv D:/choptuik-s1zeros-out/step4/k45/third_zero_results.csv --label k45_x0_19.6+0j
+zero_lapl_19.6+0j exit 0 2026-12-24 10:31:10

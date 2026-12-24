@@ -1,0 +1,26 @@
+start fit_kummer 2026-12-23 21:05:00 fit --family kummer --data D:/choptuik-s1zeros-out/step4/k33/data --ncoef 17 --out D:/choptuik-s1zeros-out/step4/k33/fit_kummer.json
+fit_kummer exit 0 2026-12-23 21:05:19
+start fit_arc 2026-12-23 21:05:19 fit --family arc --data D:/choptuik-s1zeros-out/step4/k33/data --ncoef 17 --out D:/choptuik-s1zeros-out/step4/k33/fit_arc.json
+fit_arc exit 0 2026-12-23 21:05:34
+start kummer_in 2026-12-23 21:05:34 planted --family kummer --fit D:/choptuik-s1zeros-out/step4/k33/fit_kummer.json --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k33/third_zero_planted.csv --wp 1.187 --ncoef 17,23 --label k33_kummer_in --out D:/choptuik-s1zeros-out/step4/k33/kummer_in.json
+kummer_in exit 1 2026-12-23 21:05:34
+start kummer_out 2026-12-23 21:05:34 planted --family kummer --fit D:/choptuik-s1zeros-out/step4/k33/fit_kummer.json --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k33/third_zero_planted.csv --wp 1.23 --ncoef 17,23 --label k33_kummer_out --out D:/choptuik-s1zeros-out/step4/k33/kummer_out.json
+kummer_out exit 1 2026-12-23 21:05:35
+start kummer_mut_wshift 2026-12-23 21:05:35 planted --family kummer --fit D:/choptuik-s1zeros-out/step4/k33/fit_kummer.json --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k33/third_zero_planted.csv --wp 1.187 --mutate=wshift:0.005 --ncoef 17,23 --seeds 1,2,3 --label k33_kummer_mut_wshift
+kummer_mut_wshift exit 1 2026-12-23 21:05:36
+start kummer_mut_noise 2026-12-23 21:05:36 planted --family kummer --fit D:/choptuik-s1zeros-out/step4/k33/fit_kummer.json --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k33/third_zero_planted.csv --wp 1.187 --mutate=noise:1e-6 --ncoef 17,23 --seeds 1,2,3 --label k33_kummer_mut_noise
+kummer_mut_noise exit 1 2026-12-23 21:05:37
+start arc_in 2026-12-23 21:05:37 planted --family arc --fit D:/choptuik-s1zeros-out/step4/k33/fit_arc.json --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k33/third_zero_planted.csv --wp 1.187 --ncoef 17,23 --label k33_arc_in --out D:/choptuik-s1zeros-out/step4/k33/arc_in.json
+arc_in exit 1 2026-12-23 21:14:50
+start arc_out 2026-12-23 21:14:50 planted --family arc --fit D:/choptuik-s1zeros-out/step4/k33/fit_arc.json --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k33/third_zero_planted.csv --wp 1.23 --ncoef 17,23 --label k33_arc_out --out D:/choptuik-s1zeros-out/step4/k33/arc_out.json
+arc_out exit 0 2026-12-23 21:23:58
+start arc_mut_wshift 2026-12-23 21:23:58 planted --family arc --fit D:/choptuik-s1zeros-out/step4/k33/fit_arc.json --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k33/third_zero_planted.csv --wp 1.187 --mutate=wshift:0.005 --ncoef 17,23 --seeds 1,2,3 --label k33_arc_mut_wshift
+arc_mut_wshift exit 1 2026-12-23 21:26:32
+start arc_mut_noise 2026-12-23 21:26:32 planted --family arc --fit D:/choptuik-s1zeros-out/step4/k33/fit_arc.json --cache D:/choptuik-s1zeros-out/cache --procs 4 --csv D:/choptuik-s1zeros-out/step4/k33/third_zero_planted.csv --wp 1.187 --mutate=noise:1e-6 --ncoef 17,23 --seeds 1,2,3 --label k33_arc_mut_noise
+arc_mut_noise exit 1 2026-12-23 21:29:25
+start zero_19+0.1j 2026-12-23 21:29:25 zero --data D:/choptuik-s1zeros-out/step4/k33/data --nodes 1.18,1.19,1.20 --x0 19+0.1j --ncoef 17 --cache D:/choptuik-s1zeros-out/cache --procs 4 --out D:/choptuik-s1zeros-out/step4/k33/zero_19+0.1j.json --csv D:/choptuik-s1zeros-out/step4/k33/third_zero_results.csv --label k33_x0_19+0.1j
+zero_19+0.1j exit 0 2026-12-23 21:29:44
+start zero_18.7+0.1j 2026-12-23 21:29:44 zero --data D:/choptuik-s1zeros-out/step4/k33/data --nodes 1.18,1.19,1.20 --x0 18.7+0.1j --ncoef 17 --cache D:/choptuik-s1zeros-out/cache --procs 4 --out D:/choptuik-s1zeros-out/step4/k33/zero_18.7+0.1j.json --csv D:/choptuik-s1zeros-out/step4/k33/third_zero_results.csv --label k33_x0_18.7+0.1j
+zero_18.7+0.1j exit 0 2026-12-23 21:30:06
+start zero_19.3+0.1j 2026-12-23 21:30:06 zero --data D:/choptuik-s1zeros-out/step4/k33/data --nodes 1.18,1.19,1.20 --x0 19.3+0.1j --ncoef 17 --cache D:/choptuik-s1zeros-out/cache --procs 4 --out D:/choptuik-s1zeros-out/step4/k33/zero_19.3+0.1j.json --csv D:/choptuik-s1zeros-out/step4/k33/third_zero_results.csv --label k33_x0_19.3+0.1j
+zero_19.3+0.1j exit 0 2026-12-23 21:30:23

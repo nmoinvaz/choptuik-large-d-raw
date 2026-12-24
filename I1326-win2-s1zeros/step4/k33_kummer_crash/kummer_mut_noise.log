@@ -1,0 +1,28 @@
+MUTATED: noise:1e-6
+Traceback (most recent call last):
+  File "D:\choptuik-s1zeros\solver\independent_second_zero\third_zero.py", line 822, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\choptuik-s1zeros\solver\independent_second_zero\third_zero.py", line 815, in main
+    return {"zero": cmd_zero, "reproduce": cmd_reproduce, "spread": cmd_spread,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            "planted": cmd_planted, "fit": cmd_fit}[a.cmd](a, runner, log)
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\choptuik-s1zeros\solver\independent_second_zero\third_zero.py", line 506, in cmd_planted
+    fam = Planted(a.family, wp + dw_mut, fit, offset, a.zero)
+  File "D:\choptuik-s1zeros\solver\independent_second_zero\third_zero.py", line 413, in __init__
+    self.wnat = self._w_nat(mp.mpf(lo) - self.offset, mp.mpf(hi) - self.offset)
+                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\choptuik-s1zeros\solver\independent_second_zero\third_zero.py", line 440, in _w_nat
+    w = mp.findroot(f, (lo, hi), solver="secant", tol=mp.mpf("1e-25"), maxsteps=60)
+  File "C:\Users\nathan\Source\venv-t177\Lib\site-packages\mpmath\calculus\optimization.py", line 969, in findroot
+    for x, error in iterations:
+                    ^^^^^^^^^^
+  File "C:\Users\nathan\Source\venv-t177\Lib\site-packages\mpmath\calculus\optimization.py", line 93, in __iter__
+    f1 = f(x1)
+  File "D:\choptuik-s1zeros\solver\independent_second_zero\third_zero.py", line 438, in f
+    last[0] = self._x1(v, last[0])
+              ~~~~~~~~^^^^^^^^^^^^
+  File "D:\choptuik-s1zeros\solver\independent_second_zero\third_zero.py", line 431, in _x1
+    raise RuntimeError(f"no zero from {mp.nstr(x0, 8)} at virtual w {mp.nstr(v, 8)}")
+RuntimeError: no zero from (18.649412 + 0.82099291j) at virtual w 1.1803115

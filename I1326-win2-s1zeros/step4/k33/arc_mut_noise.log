@@ -1,0 +1,14 @@
+MUTATED: noise:1e-6
+family arc, w_p 1.187, inside the nodes; w_nat 1.2068622, shift -0.0198622; x1(w_p) (18.90558257 + 1.075442161e-40j), A 4.348055; noise 1e-06
+  true x1(1.18) = 18.840531 +0.107218i
+  true x1(1.19) = 18.933133 -0.046391i
+  true x1(1.20) = 19.023501 -0.202920i
+  ncoef 17 seed 1: {'why': 'no crossing', 'x1_err_max': 1.1537519611014826}, max x1 err 1.2e+00: FAIL
+  ncoef 17 seed 2: w* 1.19836 (err +1.1e-02), A err -6.5e-02, dw -, dx 5.2e-01, covered False, max x1 err 1.1e+00: FAIL
+  ncoef 17 seed 3: {'why': 'no approximant admitted at a node', 'x1_err_max': 0.839633693179434}, max x1 err 8.4e-01: FAIL
+  ncoef 17: 0/3 pass; max |w err| 1.1e-02, max |A err| 6.5e-02, median dw nan, covered 0/1
+  ncoef 23 seed 1: {'why': 'no approximant admitted at a node', 'x1_err_max': 0.8417840700817852}, max x1 err 8.4e-01: FAIL
+  ncoef 23 seed 2: {'why': 'no approximant admitted at a node', 'x1_err_max': 1.1664687517194554}, max x1 err 1.2e+00: FAIL
+  ncoef 23 seed 3: {'why': 'no approximant admitted at a node', 'x1_err_max': 0.8334685422544271}, max x1 err 8.3e-01: FAIL
+  ncoef 23: 0/3 pass
+planted arc w_p 1.187 noise:1e-6: n 17 0/3, n 23 0/3: FAIL

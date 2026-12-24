@@ -1,0 +1,20 @@
+MUTATED: noise:1e-6
+family arcq, w_p 1.187, inside the nodes; w_nat 1.2109487, shift -0.0239487; x1(w_p) (19.62496665 - 1.417200028e-46j), A 4.430008; noise 1e-06
+  true x1(1.18) = 19.551920 +0.125032i
+  true x1(1.19) = 19.655897 -0.054229i
+  true x1(1.20) = 19.757288 -0.237782i
+    100/147 approximants [1s]
+  ncoef 17 seed 1: {'why': 'no approximant admitted at a node', 'x1_err_max': None}: FAIL
+    100/147 approximants [1s]
+  ncoef 17 seed 2: {'why': 'no approximant admitted at a node', 'x1_err_max': None}: FAIL
+    100/147 approximants [1s]
+  ncoef 17 seed 3: {'why': 'no approximant admitted at a node', 'x1_err_max': None}: FAIL
+  ncoef 17: 0/3 pass
+    100/147 approximants [4s]
+  ncoef 23 seed 1: {'why': 'no approximant admitted at a node', 'x1_err_max': 0.5471255344072953}, max x1 err 5.5e-01: FAIL
+    100/147 approximants [4s]
+  ncoef 23 seed 2: w* 1.19211 (err +5.1e-03), A err -5.9e-02, dw -, dx 3.9e-01, covered False, max x1 err 1.1e+00: FAIL
+    100/147 approximants [4s]
+  ncoef 23 seed 3: {'why': 'no approximant admitted at a node', 'x1_err_max': 0.7510836245601806}, max x1 err 7.5e-01: FAIL
+  ncoef 23: 0/3 pass; max |w err| 5.1e-03, max |A err| 5.9e-02, median dw nan, covered 0/1
+planted arcq w_p 1.187 noise:1e-6: n 17 0/3, n 23 0/3: FAIL

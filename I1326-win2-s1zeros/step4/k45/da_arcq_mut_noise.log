@@ -1,0 +1,13 @@
+MUTATED: noise:1e-6
+family arcq, w_p 1.187, inside the nodes; w_nat 1.2140657, shift -0.0270657; x1(w_p) (19.59954682 - 1.856532806e-46j), A 4.427138; noise 1e-06
+  true x1(1.18) = 19.527690 +0.115593i
+  true x1(1.19) = 19.630047 -0.050084i
+  true x1(1.20) = 19.730372 -0.219390i
+    100/147 approximants [4s]
+  ncoef 23 seed 1: w* 1.19441 (err +7.4e-03), A err +1.1e-02, dw -, dx 3.3e-01, covered False, max x1 err 5.7e-01: FAIL
+    100/147 approximants [3s]
+  ncoef 23 seed 2: w* 1.19471 (err +7.7e-03), A err -5.0e-02, dw -, dx 4.9e-01, covered False, max x1 err 9.5e-01: FAIL
+    100/147 approximants [4s]
+  ncoef 23 seed 3: {'why': 'no approximant admitted at a node', 'x1_err_max': 0.7086572675038874}, max x1 err 7.1e-01: FAIL
+  ncoef 23: 0/3 pass; max |w err| 7.7e-03, max |A err| 5.0e-02, median dw nan, covered 0/2
+planted arcq w_p 1.187 noise:1e-6: n 23 0/3: FAIL

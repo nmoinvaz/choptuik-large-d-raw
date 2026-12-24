@@ -1,0 +1,13 @@
+MUTATED: noise:1e-6
+family kummer, w_p 1.187, inside the nodes; w_nat 1.1915147, shift -0.0045147; x1(w_p) (18.59217656 - 1.948305648e-47j), A 4.311865; noise 1e-06
+  true x1(1.18) = 18.501000 +0.075523i
+  true x1(1.19) = 18.631548 -0.032487i
+  true x1(1.20) = 18.764093 -0.141258i
+    100/147 approximants [3s]
+  ncoef 23 seed 1: w* 1.18594 (err -1.1e-03), A err -8.3e-04, dw -, dx 4.4e-01, covered False, max x1 err 3.0e-02: pass
+    100/147 approximants [2s]
+  ncoef 23 seed 2: w* 1.18613 (err -8.7e-04), A err -1.7e-03, dw 1.1e-02, dx 3.8e-01, covered True, max x1 err 1.5e-02: pass
+    100/147 approximants [2s]
+  ncoef 23 seed 3: w* 1.18498 (err -2.0e-03), A err -4.4e-03, dw -, dx 3.3e-02, covered False, max x1 err 2.5e-02: FAIL
+  ncoef 23: 2/3 pass; max |w err| 2.0e-03, max |A err| 4.4e-03, median dw 1.1e-02, covered 1/3
+planted kummer w_p 1.187 noise:1e-6: n 23 2/3: FAIL

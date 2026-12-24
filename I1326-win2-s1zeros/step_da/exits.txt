@@ -1,0 +1,24 @@
+start da_kummer_in 2026-12-23 22:12:57 --family kummer --x0 19+0.1j --wp 1.187
+da_kummer_in exit 0 2026-12-23 22:15:35
+start da_kummer_out 2026-12-23 22:15:35 --family kummer --x0 19+0.1j --wp 1.23
+da_kummer_out exit 0 2026-12-23 22:18:09
+start da_arc_in 2026-12-23 22:18:09 --family arc --x0 19+0.1j --wp 1.187
+da_arc_in exit 1 2026-12-23 22:21:01
+start da_arc_out 2026-12-23 22:21:01 --family arc --x0 19+0.1j --wp 1.23
+da_arc_out exit 1 2026-12-23 22:24:03
+start da_arcq_in 2026-12-23 22:24:03 --family arcq --x0 19.6+0j --wp 1.187
+da_arcq_in exit 1 2026-12-23 22:26:41
+start da_arcq_out 2026-12-23 22:26:41 --family arcq --x0 19.6+0j --wp 1.23
+da_arcq_out exit 0 2026-12-23 22:29:29
+start da_kummer_mut_wshift 2026-12-23 22:29:29 --family kummer --x0 19+0.1j --wp 1.187 --mutate=wshift:0.005 --ncoef 17,23 --seeds 1,2,3
+da_kummer_mut_wshift exit 1 2026-12-23 22:29:50
+start da_kummer_mut_noise 2026-12-23 22:29:50 --family kummer --x0 19+0.1j --wp 1.187 --mutate=noise:1e-6 --ncoef 17,23 --seeds 1,2,3
+da_kummer_mut_noise exit 1 2026-12-23 22:30:09
+start da_arc_mut_wshift 2026-12-23 22:30:09 --family arc --x0 19+0.1j --wp 1.187 --mutate=wshift:0.005 --ncoef 17,23 --seeds 1,2,3
+da_arc_mut_wshift exit 1 2026-12-23 22:30:45
+start da_arc_mut_noise 2026-12-23 22:30:45 --family arc --x0 19+0.1j --wp 1.187 --mutate=noise:1e-6 --ncoef 17,23 --seeds 1,2,3
+da_arc_mut_noise exit 1 2026-12-23 22:31:23
+start da_arcq_mut_wshift 2026-12-23 22:31:23 --family arcq --x0 19.6+0j --wp 1.187 --mutate=wshift:0.005 --ncoef 17,23 --seeds 1,2,3
+da_arcq_mut_wshift exit 1 2026-12-23 22:31:59
+start da_arcq_mut_noise 2026-12-23 22:31:59 --family arcq --x0 19.6+0j --wp 1.187 --mutate=noise:1e-6 --ncoef 17,23 --seeds 1,2,3
+da_arcq_mut_noise exit 1 2026-12-23 22:32:37

@@ -1,0 +1,16 @@
+start kummer_in 2026-12-23 16:28:38 --family kummer --wp 1.187
+kummer_in exit 1 2026-12-23 16:48:22
+start kummer_out 2026-12-23 16:48:22 --family kummer --wp 1.23
+kummer_out exit 0 2026-12-23 17:24:12
+start arc_in 2026-12-23 17:24:12 --family arc --wp 1.187
+arc_in exit 1 2026-12-23 17:52:13
+start arc_out 2026-12-23 17:52:13 --family arc --wp 1.23
+arc_out exit 0 2026-12-23 18:11:55
+start kummer_mut_wshift 2026-12-23 18:11:55 --family kummer --wp 1.187 --mutate=wshift:0.005 --ncoef 23,27 --seeds 1,2,3
+kummer_mut_wshift exit 1 2026-12-23 18:15:43
+start kummer_mut_noise 2026-12-23 18:15:43 --family kummer --wp 1.187 --mutate=noise:1e-6 --ncoef 23,27 --seeds 1,2,3
+kummer_mut_noise exit 1 2026-12-23 18:19:55
+start arc_mut_wshift 2026-12-23 18:19:55 --family arc --wp 1.187 --mutate=wshift:0.005 --ncoef 23,27 --seeds 1,2,3
+arc_mut_wshift exit 1 2026-12-23 18:23:48
+start arc_mut_noise 2026-12-23 18:23:48 --family arc --wp 1.187 --mutate=noise:1e-6 --ncoef 23,27 --seeds 1,2,3
+arc_mut_noise exit 1 2026-12-23 18:28:06

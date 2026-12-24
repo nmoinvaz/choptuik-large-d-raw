@@ -1,0 +1,26 @@
+MUTATED: noise:1e-6
+family kummer, w_p 1.187, inside the nodes; w_nat 1.2207638, shift -0.0337638; x1(w_p) (19.1648245 + 2.168648036e-47j), A 4.377765; noise 1e-06
+  true x1(1.18) = 19.055523 +0.039965i
+  true x1(1.19) = 19.211659 -0.016538i
+  true x1(1.20) = 19.367580 -0.068982i
+    100/210 approximants [17s]
+    200/210 approximants [35s]
+  ncoef 23 seed 1: {'why': 'no crossing', 'x1_err_max': 0.8231432748668657}, max x1 err 8.2e-01: FAIL
+    100/210 approximants [18s]
+    200/210 approximants [35s]
+  ncoef 23 seed 2: {'why': 'no crossing', 'x1_err_max': 0.5874908493418096}, max x1 err 5.9e-01: FAIL
+    100/210 approximants [16s]
+    200/210 approximants [34s]
+  ncoef 23 seed 3: w* 1.18142 (err -5.6e-03), A err -4.4e-02, dw -, dx 5.0e-01, covered False, max x1 err 7.5e-01: FAIL
+  ncoef 23: 0/3 pass; max |w err| 5.6e-03, max |A err| 4.4e-02, median dw nan, covered 0/1
+    100/255 approximants [22s]
+    200/255 approximants [41s]
+  ncoef 27 seed 1: {'why': 'no crossing', 'x1_err_max': 0.3060272798691443}, max x1 err 3.1e-01: FAIL
+    100/255 approximants [20s]
+    200/255 approximants [37s]
+  ncoef 27 seed 2: w* 1.18661 (err -3.9e-04), A err -1.7e-02, dw -, dx 8.1e-01, covered False, max x1 err 4.9e-01: FAIL
+    100/255 approximants [19s]
+    200/255 approximants [37s]
+  ncoef 27 seed 3: {'why': 'no crossing', 'x1_err_max': 0.3006698967338084}, max x1 err 3.0e-01: FAIL
+  ncoef 27: 0/3 pass; max |w err| 3.9e-04, max |A err| 1.7e-02, median dw nan, covered 0/1
+planted kummer w_p 1.187 noise:1e-6: n 23 0/3, n 27 0/3: FAIL

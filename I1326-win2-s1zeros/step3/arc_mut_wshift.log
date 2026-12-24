@@ -1,0 +1,26 @@
+MUTATED: wshift:0.005
+family arc, w_p 1.187 (planted at 1.192), inside the nodes; w_nat 1.2004047, shift -0.00840473; x1(w_p) (18.91854691 + 8.31788354e-45j), A 4.349546; noise 1e-12
+  true x1(1.18) = 18.813548 +0.190473i
+  true x1(1.19) = 18.901257 +0.032057i
+  true x1(1.20) = 18.986840 -0.129475i
+    100/210 approximants [15s]
+    200/210 approximants [29s]
+  ncoef 23 seed 1: w* 1.19139 (err +4.4e-03), A err -3.3e-03, dw 1.1e-02, dx 1.7e-01, covered True, max x1 err 3.1e-02: FAIL
+    100/210 approximants [14s]
+    200/210 approximants [30s]
+  ncoef 23 seed 2: w* 1.19228 (err +5.3e-03), A err -1.4e-03, dw 1.2e-02, dx 1.3e-01, covered True, max x1 err 3.0e-02: FAIL
+    100/210 approximants [14s]
+    200/210 approximants [28s]
+  ncoef 23 seed 3: w* 1.19211 (err +5.1e-03), A err -3.6e-03, dw -, dx 3.7e-01, covered False, max x1 err 5.6e-02: FAIL
+  ncoef 23: 0/3 pass; max |w err| 5.3e-03, max |A err| 3.6e-03, median dw 1.2e-02, covered 2/3
+    100/255 approximants [19s]
+    200/255 approximants [35s]
+  ncoef 27 seed 1: w* 1.19183 (err +4.8e-03), A err -3.8e-05, dw 1.1e-03, dx 3.0e-02, covered False, max x1 err 7.1e-03: FAIL
+    100/255 approximants [20s]
+    200/255 approximants [35s]
+  ncoef 27 seed 2: w* 1.19198 (err +5.0e-03), A err +3.9e-04, dw 2.0e-03, dx 4.4e-02, covered False, max x1 err 7.2e-03: FAIL
+    100/255 approximants [18s]
+    200/255 approximants [33s]
+  ncoef 27 seed 3: w* 1.19162 (err +4.6e-03), A err -1.5e-04, dw 1.9e-03, dx 9.8e-02, covered False, max x1 err 6.4e-03: FAIL
+  ncoef 27: 0/3 pass; max |w err| 5.0e-03, max |A err| 3.9e-04, median dw 1.9e-03, covered 0/3
+planted arc w_p 1.187 wshift:0.005: n 23 0/3, n 27 0/3: FAIL
