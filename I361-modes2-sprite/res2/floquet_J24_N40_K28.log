@@ -1,0 +1,15 @@
+floquet: J=24 n=50 harmonics |nu| <= 70, 40 steps of order 28; theta-form built in 0 s
+monodromy in 23 s: |M|_2 = 350.7; |M - M_float|_2 <= 4.317e-09 (residual per unit theta 3.3e-10 = rounding 1.8e-14 + Taylor tail 4.6e-13 + phases 9.2e-13; log-norm bound mu = 2.426)
+multipliers and the modes they belong to (|Im| <= omega):
+  nu = -5.17527143+0.00000000i   |nu| = 5.175271   lambda = 1.99999762-0.00000000i
+  nu = -2.27496065-0.00000000i   |nu| = 2.274961   lambda = 1.00001932+0.00000000i
+  nu = -1.00001985-0.00000000i   |nu| = 1.000020   lambda = 0.00002415+0.00000000i
+  nu = +0.37521068-0.10651288i   |nu| = 0.390036   lambda = -1.14547103+3.48561994i
+  nu = +0.37521068+0.10651289i   |nu| = 0.390036   lambda = -1.14547103-3.48561993i
+  nu = +0.20115924-0.11345456i   |nu| = 0.230948   lambda = -1.78303824+3.19736191i
+  harmonics beyond |nu| = 70: entries below 1.2e-15, allowance 2.1e-10 added to the bound
+the three exact modes removed (quotient of dimension 47, line moved to |nu| = 1): spectral radius 0.7035; the modes give lambda = 2.00000000, 1.00000000, -0.00000000 (errors 2.7e-10)
+  weighted norm |C v|: |C| |C^-1| = 6.46e+05; |C Mq C^-1| = 13886.6539; it stays below 1 for a change of Mq up to 0.00e+00
+  the change that has to be covered: delta = 2.15e-02 = scale x (numerics 4.5e-09 + data 3.8e-09, from |dA| 6.0e-13) + rounding 1.9e-11 + oblique 2.1e-02 (rho_R 5.6e-06 = closed forms beyond j = J 5.6e-06 + data 1e-13, |R^H M W| 189)
+  eigenvalues of the three modes outside the circle: 3; the quotient has none (contraction FAILS)
+FAIL floquet_J24
