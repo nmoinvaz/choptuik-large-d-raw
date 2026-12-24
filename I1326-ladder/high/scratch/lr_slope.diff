@@ -1,0 +1,19 @@
+--- a/hp/ladder_reduce.py
++++ b/lr_slope.py
+@@ -151,12 +151,13 @@
+         o, E = np.zeros(L), np.zeros((L + k, k))
+         E[L:] = np.eye(k)
+         X, R = [np.zeros((L + k, k)) for _ in range(4)], (E, 0 * E)
+-        for n in range(12):
++        for n in range(20):
+             d = [np.asarray(q) for q in lu.solve(C(R[0]), C(R[1]))]
+             X = [np.asarray(q).reshape(L + k, k) for q in qd_axpy(1.0, C(d[0].ravel()), C(d[1].ravel()), np.zeros(d[0].size), np.zeros(d[0].size),
+                                                                   *[C(q.ravel()) for q in X])]
+-            if np.abs(d[0][L:]).max() <= 1e-4 / self.gv.max():
+-                return X[0][L:]
++            S, e = X[0][L:], d[0][L:]
++            if n and np.abs(np.linalg.solve(S / np.abs(S).max(axis=1)[:, None], e / np.abs(S).max(axis=1)[:, None])).max() <= 1e-3:
++                return S
+             R = np.zeros((L + k, k)), np.zeros((L + k, k))
+             for j in range(k):
+                 v = [C(q[:L, j]) for q in X]

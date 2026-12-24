@@ -1,0 +1,11 @@
+--- a/hp/ladder_reduce.py
++++ b/lr_gap.py
+@@ -183,7 +183,7 @@
+ 
+         def gap(z):
+             g = self.along(z) - t
+-            return np.where(np.abs(g) <= 1e-16 * np.maximum(1.0, np.abs(t)), 0.0, g)
++            return np.where(np.abs(g) <= 1e-16 * np.abs(t), 0.0, g)
+ 
+         f = self.F(z, s)
+         for it in range(it_max):

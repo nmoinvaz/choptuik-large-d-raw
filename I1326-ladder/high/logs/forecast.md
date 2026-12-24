@@ -26,3 +26,23 @@ Forecast: Delta moves by 3e-10 to 1e-9 when harmonic 13 is freed (the neighbors'
 
 ## Solution 4 without the tail, kf 5,7,9 (written 03:09 UTC)
 Time 1.5-3.5 h for the eleven D. kf 7 - kf 5 and kf 9 - kf 7 below 1e-5 at every D and not growing with D.
+
+## Solution 5, kf 5,7 from D 63, 68, 74 (written 03:26 UTC)
+Time 1-2.5 h for fifteen D. kf 5 Delta at D 82 to 140 equals the stored fifth_walk states' to 1e-5.
+
+## t5's two causes of the kf 11 crawl at D 250, scratch copies (written 03:27 UTC)
+Measurement at the kf 9 state: max |S_old^-1 S_new - 1| (row-scaled) above 0.1.
+(a) finer gap (scratch/lr_gap.py): no change, the stage still crawls. I accept t5's objection: the error is dt0 itself.
+(b) slope stop (scratch/lr_slope.py): the stage finishes in under 8 points, Delta within 1e-10 of 1.4735911580.
+Time about 20 min.
+After the measurement (03:32 UTC): 0.084, below 0.1. (a) crawls like the unchanged run. (b) as written never meets 1e-3 (floor about 0.1), so its
+stage stops with "the slope's refinement does not converge". Each run at most 20 steps, about 10 min.
+
+## Horizon length, t5's point 1 (written 04:10 UTC)
+Our step 1 runs used ks 504 (D <= 250) and 467 (D 300), as third_solution.csv did, not 300. Residual change x gain at D 250 and 300:
+ks 300 against 500 is large (Delta above 1e-6); the run's own ks against ks + 200 is below 1e-12 in Delta, so it is not the cause of 1.2e-10 and 6.4e-10.
+
+## Solutions 4 and 5 with a tied tail, quotient 7 from solved states (written 04:10 UTC)
+--tail=5, kf 5 then 7 to D 519, kf 5 twice from D 747 (kf 7's slope does not converge there). ks >= 504.
+Solution 4: kf 7 with the tail within 1e-7 of the plain kf 7 Delta at D 140 to 519, within 1e-8 from D 250. All eleven D solve, 1 to 1.5 h.
+Solution 5: kf7 - kf5 below 1e-6 at every D and falling. All fifteen D solve, 1.5 to 2 h.

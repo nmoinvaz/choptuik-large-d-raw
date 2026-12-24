@@ -1,0 +1,18 @@
+cmd /Users/nathan/Source/venv-1326t/bin/python -u /Users/nathan/Source/choptuik-1326hi/hp/ladder_reduce.py walk /Users/nathan/Source/out-1326hi/fourth --states=/Users/nathan/Source/out-1326c/fourth_walk/D105.npz,/Users/nathan/Source/out-1326c/fourth_walk/D120.npz,/Users/nathan/Source/out-1326c/fourth_walk/D140.npz --D=140 --ks=504 --near=1e-10 --approach=held --dt=0.05 --dt_max=0.2 --kf=5,7 --deg=2 --threads=4 --mutate=none --tail=5 --quot=/Users/nathan/Source/out-1326hi/fourth/quot_D140.json
+quotient 7 1.11667-0.00432i from D 140 170 200
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1326hi/hp/ladder_reduce.py", line 431, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1326hi/hp/ladder_reduce.py", line 340, in main
+    return walk(pos[1], o)
+  File "/Users/nathan/Source/choptuik-1326hi/hp/ladder_reduce.py", line 415, in walk
+    sts = [load_o(p) for p in o["states"].split(",")]
+           ~~~~~~^^^
+  File "/Users/nathan/Source/choptuik-1326hi/hp/octo_corrector.py", line 114, in load_o
+    d = np.load(path)
+  File "/Users/nathan/Source/venv-1326t/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nathan/Source/out-1326c/fourth_walk/D140.npz'
+rc 1
