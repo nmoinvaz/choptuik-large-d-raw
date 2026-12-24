@@ -43,3 +43,8 @@ Form S, fifth part (2026-12-23, 19:00 to 21:00 UTC): all free (kfreeze none) sta
   `M64_knone_rs_D8.5c600` (converged, passes kc 260/600/1200 at 8.3e-27).
 - FAILED or killed trials, not data: `M48_k37_D8c600` (non-finite Jacobian), `M48_k33_D8c600`, `M64_k29_D8.5c600` (stalled), `M48_k33rs_D8c600` (start |F| 5e31),
   `M48_k37rs_D8c600` (diverged), `M48_k33_D8`, `M48_k37q_D8`, `M96_k13_D8.5` (kernel limit M 32/48/64), `free/` (all-free extrapolations, fail at step 0).
+
+## Seventh part (2026-12-24 01:30 to 04:55 UTC): D 8.25 and D 8 stall
+- D 8.5 is resolved all free: M 48 none 3.5984713564420196, M 64 none 3.5984713563563533 (`M64_knone_rs_D8.5c600`, passes kc 260/600/1200), dM -8.57e-11.
+- D 8.25: `*_D8.25c600` states are NOT USED (kc 1200 moves |F| to 1.1e-18 at M 64 k27 and 7.4e-10 at M 48 k31). `*_D8.25c1200` k27 (M 64) and k31 (M 48) converged; M 48 k33 and M 64 k29, k37 stall: dirs `*rs_D8.25c600`, `*rs_D8.25c1200` beyond them are FAILED trials.
+- D 8: `M64_k13_D8_FAILED_fromM32` and `_fromM48` (start |F| 52 and 9e-2 in block 0, step 0 lam 0). `M48_k33rs_D8.25c600_FAILED` and `M48_knone_rs_D8.25c600` (killed) are trials.
