@@ -1,0 +1,55 @@
+written 2026-12-24 02:31:31 UTC by controls run from C_tail/
+$ cpoint.py check D360 
+check D360: pass, largest final |F| 8.43e-56
+exit 0
+$ cpoint.py check D360 --mutate=order
+check D360: |h17 change| 2.24e-13 above |h15 change| 1.12e-13
+exit 1
+$ cpoint.py check D360 --mutate=resid
+check D360: h13 ends at |F| 4.24e-56, above 1e-200; h15 ends at |F| 3.53e-76, above 1e-200; h17 ends at |F| 8.43e-56, above 1e-200
+exit 1
+$ cpoint.py check D360 --mutate=row
+check D360: start Delta is -1.00e-30 from the M 32 row
+exit 1
+$ cpoint.py check D519 
+check D519: pass, largest final |F| 9.00e-49
+exit 0
+$ cpoint.py check D519 --mutate=order
+check D519: |h17 change| 4.36e-14 above |h15 change| 2.18e-14
+exit 1
+$ cpoint.py check D519 --mutate=resid
+check D519: h13 ends at |F| 1.97e-69, above 1e-200; h15 ends at |F| 7.36e-79, above 1e-200; h17 ends at |F| 9.00e-49, above 1e-200
+exit 1
+$ cpoint.py check D519 --mutate=row
+check D519: start Delta is -1.00e-30 from the M 32 row
+exit 1
+$ cpoint.py check D300 
+check D300: pass, largest final |F| 5.37e-48
+exit 0
+$ cpoint.py check D300 --mutate=order
+check D300: |h17 change| 4.14e-13 above |h15 change| 2.07e-13
+exit 1
+$ cpoint.py check D300 --mutate=resid
+check D300: h13 ends at |F| 4.87e-72, above 1e-200; h15 ends at |F| 2.14e-74, above 1e-200; h17 ends at |F| 9.53e-57, above 1e-200; h19 ends at |F| 5.37e-48, above 1e-200
+exit 1
+$ cpoint.py check D300 --mutate=row
+check D300: start Delta is -1.00e-30 from the M 32 row
+exit 1
+$ cpoint.py same D360 D360_moved 
+same D360 D360_moved: starts +1.00e-10 apart; after h13 (released) the Deltas differ by +9.83e-28, bar 1e-15: pass
+exit 0
+$ cpoint.py same D360 D360_moved --mutate=moved
+same D360 D360_moved: starts +1.00e-10 apart; after h13 (released) the Deltas differ by +2.00e-15, bar 1e-15: FAIL
+exit 1
+$ cpoint.py table D360 D519 D300
+| D | M 32 with h13 | M 48 after h13 | change | after h15 | change | after h17 | change |
+|---|---|---|---|---|---|---|---|
+| 360 | 1.542701599615321113679931 | 1.542701599615321213248493 | +9.96e-17 | 1.542701599615209280921443 | -1.12e-13 | 1.542701599615200906820159 | -8.37e-15 |
+| 519 | 1.528455446069680485066035 | 1.528455446069680479636433 | -5.43e-18 | 1.528455446069658655813557 | -2.18e-14 | 1.528455446069654533556934 | -4.12e-15 |
+| 300 | 1.551978070707519733324606 | 1.551978070707519735304361 | +1.98e-18 | 1.551978070707312669016381 | -2.07e-13 | 1.551978070707302613591283 | -1.01e-14 |
+D 300: h19 1.551978070707302490153801, change -1.23e-16, released
+exit 0
+# added 2026-12-24 02:47:46 UTC: D 747 is not finished, so its check fails
+$ cpoint.py check D747
+check D747: h13 not released; h15 not released; h17 not released; h13 ends at |F| 2.70e-24, above 1e-30
+exit 1

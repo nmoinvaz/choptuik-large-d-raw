@@ -59,6 +59,7 @@ release $START $H0 rls.log
 say "release rc $?"
 SETTLE=
 fi
+[ "$2" = resume ] && SCRIPT=$HERE/verbose.py
 for n in 1 2; do
   K=$($PY $HERE/cpoint.py floor $O) || break
   K=${K%$'\r'}

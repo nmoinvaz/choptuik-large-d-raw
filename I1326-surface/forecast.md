@@ -68,3 +68,19 @@ h17 below h15: held at both. D 300, 747, 896 did not run to the end.
 
 Section 7: the --settle 1 --it_in 30 run did not converge (stopped by hand, it crept). The undamped settle took 13 steps
 and h13 released 8 min later: Delta within 9.8e-28 of the unmoved value (forecast within 1e-20: held).
+
+## 8. Part C after the disk stop: D 300 from its saved step, then D 747 (2026-12-23 21:23 UTC)
+
+D 360 and 519 came in below section 6, so the changes are lowered.
+
+| D | h15 change | h17 change | minutes |
+|---|---|---|---|
+| 300 | 3e-14 to 1e-12 | 5e-15 to 1e-13, below h15's | 80 to 120 |
+| 747 | 1e-16 to 5e-15 | below 2e-15 | 110 to 160 |
+
+Both end with final |F| below 1e-30. No 19 at D 747.
+
+### Score of 8 (2026-12-24 02:42 UTC)
+
+D 300: h15 2.07e-13 and h17 1.01e-14 held (h17 above 1e-14, so h19 ran); 111 min held; final |F| below 1e-30 held.
+D 747: missed. h13 was not released, so nothing was to score; over 3 h 25 min against 110 to 160 min.

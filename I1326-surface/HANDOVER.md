@@ -1,4 +1,4 @@
-# Handover, #1326 on the Surface laptop (written 2026-12-23 20:40 UTC)
+# Handover, #1326 on the Surface laptop (written 2026-12-23 written state below)
 
 Session `choptuik-surface-i1326-me2` (hc t3p), coordinator `nathans-macbook-air-m5-3/t5`, report by `hc send` to it.
 Jobs done: D = 2,000 (accepted), part A rates (accepted), part B harmonics at D 2,000 (accepted). Now: part C.
@@ -16,26 +16,8 @@ Disk: stop below 2 GiB free on C: (t5, 20:06). Delete nothing, touch nobody's fi
 session pauses busy processes at times (every thread Suspended, up to 20 min) and resumes them: resume nothing, do not
 read a silent log as a hang, and leave paused time out of the minutes reported.
 
-## State
+## State: closed
 
-- D 360, D 519 done, control passed (h13 only, 9.8e-28), all pushed (raw 0f2e4f88) with the table and the commands.
-- D 300 stopped at the 2 GiB limit 20:28 (`C_tail/D300_disk/`, h13 outer 0 accepted). D 896 dropped by t5.
-- No solver of mine is running. t5: post nothing more for now.
-
-## Next (t5, about 20:30)
-
-1. A background `wait-arriba disk --available-above 6GiB --for 60s` runs until 00:30 UTC on 12-24.
-2. If it fires: `MSYS_NO_PATHCONV=1 hc run --bg --name i1326u-c10 --outlive-parent --
-   'C:\Program Files\Git\bin\bash.exe' C:/Users/nathan/Source/raw-1326u/I1326-surface/C_tail/C_all.sh 300:step 747`,
-   with background waits on `C_tail/run.log` ('done D|STOP|all done') and on `--available-below 2GiB`.
-3. If it has not fired by 00:30 UTC: send t5 one line and stop for good (t5 runs D 300 and 747 on win2).
-4. After a run: push from `C:/Users/nathan/Worktrees/choptuik-large-d-raw/i1326-surface-push` (README is current only
-   there), add the rows by `cpoint.py table`, score, report, remove that worktree.
-
-## Rules that still bind
-
-Branch worktree `C:/Users/nathan/Source/choptuik-1326u` (wip/i1326-up, tip 4a3dc682, pushed; `hp/second_rates.py`
-there is untracked on purpose): never push to main, no PR, post nothing on the issue. Venv
-`C:/Users/nathan/Source/venv-i1326u`. Outputs `C:/Users/nathan/Source/out-1326u`. Do not touch the old clone
-`choptuik-large-d-raw`. Commit titles at most 72 characters, body 1-3 sentences, no attribution. Every quoted number
-from a file a script wrote; times from `date -u`; every new check has a mutation. Stop only programs you started.
+D 360, 519 and 300 done at M 48, control passed. D 747 not finished (h13, h15 not released: inner stalls at 5e-25), D 896
+not run. No process of this task is running. README "Part C" has the table and D 747's command; the branch
+`wip/i1326-up` has `REPORT_1326u.md`.
