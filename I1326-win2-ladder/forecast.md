@@ -244,3 +244,9 @@ Forecast: at least 1 h a few points at 1 thread; near double roots as for 6. Whe
 
 ## 2026-12-24 19:57 walk of 7 on M 48 at D 66, 1 thread
 Forecast: at least 1 h a few points at 1 thread; near double roots as for 6. Whether it reaches s = 0 is open: 50%.
+
+## 2026-12-24 20:32 D 74 re-tie, jumps past x = 0.095
+Forecast: x = 0.2 solves (55 percent); if it fails twice, walk in D with the ratios moving along (t5).
+
+## 2026-12-24 20:59 D walk of 6 from D 63 own to 74, ties moving
+Forecast: like the march from 59, 2 to 2.5 h; passes D 74 with ties within 1e-3 of its own (60 percent).

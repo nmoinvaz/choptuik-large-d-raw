@@ -175,7 +175,16 @@ At D 63, round 1 moved Δ by -1.37e-6. The first-order step from there moves it 
 against the two states of round 1: Δ moved -1.3856e-6 against -1.3675e-6, and p1's quotients are off by 3e-4. A direct
 Newton solve from the predicted state fails (first step 7.4e-7), so the solve is a march.
 
-TIES_TABLE
+| D = 63, solution 6 | Δ | ties from the rule's |
+|---|---|---|
+| the march (D 59 state's ties) | 1.719283015389956 | 1.5e-2 |
+| round 1 | 1.719281647871806 | 9.9e-4 |
+| predicted to first order | 1.719281872449 | |
+| solved at those ties | **1.719281872341486** | 2.0e-8 |
+
+One more round moves the last by -9.6e-12 (`logs/ck63.log`, exit 0). Its mutation, the derivatives' sign turned, exits 1.
+
+TIES_74
 
 ## M 64 at D 59
 
