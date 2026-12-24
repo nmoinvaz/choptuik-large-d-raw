@@ -1,0 +1,28 @@
+start 2026-12-24 22:22:02 args nk_point.py /Users/nathan/Source/out-89/in/v_300.json 300 66 31 --Jc=110 --Mc=61 --M2=121 --rho=41/1024 --save=/Users/nathan/Source/out-89/nkp/c_300.json
+[    0 s] code nk_point.py f7d15996e0d3, nk_fixed.py d3f3b95bd18e, nk_cert.py cca0c4c491c7; /Users/nathan/Source/out-89/in/v_300.json 300 66 31 --Jc=110 --Mc=61 --M2=121 --rho=41/1024 --save=/Users/nathan/Source/out-89/nkp/c_300.json
+[   30 s] inverse of the block: 2145
+[   30 s] centre 0: |F| 1.7e-15  Delta 1.6781710154008715
+[ 1372 s] D 300 rho 0.040039 J 66 M 31, centre 110, 61: |Y| 12.704 |c| 1.5231 |E| 53.05 |X'| 6.98e+06 |X'A| 2.21e+05; q 8.23e-02 (4 steps, 4e-10 left), E within 7e-22; Op 225.2; defect outside the block 9.60e-14; R 4.99e-12
+[ 1372 s] columns: block 0.1248 at j 66, mu 1; next to it 0.7546 at j 67, mu 1 (cuts 6.7e-02, errors 1.1e-03); j > 67: 0.6507; |mu| > 121: 0.7284; w: 1.0e-03   Z = 0.7546
+[ 1372 s] |X' F''| <= 1.91e+09 (r2 0.47); r 4.07e-11: R + (Z - 1) r + C r^2/2 = -3.41e-12, Z + C r = 0.8324
+CLOSES: D 300 J 66 M 31 rho 41/1024: one solution within 4.1e-11 of the centre; Delta = [1.6781710154 +/- 1.91e-11]
+     1372.40 real       844.83 user         6.43 sys
+          3083911168  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              895778  page reclaims
+                  44  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  12  voluntary context switches
+              459026  involuntary context switches
+       3263006693610  instructions retired
+       1550569055338  cycles elapsed
+          2986347256  peak memory footprint
+exit 0
+end 2026-12-24 22:44:54
