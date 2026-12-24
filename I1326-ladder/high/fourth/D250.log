@@ -1,5 +1,26 @@
-cmd /Users/nathan/Source/venv-1326t/bin/python -u /Users/nathan/Source/choptuik-1326hi/hp/ladder_reduce.py walk /Users/nathan/Source/out-1326hi/fourth --states=/Users/nathan/Source/out-1326c/fourth_walk/D105.npz,/Users/nathan/Source/out-1326c/fourth_walk/D120.npz,/Users/nathan/Source/out-1326hi/fourth/D140.npz,/Users/nathan/Source/out-1326hi/fourth/D170.npz,/Users/nathan/Source/out-1326hi/fourth/D200.npz --D=250 --ks=504 --near=1e-10 --approach=held --dt=0.05 --dt_max=0.2 --kf=5,7 --deg=2 --threads=4 --mutate=none --top=23
-D 250, M 32, from D 200 170 140: Delta 1.4051599731
-    held it 0: |F| 1.42e-05, step 1e-03 times 1, the next 0.00046 of it, Delta 1.4041373960401, 3 s
-    held it 1: |F| 1.43e-08, step 9e-07 times 1, the next 8.3e-07 of it, Delta 1.4041382516467, 3 s
-harmonics to 5 free, 6 directions held, from Delta 1.4041382516, A 5.174547; gains 3e+19 1e+19 7e+18 3e+18 3e+18 3e+15 1e+03, 11 s
+cmd /Users/nathan/Source/venv-1326t/bin/python -u /Users/nathan/Source/choptuik-1326hi/hp/ladder_reduce.py walk /Users/nathan/Source/out-1326hi/fourth --states=/Users/nathan/Source/out-1326c/fourth_walk/D92.npz,/Users/nathan/Source/out-1326c/fourth_walk/D105.npz,/Users/nathan/Source/out-1326c/fourth_walk/D120.npz,/Users/nathan/Source/out-1326hi/fourth/D140.npz,/Users/nathan/Source/out-1326hi/fourth/D170.npz,/Users/nathan/Source/out-1326hi/fourth/D200.npz --D=250 --ks=504 --near=1e-10 --approach=held --dt=0.05 --dt_max=0.2 --kf=5,7 --deg=2 --threads=4 --mutate=none --tail=5 --quot=/Users/nathan/Source/out-1326hi/fourth/quot_D250.json
+quotient 7 1.09704+0.00094i from D 250 300 200
+D 250, M 32, from D 200 170 140: Delta 1.4051606837
+    held it 0: |F| 1.40e-05, step 1e-03 times 1, the next 0.00038 of it, Delta 1.4041676030274, 4 s
+    held it 1: |F| 1.36e-08, step 8e-07 times 1, the next 5.9e-07 of it, Delta 1.4041683957432, 4 s
+harmonics to 5 free, 6 directions held, from Delta 1.4041683957, A 5.174541; gains 2e+21 2e+19 9e+18 4e+18 5e+18 3e+15 1e+03, 14 s
+  directions taken again at Delta 1.4041683957; gains 8e+24 8e+24 8e+22 9e+22 2e+21 2e+19 1e+03, 24 s
+  directions taken again at Delta 1.4041683957; gains 8e+24 8e+24 8e+22 9e+22 2e+21 2e+19 1e+03, 36 s
+  |t| 0.000000: |s| 1.4e-22, next step 2.3e-02, Delta 1.4041683957437, A 5.1745410, h3/h1 0.1181, |F| 4e-53 in 1, 48 s
+  |t| 0.022903: |s| 1.4e-24, next step 1.9e-02, Delta 1.4051486167118, A 5.1744221, h3/h1 0.1180, |F| 6e-49 in 3, 68 s
+  |t| 0.013401: |s| 3.0e-27, next step 1.2e-02, Delta 1.4051449756635, A 5.1744676, h3/h1 0.1180, |F| 2e-48 in 3, 86 s
+  |t| 0.005334: |s| 3.3e-28, next step 5.3e-06, Delta 1.4051485869951, A 5.1744712, h3/h1 0.1180, |F| 6e-49 in 3, 106 s
+  |t| 0.005335: |s| 9.5e-35, next step 1.1e-09, Delta 1.4051485800979, A 5.1744712, h3/h1 0.1180, |F| 6e-45 in 2, 122 s
+  |t| 0.005335: |s| 8.8e-42, next step 6.6e-20, Delta 1.4051485800978, A 5.1744712, h3/h1 0.1180, |F| 2e-48 in 2, 138 s
+  SOLVED D 250: Delta 1.40514858009781995965916928598176605585, A 5.1744712, h3/h1 0.1180, h13/h1 1.5e-05, |F| 8.8e-42, Delta's error by the gain 6.9e-18
+    held it 0: |F| 4.62e-08, step 2e-06 times 1, the next 1.3e-07 of it, Delta 1.4051484213640, 3 s
+harmonics to 7 free, 8 directions held, from Delta 1.4051484214, A 5.174471; gains 5e+20 7e+19 4e+19 2e+19 2e+19 2e+19 1e+19 9e+15 1e+03, 147 s
+  directions taken again at Delta 1.4051484214; gains 2e+28 8e+27 2e+26 2e+26 9e+22 8e+22 2e+21 2e+19 1e+03, 159 s
+  directions taken again at Delta 1.4051484214; gains 2e+28 8e+27 2e+26 2e+26 9e+22 8e+22 2e+21 2e+19 1e+03, 174 s
+  |t| 0.000000: |s| 2.1e-26, next step 5.5e-05, Delta 1.4051484213641, A 5.1744712, h3/h1 0.1180, |F| 2e-57 in 1, 188 s
+  |t| 0.000055: |s| 1.2e-31, next step 1.9e-04, Delta 1.4051486123185, A 5.1744712, h3/h1 0.1180, |F| 7e-49 in 2, 208 s
+  |t| 0.000135: |s| 8.1e-31, next step 1.5e-08, Delta 1.4051485828275, A 5.1744711, h3/h1 0.1180, |F| 1e-46 in 2, 229 s
+  |t| 0.000135: |s| 4.3e-39, next step 1.1e-11, Delta 1.4051485828162, A 5.1744711, h3/h1 0.1180, |F| 2e-57 in 2, 248 s
+  |t| 0.000135: |s| 2.2e-45, next step 3.3e-19, Delta 1.4051485828162, A 5.1744711, h3/h1 0.1180, |F| 2e-59 in 2, 269 s
+  SOLVED D 250: Delta 1.405148582816171015191147307769301499859, A 5.1744711, h3/h1 0.1180, h13/h1 1.5e-05, |F| 2.2e-45, Delta's error by the gain 2.6e-20
+rc 0

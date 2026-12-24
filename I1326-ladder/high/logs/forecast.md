@@ -46,3 +46,8 @@ ks 300 against 500 is large (Delta above 1e-6); the run's own ks against ks + 20
 --tail=5, kf 5 then 7 to D 519, kf 5 twice from D 747 (kf 7's slope does not converge there). ks >= 504.
 Solution 4: kf 7 with the tail within 1e-7 of the plain kf 7 Delta at D 140 to 519, within 1e-8 from D 250. All eleven D solve, 1 to 1.5 h.
 Solution 5: kf7 - kf5 below 1e-6 at every D and falling. All fifteen D solve, 1.5 to 2 h.
+
+## t5: slope()'s floor against h, D 250 kf 11 (written 04:20 UTC)
+Correction stalls at 2e-37 (2^-93, as before), 2e-41 (2^-80), 2e-44 (2^-70), 2e-47 (2^-60): rounding goes as 1/h.
+max |S^-1 e| from refinement 3 below 1e-3 at 2^-80 and beyond. S agrees between 2^-80 and 2^-70 to 1e-3; 2^-60 may be shifted by truncation.
+The kf 11 stage with that h still does not finish in 20 steps: S was only 8% off, which cannot make the steps shrink by 0.7 to 0.98.
