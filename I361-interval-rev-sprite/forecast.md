@@ -1,0 +1,7 @@
+# Forecast (written 2026-12-24 00:57 UTC, before the first main run)
+- template stage (tables to m = 99, Ltab = 2910, longdouble): 3 to 4 min. x99 at w0 within 1% of 1.96806e-100 (notes, L0 = 2910).
+- run stage per point (tables 3-4 min + Crude 351 about 1.5 min + orders 101..551 + 553): about 10 min, 3 points in parallel.
+- Result expected at r = 7.8e-4 with the template at the upper end: worst X/T about 0.47 to 0.52 at nu = 137, gate_min about 9.65 to 9.8 at m = 101.
+- Controls: kappa_lo fails the gate at the upper point; lowT:0.4 fails nu = 137 (ratio about 0.47/0.4 > 1); s = 3e-3 fails the gate or ratio.
+## Score (01:10): template stage predicted 3-4 min; took 4-5 min wall each point under load 7 (3 points, 2 jobs). Prediction "C at the upper end" was WRONG: X_99(0) falls like omega^-99; C comes from the lower end (x99 lo/mid/hi = 2.1320/1.9681/1.8169 e-100 at r = 7.8e-4).
+## Score (01:40): run stage predicted about 10 min per point, took 430 s (r0, r2 points, load 6-7): right. Worst X/T 0.4760 at nu = 137 (predicted 0.47-0.52): right. Gate at the upper point 9.758 (predicted 9.65 to 9.8): right. Controls: kappa_lo fails the gate (9.510): right. lowT: a factor 0.4 on C would NOT have failed nu = 137 (the top-of-range ratio does not depend on C); the control is a comparison factor 0.47516, which fails only nu = 137: forecast wrong in the mechanism. Shift 3e-3 fails the gate (9.614), not the ratio (0.474): right on one of two.
