@@ -90,3 +90,6 @@ right: (80,45) stays at 2.9e-7, a float64 floor. Wall time (80,45) 9.5 min, peak
 
 `rounding.py` (about 8 min): at (60,31), t in 0.65 to 0.8 and fields moved by 1 ulp, every variant has count 5 and errors
 under 1e-6, the pair unchanged to 1e-7. `--mutate=unscaled` exits 1.
+
+**Score of F3 (2026-12-24 22:03 UTC).** As forecast. The variants, run through the program (`--tj`, `--ulp`; laneC.txt), all exit 0
+with count 5; mode 0 is 2.0e-7 to 4.2e-7 and the pair agrees to 1e-8. The unscaled control fails.

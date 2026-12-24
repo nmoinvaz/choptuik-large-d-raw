@@ -16,7 +16,9 @@ Centres, not copied here (read from this repository with `git show origin/main:P
 | `inf130.json` | `I361-modes/center/inf130.json` | b8c874d4107d8b16498572377d7937be303d8d53cc7095019ad769ebd2dceac6 |
 
 - `runs.tsv`: one line a run: name, start UTC, wall seconds, a memory column that is wrong (0.00: it read the venv's
-  launcher), exit code, command. `peaks.tsv` has each run's peak working set in GB.
+  launcher), exit code, command. `peaks.tsv` has the peak working set in GB of the runs of `laneA.txt` and `laneB.txt`.
+- `REPORT.md`: the verdict, commands and exit codes. `SECOND_SOLUTION.proposed.diff`: the change proposed for
+  `notes/SECOND_SOLUTION.md` section 5.
 - `logs/NAME.log`, `res/NAME/*.json`: each run's output. `second_J_M_t` has `--tj=0.7`, `_u` has none; `first_*` is the
   control; `mut_*` are the mutations (each exit 1); `round_*` are the other `t` and the 1-ulp variants; `floquet_*` end
   in a traceback from the certificate part, after the multipliers.
