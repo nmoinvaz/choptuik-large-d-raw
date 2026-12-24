@@ -1,6 +1,8 @@
 """certify_M2.py box with the 384-bit start data and a line of max|q| and the four radii at each checkpoint.
 Nothing in the certificate code changes: the two module values are patched in memory.
+GROWTH_CAUCHY=c sets the radius of the Cauchy box the derivatives of eta are bounded on (certify_M2.CAUCHY, 1e-3).
 usage: growth.py HISTORY CKPT_SEC certify_M2.py box 9 ..."""
+import os
 import runpy
 import sys
 
@@ -29,4 +31,10 @@ def save_and_record(path_file, key, lo, k, t, h, steps_done, steps_leg):
 
 L2.save_ckpt2 = save_and_record
 sys.argv = sys.argv[3:]
-runpy.run_path(sys.argv[0], run_name="__main__")
+if os.environ.get("GROWTH_CAUCHY"):
+    import certify_M2 as C2M
+    C2M.CAUCHY = os.environ["GROWTH_CAUCHY"]
+    print(f"Cauchy box radius {C2M.CAUCHY}", flush=True)
+    C2M.main()
+else:
+    runpy.run_path(sys.argv[0], run_name="__main__")

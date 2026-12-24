@@ -1,0 +1,40 @@
+== margins.py 
+box_main.json: M = 7 h = 1e-14 w = ['1e-29', '1e-31', '1e-32']
+  end: max|q| 1.470e-34  max rad q 1.470e-34
+  |Y l| row sums:       1.5e+10 8.4e+09 1.4e+03 1.4e+03 1.1e+02 1.1e+02 9.1e+00 9.1e+00
+  |Y g| / width:        1.0e-20 5.1e-21 1.3e-12 1.3e-12 1.0e-11 1.0e-11 7.9e-12 7.9e-12
+  I - Y l V0, mid h/w:  6.6e-96 5.7e-96 3.8e-87 2.5e-87 2.9e-86 2.2e-86 2.2e-86 1.8e-86
+  I - Y l V0, rad h/w:  5.6e-11 2.7e-11 9.0e-03 9.0e-03 7.7e-02 7.7e-02 6.3e-02 6.3e-02
+  Y l W: largest |mid| 2.049e+24, largest radius 1.510e+16
+box_fallback.json: M = 7 h = 1e-15 w = ['1e-30', '1e-32', '1e-33']
+  end: max|q| 1.470e-34  max rad q 1.470e-34
+  |Y l| row sums:       1.5e+10 8.4e+09 1.4e+03 1.4e+03 1.1e+02 1.1e+02 9.1e+00 9.1e+00
+  |Y g| / width:        1.0e-19 5.1e-20 1.3e-11 1.3e-11 1.0e-10 1.0e-10 7.9e-11 7.9e-11
+  I - Y l V0, mid h/w:  6.6e-96 5.7e-96 3.8e-87 2.5e-87 2.9e-86 2.2e-86 2.2e-86 1.8e-86
+  I - Y l V0, rad h/w:  5.6e-11 2.7e-11 9.0e-03 9.0e-03 7.7e-02 7.7e-02 6.3e-02 6.3e-02
+  Y l W: largest |mid| 2.049e+24, largest radius 1.892e+15
+M = 7: |Y l| from the records: 1.5e+10 8.4e+09 1.4e+03 1.4e+03 1.1e+02 1.1e+02 9.1e+00 9.1e+00
+M = 9: |Y l| from the records: 1.5e+10 8.4e+09 1.4e+03 1.4e+03 1.1e+02 1.1e+02 9.2e+00 9.2e+00 6.9e-01 6.9e-01
+PASS
+exit 0
+== margins.py --mutate=noY
+box_main.json: M = 7 h = 1e-14 w = ['1e-29', '1e-31', '1e-32']
+  end: max|q| 1.470e-34  max rad q 1.470e-34
+  |Y l| row sums:       2.0e+00 2.0e+00 2.0e+00 2.0e+00 2.0e+00 2.0e+00 2.0e+00 2.0e+00
+  |Y g| / width:        4.8e-24 5.3e-24 6.0e-08 6.0e-08 5.0e-05 5.0e-05 1.8e-03 1.8e-03
+  I - Y l V0, mid h/w:  6.6e-96 5.7e-96 3.8e-87 2.5e-87 2.9e-86 2.2e-86 2.2e-86 1.8e-86
+  I - Y l V0, rad h/w:  5.6e-11 2.7e-11 9.0e-03 9.0e-03 7.7e-02 7.7e-02 6.3e-02 6.3e-02
+  Y l W: largest |mid| 2.049e+24, largest radius 1.510e+16
+box_fallback.json: M = 7 h = 1e-15 w = ['1e-30', '1e-32', '1e-33']
+  end: max|q| 1.470e-34  max rad q 1.470e-34
+  |Y l| row sums:       2.0e+00 2.0e+00 2.0e+00 2.0e+00 2.0e+00 2.0e+00 2.0e+00 2.0e+00
+  |Y g| / width:        4.8e-23 5.3e-23 6.0e-07 6.0e-07 5.0e-04 5.0e-04 1.8e-02 1.8e-02
+  I - Y l V0, mid h/w:  6.6e-96 5.7e-96 3.8e-87 2.5e-87 2.9e-86 2.2e-86 2.2e-86 1.8e-86
+  I - Y l V0, rad h/w:  5.6e-11 2.7e-11 9.0e-03 9.0e-03 7.7e-02 7.7e-02 6.3e-02 6.3e-02
+  Y l W: largest |mid| 2.049e+24, largest radius 1.892e+15
+  CHECK FAIL: |Y g|/w of row 3 is not the krawczyk log's 1.3e-11
+M = 7: |Y l| from the records: 1.5e+10 8.4e+09 1.4e+03 1.4e+03 1.1e+02 1.1e+02 9.1e+00 9.1e+00
+  CHECK FAIL: not the box run's |Y l|
+M = 9: |Y l| from the records: 1.5e+10 8.4e+09 1.4e+03 1.4e+03 1.1e+02 1.1e+02 9.2e+00 9.2e+00 6.9e-01 6.9e-01
+FAIL
+exit 1

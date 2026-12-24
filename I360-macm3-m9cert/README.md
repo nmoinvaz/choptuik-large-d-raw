@@ -5,3 +5,6 @@ Machine: macm3 (MacBook Air M3). Issue: https://github.com/nmoinvaz/choptuik-lar
 Nothing here is a certificate. Code: branch `wip/i360-cert9` (`solver/proof/m9_pilot.py`); the wrappers of this run
 are in `scripts/`. `newton/`: m7_zero_mp.py records at M = 9. `pilots/`: probe, charts and 400-step box pilots.
 `logs/`: each command with its exit code. `forecast.md`: the forecasts and their scores.
+Added last: the longer box pilots (`pilots/growth*`, stopped by hand, no result files), the estimates of the test's
+terms (`logs/{margins,split,first_order,estimate}.out`), the start-data bound at a smaller r0 (`logs/eta_r0c*.out`)
+and the kit (`kit/kit_m9.sh`), of which only the centre check and one finite-difference point have run.

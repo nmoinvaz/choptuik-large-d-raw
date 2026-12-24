@@ -31,3 +31,9 @@ The scripts the kit calls:
 Not refusals, as far as read (not run at M = 9): the finite-difference points use the placeholder start, so item 10
 does not reach them; `certify_M2.py controls | d2check | export6a`, `certify_M_recheck.py`, `review_M2_d2mid.py` and
 `review_360/corner_d2.py` show no M limit to a grep.
+
+Settings with no environment variable:
+
+15. `certify_M2.CAUCHY` = "1e-3" and `certify_M.R0[9]` = "0.049". Neither needs changing at h = 1e-24. If V0's radius
+    turns out too large, r0 = 0.045 lowers the start data's floor from 2.47e-34 to 1.70e-48 (`eta_r0.py`; step (i)'s
+    fixed point is verified there). A larger c raises the floor: c = 1e-2 gave V0 200 times larger.

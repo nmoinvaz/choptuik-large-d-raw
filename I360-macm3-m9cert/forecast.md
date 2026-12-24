@@ -71,3 +71,39 @@ seconds a step; about 7 hours a box run on dh610.
 - score kit centre check: CHECK PASS, full step 6.2e-54, 953 s (forecast pass, 900 to 1800).
 - M = 7 main box with growth.py (28/16, rho 0.15, stored chart, h 1e-14), for M = 7's centre |q|(t): forecast it
   reproduces the stored V0 and W at the same t within 1%, takes about 12,000 s, ends with centre |q| 1e-35 to 1e-33.
+## 03:11 UTC
+- growth7 so far (to t = 0.33): V0 and W at the same t equal the stored certificate log's to every printed digit
+  (forecast within 1%: right).
+- growth32 so far (step 1000, t = 0.085): centre |q| 1.0e-55 at t = 0.083 (M = 7 at t = 0.078: 1.14e-46), V0 4.8e-31,
+  7.4 s/step without start data, 1.58 times M = 7's steps to the same t.
+- growth36 (36/20, as growth32 otherwise): forecast centre |q| 1e-64 to 1e-62 at step 400 to 600, about 8.5 s/step.
+## 03:14 UTC
+- growth28 stopped by me (its 28/16 numbers to t = 0.09 are in); its forecast is scored on those.
+- logs/margins.out: |Y l| at M = 9 equals M = 7's row by row, so the M = 9 test passes on V0 only if V0(M = 9) /
+  V0(M = 7) at the end is under about 1e-8 at the pilot widths.  At t = 0.083 it is 2e-5 at 32/18.
+- growth32j22 (32/22): forecast V0 radius at t = 0.05 about 2.4e-38 (32/18's 3.3e-31 divided by 3700^2) unless a floor
+  that does not depend on the jet order shows, centre |q| as 32/18 (7.1e-56 at t = 0.05), 8 to 10 s/step.
+## 04:36 UTC
+- growth32j22 stopped by me.  Its forecast (V0 2.4e-38 at t = 0.05) is wrong: V0 is 2.0e-33 at t = 0.024, the same as
+  36/20's, so from 20 jet orders on a floor that does not depend on the orders shows.  Its size at the start, 6e-34,
+  is sup |eta| / c = 2.5e-37 / 1e-3 (the start data's Cauchy bound).
+- growth_c2 (32/22, c = 1e-2): forecast, if the floor is the start data: V0 about 1e-34 at t = 0.004, a tenth of
+  32/22's 9.0e-34 there, with the fixed point still verified on the larger box.
+## 05:23 UTC
+- growth_c2 stopped by me.  Its forecast (V0 1e-34 at t = 0.004) is wrong by 1e3 the other way: V0 is 1.24e-31 there,
+  200 times c = 1e-3's.  sup |eta| grows about like e^{800 c}, so c = 1e-3 is already near the best.
+- eta_r0 at r0 = 0.045: forecast derivative bound 100 to 1e6 below r0 = 0.049's (2.5e-34), 10 to 25 min.
+## 05:24 UTC
+- logs/split.out: at M = 7 the first-order term sits in the outer columns (B7: 6.3e-02 against 9.8e-12 from the
+  inner ones), so it scales with h / w_i.  h is free for a point certificate.  h = 1e-24 in place of 1e-18 takes 1e6
+  off the M = 9 term; the need V0_9 / V0_7 below 1e-8 becomes about 1e-2.  Not run as a box at M = 9.
+## 05:44 UTC: scores of the long runs (stopped by me at 05:33)
+- growth32: miss.  Centre |q| 1.9e-55 and V0 2.5e-30 at t = 0.19, both below the ranges; 8.0 to 8.5 s/step against 6.5;
+  1875 steps against 2400.
+- growth28: q 1e7 times growth32's (hit), V0 3.6e3 times (hit), 5.8 s/step against 6.6.
+- growth36: |q| 9.5e-63 at step 624 (hit), 10.1 s/step against 8.5 (miss).
+- growth7: V0 and W equal the stored log to arc t = 0.30 (hit); not finished at 14,422 s against 12,000 s (miss), so
+  its end |q| was not measured.
+- eta_r0 (logs/eta_r0c.out): r0 = 0.045 gives 1.70e-48 against 2.47e-34, a factor 1.5e14: larger than the forecast's
+  100 to 1e6 (miss).  r0 = 0.049 gives the box runs' 2.47e-37, --mutate=c fails (exit 1).  The first eta_r0 run
+  compared a different quantity (raw component bounds) and the second left diag at its default (3.79e-37).

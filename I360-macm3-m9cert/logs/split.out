@@ -1,0 +1,12 @@
+== split.py 
+h = 1e-14 w = ['1e-29', '1e-31', '1e-32']
+  outer columns: 5.6e-11 2.7e-11 9.0e-03 9.0e-03 7.7e-02 7.7e-02 6.3e-02 6.3e-02
+  inner columns: 1.5e-20 8.1e-21 1.5e-12 1.5e-12 1.2e-11 1.2e-11 9.8e-12 9.8e-12
+  row 7 sum 6.31e-02 against margins.py's 6.3e-02: PASS
+exit 0
+== split.py --mutate=swap
+h = 1e-14 w = ['1e-29', '1e-31', '1e-32']
+  outer columns: 5.6e-26 2.7e-26 9.0e-18 9.0e-18 7.7e-17 7.7e-17 6.3e-17 6.3e-17
+  inner columns: 1.5e-20 8.1e-21 1.5e-12 1.5e-12 1.2e-11 1.2e-11 9.8e-12 9.8e-12
+  row 7 sum 9.84e-12 against margins.py's 6.3e-02: FAIL
+exit 1
