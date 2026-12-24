@@ -1,20 +1,17 @@
 # Echoing solutions near D 46: solutions 8 to 10 (#1326), report of the win2 task agent
 
-**DRAFT, 2026-12-24.** Sections marked *pending* have runs still going.
+**2026-12-24.**
 
 ## Verdict
 
-**Solution 8 is not solved**, and 9 and 10 were not tried. This says nothing on whether 8 exists: the same method also
-fails on a known case.
+**Solution 8 is not solved**, and 9 and 10 were not tried. This says nothing on whether 8 exists: the walk that was used
+also fails on a known case.
 
-The work on the way found that the grid is a limit for the higher solutions.
-
-1. **M 32 is too coarse for solution 6** at D 50 and D 59: Δ is off by -8.8e-4 and +2.6e-4. At D 50, M 64 agrees with
+1. **Solution 6 is marched on M 48 from D 59 to D 74**, with no harmonic held in the march. VERDICT_74
+2. **M 32 is too coarse for solution 6** at D 50 and D 59: Δ is off by -8.8e-4 and +2.6e-4. At D 50, M 64 agrees with
    M 48 to 2.0e-8.
-2. **6 at M 48 is solved at D 50 and 59 only; 7 at no D.** At D 74 the walk meets near double roots. **7 stands as
-   "M 32, not confirmed at M 48"**, its uncertainty 2.6e-4, taken from 6 at D 59. No march in D with all harmonics free
-   reaches 74: Newton's radius there is far too small, on M 32 as on M 48.
-3. `ladder_reduce.py` could stop off its zero, by up to 4.2e-7 in Δ. t5 fixed it (ef3fef6e).
+3. **7 stands as "M 32, not confirmed at M 48"**, its uncertainty 2.6e-4, taken from 6 at D 59.
+4. `ladder_reduce.py` could stop off its zero, by up to 4.2e-7 in Δ. t5 fixed it (ef3fef6e).
 
 ## Grid
 
@@ -150,25 +147,35 @@ Two faults of the first run, both fixed:
   weights are near 9e7. The march dropped that seed.
 - The floor test ended a solve at |F| 4.5e-30, above the 1e-31 needed. It now looks for a floor only below that.
 
-The states of 6 on M 48 are in `hp/data/ladder_8up_march.csv`. Their tail above harmonic 5 is tied by the D 59 state's
-ratios, so they are walk states, not values to quote.
+### What it took
 
-Solution 6 on M 48 reached D 63 from D 59 (`logs/bt6d.log` to `bt6i.log`):
+- **Newton's radius is near 3e-9 to 5e-9** in the weighted unknowns. A first step of 3.4e-9 to 6.6e-9 did not converge.
+- **The predictor:** degree 8 through the last nine states, a D step of 0.27, about 4 minutes a point on 4 threads. On
+  the solved states degree 8 misses 3 to 5 times less than degree 5 (`diag_deg.py`). Spread sets of three to five points
+  miss more than the last six (`diag_nodes.py`).
+- **Newton ends at |F| 1e-31.** At the largest gain seen, about 3e14, that is 3e-17 in the state.
+- Under the largest step of 0.27 no start failed. Above it, three did (D 62.74, 63.9 and, before the D 59 seed was
+  dropped, 59.0015).
 
-| D | Δ (tail tied by the D 59 ratios) | A |
-|---|---|---|
-| 59.00000001 | 1.757624813244316 | 7.3291 |
-| 60.229378389653 | 1.745274789801412 | 7.3014 |
-| 61.494093128258 | 1.733107331662344 | 7.2741 |
-| 63 | 1.719283015389956 | 7.2429 |
+The states are in `hp/data/ladder_8up_march.csv`. Rows marked `first` are tied by the D 59 state's ratios: walk states,
+not values to quote.
 
-- Each solve took 160 to 550 s on 4 threads. It reached |F| 1e-57 or below, but for two solves at 1.7e-57 and 1.5e-57.
-- The D step grew from 1e-8 to 0.2 to 0.9. Starts of degree 5 miss Δ by 4e-12 to 4e-11.
-- Newton's radius is near 5e-9 in the weighted unknowns. A first step of 6.6e-9 did not converge in 16 steps.
-- A test of the predictor's points (`diag_nodes.py`): at D 60.689 and 60.919 the last six states miss less than spread
-  sets of three to five points.
+MARCH_TABLE
 
-MARCH_74
+## Tying a state to its own ratios
+
+`ladder_reduce.py`'s rule gives every tail ratio from p1's quotients q3 and q5. Two ways to tie a state to its own:
+
+1. **Rounds:** march from the state's ties to the rule's, take the rule's from the state reached, and repeat
+   (`hp/ladder_8up_retie.py`). Each round leaves about 1/15 of the ratios' distance, so it needs 6 or 7 rounds.
+2. **First order** (`hp/ladder_8up_ties.py`): one Jacobian and five solves give where the ties meet the ratios. Then one
+   march to those ties.
+
+At D 63, round 1 moved Δ by -1.37e-6. The first-order step from there moves it by +2.25e-7. Its check holds the Jacobian
+against the two states of round 1: Δ moved -1.3856e-6 against -1.3675e-6, and p1's quotients are off by 3e-4. A direct
+Newton solve from the predicted state fails (first step 7.4e-7), so the solve is a march.
+
+TIES_TABLE
 
 ## M 64 at D 59
 

@@ -227,3 +227,8 @@ Forecast: check passes; Delta moves from 1.7192816478718 by 3e-8 to 3e-7. 5 to 1
 ## 2026-12-24 19:10 march of D 63 to the first-order ties
 Predicted Delta 1.7192818724493 (moved +2.246e-7, error of that about 1e-9). Forecast: the solved value is within 1e-9 of
 it, about 1 h on 1 thread.
+
+## 2026-12-24 19:48 D 74: tie the marched state to its own ratios
+Marched to 74 at 19:48 (forecast 19:20 to 20:10): Delta 1.635938949962196 with the D 59 ties. Forecast for the own-ratio value:
+1.635938949962 minus 1e-6 to 2e-5 (the D 63 shift was -1.15e-6), done by 20:40 UTC. It will not equal the M 32 value
+1.6359689697732: M 32 is off by 1e-4 order for this solution.
