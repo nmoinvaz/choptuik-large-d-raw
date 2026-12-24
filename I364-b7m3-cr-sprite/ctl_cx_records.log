@@ -1,0 +1,26 @@
+A: 2e-9 sets (base phases, corners, worst-phase corners) against the 2e-9 record
+8 points against flow_cx_2e-9_0.00855.json (bounds x 1.0): ||R|| <= 0.577935855, ||(I+R)^-1|| <= 1.112184918, Sigma <= 1.576533430; largest entry distance / (sqrt 2 radius) = 0.001135; 0 violations
+  -> exit 0 (want 0)
+B: same, record bounds and radii lowered by 1e-3 of themselves
+8 points against flow_cx_2e-9_0.00855.json (bounds x 0.999): ||R|| <= 0.577357920, ||(I+R)^-1|| <= 1.111072733, Sigma <= 1.574956897; largest entry distance / (sqrt 2 radius) = 0.001136; 16 violations: base.json:p0 normR 0.577930781 > 0.57735792; base.json:p0 norminv 1.11217896 > 1.11107273; base.json:p1 normR 0.57793078 > 0.577
+  -> exit 1 (want 1)
+C: 1000 x larger (2e-6) same phases, stored 2e-9 record
+6 points against flow_cx_2e-9_0.00855.json (bounds x 1.0): ||R|| <= 0.577935855, ||(I+R)^-1|| <= 1.112184918, Sigma <= 1.576533430; largest entry distance / (sqrt 2 radius) = 0.8262; 0 violations
+  -> exit 0 (want 0)
+D: 1000 x larger, worst-phase corners
+2 points against flow_cx_2e-9_0.00855.json (bounds x 1.0): ||R|| <= 0.577935855, ||(I+R)^-1|| <= 1.112184918, Sigma <= 1.576533430; largest entry distance / (sqrt 2 radius) = 1.135; 2 violations: worst.json:wRb raw entry 1.12461694 > 1; worst.json:winvb raw entry 1.1351912 > 1
+  -> exit 1 (want 1)
+E: 250 x larger (5e-7) against the 5e-7 record
+8 points against flow_cx_5e-7_0.00855.json (bounds x 1.0): ||R|| <= 0.579200439, ||(I+R)^-1|| <= 1.113674332, Sigma <= 1.577643898; largest entry distance / (sqrt 2 radius) = 0.001135; 0 violations
+  -> exit 0 (want 0)
+F: 5e-7 points against the 2e-9 record
+8 points against flow_cx_2e-9_0.00855.json (bounds x 1.0): ||R|| <= 0.577935855, ||(I+R)^-1|| <= 1.112184918, Sigma <= 1.576533430; largest entry distance / (sqrt 2 radius) = 0.2838; 0 violations
+  -> exit 0 (want 1)
+7 points of the set base against seg_cx_2e-9_0.00855.json frame (nV 1.399113942, nVi 1.660151972, mu_hi 2.237008634, mu_lo 2.217642029, delta 0.019366605); 0 violations
+  -> exit 0   [--set=base]
+7 points of the set base against seg_cx_2e-9_0.00855.json frame (nV 1.399113942, nVi 1.660151972, mu_hi 2.237008634, mu_lo 2.217642029, delta 0.019366605); 35 violations: centre nV 1.399113934 vs 1.397714828; centre nVi 1.660151922 vs 1.658491820; centre mu_hi 2.237008574 vs 2.234771625
+  -> exit 1   [--set=base --mutate=rec1e-3]
+7 points of the set small against seg_cx_2e-9_0.00855.json frame (nV 1.399113942, nVi 1.660151972, mu_hi 2.237008634, mu_lo 2.217642029, delta 0.019366605); 27 violations: p0 nV 1.399114205 vs 1.399113942; p0 nVi 1.660152669 vs 1.660151972; p0 mu_hi 2.237015776 vs 2.237008634
+  -> exit 1   [--set=small]
+7 points of the set big against seg_cx_2e-9_0.00855.json frame (nV 1.399113942, nVi 1.660151972, mu_hi 2.237008634, mu_lo 2.217642029, delta 0.019366605); 27 violations: p0 nV 1.399115018 vs 1.399113942; p0 nVi 1.660154910 vs 1.660151972; p0 mu_hi 2.237037384 vs 2.237008634
+  -> exit 1   [--set=big]

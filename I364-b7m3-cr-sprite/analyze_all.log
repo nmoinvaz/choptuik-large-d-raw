@@ -1,0 +1,54 @@
+derivatives of the label matrix I + R~ in the four parameters (A, w/w_inf, B3, C3), per unit of the parameter:
+  d/dA: ||dIR||    0.2523  d||R||   -0.0928  d||(I+R)^-1||   +0.1424  d Sigma   -0.0948  d mu_lo   +2.7067  d mu_hi   +2.7462
+  d/dwf: ||dIR||    2.9593  d||R||   +0.9110  d||(I+R)^-1||   +0.3758  d Sigma   +0.9139  d mu_lo   +0.0205  d mu_hi   -0.0205
+  d/dB3: ||dIR||    0.3535  d||R||   -0.1495  d||(I+R)^-1||   -0.0135  d Sigma   -0.1219  d mu_lo   +0.0944  d mu_hi   +0.1945
+  d/dC3: ||dIR||    0.1603  d||R||   +0.0495  d||(I+R)^-1||   +0.0979  d Sigma   +0.0474  d mu_lo   +0.0137  d mu_hi   +0.0085
+holomorphy p0: residual 1.43e-13 against first-order change 6.24e-09: ok
+holomorphy p1: residual 1.24e-13 against first-order change 6.24e-09: ok
+holomorphy p2: residual 1.31e-13 against first-order change 6.01e-09: ok
+holomorphy p3: residual 1.25e-13 against first-order change 6.05e-09: ok
+holomorphy c0: residual 1.69e-13 against first-order change 7.74e-09: ok
+holomorphy c1: residual 1.76e-13 against first-order change 7.51e-09: ok
+normR: centre 0.5779307804, at 6 complex points min 0.5779307789 max 0.5779307833, largest rise +2.915e-09
+norminv: centre 1.1121789639, at 6 complex points min 1.1121789632 max 1.1121789652, largest rise +1.312e-09
+Sigma: centre 1.5697063043, at 6 complex points min 1.5697063030 max 1.5697063074, largest rise +3.121e-09
+H1: centre 1.5697063043, at 6 complex points min 1.5697063030 max 1.5697063074, largest rise +3.121e-09
+mu_lo: centre 2.2176420999, at 6 complex points min 2.2176420919 max 2.2176421026, largest rise +2.617e-09
+mu_hi: centre 2.2370085738, at 6 complex points min 2.2370085750 max 2.2370086026, largest rise +2.881e-08
+set small (/home/sprite/out364cr/small.json):
+  p0: |delta| 5.00e-07  |R| 0.577930975 |(I+R)^-1| 1.112179160 Sigma 1.569706546 mu 2.21764151 2.23701578; first-order change 1.56e-06, residual 3.60e-11 (second order): ok
+  p1: |delta| 5.00e-07  |R| 0.577930652 |(I+R)^-1| 1.112178930 Sigma 1.569706210 mu 2.21764164 2.23701327; first-order change 1.56e-06, residual 4.29e-11 (second order): ok
+  p2: |delta| 5.00e-07  |R| 0.577930417 |(I+R)^-1| 1.112178894 Sigma 1.569705973 mu 2.21764275 2.23701174; first-order change 1.50e-06, residual 4.39e-11 (second order): ok
+  p3: |delta| 5.00e-07  |R| 0.577931372 |(I+R)^-1| 1.112179063 Sigma 1.569706926 mu 2.21764008 2.23700888; first-order change 1.51e-06, residual 1.54e-11 (second order): ok
+  c0: |delta| 7.07e-07  |R| 0.577930399 |(I+R)^-1| 1.112178805 Sigma 1.569706001 mu 2.21764154 2.23701540; first-order change 1.93e-06, residual 6.05e-11 (second order): ok
+  c1: |delta| 7.07e-07  |R| 0.577931509 |(I+R)^-1| 1.112179292 Sigma 1.569707085 mu 2.21764147 2.23701519; first-order change 1.88e-06, residual 3.18e-11 (second order): ok
+  normR: largest rise over the set +7.288e-07
+  norminv: largest rise over the set +3.281e-07
+  Sigma: largest rise over the set +7.803e-07
+  mu_lo: largest rise over the set +6.542e-07
+  mu_hi: largest rise over the set +7.203e-06
+set big (/home/sprite/out364cr/big.json):
+  p0: |delta| 2.00e-06  |R| 0.577931560 |(I+R)^-1| 1.112179748 Sigma 1.569707272 mu 2.21763972 2.23703738; first-order change 6.24e-06, residual 3.07e-10 (second order): ok
+  p1: |delta| 2.00e-06  |R| 0.577930265 |(I+R)^-1| 1.112178829 Sigma 1.569705926 mu 2.21764027 2.23702735; first-order change 6.24e-06, residual 3.59e-10 (second order): ok
+  p2: |delta| 2.00e-06  |R| 0.577929326 |(I+R)^-1| 1.112178684 Sigma 1.569704978 mu 2.21764472 2.23702125; first-order change 6.01e-06, residual 3.67e-10 (second order): ok
+  p3: |delta| 2.00e-06  |R| 0.577933148 |(I+R)^-1| 1.112179362 Sigma 1.569708793 mu 2.21763403 2.23700980; first-order change 6.05e-06, residual 1.48e-10 (second order): ok
+  c0: |delta| 2.83e-06  |R| 0.577929256 |(I+R)^-1| 1.112178328 Sigma 1.569705092 mu 2.21763984 2.23703586; first-order change 7.74e-06, residual 5.20e-10 (second order): ok
+  c1: |delta| 2.83e-06  |R| 0.577933696 |(I+R)^-1| 1.112180276 Sigma 1.569709425 mu 2.21763960 2.23703504; first-order change 7.51e-06, residual 2.76e-10 (second order): ok
+  normR: largest rise over the set +2.915e-06
+  norminv: largest rise over the set +1.313e-06
+  Sigma: largest rise over the set +3.121e-06
+  mu_lo: largest rise over the set +2.617e-06
+  mu_hi: largest rise over the set +2.881e-05
+set worst (/home/sprite/out364cr/worst.json):
+  wR: |delta| 2.83e-09  |R| 0.577930784 |(I+R)^-1| 1.112178965 Sigma 1.569706308 mu 2.21764209 2.23700859; first-order change 7.80e-09, residual 1.68e-13 (second order): ok
+  wRs: |delta| 7.07e-07  |R| 0.577931608 |(I+R)^-1| 1.112179241 Sigma 1.569707199 mu 2.21763879 2.23701303; first-order change 1.95e-06, residual 3.01e-11 (second order): ok
+  wRb: |delta| 2.83e-06  |R| 0.577934091 |(I+R)^-1| 1.112180072 Sigma 1.569709882 mu 2.21762887 2.23702638; first-order change 7.80e-06, residual 3.49e-10 (second order): ok
+  winv: |delta| 2.83e-09  |R| 0.577930783 |(I+R)^-1| 1.112178966 Sigma 1.569706307 mu 2.21764210 2.23700860; first-order change 9.00e-09, residual 1.74e-13 (second order): ok
+  winvs: |delta| 7.07e-07  |R| 0.577931397 |(I+R)^-1| 1.112179540 Sigma 1.569706965 mu 2.21764157 2.23701634; first-order change 2.25e-06, residual 3.72e-11 (second order): ok
+  winvb: |delta| 2.83e-06  |R| 0.577933249 |(I+R)^-1| 1.112181268 Sigma 1.569708946 mu 2.21763999 2.23703965; first-order change 9.00e-06, residual 4.52e-10 (second order): ok
+  normR: largest rise over the set +3.310e-06
+  norminv: largest rise over the set +2.304e-06
+  Sigma: largest rise over the set +3.578e-06
+  mu_lo: largest rise over the set -2.109e-09
+  mu_hi: largest rise over the set +3.108e-05
+checks: PASS
