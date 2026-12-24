@@ -1,0 +1,19 @@
+ok  exit 0 (want 0)   0.9 s  lemma --M 
+ok  exit 1 (want 1)   1.1 s  lemma --M --mutate swap
+ok  exit 1 (want 1)   1.5 s  lemma --M --mutate oneshot
+ok  exit 1 (want 1)   1.1 s  lemma --M --mutate ximix
+ok  exit 1 (want 1)   0.9 s  lemma --M --mutate cutlate
+ok  exit 1 (want 1)   1.0 s  lemma --M --mutate vshift
+ok  exit 1 (want 1)   1.0 s  lemma --M --mutate frho
+ok  exit 0 (want 0)   3.8 s  lemma --M 
+ok  exit 0 (want 0)   3.1 s  y0  
+ok  exit 1 (want 1)   2.5 s  y0  --mutate dropend
+ok  exit 0 (want 0)  10.8 s  columns  
+ok  exit 1 (want 1)  11.0 s  columns  --mutate plant
+ok  exit 0 (want 0)   3.0 s  original  
+ok  exit 1 (want 1)   2.6 s  original  --mutate noexp
+ok  exit 1 (want 1)   3.0 s  original  --mutate tight
+ok  exit 0 (want 0)   7.2 s  deriv  
+ok  exit 1 (want 1)   7.3 s  deriv  --mutate plant
+ok  exit 0 (want 0)  74.7 s  kcheck  
+ok  exit 1 (want 1)  76.2 s  kcheck  --mutate tightK

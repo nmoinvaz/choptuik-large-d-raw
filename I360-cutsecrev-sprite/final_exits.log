@@ -1,0 +1,177 @@
+== /home/sprite/venv/bin/python cut_second_review_check.py lemma --M 1 --N 9 --trials 3
+M 1 trial 1: z-form against Y,Z,c: 0 unequal coefficients; xi-form against Y,Z,c: 0; F of section 2 on the (Y, c) series: 0 nonzero coefficients
+M 1 trial 2: z-form against Y,Z,c: 0 unequal coefficients; xi-form against Y,Z,c: 0; F of section 2 on the (Y, c) series: 0 nonzero coefficients
+lemma M holds at M = 1
+exit 0
+== /home/sprite/venv/bin/python cut_second_review_check.py lemma --M 3 --N 9 --trials 3
+M 3 trial 1: z-form against Y,Z,c: 0 unequal coefficients; xi-form against Y,Z,c: 0; F of section 2 on the (Y, c) series: 0 nonzero coefficients
+M 3 trial 2: z-form against Y,Z,c: 0 unequal coefficients; xi-form against Y,Z,c: 0; F of section 2 on the (Y, c) series: 0 nonzero coefficients
+lemma M holds at M = 3
+exit 0
+== /home/sprite/venv/bin/python cut_second_review_check.py lemma --M 5 --N 9 --trials 3
+M 5 trial 1: z-form against Y,Z,c: 0 unequal coefficients; xi-form against Y,Z,c: 0; F of section 2 on the (Y, c) series: 0 nonzero coefficients
+M 5 trial 2: z-form against Y,Z,c: 0 unequal coefficients; xi-form against Y,Z,c: 0; F of section 2 on the (Y, c) series: 0 nonzero coefficients
+lemma M holds at M = 5
+exit 0
+== /home/sprite/venv/bin/python cut_second_review_check.py lemma --M 9 --N 9 --trials 3
+M 9 trial 1: z-form against Y,Z,c: 0 unequal coefficients; xi-form against Y,Z,c: 0; F of section 2 on the (Y, c) series: 0 nonzero coefficients
+M 9 trial 2: z-form against Y,Z,c: 0 unequal coefficients; xi-form against Y,Z,c: 0; F of section 2 on the (Y, c) series: 0 nonzero coefficients
+lemma M holds at M = 9
+exit 0
+== /home/sprite/venv/bin/python cut_second_review_check.py lemma --M 9 --N 9 --trials 1 --mutate swap
+lemma M FAILS at M = 9
+exit 1
+== /home/sprite/venv/bin/python cut_second_review_check.py lemma --M 9 --N 9 --trials 1 --mutate oneshot
+lemma M FAILS at M = 9
+exit 1
+== /home/sprite/venv/bin/python cut_second_review_check.py lemma --M 9 --N 9 --trials 1 --mutate ximix
+lemma M FAILS at M = 9
+exit 1
+== /home/sprite/venv/bin/python cut_second_review_check.py lemma --M 9 --N 9 --trials 1 --mutate cutlate
+lemma M FAILS at M = 9
+exit 1
+== /home/sprite/venv/bin/python cut_second_review_check.py lemma --M 9 --N 9 --trials 1 --mutate vshift
+lemma M FAILS at M = 9
+exit 1
+== /home/sprite/venv/bin/python cut_second_review_check.py lemma --M 9 --N 9 --trials 1 --mutate frho
+lemma M FAILS at M = 9
+exit 1
+== /home/sprite/venv/bin/python nk_cut_second_compare.py
+25  omega     trunc_cut.csv         2.655e-15     5.426e-15  yes
+30 of 30 comparisons meet, at 13 values of M
+exit 0
+== /home/sprite/venv/bin/python nk_cut_second_compare.py --mutate shift
+0 of 30 comparisons meet, at 13 values of M
+exit 1
+== table 1..13 from no stored center
+Thu Dec 24 09:37:56 PM UTC 2026
+table exit 0
+table rows identical to data/nk_cut_second.csv (diff exit 0)
+== /home/sprite/venv/bin/python cut_second_review_check.py y0 --centre /home/sprite/out360cutsecrev/fresh2/centre_M3.json
+  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [1 s]
+y0 check passes
+exit 0
+== /home/sprite/venv/bin/python cut_second_review_check.py original --centre /home/sprite/out360cutsecrev/fresh2/centre_M3.json
+  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.421124e-02  bound 1.930281e+00  ratio 0.0125
+original check passes
+exit 0
+== /home/sprite/venv/bin/python cut_second_review_check.py deriv --count 3 --centre /home/sprite/out360cutsecrev/fresh2/centre_M3.json
+  w (  0,   0): largest |central difference - own column| over every row: 1.06e-22
+derivative check passes
+exit 0
+== /home/sprite/venv/bin/python cut_second_review_check.py y0 --centre /home/sprite/out360cutsecrev/fresh2/centre_M9.json
+  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]
+y0 check passes
+exit 0
+== /home/sprite/venv/bin/python cut_second_review_check.py original --centre /home/sprite/out360cutsecrev/fresh2/centre_M9.json
+  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093
+original check passes
+exit 0
+== /home/sprite/venv/bin/python cut_second_review_check.py deriv --count 3 --centre /home/sprite/out360cutsecrev/fresh2/centre_M9.json
+  w (  0,   0): largest |central difference - own column| over every row: 2.12e-22
+derivative check passes
+exit 0
+== /home/sprite/venv/bin/python cut_second_review_check.py columns --centre /home/sprite/out360cutsecrev/fresh2/centre_M9.json --all-window
+[    3 s] program: Z 0.666821 (block 0.594059, win_Y 0.666821, win_c 0.337195, farj 0.317191 0.170074)
+[   78 s] block of DF formed; |DF - program's float DF| (weighted, largest entry): 6.212e-16
+[  105 s] block columns: largest |I - A DF| column sum (own) 0.373471, program's bound 0.594059
+[  160 s] Y columns in the window and beyond done
+[  197 s] c columns in the window and beyond done
+class          columns   own/bound: smallest  largest
+block Y           610      0.0001    0.6333
+block c           671      0.0001    0.7321
+omega column        1      0.0005    0.0005
+window Y          501      0.8401    0.8851
+far Y              66      0.0358    0.8278
+window c          551      0.6990    0.7390
+far c              72      0.0180    0.6868
+columns check passes: every own column sum is below the printed bound
+exit 0
+== /home/sprite/venv/bin/python cut_second_review_check.py columns --centre /home/sprite/out360cutsecrev/fresh2/centre_M9.json --mutate plant
+window c           44      0.8602    0.9039
+far c              72      0.0220    0.8451
+columns check FAILS: 1355 violations
+exit 1
+== /home/sprite/venv/bin/python cut_second_review_check.py kcheck --centre /home/sprite/out360cutsecrev/fresh2/centre_M3.json
+  direction c(2,2) : block part of |A (DF(x) - DF(xbar))| = 5.6232e-04  against Aop K(r) r = 3.5708e-01  ratio 0.0016
+  direction c(5,-2): block part of |A (DF(x) - DF(xbar))| = 5.5855e-04  against Aop K(r) r = 3.5708e-01  ratio 0.0016
+K check passes (a necessary condition: the bound covers these points)
+exit 0
+== /home/sprite/venv/bin/python cut_second_review_check.py kcheck --centre /home/sprite/out360cutsecrev/fresh2/centre_M9.json --only omega+;c(1,0);Y(0,1)
+  direction Y(0,1) : block part of |A (DF(x) - DF(xbar))| = 2.4449e-04  against Aop K(r) r = 3.3003e-01  ratio 0.0007
+  direction c(1,0) : block part of |A (DF(x) - DF(xbar))| = 4.8013e-04  against Aop K(r) r = 3.3003e-01  ratio 0.0015
+K check passes (a necessary condition: the bound covers these points)
+exit 0
+== /home/sprite/venv/bin/python cut_second_review_check.py selftest --dir /home/sprite/out360cutsecrev/fresh2
+ok  exit 0 (want 0)   0.9 s  lemma --M 3 
+ok  exit 1 (want 1)   1.1 s  lemma --M 3 --mutate swap
+ok  exit 1 (want 1)   1.5 s  lemma --M 3 --mutate oneshot
+ok  exit 1 (want 1)   1.0 s  lemma --M 3 --mutate ximix
+ok  exit 1 (want 1)   0.8 s  lemma --M 3 --mutate cutlate
+ok  exit 1 (want 1)   0.8 s  lemma --M 3 --mutate vshift
+ok  exit 1 (want 1)   0.8 s  lemma --M 3 --mutate frho
+ok  exit 0 (want 0)   3.5 s  lemma --M 9 
+ok  exit 0 (want 0)   1.7 s  y0 --centre centre_M3.json 
+ok  exit 1 (want 1)   1.8 s  y0 --centre centre_M3.json --mutate dropend
+ok  exit 0 (want 0)  10.1 s  columns --centre centre_M3.json 
+ok  exit 1 (want 1)   9.9 s  columns --centre centre_M3.json --mutate plant
+ok  exit 0 (want 0)   2.2 s  original --centre centre_M3.json 
+ok  exit 1 (want 1)   2.2 s  original --centre centre_M3.json --mutate noexp
+ok  exit 1 (want 1)   2.1 s  original --centre centre_M3.json --mutate tight
+ok  exit 0 (want 0)   6.9 s  deriv --centre centre_M3.json --count 3 
+ok  exit 1 (want 1)   7.2 s  deriv --centre centre_M3.json --count 3 --mutate plant
+ok  exit 0 (want 0)  73.0 s  kcheck --centre centre_M3.json 
+ok  exit 1 (want 1)  73.8 s  kcheck --centre centre_M3.json --mutate tightK
+exit 0
+== /home/sprite/venv/bin/python nk_cut_second.py verify --centre /home/sprite/out360cutsecrev/fresh2/centre_M9.json --mutate wshift
+  does NOT close: Z < 1, but p(r) >= 0 for every r: Y0 is too large
+  2.7 s
+exit 1
+== /home/sprite/venv/bin/python nk_cut_second.py verify --centre /home/sprite/out360cutsecrev/fresh2/centre_M9.json --mutate ainv
+  does NOT close: Z >= 1
+  2.8 s
+exit 1
+== /home/sprite/venv/bin/python nk_cut_second.py verify --centre /home/sprite/out360cutsecrev/fresh2/centre_M9.json --mutate drop
+  does NOT close: Z < 1, but p(r) >= 0 for every r: Y0 is too large
+  2.7 s
+exit 1
+== /home/sprite/venv/bin/python nk_cut_second.py verify --centre /home/sprite/out360cutsecrev/fresh2/centre_M9.json --mutate early
+  does NOT close: Z < 1, but p(r) >= 0 for every r: Y0 is too large
+  2.7 s
+exit 1
+== /home/sprite/venv/bin/python nk_cut_second.py verify --centre /home/sprite/out360cutsecrev/fresh2/centre_M9.json --mutate late
+  does NOT close: Z < 1, but p(r) >= 0 for every r: Y0 is too large
+  2.6 s
+exit 1
+== /home/sprite/venv/bin/python nk_cut_second.py verify --centre /home/sprite/out360cutsecrev/fresh2/centre_M9.json --probe 3 --mutate tabs
+  probe: 31 failures
+  probe FAILS
+  9.3 s
+exit 1
+== /home/sprite/venv/bin/python nk_cut_second.py verify --centre /home/sprite/out360cutsecrev/fresh2/centre_M9.json --probe 3 --mutate farj
+  probe: 7 failures
+  probe FAILS
+  9.4 s
+exit 1
+== /home/sprite/venv/bin/python nk_cut_second.py verify --centre /home/sprite/out360cutsecrev/fresh2/centre_M9.json --probe 3
+  probe omega column: 1 columns, measured/bound in [1.000, 1.000]
+  probe passes
+  9.5 s
+exit 0
+FINAL DONE
+Thu Dec 24 09:57:34 PM UTC 2026
+table 15..25 exit 0
+rows 15..25 diff exit 0
+M 15 y0 exit 0
+M 15 original exit 0
+M 17 y0 exit 0
+M 17 original exit 0
+M 19 y0 exit 0
+M 19 original exit 0
+M 21 y0 exit 0
+M 21 original exit 0
+M 23 y0 exit 0
+M 23 original exit 0
+M 25 y0 exit 0
+M 25 original exit 0
+y0 dropend exit 1

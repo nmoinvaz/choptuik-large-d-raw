@@ -1,0 +1,41 @@
+{
+ "name": "w_block_Y",
+ "function": "Bounds.columns",
+ "what": "block Y rows of a window column weighted 1 instead of the column sums of |A_B|",
+ "old": "WY[inY] = s.v[:B.nY]",
+ "new": "WY[inY] = 1.0",
+ "program_exit": 1,
+ "program_seconds": 11.302489995956421,
+ "closes": 1,
+ "not_closed": 0,
+ "probe_fail": 4,
+ "Z": 0.594059,
+ "Y0": 2.1824e-18,
+ "r_max": 4.217e-10,
+ "r_orig": 1.493e-11,
+ "program_tail": [
+  "  PROBE FAIL Y power 61 harmonic -9 (window): measured 0.456538 > bound 0.442008",
+  "  PROBE FAIL Y power 61 harmonic -9 (window): measured 0.456538 > bound 0.442008",
+  "  PROBE FAIL Y power 61 harmonic 9 (window): measured 0.456538 > bound 0.442008"
+ ],
+ "table_exit": 0,
+ "compare_exit": 0,
+ "compare_tail": [
+  "5 of 5 comparisons meet, at 2 values of M"
+ ],
+ "own_y0_exit": 0,
+ "own_y0_tail": [
+  "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+  "y0 check passes"
+ ],
+ "own_original_exit": 0,
+ "own_original_tail": [
+  "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+  "original check passes"
+ ],
+ "own_columns_exit": 1,
+ "own_columns_tail": [
+  "far c              72      0.0180    0.6868",
+  "columns check FAILS: 1 violations"
+ ]
+}

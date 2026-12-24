@@ -1,0 +1,131 @@
+M 9: python-flint 0.9.0, FLINT 3.6.0, block powers <= 60 (n = 1282), Jw 110, rho 5/128, kappa 4 16, mutate None
+  block   0.594059
+  win_Y   0.666821
+  win_c   0.337195
+  farj_Y  0.317191
+  farj_c  0.170074
+  Z       0.666821
+  Y0 2.1824e-18  |A| 3.0974e+06
+  CLOSES: one zero within 6.683e-18 of the center, and no other within 3.548e-10
+  without c: unique within |Y - Ybar|_1 + |omega - wbar| <= 1.257e-11
+  Delta = 2 pi / omega in [1.64389466342629385 +/- 4.75e-18]
+  omega / omega_inf in [0.99999944435229691 +/- 3.49e-18],  A = 2.719204124438
+  probe block: 19 columns, measured/bound in [0.000, 0.657]
+  probe window: 22 columns, measured/bound in [0.701, 0.885]
+  probe far power: 10 columns, measured/bound in [0.272, 0.799]
+  probe omega column: 1 columns, measured/bound in [1.000, 1.000]
+  probe passes
+  10.3 s
+plain exit 0
+== wshift
+M 9: python-flint 0.9.0, FLINT 3.6.0, block powers <= 60 (n = 1282), Jw 110, rho 5/128, kappa 4 16, mutate wshift
+  block   0.594059
+  win_Y   0.666821
+  win_c   0.337195
+  farj_Y  0.317191
+  farj_c  0.170074
+  Z       0.666821
+  Y0 1.7822e-03  |A| 3.0974e+06
+  does NOT close: Z < 1, but p(r) >= 0 for every r: Y0 is too large
+  3.0 s
+mutate wshift exit 1
+== ainv
+M 9: python-flint 0.9.0, FLINT 3.6.0, block powers <= 60 (n = 1282), Jw 110, rho 5/128, kappa 4 16, mutate ainv
+  block   1.694059
+  win_Y   1.013011
+  win_c   0.461638
+  farj_Y  0.317191
+  farj_c  0.170074
+  Z       1.694059
+  Y0 2.1824e-18  |A| 6.5046e+06
+  does NOT close: Z >= 1
+  2.9 s
+mutate ainv exit 1
+== drop
+M 9: python-flint 0.9.0, FLINT 3.6.0, block powers <= 60 (n = 1282), Jw 110, rho 5/128, kappa 4 16, mutate drop
+  block   0.594059
+  win_Y   0.666821
+  win_c   0.337195
+  farj_Y  0.317191
+  farj_c  0.170074
+  Z       0.666821
+  Y0 3.8993e+00  |A| 3.0974e+06
+  does NOT close: Z < 1, but p(r) >= 0 for every r: Y0 is too large
+  2.8 s
+mutate drop exit 1
+== early
+M 9: python-flint 0.9.0, FLINT 3.6.0, block powers <= 60 (n = 1282), Jw 110, rho 5/128, kappa 4 16, mutate early
+  block   0.593572
+  win_Y   0.666821
+  win_c   0.337075
+  farj_Y  0.317191
+  farj_c  0.170000
+  Z       0.666821
+  Y0 1.1734e+00  |A| 3.0975e+06
+  does NOT close: Z < 1, but p(r) >= 0 for every r: Y0 is too large
+  2.7 s
+mutate early exit 1
+== late
+M 9: python-flint 0.9.0, FLINT 3.6.0, block powers <= 60 (n = 1282), Jw 110, rho 5/128, kappa 4 16, mutate late
+  block   0.594059
+  win_Y   0.666821
+  win_c   0.337195
+  farj_Y  0.317191
+  farj_c  0.170143
+  Z       0.666821
+  Y0 1.9996e+00  |A| 3.0974e+06
+  does NOT close: Z < 1, but p(r) >= 0 for every r: Y0 is too large
+  2.8 s
+mutate late exit 1
+== tabs
+M 9: python-flint 0.9.0, FLINT 3.6.0, block powers <= 60 (n = 1282), Jw 110, rho 5/128, kappa 4 16, mutate tabs
+  block   0.297029
+  win_Y   0.333411
+  win_c   0.168597
+  farj_Y  0.317191
+  farj_c  0.170074
+  Z       0.333411
+  Y0 2.1824e-18  |A| 3.0974e+06
+  CLOSES: one zero within 3.350e-18 of the center, and no other within 7.079e-10
+  without c: unique within |Y - Ybar|_1 + |omega - wbar| <= 2.507e-11
+  Delta = 2 pi / omega in [1.64389466342629385 +/- 3.31e-18]
+  omega / omega_inf in [0.99999944435229691 +/- 2.62e-18],  A = 2.719204124438
+  PROBE FAIL Y power 50 harmonic 9 (block): measured 0.000311681 > bound 0.000278638
+  PROBE FAIL Y power 53 harmonic -1 (block): measured 0.00286237 > bound 0.0028283
+  PROBE FAIL Y power 58 harmonic 7 (block): measured 0.0362041 > bound 0.033382
+  PROBE FAIL Y power 58 harmonic -1 (block): measured 0.0469329 > bound 0.0419256
+  PROBE FAIL Y power 59 harmonic 1 (block): measured 0.0776426 > bound 0.0711895
+  probe block: 19 columns, measured/bound in [0.000, 1.314]
+  probe window: 22 columns, measured/bound in [1.402, 1.770]
+  probe far power: 10 columns, measured/bound in [0.272, 0.799]
+  probe omega column: 1 columns, measured/bound in [1.000, 1.000]
+  probe: 31 failures
+  probe FAILS
+  9.6 s
+mutate tabs exit 1
+== farj
+M 9: python-flint 0.9.0, FLINT 3.6.0, block powers <= 60 (n = 1282), Jw 110, rho 5/128, kappa 4 16, mutate farj
+  block   0.594059
+  win_Y   0.666821
+  win_c   0.337195
+  farj_Y  0.158596
+  farj_c  0.085037
+  Z       0.666821
+  Y0 2.1824e-18  |A| 3.0974e+06
+  CLOSES: one zero within 6.683e-18 of the center, and no other within 3.548e-10
+  without c: unique within |Y - Ybar|_1 + |omega - wbar| <= 1.257e-11
+  Delta = 2 pi / omega in [1.64389466342629385 +/- 4.75e-18]
+  omega / omega_inf in [0.99999944435229691 +/- 3.49e-18],  A = 2.719204124438
+  PROBE FAIL Y power 115 harmonic -1 (far power): measured 0.253493 > bound 0.158596
+  PROBE FAIL Y power 150 harmonic -7 (far power): measured 0.184045 > bound 0.158596
+  PROBE FAIL Y power 126 harmonic -1 (far power): measured 0.231512 > bound 0.158596
+  PROBE FAIL Y power 111 harmonic -9 (far power): measured 0.220133 > bound 0.158596
+  PROBE FAIL Y power 111 harmonic 9 (far power): measured 0.220133 > bound 0.158596
+  probe block: 19 columns, measured/bound in [0.000, 0.657]
+  probe window: 22 columns, measured/bound in [0.701, 0.885]
+  probe far power: 10 columns, measured/bound in [0.544, 1.598]
+  probe omega column: 1 columns, measured/bound in [1.000, 1.000]
+  probe: 7 failures
+  probe FAILS
+  9.7 s
+mutate farj exit 1

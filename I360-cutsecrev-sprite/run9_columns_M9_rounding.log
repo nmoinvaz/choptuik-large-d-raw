@@ -1,0 +1,16 @@
+[    3 s] program: Z 0.666821 (block 0.594059, win_Y 0.666821, win_c 0.337195, farj 0.317191 0.170074)
+[   75 s] block of DF formed; |DF - program's float DF| (weighted, largest entry): 6.212e-16
+[  101 s] rounding model: largest entry error / its allowance 0.024 (0 entries outside the allowance's support); product error / gamma(n + 4) (v^T |DF^w|) 0.002
+[  124 s] block columns: largest |I - A DF| column sum (own) 0.373471, program's bound 0.594059
+[  177 s] Y columns in the window and beyond done
+[  214 s] c columns in the window and beyond done
+class          columns   own/bound: smallest  largest
+block Y           610      0.0001    0.6333
+block c           671      0.0001    0.7321
+omega column        1      0.0005    0.0005
+window Y          501      0.8401    0.8851
+far Y              66      0.0358    0.8278
+window c          551      0.6990    0.7390
+far c              72      0.0180    0.6868
+columns check passes: every own column sum is below the printed bound
+exit 0

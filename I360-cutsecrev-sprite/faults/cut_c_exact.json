@@ -1,0 +1,41 @@
+{
+ "name": "cut_c_exact",
+ "function": "Centre.exact",
+ "what": "[YY] cut to M instead of M + 1 in the residual",
+ "old": "Y2i = cutc(conv_int(s.Y, s.Y), M - 1 if mutate == \"early\" else M + 1)",
+ "new": "Y2i = cutc(conv_int(s.Y, s.Y), M if mutate == \"early\" else M)",
+ "program_exit": 1,
+ "program_seconds": 10.187933683395386,
+ "closes": 0,
+ "not_closed": 1,
+ "probe_fail": 5,
+ "Z": 0.666821,
+ "Y0": 1.1734,
+ "r_max": null,
+ "r_orig": null,
+ "program_tail": [
+  "  PROBE FAIL c power 2 harmonic -6 (block): measured 0.00318553 > bound 2.59442e-08",
+  "  PROBE FAIL c power 1 harmonic -6 (block): measured 0.00312944 > bound 1.55063e-08",
+  "  PROBE FAIL c power 0 harmonic 6 (block): measured 0.00319154 > bound 9.01807e-09"
+ ],
+ "table_exit": 1,
+ "compare_exit": 1,
+ "compare_tail": [
+  "FileNotFoundError: [Errno 2] No such file or directory: '/home/sprite/out360cutsecrev/faults/cut_c_exact/data/nk_cut_second.csv'"
+ ],
+ "own_y0_exit": 1,
+ "own_y0_tail": [
+  "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [4 s]",
+  "y0 check FAILS"
+ ],
+ "own_original_exit": 1,
+ "own_original_tail": [
+  "                           ~~~^^^^^^",
+  "ValueError: min() iterable argument is empty"
+ ],
+ "own_columns_exit": 1,
+ "own_columns_tail": [
+  "far c              72      0.0180    0.6871",
+  "columns check FAILS: 526 violations"
+ ]
+}

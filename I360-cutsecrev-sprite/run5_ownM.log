@@ -1,0 +1,192 @@
+== M 5 y0
+  stray harmonics (Y even or c odd): 0; entries breaking the conjugate symmetry mu -> -mu: 0; rows of Y 61, of c 61
+M 5: largest |own F - program's F| over every coefficient: 6.151e-210  (own has 1080 Y and 1268 c coefficients)
+  F_omega own: 0j
+  Y0 own 1.623938e-19  program 1.623938e-19  ratio 0.999999999  (the program multiplies by 1 + 1e-9 and rounds each ball up)
+  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [1 s]
+y0 check passes
+exit 0
+== M 5 original
+M 5: own N(Y) 12.3133414 (program 12.3133414), N(c) 1.50337636 (program 1.50337636), |F_c|_1 6.4094e-21, omega 3.819186745825
+  own radii: r_min 4.6861e-19 r_max 3.9596e-10;  program (4-digit grid): r_min 4.7315e-19 r_max 3.7584e-10
+  own radius of uniqueness without c: 1.4221e-11   program 1.4221e-11
+  planted: |Y'-Y|_1 = 1e-08: |c' - c|_1 = 2.158109e-10  bound 1.589319e-08  ratio 0.0136
+  planted: |Y'-Y|_1 = 0.001: |c' - c|_1 = 2.172916e-05  bound 1.589766e-03  ratio 0.0137
+  planted: |Y'-Y|_1 = 0.3: |c' - c|_1 = 7.043979e-03  bound 5.191660e-01  ratio 0.0136
+  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.299983e-02  bound 2.124146e+00  ratio 0.0108
+original check passes
+exit 0
+== M 5 deriv --count 3
+  Y (  0,   1): largest |central difference - own column| over every row: 1.26e-29
+  Y (  0,  -5): largest |central difference - own column| over every row: 3.23e-27
+  c (  0,   0): largest |central difference - own column| over every row: 2.74e-22
+  c (  0,   6): largest |central difference - own column| over every row: 2.74e-22
+  Y (  1,  -5): largest |central difference - own column| over every row: 2.07e-25
+  Y (  2,  -1): largest |central difference - own column| over every row: 5.42e-20
+  Y (  5,   5): largest |central difference - own column| over every row: 6.62e-24
+  c ( 30,  -2): largest |central difference - own column| over every row: 1.71e-23
+  c (180,  -4): largest |central difference - own column| over every row: 3.01e-24
+  c (180,  -6): largest |central difference - own column| over every row: 3.01e-24
+  w (  0,   0): largest |central difference - own column| over every row: 2.58e-26
+derivative check passes
+exit 0
+== M 5 columns
+[    1 s] program: Z 0.653456 (block 0.558106, win_Y 0.653456, win_c 0.327979, farj 0.313459 0.165983)
+[   18 s] block of DF formed; |DF - program's float DF| (weighted, largest entry): 5.215e-16
+[   23 s] block columns: largest |I - A DF| column sum (own) 0.347816, program's bound 0.558106
+[   26 s] Y columns in the window and beyond done
+[   28 s] c columns in the window and beyond done
+class          columns   own/bound: smallest  largest
+block Y           366      0.0001    0.6313
+block c           427      0.0002    0.7708
+omega column        1      0.0004    0.0004
+window Y           44      0.8430    0.8900
+far Y              42      0.0361    0.8196
+window c           45      0.6994    0.7478
+far c              48      0.0181    0.6809
+columns check passes: every own column sum is below the printed bound
+exit 0
+== M 7 y0
+  stray harmonics (Y even or c odd): 0; entries breaking the conjugate symmetry mu -> -mu: 0; rows of Y 61, of c 61
+M 7: largest |own F - program's F| over every coefficient: 5.970e-210  (own has 1440 Y and 1630 c coefficients)
+  F_omega own: 0j
+  Y0 own 6.420557e-19  program 6.420557e-19  ratio 0.999999999  (the program multiplies by 1 + 1e-9 and rounds each ball up)
+  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]
+y0 check passes
+exit 0
+== M 7 original
+M 7: own N(Y) 12.4663275 (program 12.4663275), N(c) 1.50921506 (program 1.50921506), |F_c|_1 2.5795e-20, omega 3.822233599645
+  own radii: r_min 1.9087e-18 r_max 3.6797e-10;  program (4-digit grid): r_min 1.9953e-18 r_max 3.5481e-10
+  own radius of uniqueness without c: 1.2754e-11   program 1.2754e-11
+  planted: |Y'-Y|_1 = 1e-08: |c' - c|_1 = 2.142407e-10  bound 1.676235e-08  ratio 0.0128
+  planted: |Y'-Y|_1 = 0.001: |c' - c|_1 = 2.244409e-05  bound 1.676711e-03  ratio 0.0134
+  planted: |Y'-Y|_1 = 0.3: |c' - c|_1 = 6.979745e-03  bound 5.479683e-01  ratio 0.0127
+  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.414326e-02  bound 2.245939e+00  ratio 0.0107
+original check passes
+exit 0
+== M 7 deriv --count 3
+  Y (  0,   1): largest |central difference - own column| over every row: 2.12e-22
+  Y (  0,  -7): largest |central difference - own column| over every row: 3.16e-30
+  c (  0,   0): largest |central difference - own column| over every row: 8.62e-23
+  c (  0,   8): largest |central difference - own column| over every row: 8.62e-23
+  Y (  1,  -5): largest |central difference - own column| over every row: 2.58e-26
+  Y (  2,   3): largest |central difference - own column| over every row: 1.29e-26
+  Y (  5,   1): largest |central difference - own column| over every row: 5.29e-23
+  c ( 30,  -2): largest |central difference - own column| over every row: 2.12e-22
+  c (180,  -8): largest |central difference - own column| over every row: 1.87e-24
+  c (180,  -4): largest |central difference - own column| over every row: 3.31e-24
+  w (  0,   0): largest |central difference - own column| over every row: 1.62e-27
+derivative check passes
+exit 0
+== M 7 columns
+[    2 s] program: Z 0.663609 (block 0.585136, win_Y 0.663609, win_c 0.334979, farj 0.316341 0.169115)
+[   39 s] block of DF formed; |DF - program's float DF| (weighted, largest entry): 8.026e-16
+[   51 s] block columns: largest |I - A DF| column sum (own) 0.366909, program's bound 0.585136
+[   57 s] Y columns in the window and beyond done
+[   60 s] c columns in the window and beyond done
+class          columns   own/bound: smallest  largest
+block Y           488      0.0002    0.6324
+block c           549      0.0002    0.7472
+omega column        1      0.0008    0.0008
+window Y           41      0.8407    0.8874
+far Y              54      0.0359    0.8255
+window c           42      0.6994    0.7428
+far c              60      0.0180    0.6850
+columns check passes: every own column sum is below the printed bound
+exit 0
+== M 11 y0
+  stray harmonics (Y even or c odd): 0; entries breaking the conjugate symmetry mu -> -mu: 0; rows of Y 61, of c 61
+M 11: largest |own F - program's F| over every coefficient: 5.868e-210  (own has 2160 Y and 2354 c coefficients)
+  F_omega own: 0j
+  Y0 own 7.544304e-18  program 7.544304e-18  ratio 0.999999999  (the program multiplies by 1 + 1e-9 and rounds each ball up)
+  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [5 s]
+y0 check passes
+exit 0
+== M 11 original
+M 11: own N(Y) 12.5249944 (program 12.5249944), N(c) 1.51153217 (program 1.51153217), |F_c|_1 3.0066e-19, omega 3.822135923175
+  own radii: r_min 2.2718e-17 r_max 3.5479e-10;  program (4-digit grid): r_min 2.3714e-17 r_max 3.3497e-10
+  own radius of uniqueness without c: 1.1804e-11   program 1.1804e-11
+  planted: |Y'-Y|_1 = 1e-08: |c' - c|_1 = 2.115118e-10  bound 1.711034e-08  ratio 0.0124
+  planted: |Y'-Y|_1 = 0.001: |c' - c|_1 = 2.314667e-05  bound 1.711521e-03  ratio 0.0135
+  planted: |Y'-Y|_1 = 0.3: |c' - c|_1 = 7.205830e-03  bound 5.595051e-01  ratio 0.0129
+  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.296607e-02  bound 2.294778e+00  ratio 0.0100
+original check passes
+exit 0
+== M 11 deriv --count 3
+  Y (  0,   1): largest |central difference - own column| over every row: 6.62e-24
+  Y (  0, -11): largest |central difference - own column| over every row: 1.29e-26
+  c (  0,   0): largest |central difference - own column| over every row: 2.89e-22
+  c (  0,  12): largest |central difference - own column| over every row: 2.89e-22
+  Y (  1,  -9): largest |central difference - own column| over every row: 1.32e-23
+  Y (  2,  -1): largest |central difference - own column| over every row: 1.65e-24
+  Y (  5,  11): largest |central difference - own column| over every row: 2.58e-26
+  c ( 30,  -4): largest |central difference - own column| over every row: 2.28e-23
+  c (180,  -6): largest |central difference - own column| over every row: 5.42e-20
+  c (180, -12): largest |central difference - own column| over every row: 5.42e-20
+  w (  0,   0): largest |central difference - own column| over every row: 5.29e-23
+derivative check passes
+exit 0
+== M 11 columns
+[    4 s] program: Z 0.667912 (block 0.597136, win_Y 0.667912, win_c 0.337956, farj 0.317480 0.170402)
+[  131 s] block of DF formed; |DF - program's float DF| (weighted, largest entry): 1.241e-15
+[  175 s] block columns: largest |I - A DF| column sum (own) 0.375774, program's bound 0.597136
+[  186 s] Y columns in the window and beyond done
+[  192 s] c columns in the window and beyond done
+class          columns   own/bound: smallest  largest
+block Y           732      0.0001    0.6342
+block c           793      0.0001    0.7505
+omega column        1      0.0007    0.0007
+window Y           41      0.8400    0.8826
+far Y              42      0.0358    0.8286
+window c           42      0.6986    0.7354
+far c              48      0.0180    0.6874
+columns check passes: every own column sum is below the printed bound
+exit 0
+== M 13 y0
+  stray harmonics (Y even or c odd): 0; entries breaking the conjugate symmetry mu -> -mu: 0; rows of Y 61, of c 61
+M 13: largest |own F - program's F| over every coefficient: 5.791e-210  (own has 2520 Y and 2716 c coefficients)
+  F_omega own: 0j
+  Y0 own 2.324591e-17  program 2.324591e-17  ratio 0.999999999  (the program multiplies by 1 + 1e-9 and rounds each ball up)
+  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [7 s]
+y0 check passes
+exit 0
+== M 13 original
+M 13: own N(Y) 12.5297305 (program 12.5297305), N(c) 1.51173115 (program 1.51173115), |F_c|_1 9.1977e-19, omega 3.822135905597
+  own radii: r_min 7.0077e-17 r_max 3.5359e-10;  program (4-digit grid): r_min 7.0795e-17 r_max 3.3497e-10
+  own radius of uniqueness without c: 1.1785e-11   program 1.1785e-11
+  planted: |Y'-Y|_1 = 1e-08: |c' - c|_1 = 2.206638e-10  bound 1.713891e-08  ratio 0.0129
+  planted: |Y'-Y|_1 = 0.001: |c' - c|_1 = 2.229682e-05  bound 1.714379e-03  ratio 0.0130
+  planted: |Y'-Y|_1 = 0.3: |c' - c|_1 = 6.190110e-03  bound 5.604524e-01  ratio 0.0110
+  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.191721e-02  bound 2.298789e+00  ratio 0.0095
+original check passes
+exit 0
+== M 13 deriv --count 3
+  Y (  0,   1): largest |central difference - own column| over every row: 4.24e-22
+  Y (  0, -13): largest |central difference - own column| over every row: 6.62e-24
+  c (  0,   0): largest |central difference - own column| over every row: 2.90e-22
+  c (  0,  14): largest |central difference - own column| over every row: 2.90e-22
+  Y (  1, -11): largest |central difference - own column| over every row: 8.27e-25
+  Y (  2,  -3): largest |central difference - own column| over every row: 6.78e-21
+  Y (  5,   9): largest |central difference - own column| over every row: 1.65e-24
+  c ( 30,  -6): largest |central difference - own column| over every row: 1.08e-19
+  c (180,  -8): largest |central difference - own column| over every row: 1.69e-21
+  c (180, -14): largest |central difference - own column| over every row: 4.24e-22
+  w (  0,   0): largest |central difference - own column| over every row: 8.27e-25
+derivative check passes
+exit 0
+== M 13 columns
+[    6 s] program: Z 0.668279 (block 0.598181, win_Y 0.668279, win_c 0.338214, farj 0.317577 0.170514)
+[  206 s] block of DF formed; |DF - program's float DF| (weighted, largest entry): 7.991e-16
+[  282 s] block columns: largest |I - A DF| column sum (own) 0.376568, program's bound 0.598181
+[  299 s] Y columns in the window and beyond done
+[  310 s] c columns in the window and beyond done
+class          columns   own/bound: smallest  largest
+block Y           854      0.0001    0.6352
+block c           915      0.0002    0.8654
+omega column        1      0.0004    0.0004
+window Y           43      0.8399    0.8798
+far Y              48      0.0358    0.8289
+window c           43      0.6981    0.7319
+far c              54      0.0180    0.6867
+columns check passes: every own column sum is below the printed bound
+exit 0

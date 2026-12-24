@@ -1,0 +1,37 @@
+{
+ "name": "Aop_one",
+ "function": "Bounds.radii",
+ "what": "the norm of A left out of Z2",
+ "old": "s.Aop() * s.K(r) * r * r",
+ "new": "s.K(r) * r * r",
+ "program_exit": 0,
+ "program_seconds": 10.052814960479736,
+ "closes": 1,
+ "not_closed": 0,
+ "probe_fail": 0,
+ "Z": 0.666821,
+ "Y0": 2.1824e-18,
+ "r_max": 0.001059,
+ "r_orig": 3.751e-05,
+ "program_tail": [],
+ "table_exit": 0,
+ "compare_exit": 0,
+ "compare_tail": [
+  "5 of 5 comparisons meet, at 2 values of M"
+ ],
+ "own_y0_exit": 0,
+ "own_y0_tail": [
+  "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+  "y0 check passes"
+ ],
+ "own_original_exit": 1,
+ "own_original_tail": [
+  "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+  "original check FAILS"
+ ],
+ "own_columns_exit": 0,
+ "own_columns_tail": [
+  "far c              72      0.0180    0.6868",
+  "columns check passes: every own column sum is below the printed bound"
+ ]
+}

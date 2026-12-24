@@ -1,0 +1,1025 @@
+[
+ {
+  "name": "none",
+  "function": "-",
+  "what": "the program unchanged",
+  "old": null,
+  "new": null,
+  "program_exit": 0,
+  "program_seconds": 11.505112409591675,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 3.548e-10,
+  "r_orig": 1.257e-11,
+  "program_tail": [],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 0,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check passes: every own column sum is below the printed bound"
+  ]
+ },
+ {
+  "name": "w_block_c",
+  "function": "Bounds.columns",
+  "what": "block c rows of a window column weighted without kappa_in",
+  "old": "Wc[inC] = s.kin * s.v[B.nY:-1]",
+  "new": "Wc[inC] = s.v[B.nY:-1]",
+  "program_exit": 0,
+  "program_seconds": 11.472575187683105,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 3.548e-10,
+  "r_orig": 1.257e-11,
+  "program_tail": [],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 0,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check passes: every own column sum is below the printed bound"
+  ]
+ },
+ {
+  "name": "w_block_Y",
+  "function": "Bounds.columns",
+  "what": "block Y rows of a window column weighted 1 instead of the column sums of |A_B|",
+  "old": "WY[inY] = s.v[:B.nY]",
+  "new": "WY[inY] = 1.0",
+  "program_exit": 1,
+  "program_seconds": 11.302489995956421,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 4,
+  "Z": 0.594059,
+  "Y0": 2.1824e-18,
+  "r_max": 4.217e-10,
+  "r_orig": 1.493e-11,
+  "program_tail": [
+   "  PROBE FAIL Y power 61 harmonic -9 (window): measured 0.456538 > bound 0.442008",
+   "  PROBE FAIL Y power 61 harmonic -9 (window): measured 0.456538 > bound 0.442008",
+   "  PROBE FAIL Y power 61 harmonic 9 (window): measured 0.456538 > bound 0.442008"
+  ],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 1,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check FAILS: 1 violations"
+  ]
+ },
+ {
+  "name": "win_edge",
+  "function": "Bounds.columns",
+  "what": "the last block power counted as tail",
+  "old": "inY, inC = rY[0] <= s.JB, rC[0] <= s.JB",
+  "new": "inY, inC = rY[0] < s.JB, rC[0] < s.JB",
+  "program_exit": 1,
+  "program_seconds": 4.172728061676025,
+  "closes": 0,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": null,
+  "Y0": null,
+  "r_max": null,
+  "r_orig": null,
+  "program_tail": [],
+  "table_exit": 1,
+  "compare_exit": 1,
+  "compare_tail": [
+   "FileNotFoundError: [Errno 2] No such file or directory: '/home/sprite/out360cutsecrev/faults/win_edge/data/nk_cut_second.csv'"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [4 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 1,
+  "own_original_tail": [
+   "    ~~^^^^^",
+   "ValueError: NumPy boolean array indexing assignment cannot assign 610 input values to the 600 output values where the mask is true"
+  ],
+  "own_columns_exit": 1,
+  "own_columns_tail": [
+   "    ~~^^^^^",
+   "ValueError: NumPy boolean array indexing assignment cannot assign 610 input values to the 600 output values where the mask is true"
+  ]
+ },
+ {
+  "name": "rows_short",
+  "function": "Bounds.columns",
+  "what": "rows of the path sums stop J powers early",
+  "old": "R = Jw + 2 * s.JB + 1",
+  "new": "R = Jw + s.JB + 1",
+  "program_exit": 0,
+  "program_seconds": 10.514472961425781,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 3.548e-10,
+  "r_orig": 1.257e-11,
+  "program_tail": [],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [4 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 0,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check passes: every own column sum is below the printed bound"
+  ]
+ },
+ {
+  "name": "omega_tail",
+  "function": "Bounds.bounds_Z",
+  "what": "tail of the omega column halved",
+  "old": "tailw = Gw[~inB].sum() * INF",
+  "new": "tailw = Gw[~inB].sum() * INF * 0.5",
+  "program_exit": 1,
+  "program_seconds": 10.995657920837402,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 1,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 3.548e-10,
+  "r_orig": 1.257e-11,
+  "program_tail": [
+   "  PROBE FAIL omega column: tail 9.3647e-20 against 4.68235e-20, block rows differ by 0.0e+00"
+  ],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [4 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 0,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check passes: every own column sum is below the printed bound"
+  ]
+ },
+ {
+  "name": "omega_col",
+  "function": "Centre.exact",
+  "what": "omega column without the B' term",
+  "old": "Gw = dal * P2 + al * cZp",
+  "new": "Gw = dal * P2",
+  "program_exit": 1,
+  "program_seconds": 10.029664039611816,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 1,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 3.162e-10,
+  "r_orig": 1.12e-11,
+  "program_tail": [
+   "  PROBE FAIL omega column: tail 9.3647e-20 against 5.06468e-20, block rows differ by 4.8e-01"
+  ],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 1,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check FAILS: 1 violations"
+  ]
+ },
+ {
+  "name": "K_ww",
+  "function": "Bounds.K",
+  "what": "K's (omega, omega) pair: the cross term 2 A'B' counted once",
+  "old": "(a2 * b + 2 * a1 * b1 + a * b2) * cm ** 2 * Ym]",
+  "new": "(a2 * b + a1 * b1 + a * b2) * cm ** 2 * Ym]",
+  "program_exit": 0,
+  "program_seconds": 10.580119609832764,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 4.217e-10,
+  "r_orig": 1.493e-11,
+  "program_tail": [],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 1,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check FAILS"
+  ],
+  "own_columns_exit": 0,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check passes: every own column sum is below the printed bound"
+  ]
+ },
+ {
+  "name": "K_cw",
+  "function": "Bounds.K",
+  "what": "K's (c, omega) pair halved",
+  "old": "2 * (a1 * b + a * b1) * cm * Ym / kmin,",
+  "new": "(a1 * b + a * b1) * cm * Ym / kmin,",
+  "program_exit": 0,
+  "program_seconds": 10.88973093032837,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 3.548e-10,
+  "r_orig": 1.257e-11,
+  "program_tail": [],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 0,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check passes: every own column sum is below the printed bound"
+  ]
+ },
+ {
+  "name": "K_gamma",
+  "function": "Bounds.K",
+  "what": "no gamma: A, B taken at the center's omega",
+  "old": "g = 1 / (1 - r / w)",
+  "new": "g = 1.0",
+  "program_exit": 0,
+  "program_seconds": 9.75672197341919,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 3.548e-10,
+  "r_orig": 1.257e-11,
+  "program_tail": [],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 0,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check passes: every own column sum is below the printed bound"
+  ]
+ },
+ {
+  "name": "Aop_one",
+  "function": "Bounds.radii",
+  "what": "the norm of A left out of Z2",
+  "old": "s.Aop() * s.K(r) * r * r",
+  "new": "s.K(r) * r * r",
+  "program_exit": 0,
+  "program_seconds": 10.052814960479736,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 0.001059,
+  "r_orig": 3.751e-05,
+  "program_tail": [],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 1,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check FAILS"
+  ],
+  "own_columns_exit": 0,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check passes: every own column sum is below the printed bound"
+  ]
+ },
+ {
+  "name": "INF_one",
+  "function": "INF",
+  "what": "no cover for the rounding of sums of nonnegative floats",
+  "old": "INF = 1 + 1e-9",
+  "new": "INF = 1.0",
+  "program_exit": 0,
+  "program_seconds": 10.12446665763855,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 3.548e-10,
+  "r_orig": 1.257e-11,
+  "program_tail": [],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 0,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check passes: every own column sum is below the printed bound"
+  ]
+ },
+ {
+  "name": "gam_quarter",
+  "function": "gam",
+  "what": "rounding constant 4 (complex arithmetic) dropped",
+  "old": "return 4 * n * U / (1 - 4 * n * U)",
+  "new": "return n * U / (1 - n * U)",
+  "program_exit": 0,
+  "program_seconds": 10.341774463653564,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 3.548e-10,
+  "r_orig": 1.257e-11,
+  "program_tail": [],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 0,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check passes: every own column sum is below the printed bound"
+  ]
+ },
+ {
+  "name": "orig_exp",
+  "function": "Bounds.original",
+  "what": "no exp(rho |Y|^2 / 4) in the radius without c",
+  "old": "np.exp(rho * (s.nY_ + x) ** 2 / 4)",
+  "new": "1.0",
+  "program_exit": 0,
+  "program_seconds": 10.035242080688477,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 3.548e-10,
+  "r_orig": 5.137e-11,
+  "program_tail": [],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 1,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check FAILS"
+  ],
+  "own_columns_exit": 0,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check passes: every own column sum is below the printed bound"
+  ]
+ },
+ {
+  "name": "orig_Fc",
+  "function": "Bounds.original",
+  "what": "F_c(x) left out of the radius without c",
+  "old": "Fc = upper(s.e[\"Fc\"]).sum() * INF",
+  "new": "Fc = 0.0",
+  "program_exit": 0,
+  "program_seconds": 10.328172206878662,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 3.548e-10,
+  "r_orig": 1.257e-11,
+  "program_tail": [],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 1,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check FAILS"
+  ],
+  "own_columns_exit": 0,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check passes: every own column sum is below the printed bound"
+  ]
+ },
+ {
+  "name": "y0_tail",
+  "function": "Bounds.y0",
+  "what": "rows of F_Y above 2J left out of Y0",
+  "old": "FY[s.JB + 1:].sum()",
+  "new": "FY[s.JB + 1:2 * s.JB + 1].sum()",
+  "program_exit": 0,
+  "program_seconds": 9.955326795578003,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 3.548e-10,
+  "r_orig": 1.257e-11,
+  "program_tail": [],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 0,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check passes: every own column sum is below the printed bound"
+  ]
+ },
+ {
+  "name": "y0_cw",
+  "function": "Bounds.y0",
+  "what": "kappa_in left out of the c rows of Y0",
+  "old": "(s.v[B.nY:-1] * s.kin * inC).sum()",
+  "new": "(s.v[B.nY:-1] * inC).sum()",
+  "program_exit": 0,
+  "program_seconds": 10.325239896774292,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 3.548e-10,
+  "r_orig": 1.257e-11,
+  "program_tail": [],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [4 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 0,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check passes: every own column sum is below the printed bound"
+  ]
+ },
+ {
+  "name": "v_rows",
+  "function": "Bounds.__init__",
+  "what": "row sums of |A_B| instead of column sums",
+  "old": "s.v = np.abs(s.Aw).sum(0) * INF",
+  "new": "s.v = np.abs(s.Aw).sum(1) * INF",
+  "program_exit": 0,
+  "program_seconds": 10.052979946136475,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": 0.7164,
+  "Y0": 2.1824e-18,
+  "r_max": 7.499e-11,
+  "r_orig": 2.656e-12,
+  "program_tail": [],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 1,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check FAILS: 5 violations"
+  ]
+ },
+ {
+  "name": "far_Y2",
+  "function": "Bounds.bounds_Z",
+  "what": "the c-row term of the far Y column dropped",
+  "old": "+ 0.5 * rho * kf * nc * nY / (Jw + 2)) * INF",
+  "new": "+ 0.0 * rho * kf * nc * nY / (Jw + 2)) * INF",
+  "program_exit": 0,
+  "program_seconds": 10.252344608306885,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 3.548e-10,
+  "r_orig": 1.257e-11,
+  "program_tail": [],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 0,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check passes: every own column sum is below the printed bound"
+  ]
+ },
+ {
+  "name": "cut_E",
+  "function": "Operands.__init__",
+  "what": "harmonic cut of [Y e] one step early in the matrices",
+  "old": "E = grid(0, max(rC[0].max() - 1, 0), M + 1, 0)",
+  "new": "E = grid(0, max(rC[0].max() - 1, 0), M - 1, 0)",
+  "program_exit": 1,
+  "program_seconds": 10.204381942749023,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 5,
+  "Z": 0.66668,
+  "Y0": 2.1824e-18,
+  "r_max": 3.548e-10,
+  "r_orig": 1.257e-11,
+  "program_tail": [
+   "  PROBE FAIL Y power 1 harmonic 1 (block): measured 0.00029451 > bound 2.65946e-09",
+   "  PROBE FAIL Y power 2 harmonic 9 (block): measured 0.150002 > bound 2.87746e-09",
+   "  PROBE FAIL Y power 0 harmonic -7 (block): measured 0.0373644 > bound 1.56395e-09"
+  ],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 1,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check FAILS: 510 violations"
+  ]
+ },
+ {
+  "name": "cut_c_exact",
+  "function": "Centre.exact",
+  "what": "[YY] cut to M instead of M + 1 in the residual",
+  "old": "Y2i = cutc(conv_int(s.Y, s.Y), M - 1 if mutate == \"early\" else M + 1)",
+  "new": "Y2i = cutc(conv_int(s.Y, s.Y), M if mutate == \"early\" else M)",
+  "program_exit": 1,
+  "program_seconds": 10.187933683395386,
+  "closes": 0,
+  "not_closed": 1,
+  "probe_fail": 5,
+  "Z": 0.666821,
+  "Y0": 1.1734,
+  "r_max": null,
+  "r_orig": null,
+  "program_tail": [
+   "  PROBE FAIL c power 2 harmonic -6 (block): measured 0.00318553 > bound 2.59442e-08",
+   "  PROBE FAIL c power 1 harmonic -6 (block): measured 0.00312944 > bound 1.55063e-08",
+   "  PROBE FAIL c power 0 harmonic 6 (block): measured 0.00319154 > bound 9.01807e-09"
+  ],
+  "table_exit": 1,
+  "compare_exit": 1,
+  "compare_tail": [
+   "FileNotFoundError: [Errno 2] No such file or directory: '/home/sprite/out360cutsecrev/faults/cut_c_exact/data/nk_cut_second.csv'"
+  ],
+  "own_y0_exit": 1,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [4 s]",
+   "y0 check FAILS"
+  ],
+  "own_original_exit": 1,
+  "own_original_tail": [
+   "                           ~~~^^^^^^",
+   "ValueError: min() iterable argument is empty"
+  ],
+  "own_columns_exit": 1,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6871",
+   "columns check FAILS: 526 violations"
+  ]
+ },
+ {
+  "name": "beta_rho",
+  "function": "Operands.__init__",
+  "what": "B's factor 1 % too large in the matrices (the residual keeps its own)",
+  "old": "s.be = f(2 * I[0] / (2 * I[0] + 1j * I[1] * w) / rho)",
+  "new": "s.be = f(2 * I[0] / (2 * I[0] + 1j * I[1] * w) / rho * 1.01)",
+  "program_exit": 1,
+  "program_seconds": 10.91763424873352,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 5,
+  "Z": 0.674079,
+  "Y0": 2.1824e-18,
+  "r_max": 2.818e-10,
+  "r_orig": 9.981e-12,
+  "program_tail": [
+   "  PROBE FAIL Y power 1 harmonic 1 (block): measured 0.277136 > bound 3.02283e-09",
+   "  PROBE FAIL Y power 2 harmonic 9 (block): measured 0.00333199 > bound 3.35304e-09",
+   "  PROBE FAIL Y power 0 harmonic -7 (block): measured 0.000993039 > bound 1.7975e-09"
+  ],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [4 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 1,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check FAILS: 1154 violations"
+  ]
+ },
+ {
+  "name": "pw_C",
+  "function": "Operands.__init__",
+  "what": "the operator C divides by p + 1 instead of p in the matrices",
+  "old": "s.pw = np.where(rC[0] >= 1, rho / np.maximum(rC[0], 1), 0)",
+  "new": "s.pw = np.where(rC[0] >= 1, rho / (np.maximum(rC[0], 1) + 1), 0)",
+  "program_exit": 1,
+  "program_seconds": 11.328819751739502,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 5,
+  "Z": 0.665377,
+  "Y0": 2.1824e-18,
+  "r_max": 2.371e-10,
+  "r_orig": 8.398e-12,
+  "program_tail": [
+   "  PROBE FAIL Y power 1 harmonic 1 (block): measured 3.77797 > bound 3.90977e-09",
+   "  PROBE FAIL Y power 2 harmonic 9 (block): measured 0.0970334 > bound 4.20175e-09",
+   "  PROBE FAIL Y power 0 harmonic -7 (block): measured 0.432811 > bound 2.27683e-09"
+  ],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [4 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 1,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check FAILS: 1060 violations"
+  ]
+ },
+ {
+  "name": "far_j_Y",
+  "function": "Bounds.bounds_Z",
+  "what": "far Y column: A taken at row Jw + 1 instead of Jw",
+  "old": "farj_Y = (nc * nc / (rho * (2 * Jw + 1))",
+  "new": "farj_Y = (nc * nc / (rho * (2 * Jw + 3))",
+  "program_exit": 0,
+  "program_seconds": 12.132911682128906,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 3.548e-10,
+  "r_orig": 1.257e-11,
+  "program_tail": [],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 0,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check passes: every own column sum is below the printed bound"
+  ]
+ },
+ {
+  "name": "upper_rad",
+  "function": "upper",
+  "what": "radius of the ball left out of its upper bound",
+  "old": "return m + float(z.real.rad()) + float(z.imag.rad())",
+  "new": "return m",
+  "program_exit": 0,
+  "program_seconds": 10.004269361495972,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 3.548e-10,
+  "r_orig": 1.257e-11,
+  "program_tail": [],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 0,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check passes: every own column sum is below the printed bound"
+  ]
+ },
+ {
+  "name": "radii_w",
+  "function": "Bounds.radii",
+  "what": "ball allowed past omega / 2 (gamma blows up)",
+  "old": "if r < s.w / 2 and",
+  "new": "if r < s.w * 100 and",
+  "program_exit": 0,
+  "program_seconds": 10.271644115447998,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 3.548e-10,
+  "r_orig": 1.257e-11,
+  "program_tail": [],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 0,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check passes"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 0,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check passes: every own column sum is below the printed bound"
+  ]
+ },
+ {
+  "name": "Fc_row",
+  "function": "Centre.exact",
+  "what": "the last row of the c residual left out",
+  "old": "for p in range(1, Gc.shape[0]): Gc[p] = Y2c[p - 1] * rho / p / 4",
+  "new": "for p in range(1, Gc.shape[0] - 1): Gc[p] = Y2c[p - 1] * rho / p / 4",
+  "program_exit": 0,
+  "program_seconds": 10.40098261833191,
+  "closes": 1,
+  "not_closed": 0,
+  "probe_fail": 0,
+  "Z": 0.666821,
+  "Y0": 2.1824e-18,
+  "r_max": 3.548e-10,
+  "r_orig": 1.257e-11,
+  "program_tail": [],
+  "table_exit": 0,
+  "compare_exit": 0,
+  "compare_tail": [
+   "5 of 5 comparisons meet, at 2 values of M"
+  ],
+  "own_y0_exit": 1,
+  "own_y0_tail": [
+   "  highest row of F_Y 179, of F_c 181 (3J + 1 = 181)  [3 s]",
+   "y0 check FAILS"
+  ],
+  "own_original_exit": 0,
+  "own_original_tail": [
+   "  planted: |Y'-Y|_1 = 1: |c' - c|_1 = 2.127625e-02  bound 2.282585e+00  ratio 0.0093",
+   "original check passes"
+  ],
+  "own_columns_exit": 0,
+  "own_columns_tail": [
+   "far c              72      0.0180    0.6868",
+   "columns check passes: every own column sum is below the printed bound"
+  ]
+ }
+]

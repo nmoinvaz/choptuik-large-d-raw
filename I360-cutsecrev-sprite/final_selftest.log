@@ -1,0 +1,21 @@
+ok  exit 0 (want 0)   0.8 s  lemma --M 3 
+ok  exit 1 (want 1)   0.9 s  lemma --M 3 --mutate swap
+ok  exit 1 (want 1)   1.2 s  lemma --M 3 --mutate oneshot
+ok  exit 1 (want 1)   0.9 s  lemma --M 3 --mutate ximix
+ok  exit 1 (want 1)   0.8 s  lemma --M 3 --mutate cutlate
+ok  exit 1 (want 1)   0.8 s  lemma --M 3 --mutate vshift
+ok  exit 1 (want 1)   0.8 s  lemma --M 3 --mutate frho
+ok  exit 0 (want 0)   3.3 s  lemma --M 9 
+ok  exit 0 (want 0)   1.5 s  y0 --centre centre_M3.json 
+ok  exit 1 (want 1)   1.5 s  y0 --centre centre_M3.json --mutate dropend
+ok  exit 0 (want 0)  11.3 s  columns --centre centre_M3.json 
+ok  exit 1 (want 1)   8.1 s  columns --centre centre_M3.json --mutate plant
+ok  exit 1 (want 1)   7.8 s  columns --centre centre_M3.json --mutate tightround
+ok  exit 0 (want 0)   2.0 s  original --centre centre_M3.json 
+ok  exit 1 (want 1)   2.0 s  original --centre centre_M3.json --mutate noexp
+ok  exit 1 (want 1)   2.0 s  original --centre centre_M3.json --mutate tight
+ok  exit 0 (want 0)   6.8 s  deriv --centre centre_M3.json --count 3 
+ok  exit 1 (want 1)   6.8 s  deriv --centre centre_M3.json --count 3 --mutate plant
+ok  exit 0 (want 0)  76.0 s  kcheck --centre centre_M3.json 
+ok  exit 1 (want 1)  73.1 s  kcheck --centre centre_M3.json --mutate tightK
+selftest exit 0
