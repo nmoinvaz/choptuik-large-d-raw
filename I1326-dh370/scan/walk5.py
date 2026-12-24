@@ -2,7 +2,7 @@
 """walk5.py LIST H0 DSTOP [--threads=8] [--up=1e-8] [--hmax=0.25] [--hmin=0.0078125] [--mutate]
 Degree 5 walk of the M 64 all-free state down in D (t5's recipe, #1326): LIST holds one state path per line (any order, one
 grid). Each step: D = lowest D - h, solve.sh with the six states nearest in D (degree 5 in 1/(D-2)), --it_max 6. After a
-step: first |dz| < --up (1e-8) doubles h, first lam < 1 halves h. Rows (D, h, start |F|, first |dz|, first lam, steps, Delta) go
+step: first |dz| < --up (1e-8) doubles h, first lam < 1 halves h (also on more than 4 steps), and the top harmonic of the grid above --thmax (5e-5) stops the walk (exit 3). Rows (D, h, start |F|, first |dz|, first lam, steps, Delta) go
 to start_errors.tsv; the path is appended to LIST. Stops on a step that does not converge ("^  converged;" in the log, never
 "NOT converged"), on 90 min for one D, or at DSTOP. --mutate: tests the converged pattern against a planted failed log and
 exits 1 if the failed log is accepted."""
@@ -18,11 +18,12 @@ if "--mutate" in sys.argv:
     print("old pattern accepts the failed log:", bool(bad), "| new pattern accepts it:", bool(ok)); sys.exit(1 if ok else 0)
 lst, h, dstop = a[0], float(a[1]), float(a[2])
 up = float(opt.get("up", 1e-8))
+thmax = float(opt.get("thmax", 5e-5))
 th, hmax, hmin = opt.get("threads", "8"), float(opt.get("hmax", 0.25)), float(opt.get("hmin", 0.0078125))
 def states():
     out = []
     for p in open(lst).read().split():
-        m = re.search(r"jump_s_D([0-9.]+?)(?:_x[0-9.]+)?\.npz$", p)
+        m = re.search(r"/(?:M64_knone|rg035_M64_knone|rs64_M64_knone)_D([0-9.]+?)(?:_d5|c330)?/", p) or re.search(r"jump_s_D([0-9.]+?)(?:_x[0-9.]+)?\.npz$", p)
         out.append((float(m.group(1)), p))
     return sorted(out)
 while True:
@@ -47,5 +48,9 @@ while True:
         print("stop: D", D, "did not converge (see", log, ")"); sys.exit(2)
     open(lst, "a").write(conv.group(2) + "\n")
     dz, lam = float(its[0][3]), float(its[0][4])
-    if lam < 1: h = max(h / 2, hmin)
+    th_s = subprocess.run([os.path.expanduser('~/Source/venv-1326m/bin/python'), f'{OUT}/th_M.py', conv.group(2)], capture_output=True, text=True).stdout
+    thv = float(re.search(r'grid ([0-9.e+-]+)', th_s).group(1))
+    open(f'{OUT}/start_errors.tsv', 'a').write(f'#\t{D}\ttop harmonic of M 64 {thv:.2e}\n')
+    if thv > thmax: print('stop: top harmonic', thv, 'above', thmax, 'at D', D); sys.exit(3)
+    if lam < 1 or len(its) > 4: h = max(h / 2, hmin)
     elif dz < up: h = min(h * 2, hmax)

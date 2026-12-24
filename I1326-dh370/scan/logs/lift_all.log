@@ -183,3 +183,44 @@ M64_knone_D7.6875_d5 rc 0
 M64_knone_D7.625_d5 rc 0
 M64_knone_D7.5625_d5 rc 0
 M64_knone_D7.5_d5 rc 0
+M64_knone_D7.4375_d5 rc 0
+M64_knone_D7.375_d5 rc 0
+M64_knone_D7.25_d5 rc 0
+M64_knone_D7.125_d5 rc 0
+M64_knone_D7.0625_d5 rc 0
+M64_knone_D7.03125_d5 rc 0
+rs96_M96_knone_D7.5_s (M 64 -> 96 direct, 4 threads): start 7.3e-6, |F| 3.5e-11 / 1.7e-11 / 4.9e-11, |dz| 6.6e-5 / 6.5e-4 / 5.6e-3, lam 1 / .5 / .25: not falling after 3 steps, killed 14:09; redo through M 80 (M 80 first in the same lift96 run, then M 96 from it)
+M64_knone_D6.99995_d5 rc 0
+M64_knone_D7_d5 rc 0
+rs80_M80_knone_D7.5_s rc 0
+M64_knone_D6.9375_d5 rc 0
+M64_knone_D6.875_d5 rc 0
+rs96_M96_knone_D7.5_s rc 0
+M64_knone_D6.84375_d5: deg 5 from 6.875..7.125 (start |F| 3.3e-9, step 0 -> 1.3e-11 with |dz| 7.2e-4, then 1.2e-6, 4.1e-7, 3.2e-7, lam .25-1, Delta's gain 1e13-1e16): not falling after 4 steps, killed 15:32; M 64 is at its limit near D 6.9
+rs80_M80_knone_D7_s (M 64 -> 80 at D 7, first node 0.035): start 1.5e-5, it 0 |F| 2.9e-5 at lam 0.0078, |dz| 2.25e-2, Delta's gain 4.7e9, 3888 s: killed 16:06. M64_knone_D6.84375_j8 (--junk 8): step 0 identical to the run without junk, step 1 not done in 35 min: killed 16:06.
+rs80_M80_knone_D7_s (0.026 grid) and rs80_M80_knone_D7.25_s: M 64 -> 80 lifts: D 7 it0 lam 0.125 |dz| 2.25e-2 (1362 s), D 7.25 |F| 1.35e-5, 6.8e-6, 2.5e-5, 7.8e-6, 7.7e-6 in 4 steps: not falling, killed 16:53 UTC
+M64_ks400_D6.84375_d5: ks 400 identical to ks 200 at it 0 and it 1 (|F| 1.308e-11, then 1.211e-6, |dz| 7.36e-3, lam 0.25): killed 17:13
+M64_dz_it0_D6.84375 rc 1
+M64_dz_it1_D6.84375 rc 1
+rl800_M64_D7.125..7 (relayout node 0.8, ks 400, one thread each): killed 17:20 UTC, step 0 not done in 20 min; dz of the first step sits in p1 (harmonic 57), not in the horizon
+M64_knone_D6.85938_d5 rc 143
+M64_knone_D6.859375_d5 killed 17:22 UTC on t5's order (no smaller M 64 steps)
+rs80_M80_knone_D7.75_s rc 0
+rs80_M80_knone_D7.625_s rc 0
+rs96_M96_knone_D7.75_s rc 0
+rs96_M96_knone_D7.625_s rc 0
+rs80_M80_knone_D8.125_s rc 0
+rs80_M80_knone_D7.875_s rc 0
+rs96_M96_knone_D8.125_s rc 0
+rs96_M96_knone_D7.875_s rc 0
+M96_knone_D7.375_d5 killed 19:28 UTC: second step rose |F| 5e-13 -> 7e-5 (|dz| 3.8e-2, lam 0.0625, 30 min); guess from states 0.625 wide, degree 4 differs by 5.6e-5 (M 64: 2.2e-6)
+M96_knone_D7.4375_d5 killed 20:01 UTC: |F| 3.6e-15, 5.7e-16, 4.2e-16 in steps 1-3, |dz| 1.7e-6, 3.6e-6, 8.6e-6, lam 0.25; guess degree 4 differs by 1.4e-5
+M96_knone_D7.4375_d5 killed 20:15 UTC: started by mistake (--dry not yet in walkM.py)
+rs80_M80_knone_D7.6875_s rc 0
+rs80_M80_knone_D7.5625_s rc 0
+rs96_M96_knone_D7.6875_s rc 0
+rs96_M96_knone_D7.5625_s rc 0
+rs80_M80_knone_D7.8125_s killed 20:52 UTC: not needed, spread check passes without it
+M96_knone_D7.4375_d5 killed 21:28 UTC: 4 steps, |F| 3.4e-17, 1.7e-19, 1.5e-19, 1.7e-19, |dz| 4.6e-7, 1.1e-7, 2.0e-7, 2.8e-7 (stall); Delta stable to 3e-17
+M96_knone_D7.4375_d5it2 rc 1
+M96_formA_D7.0039_s KILLED 23:00 UTC by t5's order (iterates 0 and 1 kept in the log, no state saved), it 2 running
