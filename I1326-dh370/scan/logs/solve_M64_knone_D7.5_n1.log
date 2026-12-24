@@ -1,0 +1,24 @@
+  states: 0 form A, 3 form S (D 7.625, 7.75, 8)
+/home/nathan/Source/choptuik-1326h/hp/form_s.py:1053: RankWarning: Polyfit may be poorly conditioned
+  c = np.polyfit(t, Y, deg)
+guess at D 7.5 from 3 states, D 7.6250 .. 8.0000, degree 3 in 1/n; degree 2 differs by 1.18e-04 (unknowns), 9.27e-06 (Delta)
+  409 Taylor steps; the guess's max |F| per block 1.4e-04 5.7e-04 8.6e-04 1.7e-03 2.4e-03 3.2e-03 1.6e-03 1.2e-03 1.5e-03 1.9e-03 3.0e-03 9.3e-44
+  start: max |F| 3.204e-03, Delta 3.959956178413221059168443149551576024148
+  it 0 starts 11:23:02 UTC
+
+thread '<unnamed>' (3773313) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread '<unnamed>' (3773314) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 41 (NaN)"
+
+thread '<unnamed>' (3773317) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (3773313) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+  it 0: |F| 3.204e-03 -> 3.204e-03, |dz| 4.35e+03, dDelta +1.504e-03, lam 0, Delta's gain 1.18e+05, gain |F| 3.78e+02, 581.4 s (J and solves 105 s), Delta 3.959956178413221059168443149551576024148
+  end state: od max |F| 3.204e-03; Delta's first-order bound gain |F| 3.78e+02 (gain 1.18e+05, the last step's Jacobian)
+  discretization (bars 1e-25): top harmonic 7.5e-04 relative (p1); kc+20: |dF| 3.6e-63, gain |dF| 4.3e-58; ks+200: |dF| 3.6e-63, gain |dF| 4.3e-58; steps halved: |dF| 9.0e-42, gain |dF| 1.1e-36: over the 1e-25 bar: theta (M 64): top harmonic 7.5e-04
+  NOT converged; Delta 3.959956178413221059168443149551576024148; saved /home/nathan/Source/rawpush.1326d/I1326-dh370/scan/full/lift/M64_knone_D7.5_n1/jump_s_D7.5000.npz

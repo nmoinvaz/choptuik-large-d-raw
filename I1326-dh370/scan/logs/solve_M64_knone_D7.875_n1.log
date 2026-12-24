@@ -1,0 +1,13 @@
+  states: 0 form A, 2 form S (D 8, 8.25)
+guess at D 7.875 from 2 states, D 8.0000 .. 8.2500, degree 1 in 1/n; degree 0 differs by 1.88e-01 (unknowns), 8.89e-02 (Delta)
+  363 Taylor steps; the guess's max |F| per block 1.4e-05 5.7e-05 8.7e-05 1.8e-04 2.4e-04 3.3e-04 1.7e-04 1.4e-04 1.7e-04 2.1e-04 3.5e-04 2.7e-44
+  start: max |F| 3.530e-04, Delta 3.809916551612614016202570831071740826678
+  it 0 starts 11:08:13 UTC
+
+thread '<unnamed>' (3763419) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  it 0: |F| 3.530e-04 -> 3.530e-04, |dz| 1.31e+03, dDelta -1.393e-03, lam 0, Delta's gain 2.42e+05, gain |F| 8.54e+01, 369.5 s (J and solves 50 s), Delta 3.809916551612614016202570831071740826678
+  end state: od max |F| 3.530e-04; Delta's first-order bound gain |F| 8.54e+01 (gain 2.42e+05, the last step's Jacobian)
+  discretization (bars 1e-25): top harmonic 5.6e-04 relative (p1); kc+20: |dF| 6.0e-63, gain |dF| 1.5e-57; ks+200: |dF| 6.0e-63, gain |dF| 1.5e-57; steps halved: |dF| 8.8e-42, gain |dF| 2.1e-36: over the 1e-25 bar: theta (M 64): top harmonic 5.6e-04
+  NOT converged; Delta 3.809916551612614016202570831071740826678; saved /home/nathan/Source/rawpush.1326d/I1326-dh370/scan/full/lift/M64_knone_D7.875_n1/jump_s_D7.8750.npz

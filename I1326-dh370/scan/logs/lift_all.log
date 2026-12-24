@@ -140,3 +140,46 @@ rs64_M64_knone_D8 rc 0
 M48_k21rs_D7c330 rc 0
 M48_k29rs_D7c330 rc 0
 M48_k37rs_D7c330 killed at it 7 (|F| 1.8e-6 -> 3.9e-7 -> 1.9e-7, lam 1, |dz| 0.07, 54 s a step; not quadratic): stop at my own time limit 08:25 FAILED; k21 4.19606203944 and k29 4.19591190044 converged at M48 D7 on the 0.035 grid
+M48_k13_D7.75_deg1 killed at it 2: |F| 9.8e-4 -> 2.4e-2 -> 1.7e-2 (lam 0.5, |dz| 13, 9) FAILED
+M48_k13_D7.875_deg3 rc 0
+M48_k13_D7.75_c3 rc 0
+M48_k13_D7.625_c3 rc 0
+M48_k13_D7.5_c3 rc 0
+M48_k13_D7.375_c3 rc 0
+M48_k13_D7.25_c3 rc 0
+M48_k13_D7.125_c3 rc 0
+rs80_M80_knone_D8_s rc 0
+M48_k13_D7_c3 rc 0
+M48_k21rs_D7c330 FAILED rstart
+rs96_M96_knone_D8_s rc 0
+M48_k21rs_D7c330g026 rc 0
+M48_knone_D7.875_deg3 (none-state walk, deg 3 from D 9, 8.5, 8.25, 8): start |F| 6.8e-6, Delta's gain 1e13, |F| not falling after 6 steps: killed 10:11, dir _FAILED
+M48_k29rs_D7c330g026 rc 0
+M48_k13_D6.875_c3 rc 0
+M48_k21rs_D7.5c330g028 rc 0
+M48_k13_D6.75_c3 rc 0
+M48_k37rs_D7c330g026 (ratio start from D 8.25/8 none refs extrapolated to D 7): start |F| 3.2e-3, 8.3e-6, 8.7e-6, 4.6e-6, no descent after 4 steps: killed 10:36, _FAILED
+M48_k37rs_D7 r98 (refs D 9 and 8, on 0.026 and 0.035 grids): start |F| 3.2e-3 and 3.7e-3, same stall: not the ratio start. Suspect M 48 too coarse at D 7 (Delta's gain 1e13 vs 1e6 at D 8). killed 10:44
+M48_k29rs_D7.5c330g028 rc 0
+M48_k13_D6.625_c3 rc 0
+M48_k13_D6.5_c3 rc 0
+M48_k37rs_D7.5c330g028: start |F| 5.2e-3, 7.9e-5, then 0.28, 0.18: killed 10:58. M64_k29_D7_rs_s (resampled M48 k29, 4 threads): start 9.7e-5, lam 0.06 then 1: |F| 9e-5, 7e-5, not falling (running, 4 threads)
+M48_k13_D6.375_c3 rc 0
+M48_k33rs_D7c330r98b (k29 -> k33 at D 7): start 2.5e-3, 5e-6, then 4.3, 1.5, 0.5: killed 11:10; harmonic 29 of the k29 state is 0.08, so the truncated states are far from the next rung. M64_k29_D7_rs_s: |F| 9.7e-5, 9e-5, 7.3e-5, 7.2e-5 after 4 steps: killed 11:10. walk13 stopped at D 6.25 (done to 6.375), k13 M48 states D 7.75..6.375
+M64_knone_D7.875_n1 rc 1
+M64_knone_D7.75_n1 rc 1
+M64_knone_D7.625_n1 rc 1
+M64_knone_D7.5_n1 rc 1
+M64_knone_D7.875_j8 (--junk 8, deg 1 from D 8.25/8): a worker panicked at 11:19: 'slaving LU of a Taylor step: singular or non-finite pivot (NaN)', the main process hung 20 min: killed 11:40 (no step logged). M64_knone_D7.875_n1 (no junk): start 3.5e-4, lam 0, |dz| 1.3e3.
+loo_M64_D8.25 rc 1
+M64_knone_D8.125_d5 rc 0
+M64_knone_D8.1875_d5 rc 0
+M64_knone_D8.0625_d5 rc 0
+M64_knone_D7.9375_d5 rc 0
+M64_knone_D7.875_d5 rc 0
+M64_knone_D7.8125_d5 rc 0
+M64_knone_D7.75_d5 rc 0
+M64_knone_D7.6875_d5 rc 0
+M64_knone_D7.625_d5 rc 0
+M64_knone_D7.5625_d5 rc 0
+M64_knone_D7.5_d5 rc 0
