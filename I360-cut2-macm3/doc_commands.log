@@ -1,0 +1,200 @@
+### nk_cut_second.py verify --centre $SCRATCH/repro/centre_M9.json --probe 3
+M 9: python-flint 0.9.0, FLINT 3.6.0, block powers <= 60 (n = 1282), Jw 110, rho 5/128, kappa 4 16, mutate None
+  block   0.594059
+  win_Y   0.666821
+  win_c   0.337195
+  farj_Y  0.317191
+  farj_c  0.170074
+  Z       0.666821
+  Y0 2.1824e-18  |A| 3.0974e+06
+  CLOSES: one zero within 6.683e-18 of the center, and no other within 3.548e-10
+  without c: unique within |Y - Ybar|_1 + |omega - wbar| <= 1.257e-11
+  Delta = 2 pi / omega in [1.64389466342629385 +/- 4.75e-18]
+  omega / omega_inf in [0.99999944435229691 +/- 3.49e-18],  A = 2.719204124438
+  probe block: 19 columns, measured/bound in [0.000, 0.657]
+  probe window: 22 columns, measured/bound in [0.701, 0.885]
+  probe far power: 10 columns, measured/bound in [0.272, 0.799]
+  probe omega column: 1 columns, measured/bound in [1.000, 1.000]
+  probe passes
+  5.0 s
+exit 0
+### nk_cut_second.py verify --centre $SCRATCH/repro/centre_M9.json --mutate wshift
+M 9: python-flint 0.9.0, FLINT 3.6.0, block powers <= 60 (n = 1282), Jw 110, rho 5/128, kappa 4 16, mutate wshift
+  block   0.594059
+  win_Y   0.666821
+  win_c   0.337195
+  farj_Y  0.317191
+  farj_c  0.170074
+  Z       0.666821
+  Y0 1.7822e-03  |A| 3.0974e+06
+  does NOT close: Z < 1, but p(r) >= 0 for every r: Y0 is too large
+  0.9 s
+exit 1
+### nk_cut_second.py verify --centre $SCRATCH/repro/centre_M9.json --mutate ainv
+M 9: python-flint 0.9.0, FLINT 3.6.0, block powers <= 60 (n = 1282), Jw 110, rho 5/128, kappa 4 16, mutate ainv
+  block   1.694059
+  win_Y   1.013011
+  win_c   0.461638
+  farj_Y  0.317191
+  farj_c  0.170074
+  Z       1.694059
+  Y0 2.1824e-18  |A| 6.5046e+06
+  does NOT close: Z >= 1
+  1.0 s
+exit 1
+### nk_cut_second.py verify --centre $SCRATCH/repro/centre_M9.json --mutate drop
+M 9: python-flint 0.9.0, FLINT 3.6.0, block powers <= 60 (n = 1282), Jw 110, rho 5/128, kappa 4 16, mutate drop
+  block   0.594059
+  win_Y   0.666821
+  win_c   0.337195
+  farj_Y  0.317191
+  farj_c  0.170074
+  Z       0.666821
+  Y0 3.8993e+00  |A| 3.0974e+06
+  does NOT close: Z < 1, but p(r) >= 0 for every r: Y0 is too large
+  1.0 s
+exit 1
+### nk_cut_second.py verify --centre $SCRATCH/repro/centre_M9.json --mutate early
+M 9: python-flint 0.9.0, FLINT 3.6.0, block powers <= 60 (n = 1282), Jw 110, rho 5/128, kappa 4 16, mutate early
+  block   0.593572
+  win_Y   0.666821
+  win_c   0.337075
+  farj_Y  0.317191
+  farj_c  0.170000
+  Z       0.666821
+  Y0 1.1734e+00  |A| 3.0975e+06
+  does NOT close: Z < 1, but p(r) >= 0 for every r: Y0 is too large
+  1.0 s
+exit 1
+### nk_cut_second.py verify --centre $SCRATCH/repro/centre_M9.json --mutate late
+M 9: python-flint 0.9.0, FLINT 3.6.0, block powers <= 60 (n = 1282), Jw 110, rho 5/128, kappa 4 16, mutate late
+  block   0.594059
+  win_Y   0.666821
+  win_c   0.337195
+  farj_Y  0.317191
+  farj_c  0.170143
+  Z       0.666821
+  Y0 1.9996e+00  |A| 3.0974e+06
+  does NOT close: Z < 1, but p(r) >= 0 for every r: Y0 is too large
+  1.0 s
+exit 1
+### nk_cut_second.py verify --centre $SCRATCH/repro/centre_M9.json --probe 3 --mutate tabs
+M 9: python-flint 0.9.0, FLINT 3.6.0, block powers <= 60 (n = 1282), Jw 110, rho 5/128, kappa 4 16, mutate tabs
+  block   0.297029
+  win_Y   0.333411
+  win_c   0.168597
+  farj_Y  0.317191
+  farj_c  0.170074
+  Z       0.333411
+  Y0 2.1824e-18  |A| 3.0974e+06
+  CLOSES: one zero within 3.350e-18 of the center, and no other within 7.079e-10
+  without c: unique within |Y - Ybar|_1 + |omega - wbar| <= 2.507e-11
+  Delta = 2 pi / omega in [1.64389466342629385 +/- 3.31e-18]
+  omega / omega_inf in [0.99999944435229691 +/- 2.62e-18],  A = 2.719204124438
+  PROBE FAIL Y power 50 harmonic 9 (block): measured 0.000311681 > bound 0.000278638
+  PROBE FAIL Y power 53 harmonic -1 (block): measured 0.00286237 > bound 0.0028283
+  PROBE FAIL Y power 58 harmonic 7 (block): measured 0.0362041 > bound 0.033382
+  PROBE FAIL Y power 58 harmonic -1 (block): measured 0.0469329 > bound 0.0419256
+  PROBE FAIL Y power 59 harmonic 1 (block): measured 0.0776426 > bound 0.0711895
+  probe block: 19 columns, measured/bound in [0.000, 1.314]
+  probe window: 22 columns, measured/bound in [1.402, 1.770]
+  probe far power: 10 columns, measured/bound in [0.272, 0.799]
+  probe omega column: 1 columns, measured/bound in [1.000, 1.000]
+  probe: 31 failures
+  probe FAILS
+  5.0 s
+exit 1
+### nk_cut_second.py verify --centre $SCRATCH/repro/centre_M9.json --probe 3 --mutate farj
+M 9: python-flint 0.9.0, FLINT 3.6.0, block powers <= 60 (n = 1282), Jw 110, rho 5/128, kappa 4 16, mutate farj
+  block   0.594059
+  win_Y   0.666821
+  win_c   0.337195
+  farj_Y  0.158596
+  farj_c  0.085037
+  Z       0.666821
+  Y0 2.1824e-18  |A| 3.0974e+06
+  CLOSES: one zero within 6.683e-18 of the center, and no other within 3.548e-10
+  without c: unique within |Y - Ybar|_1 + |omega - wbar| <= 1.257e-11
+  Delta = 2 pi / omega in [1.64389466342629385 +/- 4.75e-18]
+  omega / omega_inf in [0.99999944435229691 +/- 3.49e-18],  A = 2.719204124438
+  PROBE FAIL Y power 115 harmonic -1 (far power): measured 0.253493 > bound 0.158596
+  PROBE FAIL Y power 150 harmonic -7 (far power): measured 0.184045 > bound 0.158596
+  PROBE FAIL Y power 126 harmonic -1 (far power): measured 0.231512 > bound 0.158596
+  PROBE FAIL Y power 111 harmonic -9 (far power): measured 0.220133 > bound 0.158596
+  PROBE FAIL Y power 111 harmonic 9 (far power): measured 0.220133 > bound 0.158596
+  probe block: 19 columns, measured/bound in [0.000, 0.657]
+  probe window: 22 columns, measured/bound in [0.701, 0.885]
+  probe far power: 10 columns, measured/bound in [0.544, 1.598]
+  probe omega column: 1 columns, measured/bound in [1.000, 1.000]
+  probe: 7 failures
+  probe FAILS
+  4.9 s
+exit 1
+### nk_cut_second_compare.py
+ M  quantity  against            |difference|  sum of radii  meet
+ 1  Delta     trunc_cut.csv         0.000e+00     2.078e-24  yes
+ 1  omega     trunc_cut.csv         4.060e-23     4.125e-23  yes
+ 1  omega     theorem_A             4.268e-17     2.286e-12  yes
+ 3  Delta     trunc_cut.csv         8.600e-21     3.077e-20  yes
+ 3  omega     trunc_cut.csv         1.800e-20     3.211e-20  yes
+ 3  omega     theorem_A             4.227e-11     1.000e-10  yes
+ 5  Delta     trunc_cut.csv         2.500e-20     2.291e-19  yes
+ 5  omega     trunc_cut.csv         4.140e-19     5.384e-19  yes
+ 5  omega     theorem_A             2.783e-15     5.001e-15  yes
+ 7  Delta     trunc_cut.csv         2.190e-18     3.050e-18  yes
+ 7  omega     trunc_cut.csv         2.570e-18     3.095e-18  yes
+ 7  omega     theorem_A             1.570e-15     5.003e-15  yes
+ 9  Delta     trunc_cut.csv         1.870e-18     4.746e-18  yes
+ 9  omega     trunc_cut.csv         1.740e-18     3.493e-18  yes
+11  Delta     trunc_cut.csv         2.257e-17     3.278e-17  yes
+11  omega     trunc_cut.csv         2.460e-18     8.668e-18  yes
+13  Delta     trunc_cut.csv         1.400e-18     3.187e-17  yes
+13  omega     trunc_cut.csv         1.050e-17     2.912e-17  yes
+15  Delta     trunc_cut.csv         3.451e-16     4.310e-16  yes
+15  omega     trunc_cut.csv         6.400e-18     5.865e-17  yes
+17  Delta     trunc_cut.csv         1.390e-16     3.684e-16  yes
+17  omega     trunc_cut.csv         1.710e-16     3.109e-16  yes
+19  Delta     trunc_cut.csv         3.010e-16     8.436e-16  yes
+19  omega     trunc_cut.csv         4.330e-16     7.631e-16  yes
+21  Delta     trunc_cut.csv         2.448e-15     3.661e-15  yes
+21  omega     trunc_cut.csv         2.631e-15     3.369e-15  yes
+23  Delta     trunc_cut.csv         2.487e-15     4.907e-15  yes
+23  omega     trunc_cut.csv         2.655e-15     4.127e-15  yes
+25  Delta     trunc_cut.csv         2.486e-15     7.043e-15  yes
+25  omega     trunc_cut.csv         2.655e-15     5.426e-15  yes
+30 of 30 comparisons meet, at 13 values of M
+exit 0
+### nk_cut_second_compare.py --mutate shift
+ M  quantity  against            |difference|  sum of radii  meet
+ 1  Delta     trunc_cut.csv         8.313e-24     2.078e-24  NO
+ 1  omega     trunc_cut.csv         2.056e-22     4.125e-23  NO
+ 1  omega     theorem_A             9.144e-12     2.286e-12  NO
+ 3  Delta     trunc_cut.csv         1.145e-19     3.077e-20  NO
+ 3  omega     trunc_cut.csv         1.465e-19     3.211e-20  NO
+ 3  omega     theorem_A             3.577e-10     1.000e-10  NO
+ 5  Delta     trunc_cut.csv         8.915e-19     2.291e-19  NO
+ 5  omega     trunc_cut.csv         1.739e-18     5.384e-19  NO
+ 5  omega     theorem_A             2.279e-14     5.001e-15  NO
+ 7  Delta     trunc_cut.csv         1.439e-17     3.050e-18  NO
+ 7  omega     trunc_cut.csv         9.810e-18     3.095e-18  NO
+ 7  omega     theorem_A             1.844e-14     5.003e-15  NO
+ 9  Delta     trunc_cut.csv         1.711e-17     4.746e-18  NO
+ 9  omega     trunc_cut.csv         1.223e-17     3.493e-18  NO
+11  Delta     trunc_cut.csv         1.085e-16     3.278e-17  NO
+11  omega     trunc_cut.csv         3.713e-17     8.668e-18  NO
+13  Delta     trunc_cut.csv         1.289e-16     3.187e-17  NO
+13  omega     trunc_cut.csv         1.270e-16     2.912e-17  NO
+15  Delta     trunc_cut.csv         2.069e-15     4.310e-16  NO
+15  omega     trunc_cut.csv         2.282e-16     5.865e-17  NO
+17  Delta     trunc_cut.csv         1.613e-15     3.684e-16  NO
+17  omega     trunc_cut.csv         1.073e-15     3.109e-16  NO
+19  Delta     trunc_cut.csv         3.073e-15     8.436e-16  NO
+19  omega     trunc_cut.csv         3.486e-15     7.631e-16  NO
+21  Delta     trunc_cut.csv         1.709e-14     3.661e-15  NO
+21  omega     trunc_cut.csv         1.084e-14     3.369e-15  NO
+23  Delta     trunc_cut.csv         2.212e-14     4.907e-15  NO
+23  omega     trunc_cut.csv         1.385e-14     4.127e-15  NO
+25  Delta     trunc_cut.csv         3.066e-14     7.043e-15  NO
+25  omega     trunc_cut.csv         1.905e-14     5.426e-15  NO
+0 of 30 comparisons meet, at 13 values of M
+exit 1
