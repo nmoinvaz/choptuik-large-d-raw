@@ -167,6 +167,50 @@ Files: `data/A_M2_fd_M5_s2b_d18.json`, `data/A_M2_fd_M5_s2b_d20.json` (k = 0 to 
   while the radius covers it. The real leg takes h up to 6.6×10⁻³ (log line `real t 0.135515 h 6.62e-03`), where the cut
   h^17 relative to h^23 is a factor of about 10¹³ for a unit ratio of coefficients. Whether this is the 5×10⁻⁷ |FD| is
   what the order 22 run decides.
+- The order 16 repeat (`boxes/box_M5_s2b_1e-16_rep16.json`, unit `i360s5-boxj22`, by mistake) is not bit-identical to the
+  stored box. Same `steps` [2336, 999, 117], `orders`, `prec`, `p`, `chart`, `w`; the `sets` differ from the 90th digit
+  (centre of the first entry -0.000211039304872288722594228320309274106075568231538351813100102924… against …103570…,
+  radius 2.85e-91 against 2.26e-91). No setting differs that I found: same command line, worktree, venv (python-flint
+  0.9.0), thread variables (`OPENBLAS_NUM_THREADS=OMP_NUM_THREADS=1`), `NTAY` 28 and `NJAC` 16; no commit touched
+  `certify_M*.py`, `validated_int.py`, `lemma6_common.py` or `fixed_point_M.py` between them. What differs is the
+  history: the stored run was stopped in the real leg (step 25) and resumed from the end-of-arc checkpoint
+  (`logs/box_1e-16_stopped.log`, `box_1e-16r.log`), the repeat ran uninterrupted. The ray and arc legs match in rejected
+  steps (752, 1071) and in every printed radius; the real leg does not: 33 rejected trials and state radius 3.86e-7 in the
+  resumed run, 1104 and 3.82e-7 in the repeat. `integrate2` starts the real leg at h0 in both (the checkpoint stores h0 at
+  a leg end), so the start step is not the cause; the reloaded sets are. Not tested: that the checkpoint's string form
+  of the sets differs from the in-memory balls in the last digits (needs a save/load comparison). So a resumed run does
+  not give the stored bits of an uninterrupted one here, and the stored box is the resumed one.
+
+#### What each outcome of the order 22 run means (written 05:45 UTC 25 Dec, before the run ends)
+
+| Outcome of `d2new.sh` on the order 22 box | Reading | Next |
+|---|---|---|
+| deviation at (1,1,5) etc. falls about as the order 16 to 22 change predicts (at least 100x) and `d2check` exits 0 | the Taylor remainder of H: it sits in the radius, not in the midpoint; with order 22 the check passes at the thresholds as they are | 7.3 says so |
+| deviation stays within 2x (3.5×10⁻⁸, 2.8×10⁻⁸, 5.3×10⁻⁷, 9.6×10⁻⁹) | not the cut in NJ: the cause is in `secondvar`/`pair_sources`, the start data's second derivatives, or the differences | claim stays open; t5's next test: the same check with the chart's Gamma set to the finite differences' own, k = 4 and 5 only (see the chart term below) |
+| in between (10x to 100x) | part of it | report the numbers; no further run |
+
+Three checks made while it runs (no integration; scripts `remest.py`, `startd2.py` in the raw folder):
+
+- **Size of the first remainder term** (`remest.py`, one Taylor series of H at a stored state, Psi_0 = 0 as in `_step`, columns
+  of the stored first variation): at the stored final state (real leg, t0 = 1) the relative size of the first remainder,
+  max over rows of |h^17 Psi_17| against the sum of |h^l Psi_l| for l ≤ 16, is 2.8×10⁻⁴⁰ at h = 10⁻³, 2.3×10⁻²⁴ at 10⁻² and
+  1.4×10⁻²¹ at 1.5×10⁻² (the largest h of the real leg is 1.46×10⁻²; the coefficient ratio h|Psi_17/Psi_16| is 0.026). At the
+  mid-arc state of the order 22 run (t0 0.3356, the arc takes h of 7×10⁻⁴) it is 1.3×10⁻³⁶ at 7×10⁻⁴ and 1.4×10⁻¹⁵ at
+  1.5×10⁻². So one step's first remainder is at least 14 orders below the offset (3.5×10⁻⁸ to 5.4×10⁻⁷ of |FD|). It is the same
+  to three digits for the columns with max(j, k) ≤ 3 and ≥ 4 (the stored V columns are probably nearly parallel there, not
+  checked), so this estimate does not tell k = 4, 5 from k ≤ 3. It is an estimate at the centre point, not a bound: the
+  run's remainder uses the a-priori sets. It says the order 16 cut is not the offset; I expect the order 22 run to leave the
+  deviation where it is. My forecast of 35% for a drop was written before this estimate and is now lower, about 5%.
+- **The chart term cannot be the cause for k = 4, 5** (read, `certify_M2.py` lines 605 to 610): `d2check` adds
+  `D1[:, i] Gamma[i-2][j+k]` to the converted differences only for j, k in {0, 1}, so entries with a direction 4 or 5 take no
+  chart term from the differences' side. All 24 failing entries have a direction 4 or 5. The chart-Gamma test t5 names
+  would not move them.
+- **The start's second-derivative truncation bound against the start columns** (`startd2.py`, one `start_data2` call, 507 s):
+  the bound `eta_d2` is 1.97×10⁻¹³ (absolute, N = 135); the start columns W0 have max |mid| of 5.8×10⁻⁵ (pair (4, 5)) to 0.50
+  (pair (1, 5)), so eta_d2 is 4×10⁻¹³ to 3.4×10⁻⁹ of them, 1.4×10⁻¹¹ at (0, 5) and 4×10⁻¹³ at (1, 5), where the deviation
+  is the largest (5.3×10⁻⁷ of |FD| at (1,1,5)). A rigorous bound, not the midpoint's error. It would need a 10³ times larger
+  amplification of the error than of the signal in the (1, 5) column, so the N = 135 start is not an obvious cause either;
+  only a run settles that, and t5 stopped the N = 160 run.
 
 ## Proposed findings row
 

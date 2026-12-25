@@ -147,3 +147,6 @@ Forecast: (a) makes the deviation fall at least 100x and d2check exit 0: 40%. (b
 
 ### Scoring (2026-12-24 21:10 UTC)
 N 160 stopped by t5 at 21:10 UTC (no result). Order 22 pending. My "12 to 20 min each" was wrong by a factor of 15 to 20: I took 737 s (the resumed real leg's log) for the run; the stored log gives 15521 s. t5's "about 12 minutes" had the same error.
+
+### Order 22 forecast, written 2026-12-25 05:31 UTC while the run (i360s5-boxj22b) is at arc step ~450 (before any result)
+Forecast: the deviation falls at least 100x at (1,1,5) and d2check exits 0: 35%. Falls 10x to 100x: 15%. No change (within 2x of 3.5e-8, 2.8e-8, 5.3e-7, 9.6e-9): 50%. Reason: remJ/remH are balls whose midpoint may miss the cut, but a deviation that is identical in boxes of h 1e-16 to 1e-20 points to a part independent of the start box, which fits a per-step cut only if the cut is not amplified by the box. Hard stop 10:00 UTC (t5).
