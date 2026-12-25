@@ -1,0 +1,60 @@
+  dd: DF formed (800 s, peak 10.37 GB, 11:38:19 UTC)
+  dd: refined inverse read (803 s, peak 10.37 GB, 11:38:21 UTC)
+  dd: largest column of I - A DF with A as read 4.058e-11 (1644 s, peak 14.94 GB, 11:52:22 UTC)
+  dd: column norms of I - A DF and their bounds (1658 s, peak 14.94 GB, 11:52:36 UTC)
+  dd: block bounded: rounding part 2.457051e-06 (1658 s, peak 14.94 GB, 11:52:36 UTC)
+  dd: block 0.395322 (1762 s, peak 14.94 GB, 11:54:21 UTC)
+  dd: win_Y 0.634530  win_c 0.609117 (1910 s, peak 14.94 GB, 11:56:49 UTC)
+  dd: farj_Y 0.386707  farj_c 0.265613  farm_Y 0.450606  farm_c 0.542959  Z 0.634530 (1910 s, peak 14.94 GB, 11:56:49 UTC)
+python-flint 0.9.0, FLINT 3.6.0, block j<=100 |mu|<=81 |nu|<=80 (n = 16464), kappa (5.0, 4.0, 16.0), Jw 130, Mw 1000, mutate None
+  block   0.395322
+  win_Y   0.634530
+  win_c   0.609117
+  farj_Y  0.386707
+  farj_c  0.265613
+  farm_Y  0.450606
+  farm_c  0.542959
+  Z       0.634530
+  Y0 1.8582e-23  |A|op 7.5307e+13
+  radii polynomial holds on [5.3088e-23, 3.9811e-18] (the zero is within 5.309e-23 of the center, unique within 3.981e-18)
+  original problem: unique within |Y - Ybar|_1 + |omega - wbar| <= 3.5958e-19
+  omega in 4.1999262223447982 +- 5.31e-23, Delta = 2 pi / omega in [1.49602278100773745 +/- 1.36e-18]
+  probe: 19 block columns not measured in float64 (the dd check covers the block)
+  probe window: 48 columns, measured/bound in [0.625, 0.998]
+  probe far j: 16 columns, measured/bound in [0.082, 0.793]
+  probe far mu: 16 columns, measured/bound in [0.039, 0.933]
+  probe omega column: 1 columns, measured/bound in [1.000, 1.000]
+  probe passes (largest measured/bound 0.9979)
+  dd check, representative 0 (complex index 40): |R - R_exact| 1.149e-12, bound 1.866e-07, |R| 6.773e-13
+  dd check, representative 3918 (complex index 7807): |R - R_exact| 1.379e-23, bound 6.533e-07, |R| 3.327e-24
+  dd check, representative 4141 (complex index 8322): |R - R_exact| 3.577e-12, bound 4.044e-07, |R| 8.045e-13
+  dd check, representative 4238 (complex index 8469): |R - R_exact| 6.878e-13, bound 1.686e-07, |R| 4.642e-14
+  dd check, representative 5086 (complex index 10183): |R - R_exact| 5.463e-12, bound 2.457e-06, |R| 2.404e-12
+  dd check, representative 6255 (complex index 12430): |R - R_exact| 5.817e-22, bound 8.499e-07, |R| 1.733e-22
+  dd check, representative 8282 (complex index 16463): |R - R_exact| 1.962e-12, bound 9.566e-08, |R| 4.836e-13
+  dd: |I - A DF| with the float64 inverse 4.058e-11, with A as used 4.058e-11; bound of what it misses 2.457e-06
+  dd: rounding part (largest column) 2.457e-06, max v 7.531e+13, peak 14.94 GB
+  dd check passes (largest difference/bound 2.051e-05)
+	Command being timed: "/home/nathan/Source/venv-main/bin/python -u second_361_run.py verify /home/nathan/Source/out-m3rv/centre48_full.json --dd --probe=8 --blk=100,81,80 --kappa=5,4,16 --Jw=130 --Mw=1000 --keep=/home/nathan/Source/out-m3rv/cmp/keep --out /home/nathan/Source/out-m3rv/cmp/verify.json"
+	User time (seconds): 8179.10
+	System time (seconds): 492.02
+	Percent of CPU this job got: 192%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:14:58
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 14944976
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 38
+	Minor (reclaiming a frame) page faults: 191562462
+	Voluntary context switches: 2255
+	Involuntary context switches: 102876
+	Swaps: 0
+	File system inputs: 8487616
+	File system outputs: 1040
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,3 @@
+cd /home/nathan/Source/rv-m3/solver/inner_conv; export OPENBLAS_NUM_THREADS=5 OMP_NUM_THREADS=5 RAYON_NUM_THREADS=5; P=/home/nathan/Source/venv-main/bin/python; O=/home/nathan/Source/out-m3rv; C=$O/cmp
+nice -n 10 /usr/bin/time -v $P -u review_second_dd.py compare $O/centre48_full.json --blk=100,81,80 --cols=24 --keep=$C/keep --out=$C/compare.json > $C/compare.log 2>&1; echo "compare rc $?" > $C/cmp.rc
+nice -n 10 /usr/bin/time -v $P -u second_361_run.py verify $O/centre48_full.json --dd --probe=8 --blk=100,81,80 --kappa=5,4,16 --Jw=130 --Mw=1000 --keep=$C/keep --out $C/verify.json > $C/verify.log 2>&1; echo "verify rc $?" >> $C/cmp.rc; echo END >> $C/cmp.rc
