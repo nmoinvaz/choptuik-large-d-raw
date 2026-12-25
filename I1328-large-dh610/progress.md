@@ -46,3 +46,6 @@
 2026-12-25 14:46 center-series test done: moved states' series grow, solved one's falls; d4's tail returns planted harmonics at D 30.46. Next --tail=J in strong.rs.
 2026-12-25 15:17 CORRECTION: tail3's moved states moved d4(0) alone, off the light cone's regularity; along the true weak direction the order-12 coefficient is 1e6-1e7 times less sensitive; --centre=J at J 4-12 fails (steps 1e-2 to 1). t5 told.
 2026-12-25 16:43 benchmark (1) sent (RT 202 s against Gundlach 27 s pinned, 805 s to harmonic 11); radius of the cone series 0.935 to 0.484 from D 20 to 105; layouts .8 and .7 judged by three numbers; Gundlach at D 1000 running since 16:33 (cap 17:03).
+- 17:16 t5 asks for: the note with four parts (benchmark tables, why form S needs fewer digits, digits table, two dead ends). solver/rt/gundlach_sigma.py written: form S's weakest direction by number of harmonics solved; D 100: 2.0e-11 with 3, 6.3e-28 with 13. Walk: D 110 done 17:13.
+- 17:34 .7 layout re-opened (low harmonics gain 28-33 decades at D 100); forecast at D 130-150 written; D 130 solved at .9 (+2.5e-14 off the table); seven.sh queued after the walk; note's four parts drafted (scratch/note.py).
+- 2026-12-25 18:32 UTC: note with the four parts pushed; D 130 at last node .8 solves to the cut 1e-30 (Delta 2.53e-14 off, as at .9), stalls at 1e-34; building --leap for D 140
