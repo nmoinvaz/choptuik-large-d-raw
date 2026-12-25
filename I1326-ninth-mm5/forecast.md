@@ -63,3 +63,9 @@ Scored F8 17:43: met. M 25 J 150: |R| 6.4e-14, Delta 1.6398097639, A 6.3413196. 
 
 ## F12, written 17:43: solution 8 at M 21 J 150 at the seven walked D (ninth_lift.py, weak2 solve)
 - Delta moves from M 17 by under 3e-4 at every D. 12 min each, 1.5 h.
+
+Scored F11 18:09: met. M 17: a 0.028 J 170 1.6348565072, a 0.030 J 170 1.6348567105, a 0.033 J 150 1.6348569228 (spread 4.2e-7).
+
+## F13, written 18:09: profile test (ninth_check.py, M 21 against M 25) and walk of 9, M 17 J 150, D 76 to 97
+- Differs from 1 to 8 by 10 times its M change: better than even (nearest is 8, about 0.25; own change about 1e-3).
+- Walk: 10 min a point; Delta falls with D, as solution 8's.
