@@ -1,0 +1,170 @@
+start 2026-12-24 21:26:10 UTC
+$ good_lines.py made /Users/nathan/Source/out-1326gl/p1/patch.npz
+exit 0
+$ good_lines.py made /Users/nathan/Source/out-1326gl/p1/closed.npz --closed
+exit 0
+$ good_lines_col.py planted /Users/nathan/Source/out-1326gl/p1/planted.npz
+exit 0
+$ good_lines_col.py field /Users/nathan/Source/out-1326gl/p1/second_s.npz /Users/nathan/Source/out-1326gl/p1/second.npz
+exit 0
+$ good_lines_col.py field /Users/nathan/Source/out-1326gl/p1/first.npz /Users/nathan/Source/out-1326gl/p1/first_field.npz
+exit 0
+$ good_lines.py check /Users/nathan/Source/out-1326gl/p1/planted.npz --lines=/Users/nathan/Source/out-1326gl/p1/planted_lines.npz
+D planted: an ingoing ray's x after one period of c is at most 0.1481 of its start
+least (c - x)/c: -0.5134 on lines of constant x, 0.4731 on the 80 curves (other family 1.0546); lam 0.055 to 0.524
+closed to 1.9e-15, none cross; largest |split - (1 - lam)| 2.8e-03
+PASS
+exit 0
+$ good_lines.py check /Users/nathan/Source/out-1326gl/p1/patch.npz --lines=/Users/nathan/Source/out-1326gl/p1/patch_lines.npz
+D made: an ingoing ray's x after one period of c is at most 0.6804 of its start
+least (c - x)/c: -0.2024 on lines of constant x, 0.1209 on the 80 curves (other family 1.0480); lam 0.048 to 0.879
+closed to 3.0e-15, none cross; largest |split - (1 - lam)| 1.2e-04
+PASS
+exit 0
+$ good_lines.py check /Users/nathan/Source/out-1326gl/p1/closed.npz --lines=/Users/nathan/Source/out-1326gl/p1/closed_lines.npz
+D made: an ingoing ray's x after one period of c is at most 1.0060 of its start
+least (c - x)/c: -10.0040 on lines of constant x, -3.3244 on the 80 curves (other family 1.0480); lam 0.048 to 1.000
+closed to 2.5e-03, none cross; largest |split - (1 - lam)| 3.3e+00
+FAIL
+exit 1
+$ good_lines.py check /Users/nathan/Source/out-1326gl/p1/second.npz --lines=/Users/nathan/Source/out-1326gl/p1/second_lines.npz
+D 7.5: an ingoing ray's x after one period of c is at most 0.2766 of its start
+least (c - x)/c: 0.0568 on lines of constant x, 0.2182 on the 80 curves (other family 1.1253); lam 0.126 to 0.782
+closed to 1.6e-15, none cross; largest |split - (1 - lam)| 6.9e-04
+PASS
+exit 0
+$ good_lines.py check /Users/nathan/Source/out-1326gl/p1/first_field.npz --lines=/Users/nathan/Source/out-1326gl/p1/first_field_lines.npz
+D 7.5: an ingoing ray's x after one period of c is at most 0.5592 of its start
+least (c - x)/c: 0.1108 on lines of constant x, 0.1865 on the 80 curves (other family 1.0236); lam 0.024 to 0.814
+closed to 1.7e-15, none cross; largest |split - (1 - lam)| 6.1e-05
+PASS
+exit 0
+$ good_lines.py check /Users/nathan/Source/out-1326gl/p1/patch.npz --mutate=straight
+D made: an ingoing ray's x after one period of c is at most 0.6804 of its start
+least (c - x)/c: -0.2024 on lines of constant x, -0.2019 on the 80 curves (other family 1.0480); lam 0.048 to 0.879
+closed to 0.0e+00, none cross; largest |split - (1 - lam)| 4.2e-01
+FAIL
+exit 1
+$ good_lines_col.py solve /Users/nathan/Source/out-1326gl/p1/planted.npz --exact --against=/Users/nathan/Source/out-1326gl/p1/planted_lines.npz
+D planted: 24 lines at 129 angles, x0 0.027 to 0.800; largest residual 9.9e-14
+lam 0.0548 to 0.5241, NOT monotone in x0; least y = dx/dx0 0.8019
+least (c - x + omega x_theta)/c between the angles 0.4759; largest |it - (1 - lam)| 4.4e-10
+ingoing ray falls after one period from 6 of 6 starts tried; lam < 1 on 6
+against planted_lines.npz: largest |lam difference| 6.82e-06, largest |x difference|/x0 1.12e-06 (bar 0.001)
+against the planted lines: largest |lam error| 1.47e-10, largest |x error|/x0 9.55e-11 (bar 1e-06)
+PASS
+exit 0
+$ good_lines_col.py solve /Users/nathan/Source/out-1326gl/p1/patch.npz --against=/Users/nathan/Source/out-1326gl/p1/patch_lines.npz
+D made: 24 lines at 257 angles, x0 0.027 to 0.800; largest residual 1.5e-13
+lam 0.0480 to 0.8791, NOT monotone in x0; least y = dx/dx0 0.6712
+least (c - x + omega x_theta)/c between the angles 0.1209; largest |it - (1 - lam)| 1.2e-09
+ingoing ray falls after one period from 6 of 6 starts tried; lam < 1 on 6
+against patch_lines.npz: largest |lam difference| 3.15e-05, largest |x difference|/x0 1.94e-05 (bar 0.001)
+PASS
+exit 0
+$ good_lines_col.py solve /Users/nathan/Source/out-1326gl/p1/closed.npz --against=/Users/nathan/Source/out-1326gl/p1/closed_lines.npz
+D made: 24 lines at 257 angles, x0 0.027 to 0.800; largest residual 1.8e-13
+lam 0.0480 to 1.0009, NOT monotone in x0; least y = dx/dx0 0.2074
+least (c - x + omega x_theta)/c between the angles -0.0009; largest |it - (1 - lam)| 2.9e-07
+ingoing ray falls after one period from 5 of 6 starts tried; lam < 1 on 5
+against closed_lines.npz: largest |lam difference| 9.20e-04, largest |x difference|/x0 4.24e-03 (bar 0.001)
+FAIL
+exit 1
+$ good_lines_col.py solve /Users/nathan/Source/out-1326gl/p1/second.npz --against=/Users/nathan/Source/out-1326gl/p1/second_lines.npz
+D 7.5: 24 lines at 129 angles, x0 0.047 to 0.560; largest residual 7.2e-14
+lam 0.1256 to 0.7816, rising in x0; least y = dx/dx0 0.8399
+least (c - x + omega x_theta)/c between the angles 0.2184; largest |it - (1 - lam)| 2.6e-08
+ingoing ray falls after one period from 6 of 6 starts tried; lam < 1 on 6
+against second_lines.npz: largest |lam difference| 1.60e-06, largest |x difference|/x0 2.06e-06 (bar 0.001)
+PASS
+exit 0
+$ good_lines_col.py solve /Users/nathan/Source/out-1326gl/p1/first_field.npz --against=/Users/nathan/Source/out-1326gl/p1/first_field_lines.npz
+D 7.5: 24 lines at 193 angles, x0 0.014 to 0.720; largest residual 1.1e-13
+lam 0.0236 to 0.8135, rising in x0; least y = dx/dx0 0.9119
+least (c - x + omega x_theta)/c between the angles 0.1865; largest |it - (1 - lam)| 3.0e-13
+ingoing ray falls after one period from 6 of 6 starts tried; lam < 1 on 6
+against first_field_lines.npz: largest |lam difference| 9.56e-07, largest |x difference|/x0 1.21e-06 (bar 0.001)
+PASS
+exit 0
+$ good_lines_col.py solve /Users/nathan/Source/out-1326gl/p1/patch.npz --against=/Users/nathan/Source/out-1326gl/p1/patch_lines.npz --mutate=half
+D made: 24 lines at 257 angles, x0 0.027 to 0.800; largest residual 1.7e-13
+lam 0.0480 to 0.8791, NOT monotone in x0; least y = dx/dx0 0.7096
+least (c - x + omega x_theta)/c between the angles 0.1209; largest |it - (1 - lam)| 8.2e-10
+ingoing ray falls after one period from 6 of 6 starts tried; lam < 1 on 6
+against patch_lines.npz: largest |lam difference| 4.49e-02, largest |x difference|/x0 1.89e-01 (bar 0.001)
+FAIL
+exit 1
+$ good_lines_col.py solve /Users/nathan/Source/out-1326gl/p1/patch.npz --against=/Users/nathan/Source/out-1326gl/p1/patch_lines.npz --mutate=sign
+D made: 24 lines at 257 angles, x0 0.027 to 0.800; largest residual 1.9e-13
+lam -0.8791 to -0.0480, NOT monotone in x0; least y = dx/dx0 0.6712
+least (c - x + omega x_theta)/c between the angles 0.1209; largest |it - (1 - lam)| 1.8e+00
+ingoing ray falls after one period from 6 of 6 starts tried; lam < 1 on 0
+against patch_lines.npz: largest |lam difference| 1.76e+00, largest |x difference|/x0 1.94e-05 (bar 0.001)
+FAIL
+exit 1
+$ good_lines_col.py solve /Users/nathan/Source/out-1326gl/p1/planted.npz --exact --mutate=coarse
+D planted: 24 lines at 9 angles, x0 0.027 to 0.800; largest residual 9.3e-14
+lam 0.0559 to 0.5369, NOT monotone in x0; least y = dx/dx0 0.8173
+least (c - x + omega x_theta)/c between the angles 0.1136; largest |it - (1 - lam)| 3.5e-01
+ingoing ray falls after one period from 6 of 6 starts tried; lam < 1 on 6
+against the planted lines: largest |lam error| 1.28e-02, largest |x error|/x0 3.97e-02 (bar 1e-06)
+FAIL
+exit 1
+$ good_lines_col.py fine /Users/nathan/Source/out-1326gl/p1/planted.npz /Users/nathan/Source/out-1326gl/p1/planted_fine.npz
+exit 0
+$ good_lines.py check /Users/nathan/Source/out-1326gl/p1/planted_fine.npz --lines=/Users/nathan/Source/out-1326gl/p1/planted_fine_lines.npz
+D planted: an ingoing ray's x after one period of c is at most 0.1481 of its start
+least (c - x)/c: -0.5236 on lines of constant x, 0.4731 on the 80 curves (other family 1.0546); lam 0.055 to 0.524
+closed to 2.7e-15, none cross; largest |split - (1 - lam)| 2.8e-03
+PASS
+exit 0
+$ good_lines_col.py solve /Users/nathan/Source/out-1326gl/p1/planted_fine.npz --against=/Users/nathan/Source/out-1326gl/p1/planted_fine_lines.npz
+D planted: 24 lines at 129 angles, x0 0.027 to 0.800; largest residual 9.8e-14
+lam 0.0548 to 0.5241, NOT monotone in x0; least y = dx/dx0 0.8019
+least (c - x + omega x_theta)/c between the angles 0.4759; largest |it - (1 - lam)| 4.4e-10
+ingoing ray falls after one period from 6 of 6 starts tried; lam < 1 on 6
+against planted_fine_lines.npz: largest |lam difference| 6.87e-08, largest |x difference|/x0 3.38e-08 (bar 0.001)
+PASS
+exit 0
+$ good_lines_col.py fine /Users/nathan/Source/out-1326gl/p1/patch.npz /Users/nathan/Source/out-1326gl/p1/patch_fine.npz
+exit 0
+$ good_lines.py check /Users/nathan/Source/out-1326gl/p1/patch_fine.npz --lines=/Users/nathan/Source/out-1326gl/p1/patch_fine_lines.npz
+D made: an ingoing ray's x after one period of c is at most 0.6804 of its start
+least (c - x)/c: -0.2024 on lines of constant x, 0.1209 on the 80 curves (other family 1.0480); lam 0.048 to 0.879
+closed to 3.6e-15, none cross; largest |split - (1 - lam)| 5.7e-05
+PASS
+exit 0
+$ good_lines_col.py solve /Users/nathan/Source/out-1326gl/p1/patch_fine.npz --against=/Users/nathan/Source/out-1326gl/p1/patch_fine_lines.npz
+D made: 24 lines at 257 angles, x0 0.027 to 0.800; largest residual 1.9e-13
+lam 0.0480 to 0.8791, NOT monotone in x0; least y = dx/dx0 0.6712
+least (c - x + omega x_theta)/c between the angles 0.1209; largest |it - (1 - lam)| 1.2e-09
+ingoing ray falls after one period from 6 of 6 starts tried; lam < 1 on 6
+against patch_fine_lines.npz: largest |lam difference| 3.30e-07, largest |x difference|/x0 2.07e-07 (bar 0.001)
+PASS
+exit 0
+$ good_lines_col.py fine /Users/nathan/Source/out-1326gl/p1/second.npz /Users/nathan/Source/out-1326gl/p1/second_fine.npz
+exit 0
+$ good_lines.py check /Users/nathan/Source/out-1326gl/p1/second_fine.npz --lines=/Users/nathan/Source/out-1326gl/p1/second_fine_lines.npz
+D 7.5: an ingoing ray's x after one period of c is at most 0.2766 of its start
+least (c - x)/c: 0.0565 on lines of constant x, 0.2182 on the 80 curves (other family 1.1253); lam 0.126 to 0.782
+closed to 1.6e-15, none cross; largest |split - (1 - lam)| 6.9e-04
+PASS
+exit 0
+$ good_lines_col.py solve /Users/nathan/Source/out-1326gl/p1/second_fine.npz --against=/Users/nathan/Source/out-1326gl/p1/second_fine_lines.npz
+D 7.5: 24 lines at 129 angles, x0 0.047 to 0.560; largest residual 6.3e-14
+lam 0.1256 to 0.7816, rising in x0; least y = dx/dx0 0.8399
+least (c - x + omega x_theta)/c between the angles 0.2184; largest |it - (1 - lam)| 2.6e-08
+ingoing ray falls after one period from 6 of 6 starts tried; lam < 1 on 6
+against second_fine_lines.npz: largest |lam difference| 1.53e-08, largest |x difference|/x0 1.75e-07 (bar 0.001)
+PASS
+exit 0
+$ good_lines_col.py nyquist /Users/nathan/Source/out-1326gl/p1/second.npz
+D 7.5, M 64: largest |refined - data| at the data angles 4.96e-06 as good_lines.py has it, 4.44e-16 with mode M/2 halved; that mode's largest amplitude 4.96e-06
+exit 1
+$ good_lines_col.py nyquist /Users/nathan/Source/out-1326gl/p1/patch.npz
+D made, M 128: largest |refined - data| at the data angles 5.55e-16 as good_lines.py has it, 4.44e-16 with mode M/2 halved; that mode's largest amplitude 1.11e-16
+exit 0
+$ good_lines_col.py nyquist /Users/nathan/Source/out-1326gl/p1/first_field.npz
+D 7.5, M 96: largest |refined - data| at the data angles 8.88e-16 as good_lines.py has it, 6.66e-16 with mode M/2 halved; that mode's largest amplitude 1.48e-16
+exit 0
+end 2026-12-24 21:27:03 UTC

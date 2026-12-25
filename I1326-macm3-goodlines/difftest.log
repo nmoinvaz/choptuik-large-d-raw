@@ -1,0 +1,24 @@
+== patch 
+D made: an ingoing ray's x after one period of c is at most 0.6804 of its start
+least (c - x)/c: -0.2024 on lines of constant x, 0.1209 on the 80 curves (other family 1.0480); lam 0.048 to 0.879
+closed to 3.0e-15, none cross; largest |split - (1 - lam)| 1.2e-04
+PASS
+exit 0
+== patch --mutate=cross
+D made: an ingoing ray's x after one period of c is at most 0.6804 of its start
+least (c - x)/c: -0.2024 on lines of constant x, 0.1209 on the 80 curves (other family 1.0480); lam 0.048 to 0.879
+closed to 3.0e-15, SOME CROSS; largest |split - (1 - lam)| 2.4e-03
+FAIL
+exit 1
+== second 
+D 7.5: an ingoing ray's x after one period of c is at most 0.2766 of its start
+least (c - x)/c: 0.0568 on lines of constant x, 0.2182 on the 80 curves (other family 1.1253); lam 0.126 to 0.782
+closed to 1.8e-15, none cross; largest |split - (1 - lam)| 6.9e-04
+PASS
+exit 0
+== second --mutate=cross
+D 7.5: an ingoing ray's x after one period of c is at most 0.2766 of its start
+least (c - x)/c: 0.0568 on lines of constant x, 0.2182 on the 80 curves (other family 1.1253); lam 0.126 to 0.782
+closed to 1.8e-15, SOME CROSS; largest |split - (1 - lam)| 7.2e-03
+FAIL
+exit 1

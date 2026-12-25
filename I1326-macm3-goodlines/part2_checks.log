@@ -1,0 +1,24 @@
+== planted 
+x1 0.5: one closed ray; drop -0.9425 at x0 1.0000; max |P1 - exact| 8.1e-15; next to the horizon 1.2e-04 off the limit: PASS
+x1 1.2: no closed ray; drop 0.3770 at x0 1.0000; max |P1 - exact| 3.5e-14; next to the horizon 2.3e-04 off the limit: PASS
+exit 0
+== planted --mutate=k
+x1 0.5: one closed ray; drop -0.9518 at x0 0.9999; max |P1 - exact| 8.5e-03; next to the horizon 9.3e-03 off the limit: FAIL
+x1 1.2: no closed ray; drop 0.3770 at x0 1.0000; max |P1 - exact| 2.0e-02; next to the horizon 4.0e-03 off the limit: FAIL
+exit 1
+== planted --mutate=sign
+x1 0.5: one closed ray; drop -inf at x0 0.0050; max |P1 - exact| 1.0e+00; next to the horizon 1.0e+00 off the limit: FAIL
+x1 1.2: no closed ray; drop -inf at x0 0.0050; max |P1 - exact| 1.0e+00; next to the horizon 1.0e+00 off the limit: FAIL
+exit 1
+== state D7.5 --mutate=node
+first D 7.5 M 96: least drop 0.897212 at x0 1.0000 (+- nan); over x0 <= 0.9 0.998752 (+- nan); kappa 0.646995; P1'(1) 2.452755; rays from x0 < 0.530 reach the center
+  join 9.2e-04, |c(1) - 1| 0.0e+00, kappa against c_x 6.9e-14, rays at 1e-4 against the limit 5.3e-05; max P1/x0 0.998547 at x0 0.9990; on good_lines.py's starts 0.5592; FAIL
+exit 1
+== state D7.5 --mutate=kappa
+first D 7.5 M 96: least drop 0.679645 at x0 1.0000 (+- nan); over x0 <= 0.9 0.998752 (+- nan); kappa 0.490103; P1'(1) 1.973177; rays from x0 < 0.530 reach the center
+  join 5.8e-13, |c(1) - 1| 0.0e+00, kappa against c_x 1.6e-01, rays at 1e-4 against the limit 2.4e-01; max P1/x0 0.998547 at x0 0.9990; on good_lines.py's starts 0.5592; FAIL
+exit 1
+== state D7.5 --mutate=slope
+first D 7.5 M 96: least drop 0.897212 at x0 1.0000 (+- nan); over x0 <= 0.9 0.998752 (+- nan); kappa 0.646995; P1'(1) 2.452755; rays from x0 < 0.530 reach the center
+  join 5.8e-13, |c(1) - 1| 0.0e+00, kappa against c_x 6.9e-14, rays at 1e-4 against the limit 5.9e-01; max P1/x0 0.998547 at x0 0.9990; on good_lines.py's starts 0.5592; FAIL
+exit 1
