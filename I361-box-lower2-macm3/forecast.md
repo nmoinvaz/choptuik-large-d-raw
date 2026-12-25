@@ -54,3 +54,26 @@ closes, as forecast for the disc 1/4000. Time 15 min.
 - Above 1/250: a center on [1/250, 41/10000] (degree 9, J_c 80). At J 66 on the disc 1/4000, Lemma 1's q is 0.91 at
   e = 0.00403 and 0.93 at 0.0041, so it fails somewhere in [0.0040, 0.0041]. Z is not near 1 there (0.95). Center:
   about 20 min.
+
+## F3, above 1/250 (00:26)
+
+Disc step only (`diag/disc_only.py`) on `centre_r4` [1/250, 41/10000] cut in 2, J 66, disc 1/4000, degree 11.
+Forecast q of Lemma 1: 0.90 on the lower half (closes), 0.93 on the upper half (may fail).
+
+Score F3 (00:26 to 00:32): Lemma 1 closes on both halves; my 0.93 was too high for a fail. Where it stops, on the
+upper half (midpoint 0.004075), in e_r = midpoint + disc radius (`diag/scan_lemma.sh`, logs/scan_J*.log):
+
+| J | closes at | fails at |
+|---|---|---|
+| 60 | e_r 0.004551 | 0.004601 |
+| 66 | e_r 0.004338 | 0.004361 |
+| 72 | none below | 0.004200 |
+
+## F4, after the queue (00:33)
+
+- [1/250, 0.00405] and [0.00405, 41/10000], J 66, disc 1/4000, degree 11: both close, Z 0.96 and 0.965 (interpolation
+  part 0.012 at r = 10). `--probe=12` on the upper one: all 36 norms below their bounds. 2 runs of about 22 min.
+- Controls on the upper one, each exit 1: e0centre at Lemma 1, drope Y0 of order 1e2, ainv Z of order 1e4, noinverse
+  some probe columns above. About 70 min.
+- e = 1/198 is not reachable with this program at any J: Lemma 1 needs e below about 0.0046 at J 60 and less at larger
+  J, and Z below 1 at 0.00505 needs J of 70 or more.

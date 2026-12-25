@@ -1,6 +1,7 @@
 #!/bin/bash
 # copy outputs into the raw folder, commit and push
 O=/Users/nathan/Source/out-361low2; R=/Users/nathan/Source/choptuik-large-d-raw-push; D=$R/I361-box-lower2-macm3
+mkdir $O/.backup.lock 2>/dev/null || { echo "another backup runs"; exit 0; }; trap 'rmdir $O/.backup.lock' EXIT
 mkdir -p $D/logs $D/diag
 cp $O/*.json.gz $O/forecast.md $O/*.sh $D/
 cp $O/logs/* $D/logs/; cp $O/diag/* $D/diag/
