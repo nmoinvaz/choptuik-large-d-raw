@@ -1,0 +1,1 @@
+/home/nathan/Source/venv-m937/bin/python /home/nathan/Source/out-360s5/real_fd_final.py /home/nathan/Source/out-360s5/boxes/stationC_arcend_j22.ckpt /home/nathan/Source/out-360s5/boxes/box_M5_s2b_1e-16_j22fix.json

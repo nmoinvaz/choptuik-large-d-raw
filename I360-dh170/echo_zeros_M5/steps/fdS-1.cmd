@@ -1,0 +1,1 @@
+/home/nathan/Source/venv-m937/bin/python /home/nathan/Source/out-360s5/fd_station_fpm.py -1 /home/nathan/Source/out-360s5/station/fd_S_s-1.json 0:0.0035197455435991287 1:0.33558307867497206 1:0.692636982537806 1:1.0 2:0.0332529041916132 2:0.17359477188438177 2:0.6268229773268104 2:1.0

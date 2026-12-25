@@ -1,0 +1,1 @@
+/home/nathan/Source/venv-m937/bin/python /home/nathan/Source/out-360s5/box_real_seed.py /home/nathan/Source/out-360s5/boxes/stationC_arcend_j22.ckpt /home/nathan/Source/out-360s5/station/seed15 1e-15 10 30 83 117

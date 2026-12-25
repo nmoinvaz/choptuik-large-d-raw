@@ -1,0 +1,1 @@
+/home/nathan/Source/venv-m937/bin/python /home/nathan/Source/out-360s5/box_station.py /home/nathan/Source/out-360s5/boxes/chart_M5_s2b.json 1e-16 1e-24,1e-25 4 /home/nathan/Source/out-360s5/station/bst4.ckpt
