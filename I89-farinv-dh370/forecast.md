@@ -95,3 +95,7 @@ F11 (04:40): the whole bound at D 60, M 33, rho 48/1024 (0.0469), --tol=1e-14 --
 |X'| 2.77e8 (fc 2e8 to 2e9: right), err 0.347 (fc 1e-4 to 1: right), high 1.937 (fc 2 to 8: at the edge), wide(M2 141) 6.8e7 (fc 1 to 100: wrong), block inf, next inf, w inf (fc finite: wrong). Op 983 against 281 at rho 41/1024.
 "inf" is Norms.q at or above 1: at rho 0.047 the norms machinery contracts no more (Op_eff grows with rho; A_FINITE_D_LOW.md section 1 puts the best rho at 0.040). So three separate walls in the present machinery fix rho near 0.04: Op_eff (this), State q (0.048), and what the far inverse cannot move. At rho 0.04 the block inverse is 1.7e10 (D 60).
 F12 (05:05): far defect of the full K (not K0) at r 0.04, D 60 and D 50, J 90, N 60, L 14, nc 30. Forecast: V2c 0.14 (D 60) and 0.40 (D 50), V3 0.04 and 0.10; K - K0 adds at most 0.02 to each. Time 25 +- 5 min each, in parallel. Units i89wh-k60r04, i89wh-k50r04.
+
+## F12 scored (05:22 UTC): full K at r 0.04
+D 60: V2c 0.1351 (fc 0.14), V3 0.0354 (fc 0.04): right. D 50: V2c 0.5746 (fc 0.40), V3 0.1275 (fc 0.10): too optimistic by 40% and 27%. |K - K0| 2.96e-3 and 2.90e-3 (fc at most 0.02): right. Time 2 and 6 min (fc 25 +- 5): wrong, the 1313 s of the r 0.055 runs was contention, not work.
+F13: the control of far_whole.py q. --mutate=e (e x 0.1) still failed 61/1024 (q 1.10) and x 2, x 10 crashed Newton with OverflowError (the state is far from the centre at another e). Replaced by --mutate=rho (rho 21 to 31/1024), exit 1 as designed.
