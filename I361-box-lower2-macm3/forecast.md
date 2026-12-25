@@ -77,3 +77,12 @@ upper half (midpoint 0.004075), in e_r = midpoint + disc radius (`diag/scan_lemm
   some probe columns above. About 70 min.
 - e = 1/198 is not reachable with this program at any J: Lemma 1 needs e below about 0.0046 at J 60 and less at larger
   J, and Z below 1 at 0.00505 needs J of 70 or more.
+
+Score F2 (01:35): intervals 6 to 15 all close. Largest Z 0.9429 at (67, 1), as forecast.
+
+## F5, above 41/10000 (01:36)
+
+The queue ran faster than forecast (6.5 min an interval at lower load), so one more range fits before the cap.
+[41/10000, 21/5000]: new center `centre_r5` (degree 9, J_c 80), then 5 intervals, J 66, disc 1/8000, degree 11.
+The top disc reaches e_r 0.00432, inside the 0.004338 at which Lemma 1 closes. Z at (67, 1) 0.96, at e = 21/5000
+(1 - Z)^2 about 0.0016 against 2 Z2 Y0 about 6e-4: all five close. Center 20 min, intervals 35 min.
