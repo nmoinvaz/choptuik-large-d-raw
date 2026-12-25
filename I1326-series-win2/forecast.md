@@ -191,3 +191,12 @@
 - M 25: |R| below 5e-14, Delta 1.63557 +- 3e-4 (7 moved +1.9e-4 from M 21 to 25), A 6.1025 to 6.1035. 20 min.
 - J 150 at M 17: Delta within 2e-5 of 1.63555820.
 - ls.py from the center-held blend of 5,6,7 (lr8s, not from any 8 state) ends on Delta 1.63555820 within 1e-6: even chance.
+
+## Scored 12:26: F31 J 150
+- Delta 1.63553832 (|R| 2.6e-14) against 1.63555820 at J 130: -2.0e-5, at the edge of the 2e-5 forecast.
+
+## F32, written the same time: 8 at D 76 then D 78, weak2 --D from the D 74 root (M 17 J 130)
+- D 78: Delta 1.608 to 1.610, A 6.12 to 6.13, |R| below 5e-14: better than even. 15 min.
+
+## Scored 12:34: F31 M 25
+- |R| 4.0e-14, Delta 1.63541282 (within 1.63557 +- 3e-4: met), A 6.10238 (6.1025 to 6.1035: missed low by 0.0001).
