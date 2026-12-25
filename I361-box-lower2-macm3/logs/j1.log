@@ -22,3 +22,52 @@ start 2026-12-25 01:45:43 args interval 1 --probe=12 --cut=2 --J=66 --Jw=160 --L
 01:58:08 absolute recursion, near columns
 02:00:28 largest tail 0.4101, largest lost 3.85e-12, largest A x (rounding) 7.24e-04, A x (field error + lost) 5.81e-05
 02:00:28 block products
+02:03:03   block    largest 0.5436
+02:03:03   rounding largest 0.001204
+02:03:03   interp   largest 0.01293
+02:03:03   node     largest 0.001866
+02:03:03   tail     largest 0.4101
+02:03:03 near columns: Z = 0.9667 at (67, 1)
+02:03:03   omega column 0.01296, block columns 0.251, beside the block 0.9667
+02:03:07 far harmonics: Z = 0.1122 at power 67 (tail 0.0966, A x block 1.68e-02)
+02:03:07 far powers: Z = 0.6961
+02:03:07 Y0 = 1.253e-14  (main 2.65e-24, omega 5.76e-21, low 8.40e-15, tail 7.33e-19, all 4.13e-15)
+02:03:07 Z2 = 2.428e+10 (Cauchy radius 0.25)
+02:03:34 probe block      q= 48 nu= 19 t=-0.572 measured 6.467e-06 bound 0.015519 ok
+02:04:04 probe block low  q=  0 nu=  1 t=-0.274 measured 7.1424e-12 bound 0.012991 ok
+02:04:34 probe omega      q=  0 nu=  0 t=+0.415 measured 6.0102e-12 bound 0.012959 ok
+02:05:00 probe worst      q= 67 nu=  1 t=-0.572 measured 0.82386 bound 0.96671 ok
+02:05:29 probe block      q= 58 nu= 25 t=-0.274 measured 0.00099921 bound 0.023039 ok
+02:05:58 probe beside_mu  q=  8 nu= 55 t=+0.415 measured 0.025862 bound 0.060176 ok
+02:06:28 probe beside_j   q= 68 nu=  5 t=-0.572 measured 0.5642 bound 0.6961 ok
+02:06:52 probe far_mu     q=  7 nu=103 t=-0.274 measured 0.0078695 bound 0.028946 ok
+02:07:05 probe far_j      q= 78 nu= 23 t=+0.415 measured 0.40708 bound 0.6961 ok
+02:07:18 probe block      q= 31 nu= 23 t=-0.572 measured 2.284e-08 bound 0.013442 ok
+02:07:31 probe beside_mu  q=  6 nu= 55 t=-0.274 measured 0.021681 bound 0.058005 ok
+02:07:44 probe beside_j   q= 68 nu= 11 t=+0.415 measured 0.52867 bound 0.6961 ok
+02:07:44 probe: 12 columns, 0 above their bound
+02:07:44 Z = 0.9667  Y0 = 1.253e-14  Z2 = 2.428e+10
+02:07:44 closes: exactly one zero within [4.504e-13, 1.370e-12] of the centre
+02:07:44 Delta(81/20000) = [1.685132560776 +/- 4.15e-13]
+02:07:44 Delta(41/10000) = [1.685632227529 +/- 5.25e-13]
+02:07:44 wrote /Users/nathan/Source/out-361low2/box_r5/interval_1_of_2.json after 1321 s
+     1321.33 real      1237.34 user        11.74 sys
+         10436722688  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             2201226  page reclaims
+                 167  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 330  voluntary context switches
+              450603  involuntary context switches
+       5494560114041  instructions retired
+       2361333819112  cycles elapsed
+         10357810032  peak memory footprint
+exit 0
+end 2026-12-25 02:07:44
