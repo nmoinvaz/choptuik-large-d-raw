@@ -252,3 +252,10 @@ Forecast: x = 0.2 solves (55 percent); if it fails twice, walk in D with the rat
 Forecast: like the march from 59, 2 to 2.5 h; passes D 74 with ties within 1e-3 of its own (60 percent).
 
 2026-12-24 22:56 own-tied march at D 63.77 (degree 5, step 0.2). Forecast: D 74 between 23:50 and 00:40 UTC.
+
+2026-12-24 23:37 UTC stopped walk w766 (halving, next step 0.45, gain 9e25); started the two direct starts for 7 at D 74 (s74, 1 thread). Forecast: first steps above 1e-6 from both, by 00:15.
+2026-12-24 23:43 UTC started the walk of 7 at D 74 (w774, 1 thread). Forecast: not at zero by 01:30, its gains near 1e17 at the start.
+2026-12-24 23:57 UTC started the walk of 7 at D 74 (w774, 1 thread). Forecast: not at zero by 01:30, its gains near 1e17 at the start.
+
+2026-12-25 00:12 UTC note: the two w774 entries of 23:43 and 23:57 did not start (start74.py failed, then the name was taken). The walk runs as w774b since 00:06.
+Score, direct starts for 7: index first step 0.227, padded took no step. As forecast.
