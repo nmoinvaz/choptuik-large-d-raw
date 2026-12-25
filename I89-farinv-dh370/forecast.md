@@ -99,3 +99,12 @@ F12 (05:05): far defect of the full K (not K0) at r 0.04, D 60 and D 50, J 90, N
 ## F12 scored (05:22 UTC): full K at r 0.04
 D 60: V2c 0.1351 (fc 0.14), V3 0.0354 (fc 0.04): right. D 50: V2c 0.5746 (fc 0.40), V3 0.1275 (fc 0.10): too optimistic by 40% and 27%. |K - K0| 2.96e-3 and 2.90e-3 (fc at most 0.02): right. Time 2 and 6 min (fc 25 +- 5): wrong, the 1313 s of the r 0.055 runs was contention, not work.
 F13: the control of far_whole.py q. --mutate=e (e x 0.1) still failed 61/1024 (q 1.10) and x 2, x 10 crashed Newton with OverflowError (the state is far from the centre at another e). Replaced by --mutate=rho (rho 21 to 31/1024), exit 1 as designed.
+
+## F14 (05:40 UTC, t5's request): D 60, rho 41/1024, M 33, J 84, M2 61, --exact_rounding=1 --tol=1e-14, parts of every bound named
+Earlier runs (fc60_x33) had exact_rounding but the default tol 2e-9, so err 6.96 = XA 5.3e8 x (rem <= 2e-9) x back, not rounding of float64. Forecast for the run with tol 1e-14:
+err 0.015 to 0.1, largest part the hard-wired 1e-13 in errf (XA x Op x 1e-13 = 0.015) or |big.op - b0.op|; |X'| 1.73e10 and |X'A| 5.3e8 unchanged.
+block 1.3e4 to 1.4e4 (errf gone, so a change below 0.1%), its largest part the cut term XA x Op x exp(-g k) (first power of |X'|); |H| (X'V - 1) at most 1e-4. next 9.2e5 likewise. high 8.2 (far operator with A = I, cone ratio; errf is the smaller part). wide(M2 61) 1e8 and wide(M2 141) 650: largest part the far-symbol term g x c^2/rho with the identity far operator, or Af x moved.
+So block and next stay above 1 for a reason other than rounding. Time 20 +- 5 min on 6 threads (1225 s on one), peak memory 2 GB.
+
+## F14 scored (06:12 UTC): k/fc60_p.log, 1783 s (fc 20 +- 5 min: slow, the parts and 6 threads gave no gain)
+err 0.01517 (fc 0.015 to 0.1: right; largest part 0.01492 = XA*Op*1e-13). block 13818.4 (fc 1.3e4 to 1.4e4: right), next 921475 (fc 9.2e5: right), both the term XA*moved(2Lm+2-m-M), linear in |X'A|, sigma 0.15. high 1.3402 (fc 8.2: wrong: the 8.28 was err 6.96; now far operator with A = I, 0.0231 x 57.4). wide(M2 61) 1.06e8, wide(M2 141) 654 (fc 650: right), largest part land. Rounding is not the cause of block/next/wide.
