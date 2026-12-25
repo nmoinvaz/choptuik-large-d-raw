@@ -1,0 +1,12 @@
+start 2026-12-25 22:21:33 k21
+Traceback (most recent call last):
+  File "D:\choptuik-1326s3\hp\ladder_reduce.py", line 436, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "D:\choptuik-1326s3\hp\ladder_reduce.py", line 349, in main
+    D_str = stages([C(np.array(q)) for q in z8[:4]], meta, o["D"] or meta["D_str"], pos[1], os.path.basename(pos[0]), o)
+  File "D:\choptuik-1326s3\hp\ladder_reduce.py", line 379, in stages
+    t0, log = time.time(), open(path + ".points.jsonl", "a")
+                           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:/choptuik-raw-1326s3/I1326-1326s3/runs/kf21_D13/D13.npz.points.jsonl'
+exit 1 2026-12-25 22:21:34
