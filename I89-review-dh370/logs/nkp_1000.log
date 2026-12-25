@@ -1,0 +1,33 @@
+start 2026-12-24 23:09:17 args nk_point.py /home/nathan/Source/out-89rev/in/v_1000.json 1000 60 31 --Jc=130 --Mc=71 --M2=101 --rho=41/1024 --save=/home/nathan/Source/out-89rev/nkp/c_1000.json
+[    0 s] code nk_point.py f7d15996e0d3, nk_fixed.py d3f3b95bd18e, nk_cert.py cca0c4c491c7; /home/nathan/Source/out-89rev/in/v_1000.json 1000 60 31 --Jc=130 --Mc=71 --M2=101 --rho=41/1024 --save=/home/nathan/Source/out-89rev/nkp/c_1000.json
+[   54 s] inverse of the block: 1953
+[   54 s] centre 0: |F| 1.1e-15  Delta 1.6542408541458917
+[ 1515 s] D 1000 rho 0.040039 J 60 M 31, centre 130, 71: |Y| 12.835 |c| 1.5325 |E| 54.80 |X'| 2.79e+06 |X'A| 8.67e+04; q 2.57e-02 (3 steps, 2e-09 left), E within 2e-24; Op 217.6; defect outside the block 4.58e-16; R 2.28e-12
+[ 1515 s] columns: block 0.1066 at j 60, mu 1; next to it 0.6048 at j 61, mu 1 (cuts 1.6e-02, errors 1.9e-03); j > 61: 0.5606; |mu| > 101: 0.5634; w: 1.9e-03   Z = 0.6048
+[ 1515 s] |X' F''| <= 4.47e+08 (r2 0.77); r 1.15e-11: R + (Z - 1) r + C r^2/2 = -2.25e-12, Z + C r = 0.6100
+CLOSES: D 1000 J 60 M 31 rho 41/1024: one solution within 1.2e-11 of the centre; Delta = [1.6542408541 +/- 5.10e-11]
+	Command being timed: "/home/nathan/Source/venv-1326m/bin/python -u nk_point.py /home/nathan/Source/out-89rev/in/v_1000.json 1000 60 31 --Jc=130 --Mc=71 --M2=101 --rho=41/1024 --save=/home/nathan/Source/out-89rev/nkp/c_1000.json"
+	User time (seconds): 1440.05
+	System time (seconds): 35.34
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 25:15.72
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1934192
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 4112306
+	Voluntary context switches: 55
+	Involuntary context switches: 121118
+	Swaps: 0
+	File system inputs: 2552
+	File system outputs: 4544
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
+end 2026-12-24 23:34:33

@@ -1,0 +1,8 @@
+none        verdicts: exit 0 (PASS); with --check: exit 0 (PASS)  -- the unmodified copy
+rho_conv    verdicts: exit 1 (AssertionError); with --check: exit 1 (AssertionError)  -- the box join measured in the single-D norm (rho 41/1024) instead of the box norm (5/128): the distance() assertion stops it
+
+| fault | verdicts alone | with --check | what it does |
+|---|---|---|---|
+| none | passes | passes | the unmodified copy |
+| rho_conv | caught | caught | the box join measured in the single-D norm (rho 41/1024) instead of the box norm (5/128): the distance() assertion stops it |
+done

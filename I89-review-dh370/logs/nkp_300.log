@@ -1,0 +1,33 @@
+start 2026-12-24 23:09:17 args nk_point.py /home/nathan/Source/out-89rev/in/v_300.json 300 66 31 --Jc=110 --Mc=61 --M2=121 --rho=41/1024 --save=/home/nathan/Source/out-89rev/nkp/c_300.json
+[    0 s] code nk_point.py f7d15996e0d3, nk_fixed.py d3f3b95bd18e, nk_cert.py cca0c4c491c7; /home/nathan/Source/out-89rev/in/v_300.json 300 66 31 --Jc=110 --Mc=61 --M2=121 --rho=41/1024 --save=/home/nathan/Source/out-89rev/nkp/c_300.json
+[   59 s] inverse of the block: 2145
+[   59 s] centre 0: |F| 1.7e-15  Delta 1.6781710154008715
+[ 2670 s] D 300 rho 0.040039 J 66 M 31, centre 110, 61: |Y| 12.704 |c| 1.5231 |E| 53.05 |X'| 6.98e+06 |X'A| 2.21e+05; q 8.23e-02 (4 steps, 4e-10 left), E within 7e-22; Op 225.2; defect outside the block 9.60e-14; R 4.99e-12
+[ 2670 s] columns: block 0.1248 at j 66, mu 1; next to it 0.7546 at j 67, mu 1 (cuts 6.7e-02, errors 1.1e-03); j > 67: 0.6507; |mu| > 121: 0.7284; w: 1.0e-03   Z = 0.7546
+[ 2670 s] |X' F''| <= 1.91e+09 (r2 0.47); r 4.07e-11: R + (Z - 1) r + C r^2/2 = -3.41e-12, Z + C r = 0.8324
+CLOSES: D 300 J 66 M 31 rho 41/1024: one solution within 4.1e-11 of the centre; Delta = [1.6781710154 +/- 1.91e-11]
+	Command being timed: "/home/nathan/Source/venv-1326m/bin/python -u nk_point.py /home/nathan/Source/out-89rev/in/v_300.json 300 66 31 --Jc=110 --Mc=61 --M2=121 --rho=41/1024 --save=/home/nathan/Source/out-89rev/nkp/c_300.json"
+	User time (seconds): 2535.80
+	System time (seconds): 69.77
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 44:29.92
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2831120
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 6506383
+	Voluntary context switches: 128
+	Involuntary context switches: 215278
+	Swaps: 0
+	File system inputs: 2360
+	File system outputs: 3736
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
+end 2026-12-24 23:53:47

@@ -1,0 +1,9 @@
+none        verdicts: exit 0 (PASS); with --check: exit 0 (PASS)  -- the unmodified copy
+join_d_1e4  verdicts: exit 1 (FAIL); with --check: exit 1 (FAIL)  -- the distance of the centres times 1e4 in the join test (shows the test can fail on d)
+box_d_1e14  verdicts: exit 1 (FAIL); with --check: exit 1 (FAIL)  -- the distance to the box centre times 1e14 (shows the box join can fail on it)
+
+| fault | verdicts alone | with --check | what it does |
+|---|---|---|---|
+| none | passes | passes | the unmodified copy |
+| join_d_1e4 | caught | caught | the distance of the centres times 1e4 in the join test (shows the test can fail on d) |
+| box_d_1e14 | caught | caught | the distance to the box centre times 1e14 (shows the box join can fail on it) |

@@ -1,0 +1,33 @@
+none        verdicts: exit 0 (PASS); with --check: exit 0 (PASS)  -- the unmodified copy
+join_flip   verdicts: exit 1 (FAIL); with --check: exit 1 (FAIL)  -- both join inequalities reversed
+join_no_d   verdicts: exit 0 (PASS); with --check: exit 0 (PASS)  -- the distance of the centres left out of the join test
+join_radii  verdicts: exit 1 (FAIL); with --check: exit 1 (FAIL)  -- the radii of existence and of uniqueness exchanged in the join test
+dist_power  verdicts: exit 1 (FAIL); with --check: exit 1 (FAIL)  -- the first centre's powers weighted 2^p too much in the distance
+dist_no_w   verdicts: exit 0 (PASS); with --check: exit 1 (FAIL)  -- the frequency's difference left out of the distance
+rt_small    verdicts: exit 0 (PASS); with --check: exit 0 (PASS)  -- nk_point's printed radius cut by 10%
+delta_no_r  verdicts: exit 1 (FAIL); with --check: exit 1 (FAIL)  -- the existence radius left out of the enclosure of the frequency
+stored_off  verdicts: exit 1 (FAIL); with --check: exit 1 (FAIL)  -- the stored value times 1 + 1e-9
+cone_c2     verdicts: exit 1 (FAIL); with --check: exit 1 (FAIL)  -- the norm of c 2.4 times too large (the cone test must fail at D 300 only if it has less than 2.4 to spare)
+cone_half   verdicts: exit 0 (PASS); with --check: exit 1 (FAIL)  -- the norm of c halved
+box_d       verdicts: exit 0 (PASS); with --check: exit 0 (PASS)  -- the single-D radius left out of the box join
+box_rmin    verdicts: exit 0 (PASS); with --check: exit 0 (PASS)  -- the box join against the existence radius
+e_wrong     verdicts: exit 1 (AssertionError); with --check: exit 1 (AssertionError)  -- e from D - 1
+rho_conv    verdicts: exit 1 (AssertionError); with --check: exit 1 (AssertionError)  -- the box join with the second program's rho for the first (equal rho in all runs, so an equivalent fault: the rescale is untested)
+
+| fault | verdicts alone | with --check | what it does |
+|---|---|---|---|
+| none | passes | passes | the unmodified copy |
+| join_flip | caught | caught | both join inequalities reversed |
+| join_no_d | UNCAUGHT | UNCAUGHT | the distance of the centres left out of the join test |
+| join_radii | caught | caught | the radii of existence and of uniqueness exchanged in the join test |
+| dist_power | caught | caught | the first centre's powers weighted 2^p too much in the distance |
+| dist_no_w | UNCAUGHT | caught | the frequency's difference left out of the distance |
+| rt_small | UNCAUGHT | UNCAUGHT | nk_point's printed radius cut by 10% |
+| delta_no_r | caught | caught | the existence radius left out of the enclosure of the frequency |
+| stored_off | caught | caught | the stored value times 1 + 1e-9 |
+| cone_c2 | caught | caught | the norm of c 2.4 times too large (the cone test must fail at D 300 only if it has less than 2.4 to spare) |
+| cone_half | UNCAUGHT | caught | the norm of c halved |
+| box_d | UNCAUGHT | UNCAUGHT | the single-D radius left out of the box join |
+| box_rmin | UNCAUGHT | UNCAUGHT | the box join against the existence radius |
+| e_wrong | caught | caught | e from D - 1 |
+| rho_conv | caught | caught | the box join with the second program's rho for the first (equal rho in all runs, so an equivalent fault: the rescale is untested) |
