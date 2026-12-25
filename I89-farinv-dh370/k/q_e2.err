@@ -1,0 +1,32 @@
+/home/nathan/Source/choptuik-89wh/solver/inner_conv/nk_fixed.py:69: RuntimeWarning: overflow encountered in scalar multiply
+  return Fld((x - y) // ONE, z // ONE, s.N + t.N, s.L + t.L, 0.0 if drop_error else (s.e * t.norm() + t.e * s.norm() + 1.5 * n * ULP) * (1 + 1e-12))
+/home/nathan/Source/choptuik-89wh/solver/inner_conv/nk_fixed.py:74: RuntimeWarning: invalid value encountered in scalar multiply
+  a = a.real if isinstance(a, acb) else arb(a); k, d = fixed(a); return Fld(f.re * k // ONE, f.im * k // ONE, f.N, f.L, (f.e * up(abs(a)) + d * f.norm() + 1.5 * (f.N + 1) * (2 * f.L + 1) * ULP) * (1 + 1e-12))
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-89wh/solver/inner_conv/far_whole.py", line 74, in <module>
+    sys.exit(qscan(a0[1], next(v[6:] for v in sys.argv if v.startswith("--csv=")), mut))
+             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-89wh/solver/inner_conv/far_whole.py", line 46, in qscan
+    s.newton(*s.load(state), 1e-14, 12); s.defect(s.Ya, s.w, s.st.Eh, True); q, eps = "", ""; ok = 1
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-89wh/solver/inner_conv/nk_point.py", line 280, in newton
+    w = (s.w - arb(float(d[s.n].real))).mid(); s.defect([[v.mid() for v in p] for p in s.real(Ya)], w, s.st.Eh)
+                                               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-89wh/solver/inner_conv/nk_point.py", line 259, in defect
+    L, Mc = s.L, s.Mc; s.Ya, s.w = Ya, w; s.st = State(Fld.of(Ya, Mc), w, s.e, s.rho, s.N, L, Eh, rigorous=rig, its=its if rig else 0); s.r = s.st.AG.rows(); s.big = [[(y - v) for y, v in zip(p, q[L - Mc:L + Mc + 1])] for p, q in zip(Ya, s.r)]
+                                                 ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-89wh/solver/inner_conv/nk_point.py", line 76, in __init__
+    new, c, W, Z, P = s.phi(E); s.E, eps, s.eps, s.out = E, 0.0, 0.0, new.e; s.Eh = mid(add(new, YY, 1, -1)) if e != 0 else None
+                      ~~~~~^^^
+  File "/home/nathan/Source/choptuik-89wh/solver/inner_conv/nk_point.py", line 85, in phi
+    c = exponential(scale(integral(E, s.rho), arb(1) / 2), s.N, s.L); W = (c * s.Y).cut(s.N, s.L); Z = apply_B(W, s.w, s.rho)
+  File "/home/nathan/Source/choptuik-89wh/solver/inner_conv/nk_fixed.py", line 90, in exponential
+    while len(pw) <= d: pw.append((pw[-1] * q).cut(N, L))
+                                  ~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/nathan/Source/choptuik-89wh/solver/inner_conv/nk_fixed.py", line 58, in cut
+    a, b = s.lists(); d, l, n, S = max(0, s.L - L), min(L, s.L), min(N, s.N), s.S; pad = [fmpz(0)] * (S - 2 * l - 1); out = total(moduli(a[(n + 1) * S:], b[(n + 1) * S:])) if n < s.N else 0.0; keep = ([], [])
+                                                                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-89wh/solver/inner_conv/nk_fixed.py", line 19, in moduli
+    def moduli(a, b): return np.hypot(np.fromiter((int(x) for x in a), float, len(a)), np.fromiter((int(x) for x in b), float, len(b))) * ULP
+                                      ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OverflowError: int too large to convert to float

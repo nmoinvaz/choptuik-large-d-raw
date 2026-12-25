@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-89wh/solver/inner_conv/far_whole.py", line 28, in <module>
+    sys.argv = [sys.argv[0]] + sys.argv[2:]; sys.exit(save_run())
+                                                      ~~~~~~~~^^
+  File "/home/nathan/Source/choptuik-89wh/solver/inner_conv/far_whole.py", line 22, in save_run
+    K.Point.bounds = bounds; return nk_forecast.main()
+                                    ~~~~~~~~~~~~~~~~^^
+  File "/home/nathan/Source/choptuik-89wh/solver/inner_conv/nk_forecast.py", line 22, in main
+    s.defect(s.Ya, s.w, s.st.Eh, True); o = s.bounds(); mt, b0 = s.mt, o["b0"]; jj, mc = mt.cols; R = o["R"]
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-89wh/solver/inner_conv/nk_point.py", line 259, in defect
+    L, Mc = s.L, s.Mc; s.Ya, s.w = Ya, w; s.st = State(Fld.of(Ya, Mc), w, s.e, s.rho, s.N, L, Eh, rigorous=rig, its=its if rig else 0); s.r = s.st.AG.rows(); s.big = [[(y - v) for y, v in zip(p, q[L - Mc:L + Mc + 1])] for p, q in zip(Ya, s.r)]
+                                                 ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-89wh/solver/inner_conv/nk_point.py", line 79, in __init__
+    s.d = add(new, E, 1, -1); d = s.d.norm(); r = up(rho); q = 1.02 * up(e1) * r * (add(P, E, 1, -2).norm() + E.norm() * up(e) * r * Z.norm() * W.norm() / 2) + 1.02 * up(e) * r * Z.norm() * W.norm() / 2; eps = d / (1 - q); assert q < 0.9 and eps < most, (q, eps)
+                                                                                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (np.float64(88.77398825365663), np.float64(-0.3367223233048299))

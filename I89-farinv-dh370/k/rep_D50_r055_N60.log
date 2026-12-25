@@ -1,0 +1,13 @@
+/home/nathan/Source/out-89wh/k/K_D50_r055_N60_L14.npz nc 30
+|K| 1.3701 |K0| 1.3609 |K - K0| 9.37e-03 |(I-K)^-1| 4.5931
+  I    defect 1.3701 at q 93 nu -1, with K0 1.3609, |A| 1.000, factor checks 0.0e+00 0.0e+00
+  V1   defect 0.8447 at q 98 nu -11, with K0 0.8423, |A| 3.002, factor checks 2.2e-16 6.7e-03
+  V2   defect 1.1952 at q 99 nu 11, with K0 1.1964, |A| 4.528, factor checks 2.3e-16 9.3e-03
+  V2c  defect 0.1340 at q 101 nu 1, with K0 0.1303, |A| 4.524, factor checks 2.7e-16 1.1e-02
+  V3   defect 0.0244 at q 101 nu 9, with K0 0.0221, |A| 4.532, factor checks 0.0e+00 0.0e+00
+olver/inner_conv/far_inverse.py", line 140, in report
+    z = np.load(f); K = z["K"]; mus = [int(m) for m in z["mus"]]; nm = len(mus); N = int(z["N"]); J = int(z["J"]); r = float(z["r"]); L = max(mus) + 1
+  File "/home/nathan/Source/venv-1326m/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/nathan/Source/out-89wh/k/K_D50_r055_N60_L14.npz'
