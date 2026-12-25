@@ -1,0 +1,23 @@
+diff_clean rc=0  EQUAL: NEW with its zero-width branches taken out is OLD, as a syntax tree
+diff_const rc=1  FAIL: differs near ore())], value=BinOp(left=Constant(value=1), op=Add(), right=Constant(value=1e-12))), Return(value=Call(func=Name(id='dict', ctx=Lo
+diff_guard rc=1  FAIL: not the 2 + 1 + 1 replacements expected
+check_clean rc=0  OK
+check_zraise rc=1  FAILS
+check_drop rc=1  FAILS
+check_moved rc=1  FAILS
+check_endpoint rc=1  FAILS
+check_dropterm rc=1  FAILS
+check_kdeg rc=1  FAILS
+check_disc rc=1  FAILS
+repeat_clean rc=0  OK
+repeat_shift rc=1  FAILS
+ratios_clean rc=0  OK
+ratios_noinv rc=1  FAILS
+delta rc=0  216 of 216 stored rows lie in the enclosures
+delta_shift rc=1  0 of 216 stored rows lie in the enclosures
+lint_wrap rc=0  0 of 242 files gained prose lines over 120 since fc9f035c8
+lint_status rc=0  proof_status_lint: 0 lines listed, 53 results in the reference
+lint_links rc=0  2209 links checked, 0 broken (40 in quoted proposal text, also resolved from the root); 0 split table rows
+lint_docindex rc=0  check: pass
+lint_csv rc=0  419 tracked CSVs: 364 named by a script, 78 covered by the registry (24 by both), 57 registry rows
+lint_la rc=0  check_la_sites: 393 files (365 under solver/proof, 28 outside it), 3081 sites, 3081 exempt (132 in the 30 files of the claim of #1159, 2949 outside it

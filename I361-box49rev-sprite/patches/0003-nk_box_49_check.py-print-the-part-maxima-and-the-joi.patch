@@ -1,0 +1,217 @@
+From fde367d03fc1dff0b491b5eb2cbd72b0d1949567 Mon Sep 17 00:00:00 2001
+From: Nathan Moinvaziri <nathan@nathanm.com>
+Date: Fri, 25 Dec 2026 04:46:48 +0000
+Subject: [PATCH 3/6] nk_box_49_check.py: print the part maxima and the joins
+ between centers
+
+Adds nk_box_49_disc.py (columns at the real points of the disc against M) and nk_box_49_repeat.py (two machines' records).
+---
+ solver/inner_conv/nk_box_49_check.py  | 24 ++++++++--
+ solver/inner_conv/nk_box_49_disc.py   | 59 +++++++++++++++++++++++++
+ solver/inner_conv/nk_box_49_repeat.py | 63 +++++++++++++++++++++++++++
+ 3 files changed, 143 insertions(+), 3 deletions(-)
+ create mode 100644 solver/inner_conv/nk_box_49_disc.py
+ create mode 100644 solver/inner_conv/nk_box_49_repeat.py
+
+diff --git a/solver/inner_conv/nk_box_49_check.py b/solver/inner_conv/nk_box_49_check.py
+index caf2a6fa5..d9ba28ecb 100644
+--- a/solver/inner_conv/nk_box_49_check.py
++++ b/solver/inner_conv/nk_box_49_check.py
+@@ -202,7 +202,7 @@ def check_record(x, lebs):
+     if not J + 2 <= r["JC"]: fail(f"{tag}: J + 2 above J_c")
+     if not r["L"] >= r["MC"]: fail(f"{tag}: L below M_c")
+     if not r["nu1"] > r["M"]: fail(f"{tag}: nu1 not above M")
+-    return dict(a=a, b=b, Z=Z, zalt=zalt, margin=margin, margin_alt=margin_alt, rmin=rmin, rmax=rmax, r=float(rr), J=J,
++    return dict(part=x["centre"], k=k, Y0=Y0, Z2=Z2, Da=r["Delta_a"], Db=r["Delta_b"], a=a, b=b, Z=Z, zalt=zalt, margin=margin, margin_alt=margin_alt, rmin=rmin, rmax=rmax, r=float(rr), J=J,
+                 interp=r["near_parts"]["interp"], cond=float(cond), at=tuple(r["Z_near_at"]), PD=PD)
+ 
+ 
+@@ -210,7 +210,7 @@ def main():
+     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+     ap.add_argument("--parts", required=True); ap.add_argument("--csv"); ap.add_argument("--top", default="21/5000")
+     ap.add_argument("--mutate", choices=["zraise", "drop", "moved", "endpoint", "dropterm", "kdeg", "disc"])
+-    ap.add_argument("--out")
++    ap.add_argument("--out"); ap.add_argument("--table", action="store_true", help="print the per-part maxima of section 14 and 15")
+     args = ap.parse_args()
+     xs = read_parts(args.parts)
+     xs.sort(key=lambda x: Fraction(x["rec"]["a"]))
+@@ -246,7 +246,7 @@ def main():
+         pos = b
+     if pos != top: fail(f"the last end is {pos}, not {top}")
+     # the joins, from the centers
+-    njoin = 0; worst = (0.0, None)
++    njoin = 0; worst = (0.0, None); jl = []
+     for l, rt in zip(xs, xs[1:]):
+         a0, b0 = Fraction(l["rec"]["a"]), Fraction(l["rec"]["b"]); a1, b1 = Fraction(rt["rec"]["a"]), Fraction(rt["rec"]["b"])
+         if b0 != a1: continue
+@@ -256,8 +256,15 @@ def main():
+         also = dist + rt["rec"]["rmin"] <= l["rec"]["rmax"]
+         ratio = (dist + l["rec"]["rmin"]) / rt["rec"]["rmax"]
+         if ratio > worst[0]: worst = (ratio, str(b0))
++        jl.append((b0, dist, ratio, l["centre"] != rt["centre"]))
+         if not ok: fail(f"join at {b0}: dist {dist:.3e} + r_min {l['rec']['rmin']:.3e} > r_max {rt['rec']['rmax']:.3e}")
+         if not also: print(f"note: join at {b0} fails in the other direction")
++    if jl:
++        print("joins between two centers (e, centers differ by, (that + r_min left)/r_max right):")
++        for e_, dd, rr_, between in jl:
++            if between: print(f"  {str(e_):>10s}  {dd:.2e}  {rr_:.4f}")
++        inner = [dd for _, dd, _, bt in jl if not bt]
++        print(f"inside a center's range: {len(inner)} joins, the largest distance {max(inner):.2e}")
+     # the table
+     if args.csv:
+         with open(args.csv) as f: crow = list(csv.DictReader(f))
+@@ -278,6 +285,17 @@ def main():
+         print(f"r_min largest {max(q['rmin'] for q in rows):.3e}, r_max smallest {min(q['rmax'] for q in rows):.3e}; "
+               f"tightest join {worst[0]:.4f} of r_max at {worst[1]}")
+         print("Lebesgue constants of the nodes:", {k: round(v, 4) for k, v in sorted(lebs.items())})
++    if args.table:
++        print("part                     n   Z max        Y0 max       Z2 max       r_min max    r_max min    interp max   Z of the last"
++              "   Delta at the upper e")
++        for c in dict.fromkeys(q["part"] for q in rows):
++            g = [q for q in rows if q["part"] == c]
++            print(f"{os.path.basename(c):22.22s} {len(g):3d}  {max(q['Z'] for q in g):.6f}  {max(q['Y0'] for q in g):.4e}  "
++                  f"{max(q['Z2'] for q in g):.4e}  {max(q['rmin'] for q in g):.4e}  {min(q['rmax'] for q in g):.4e}  "
++                  f"{max(q['interp'] for q in g):.3e}  {g[-1]['Z']:.6f}  {g[-1]['Db']}")
++        print("Z, margin (1-Z)^2/(2 Z2 Y0) and interp of each interval from 9/2500:")
++        for q in rows:
++            if q["a"] >= Fraction(9, 2500): print(f"  [{str(q['a']):>13s}, {str(q['b']):>13s}] J {q['J']} PD {q['PD']} disc {q['r']:5.1f}  Z {q['Z']:.5f} at {q['at']}  margin {q['margin']:.3f}  interp {q['interp']:.2e}  e1(2J+4) {q['cond']:.3f}")
+     if args.out:
+         json.dump(dict(rows=[{k: (str(v) if isinstance(v, Fraction) else v) for k, v in q.items()} for q in rows], ok=ok_all),
+                   open(args.out, "w"), indent=1)
+diff --git a/solver/inner_conv/nk_box_49_disc.py b/solver/inner_conv/nk_box_49_disc.py
+new file mode 100644
+index 000000000..f00e8667f
+--- /dev/null
++++ b/solver/inner_conv/nk_box_49_disc.py
+@@ -0,0 +1,59 @@
++#!/usr/bin/env python3
++"""nk_box_49_disc.py: columns of D Phi at the real points of the disc of an interval, against its bound M (review of #361).
++
++    nk_box_49_disc.py --centre=FILE --record=FILE [--pmax=140] [--mutate=shrink] [--out=FILE]
++
++Lemma 5 interpolates the columns of P D Phi on [-1, 1] with the bound M of the whole column on the disc |t| <= r, r =
++rdisc/h.  The program computes M (record["disc"]["Mh"], ["Mw"]) from Lemmas 1 and 3 on the complex disc.  This script
++cannot reach complex t, but the disc's real diameter [-r, r] is part of it: at t = -r and t = +r (e = m -+ rdisc, exact
++rationals) it computes with the independent fixed-point fields and the linear recursion of nk_box_low_check.py a set of
++columns of D Phi, the sum of |entries| over all rows and harmonics, and prints each as a share of M.  Exit 0 only if
++every one is below M.  --mutate=shrink divides M by 1000 and must exit 1.  Needs python-flint, numpy; 1.5 GB."""
++import argparse
++import json
++import sys
++import time
++from fractions import Fraction
++
++import numpy as np
++import nk_box_low_check as ck
++
++
++def main():
++    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
++    ap.add_argument("--centre", required=True); ap.add_argument("--record", required=True)
++    ap.add_argument("--pmax", type=int, default=140); ap.add_argument("--K", type=int, default=151)
++    ap.add_argument("--mutate", choices=["shrink"]); ap.add_argument("--out")
++    args = ap.parse_args()
++    cen = ck.load_centre(args.centre)
++    rec = json.load(open(args.record))
++    a, b = Fraction(rec["a"]), Fraction(rec["b"]); m, h = (a + b) / 2, (b - a) / 2
++    J = rec["J"]; d = rec["disc"]
++    r = Fraction(rec["rdisc"]) / h
++    assert abs(float(r) / d["r"] - 1) < 1e-12
++    Mh, Mw = d["Mh"], d["Mw"]
++    if args.mutate == "shrink": Mh, Mw = Mh / 1000, Mw / 1000
++    specs = [None, (0, 1), (10, 7), (30, 25), (J, 1), (J, 51), (J + 1, 1), (J + 1, 3), (J + 1, 11), (J + 1, 91), (J + 2, 1), (J + 6, 1)]
++    cols = [s for s in specs if s is not None]
++    ok = True; out = []
++    for t in (-r, r):
++        t0 = time.time()
++        e, win, Yr, w, fx = ck.one_point(cen, a, b, t, ck.KDEG, J, rec["M"], args.K, args.pmax, None)
++        Fs = ck.Fl(fx, Yr, win, args.pmax)
++        store = {}
++        ck.dPhi(Fs, e, float(Fraction(w, 1 << ck.B)), cols, args.pmax - 1, win, True, lambda p, o: store.__setitem__(p, o.copy()))
++        for sp in specs:
++            ci = 0 if sp is None else 1 + cols.index(sp)
++            tot = sum(float(np.abs(store[p][ci]).sum()) for p in store if store[p].shape[0] > ci)
++            M = Mw if sp is None else Mh
++            out.append(dict(t=float(t), e=float(e), col=sp, norm=tot, M=M, share=tot / M))
++            ok &= tot <= M
++            print(f"t = {float(t):+7.2f} e = {float(e):.6e} column {str(sp):10s} sum|dPhi| {tot:9.4f}  M {M:8.2f}  share {tot / M:.4f}", flush=True)
++        print(f"  ({time.time() - t0:.0f} s)")
++    if args.out: json.dump(out, open(args.out, "w"), indent=1)
++    print("OK: every column is below M" if ok else "FAILS: a column is above M")
++    return 0 if ok else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/solver/inner_conv/nk_box_49_repeat.py b/solver/inner_conv/nk_box_49_repeat.py
+new file mode 100644
+index 000000000..0ce3402d9
+--- /dev/null
++++ b/solver/inner_conv/nk_box_49_repeat.py
+@@ -0,0 +1,63 @@
++#!/usr/bin/env python3
++"""nk_box_49_repeat.py: two records of one interval made on two machines, key by key (review of #361).
++
++    nk_box_49_repeat.py FIRST.json SECOND.json [--mutate=shift]
++
++Both records are of the same interval with the same centre and settings but different arithmetic libraries (Accelerate
++on arm64 macOS, OpenBLAS on x86-64 Linux).  Every key that is not a float must be equal (the code hash, the times and
++the package versions are left out).  Every float is compared by its relative difference.  The approximate inverse A
++comes from numpy's inverse of a 3485 x 3485 block, so its rounding is the one thing that differs: every number that
++is a multiple of the norm adag of A must move with it.  The check: each float's relative difference is at most 1.5 times
++that of adag (and the radii r_min, r_max, which are made from Z, Y0, Z2, at most 2 times), the numbers that do not
++contain A (the tail of Z, the far powers) are equal, and Z moves by less than 1e-12.  Exit 0 if so, else 1.
++--mutate=shift moves one float of the second record by 1e-6 and must exit 1.  Standard library only."""
++import json
++import sys
++
++SKIP = {"seconds", "code_sha256", "python_flint", "FLINT", "numpy", "probe", "probe_ok", "probe_mutate"}
++
++
++def walk(a, b, path, out):
++    if isinstance(a, dict):
++        assert set(a) == set(b), (path, set(a) ^ set(b))
++        for k in a:
++            if k not in SKIP: walk(a[k], b[k], path + "/" + k, out)
++    elif isinstance(a, list):
++        assert len(a) == len(b), path
++        for i, (x, y) in enumerate(zip(a, b)): walk(x, y, f"{path}[{i}]", out)
++    elif isinstance(a, float) and isinstance(b, float):
++        out.append((path, a, b, abs(a - b) / max(abs(a), abs(b), 1e-300)))
++    elif a != b:
++        out.append((path, a, b, None))
++
++
++def main():
++    a, b = json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))
++    if "--mutate=shift" in sys.argv: b["Z2"] *= 1 + 1e-6
++    rows = []
++    walk(a, b, "", rows)
++    ok = True
++    drift = abs(a["adag"] - b["adag"]) / a["adag"]
++    print(f"relative difference of adag (the norm of the approximate inverse): {drift:.3e}")
++    for p, x, y, r in rows:
++        if r is None:
++            print(f"FAIL: {p}: {x} != {y}"); ok = False
++    fl = [(p, x, y, r) for p, x, y, r in rows if r is not None]
++    same = [p for p, x, y, r in fl if r == 0.0]
++    moved = sorted((r, p) for p, x, y, r in fl if r > 0.0)
++    print(f"{len(fl)} floats: {len(same)} equal, {len(moved)} differ; the largest relative difference {moved[-1][0]:.3e} at {moved[-1][1]}")
++    ratio = max(r for r, p in moved if not p.startswith(("/rmin", "/rmax"))) / drift
++    rr = max(r for r, p in moved if p.startswith(("/rmin", "/rmax"))) / drift
++    print(f"the others move by at most {ratio:.2f} times adag's drift, r_min and r_max by {rr:.2f} times")
++    zr = abs(a["Z"] - b["Z"]) / a["Z"]
++    print(f"Z: {a['Z']!r} against {b['Z']!r}, relative difference {zr:.2e}")
++    if ratio > 1.5 or rr > 2.0: print("FAIL: a number moves by more than adag does"); ok = False
++    if zr > 1e-12: print("FAIL: Z moves by 1e-12 or more"); ok = False
++    for p in ("/near_parts/tail", "/Z_far_j", "/Y0_parts/tail"):
++        if p not in same: print(f"FAIL: {p} differs"); ok = False
++    print("OK" if ok else "FAILS")
++    return 0 if ok else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+-- 
+2.53.0
+
