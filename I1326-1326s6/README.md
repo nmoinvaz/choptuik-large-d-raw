@@ -1,0 +1,12 @@
+# I1326-1326s6: the sixth echoing solution over D, states, logs and records (#1326)
+
+Machine: win2 (desktop-pc)
+
+https://github.com/nmoinvaz/choptuik-large-d/issues/1326
+
+Code: choptuik-large-d branch wip/i1326-s6-all: hp/sixth_walk.py (32 points), hp/sixth_grid.py (finer grids),
+hp/fourth_solution_low.py with --solution=6 (the table). Seeds are from the folders I1326-ladder, I1326-win2-ladder and
+I1326-owntails-fleet.
+
+s/<run>/D<D>.npz are states (load_o of hp/octo_corrector.py) with <state>.jsonl records, s/<run>/walk.jsonl one row per D,
+logs/ the output of each run, forecast.md the forecasts written before the runs.

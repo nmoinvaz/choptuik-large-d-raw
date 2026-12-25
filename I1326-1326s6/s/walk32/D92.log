@@ -1,0 +1,56 @@
+$ ladder_start.py index D:/choptuik-1326s6-out/run/walk32\index_guess.npz D:/choptuik-1326s6-out/run/walk32\D92.from.json --states=6:D:/choptuik-1326s6-out/run/walk32\D82k9.npz --n=6
+D 82, solution 6 from [6]: Delta 1.589737, A 6.9455, ratios 3: 0.1852 5: 0.2629 7: 0.2969 9: 0.3148 11: 0.3259 23: 0.3513
+$ ladder_reduce.py walk D:/choptuik-1326s6-out/run/walk32 --states=D:/choptuik-1326s6-out/run/walk32\D82k9.npz,D:\choptuik-1326s6-out\seeds\m32\D74.npz,D:\choptuik-1326s6-out\seeds\m32\D68.npz,D:\choptuik-1326s6-out\seeds\m32\D63.npz --deg=3 --kf=7 --tail=7 --quot=D:/choptuik-1326s6-out/run/walk32\D92.from.json --D=92 --M=32 --ks=500 --kc=260 --approach=held --threads=2 --show=1
+D 92, M 32, from D 82 74 68 63: Delta 1.5434749559
+    held it 0: |F| 6.34e-05, step 2e-03 times 1, the next 0.0002 of it, Delta 1.5435098496008, 20 s
+harmonics to 7 free, 8 directions held, from Delta 1.5435098496, A 6.836526; gains 1e+14 5e+13 2e+13 2e+13 1e+13 5e+12 3e+12 2e+10 4e+02, 43 s
+      it 0: |F| 5.9e-09, |g| 0.0e+00, step 7.7e-07 times 1, the next 5.9e-06 of it
+      it 1: |F| 3.0e-12, |g| 0.0e+00, step 2.9e-12 times 1, the next 2.5e-01 of it
+      it 2: |F| 7.4e-13, |g| 0.0e+00, step 1.4e-12 times 1, the next 2.5e-01 of it
+      it 3: |F| 1.8e-13, |g| 0.0e+00, step 7.0e-13 times 1, the next 2.4e-01 of it
+      it 4: |F| 4.3e-14, |g| 0.0e+00, step 3.2e-13 times 1, the next 2.1e-01 of it
+      it 5: |F| 8.9e-15, |g| 0.0e+00, step 1.1e-13 times 1, the next 1.2e-01 of it
+      it 6: |F| 1.1e-15, |g| 0.0e+00, step 1.9e-14 times 1, the next 2.7e-02 of it
+      it 7: |F| 3.0e-17, |g| 0.0e+00, step 5.4e-16 times 1, the next 8.4e-04 of it
+      it 8: |F| 2.6e-20, |g| 0.0e+00, step 4.6e-19 times 1, the next 7.1e-07 of it
+      it 9: |F| 1.8e-26, |g| 0.0e+00, step 3.3e-25 times 1, the next 5.1e-13 of it
+  directions taken again at Delta 1.5435098904; gains 3e+24 3e+24 5e+23 2e+23 7e+22 5e+22 4e+21 6e+21 4e+02, 235 s
+      it 0: |F| 1.0e-24, |g| 0.0e+00, step 8.5e-24 times 1, the next 7.1e-12 of it
+      it 1: |F| 7.2e-36, |g| 0.0e+00, step 5.4e-35 times 1, the next 2.6e-20 of it
+  directions taken again at Delta 1.5435098904; gains 6e+24 4e+24 3e+23 2e+23 9e+22 6e+22 8e+21 4e+21 4e+02, 291 s
+      it 0: |F| 1.4e-25, |g| 0.0e+00, step 6.7e-36 times 1, the next 1.5e-19 of it
+  |t| 0.000000: |s| 7.0e-25, next step 1.0e-02, Delta 1.5435098904393, A 6.8365261, h3/h1 0.1779, |F| 3e-55 in 1, 319 s
+      it 0: |F| 1.6e-09, |g| 0.0e+00, step 3.4e-07 times 1, the next 7.8e-09 of it
+      it 1: |F| 5.3e-17, |g| 0.0e+00, step 1.2e-15 times 1, the next 3.7e-16 of it
+      it 2: |F| 1.5e-31, |g| 0.0e+00, step 4.4e-31 times 1, the next 2.3e-21 of it
+  |t| 0.010055: |s| 2.0e-27, next step 7.4e-03, Delta 1.5435222368986, A 6.8367772, h3/h1 0.1779, |F| 1e-52 in 3, 366 s
+      it 0: |F| 1.1e-09, |g| 0.0e+00, step 1.8e-07 times 1, the next 2.0e-09 of it
+      it 1: |F| 3.7e-18, |g| 0.0e+00, step 3.2e-16 times 1, the next 1.5e-16 of it
+      it 2: |F| 2.9e-33, |g| 0.0e+00, step 2.3e-32 times 1, the next 2.2e-20 of it
+  |t| 0.010167: |s| 3.6e-29, next step 3.9e-04, Delta 1.5435178127185, A 6.8367984, h3/h1 0.1779, |F| 5e-53 in 3, 414 s
+      it 0: |F| 4.8e-11, |g| 0.0e+00, step 9.1e-09 times 1, the next 1.1e-10 of it
+      it 1: |F| 5.2e-21, |g| 0.0e+00, step 6.9e-19 times 1, the next 3.0e-20 of it
+  |t| 0.010163: |s| 8.1e-32, next step 2.1e-07, Delta 1.5435179639277, A 6.8367974, h3/h1 0.1779, |F| 2e-39 in 2, 455 s
+      it 0: |F| 3.6e-14, |g| 0.0e+00, step 7.2e-12 times 1, the next 1.1e-13 of it
+      it 1: |F| 1.2e-26, |g| 0.0e+00, step 3.0e-25 times 1, the next 1.8e-21 of it
+  |t| 0.010163: |s| 2.9e-38, next step 1.1e-11, Delta 1.5435179639035, A 6.8367974, h3/h1 0.1779, |F| 7e-47 in 2, 495 s
+      it 0: |F| 1.7e-18, |g| 0.0e+00, step 3.8e-16 times 1, the next 7.7e-18 of it
+      it 1: |F| 6.2e-35, |g| 0.0e+00, step 1.1e-33 times 1, the next 3.2e-21 of it
+  |t| 0.010163: |s| 1.0e-46, next step 1.2e-18, Delta 1.5435179639035, A 6.8367974, h3/h1 0.1779, |F| 3e-55 in 2, 544 s
+  SOLVED D 92: Delta 1.543517963903488283534524081215796637376, A 6.8367974, h3/h1 0.1779, h13/h1 3.7e-04, |F| 1.0e-46, Delta's error by the gain 2.1e-23
+$ ladder_start.py index D:/choptuik-1326s6-out/run/walk32\index_guess.npz D:/choptuik-1326s6-out/run/walk32\D92.own.json --states=6:D:/choptuik-1326s6-out/run/walk32\D92.npz --n=6
+D 92, solution 6 from [6]: Delta 1.543518, A 6.8368, ratios 3: 0.1779 5: 0.2500 7: 0.2820 9: 0.2984 11: 0.3089 23: 0.3330
+$ ladder_reduce.py D:/choptuik-1326s6-out/run/walk32\D92.npz D:/choptuik-1326s6-out/run/walk32\D92own.npz --kf=7 --tail=7 --quot=D:/choptuik-1326s6-out/run/walk32\D92.own.json --D=92 --M=32 --ks=500 --kc=260 --approach=held --threads=2 --show=1
+D 92, M 32, from D92.npz: Delta 1.5435179639
+harmonics to 7 free, 8 directions held, from Delta 1.5435179639, A 6.836797; gains 3e+25 6e+23 1e+24 5e+23 8e+22 4e+22 1e+22 1e+21 3e+02, 25 s
+      it 0: |F| 2.2e-15, |g| 0.0e+00, step 2.0e-14 times 1, the next 1.4e-16 of it
+      it 1: |F| 3.9e-32, |g| 0.0e+00, step 2.8e-30 times 1, the next 2.4e-21 of it
+  directions taken again at Delta 1.5435179639; gains 4e+24 1e+24 1e+24 3e+23 2e+23 5e+22 2e+22 3e+21 5e+02, 66 s
+      it 0: |F| 9.1e-38, |g| 0.0e+00, step 2.1e-47 times 1, the next 1.1e-14 of it
+  |t| 0.000000: |s| 4.4e-37, next step 4.0e-15, Delta 1.5435179639035, A 6.8367974, h3/h1 0.1779, |F| 1e-62 in 1, 281 s
+  SOLVED D 92: Delta 1.543517963903488232555998526470395991515, A 6.8367974, h3/h1 0.1779, h13/h1 3.7e-04, |F| 4.4e-37, Delta's error by the gain 1.4e-14
+$ ladder_reduce.py D:/choptuik-1326s6-out/run/walk32\D92own.npz D:/choptuik-1326s6-out/run/walk32\D92k9.npz --kf=9 --tail=7 --quot=D:/choptuik-1326s6-out/run/walk32\D92.own.json --D=92 --M=32 --ks=500 --kc=260 --approach=held --threads=2 --show=1
+D 92, M 32, from D92own.npz: Delta 1.5435179639
+harmonics to 9 free, 10 directions held, from Delta 1.5435179639, A 6.836797; gains 6e+25 2e+25 4e+24 1e+24 6e+23 3e+23 1e+23 5e+22 2e+22 3e+21 4e+02, 30 s
+      it 0: |F| 2.5e-15, |g| 0.0e+00, step 2.3e-14 times 1, the next 1.2e-16 of it
+      it 1: |F| 4.0e-32, |g| 0.0e+00, step 3.1e-30 times 1, the next 6.3e-22 of it
