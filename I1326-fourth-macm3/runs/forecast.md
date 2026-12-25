@@ -250,3 +250,27 @@ rt/D30_64.rts (the 48-point state padded), --iter=0 --cut=1e-30, 5 threads. Step
 (5 min at 48 points, times (64/48)^2 to ^3), peak memory under 2 GB.
 
 F36 score (16:30 UTC): held. Step 0 at 609 s, peak memory 1.77 GB.
+
+F35 score (16:30 UTC): held. The 1e-4 stage ended done at |F| 2.6e-12, so the run stopped there.
+
+## F37, written 16:46 UTC, before the 64-point form-S solve at D 30 with the center and Delta columns in quad
+m64b.sh 30: from top33/D30.npz, --M=64 --kf=13 --top=33 --ks=500 --kc=330, 5 threads. Solved in 30 to 75 min.
+|F| below 1e-25, the largest weak gain above 1e20. Delta within 3e-9 of 2.2019596328809 (the 48-point error at D 30).
+
+F37 score (17:17): missed. Gains held (8e+20), but D 30 at 64 points stopped: the step-cutting rule gave up at |F| 2.5e-18.
+F38 (17:17 UTC): noise/full.py (14 Newton steps, no cut) on D 30, M 64: |F| below 1e-28 within 10 steps (p 0.6);
+about 25 min.
+
+F38 (17:18 UTC), written for t5 before any new step, from noise/stall_64.log (the same Newton, full steps): after one full
+step |F| 4.5e-17 (horizon row 99), Delta 2.2019595479 to 1e-10 (the 14 weak components stay held). Steps 2 and 3 give
+2.2e-17 and 3e-18: falls of 2.1 and 7, under t5's rule of 10 per step. full.py stopped before its first step; no rerun.
+
+F39 (17:27 UTC): m80.sh 30 xl80 500 run80 (64 points, last node 0.8, one change from m64b: the node). Before the run: the first
+held step takes |F| from about 1e-6 to about 1e-12; after the 14 weak directions are held, |F| falls 10 times or more per full
+step to below 1e-25 within 4 steps; Delta 2.20195963 +- 5e-9 at the end (48 points: 2.2019596328809). About 20 min.
+Stop if |F| does not fall 10 times per step over 3 steps.
+F39 score (17:55 UTC, run80/D30.log): converged, no stall: |F| 3.0e-33, quadratic steps. Held it 0 left |F| 2.0e-5, not 1e-12.
+Delta 2.2019596422055, outside the forecast band by 7e-9. 26 min against 20. run80/D30.log.
+
+F40 (18:27 UTC): m48x.sh 30 xl48 500 run48x (48 points, last node 0.8; one solve, asked by t5). Forecast: Delta within 1e-9 of the
+node-0.7 value 2.2019596328809, so 64 - 48 is the grid and not the node. |F| below 1e-28. About 15 min.

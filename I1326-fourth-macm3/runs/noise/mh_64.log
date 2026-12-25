@@ -1,0 +1,11 @@
+the full step: off the linear value, p rows 1.38e-18, m rows 2.15e-17, c rows 6.00e-18, 108 s
+m_h solved, it 0: off the linear value, p rows 1.43e-13, m rows 3.02e-13, c rows 1.38e-13, |d m_h| 3.6e-17, moved 3.6e-17, 109 s
+m_h solved, it 1: off the linear value, p rows 7.47e+29, m rows 1.16e+30, c rows 4.19e+28, |d m_h| 1.1e-12, moved 1.1e-12, 110 s
+m_h solved, it 2: off the linear value, p rows nan, m rows nan, c rows nan, |d m_h| 5.1e+32, moved 5.1e+32, 111 s
+Traceback (most recent call last):
+  File "/Users/nathan/Source/out-1328s4/noise/mh.py", line 60, in <module>
+    x = dd_solve(Jh[rows, cols], Jl[rows, cols], C(-e[M:2 * M]), o[:M])
+  File "/Users/nathan/Source/venv-1328s4/lib/python3.14/site-packages/multidouble/__init__.py", line 208, in dd_solve
+    return _md.dd_solve(_f64(ah, "ah"), _f64(al, "al"), _f64(bh, "bh"), _f64(bl, "bl"), int(max_steps), str(control))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: b has a non-finite entry at 0

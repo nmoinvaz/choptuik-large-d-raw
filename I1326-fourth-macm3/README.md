@@ -17,3 +17,8 @@ hp/fourth_solution_low.py).
   padded to 64 points: one Jacobian 609 s; the centre series needs kc 160 there).
 - `runs/`: every other state, record, log and script of the session, including the earlier walk on stored states
   (walk32, stopped at D 42.75) and the failed full solves (pilot/).
+- `s/top33/D30m64.npz`: D 30 solved on 64 points with the last node at 0.8 (`runs/run80/D30.log`, horizon series 500
+  terms; `runs/run80k650/D30.log`, 650 terms, same Delta to 39 digits). `runs/noise/` holds the probes that traced the
+  earlier 64-point stall (`ks_64.log`: at the last node 0.7 the horizon series is not converged at 500 terms);
+  `runs/ks_check.log` the check and its failing control; `runs/lift64b/` the stalled solve.
+

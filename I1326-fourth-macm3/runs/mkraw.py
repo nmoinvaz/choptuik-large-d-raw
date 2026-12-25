@@ -29,6 +29,8 @@ for run, globs in STATES.items():
     walk = os.path.join(SRC, run, "walk.jsonl")
     if os.path.exists(walk):
         copy(walk, "s", run, "walk.jsonl")
+for ext in ("", ".jsonl"):                       # D 30 on 64 points, beside the 48-point state it has the name of
+    copy(os.path.join(SRC, "run80", "D30.npz" + ext), "s", "top33", "D30m64.npz" + ext)
 for root, dirs, files in os.walk(SRC):
     dirs[:] = [d for d in dirs if d not in ("in", "raw", "raw_try", "rtbuild", "rtmain", "__pycache__") and not d.startswith("pushed_")]
     for f in files:

@@ -1,0 +1,9 @@
+M 64: order 1359, gains 2e+17 to 4e+03, 114 s
+  plain LU: max error 7.6e-23, 0 s
+Traceback (most recent call last):
+  File "/Users/nathan/Source/out-1328s4/noise/solvecheck.py", line 40, in <module>
+    S = [C(q) for q in scale_pow2([np.asarray(Bh), np.asarray(Bl)], rows, cols)]
+                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/venv-1328s4/lib/python3.14/site-packages/multidouble/__init__.py", line 372, in scale_pow2
+    raise ValueError(f"part {q} has shape {p.shape}, not ({len(r)}, {len(c)})")
+ValueError: part 0 has shape (1359,), not (2, 1359)
