@@ -62,3 +62,40 @@ F4 had no line for Y0. With centre48_ns.json the small block (30,21,20) gives Y0
 
 Rounding law: 1.078e-7, 7.80e-7, 1.163e-6 at n = 1334, 3844, 5734. From 5734 on: exponent 1 gives 3.3e-6, 1.87 (the first pair's) 8.4e-6.
 Time law: 430 s at n = 5734 (MallocLargeCache=0, load 34 to 44) times (16465/5734)^3 = 10200 s.
+
+## F6, the join, written 2026-12-25 02:32 UTC (t5: run only if r beats 1.8e-18 by a factor 2 or more)
+Probe (ag_probe2.py, centre_36_big.json, 1 thread, 0.35-0.7 GB, 8-13 s a point): AG.e stays near 6e-28 for any dN, dL at 128 bits
+(ag_probe2.log, ag_probe3.log); at 160 and 192 bits it is 1.7e-31 (ag_probe4.log). Outside defect 3.47e-20, of it |mu| > 121 3.3e-20
+(ag_probe5.log). Centres apart (d_probe.py, rho 1/48): |Y| 7.1e-26, |omega| 3.2e-27.
+Run: nk_point.py unchanged, its fields at 160 bits (nk_fixed.P), the same centre and cuts as run36c (Jc 130, Mc 121, dN 80, dL 130, M2 161).
+Forecast: R 3.5e-20 to 5.5e-20, printed r = 2R/(1-Z) 2.0e-19 to 3.2e-19, Z 0.6519, C 1.2e13, CLOSES; 45 min, 7.5 GB, 4 threads.
+Gate: r is 5.6 to 9 times under 1.8e-18. Join test d + r <= r_original (nk_second's radius in |Y| + |omega|, about rmax/4.1 =
+3.6e-19 to 4.8e-19): margin 1.1 to 2.4. If it is under 1.2, a centre step with Mc 131 would cut R to about 2e-20.
+
+## F6 scored and F7 (join, second try), 02:42 UTC
+
+F6 was wrong on the limit, not yet on r: the radius of nk_second in |Y| + |omega| is rmax/11.07 (second_361_run.py's
+original_norm on centre48_full2.json; a float64 evaluation of the same formula gives the same factor), not rmax/4.1.
+The 4.4e-19 used here was an estimate. With rmax 1.778e-18 the limit on nk_point's r is 1.63e-19, and F6's r
+(2.0e-19..3.2e-19) would not join. F6 was not run.
+
+Probe (ag_probe6.log, 160 bits): AG.e 1.734e-31 at dN 80, 2.045e-37 at dN 120.  out = 3.472e-20 is nearly all
+|mu| > 121.
+
+F7: nk_point.py at 160 bits, centre step --Jc=130 --Mc=131 --dN=120 --dL=130 (20 min, 2 GB), then the closing with the
+same cuts (50-70 min, at most 10 GB), then --mutate=shift.  Forecast: R 0.35e-20..1.6e-20, printed r 2e-20..9e-20,
+margin 1.8..8 under 1.63e-19 (central 3).  If rmax is 1e-18 the limit is 9.2e-20.
+
+## F5 scored and F8, written 2026-12-25 03:10
+F5 run 1 (full_run1.log): block 0.395322 (forecast 0.395), rounding part 2.46e-6 (3e-6 to 1e-5), Z 0.6345 (0.7356, win_Y),
+Y0 1.858e-23, |A| 7.53e13, peak 16.38 GB (18.5), 47 min (3 h).  The radii polynomial held in verdict() and the run then
+crashed in verify's radius search, whose grid stops near 1e-16.
+F8: the same run with A and Al read back from keep_full: the same classes, rmax 1.5e-18 to 2.5e-18, 20 to 35 min, 16.4 GB.
+
+## F7 and F8 scored, and F9, written 2026-12-25 05:24 UTC
+F7 (join_run.log, join_b_closing.log): centre step 174 s (20 min), closing 52 min and 8.34 GB (50-70 min, 10 GB), R 2.25e-21
+(0.35e-20..1.6e-20), printed r 1.3e-20 (2e-20..9e-20), margin 26.3 (1.8..8).  Right verdict, both numbers better than the range.
+F8 (full_run2.log): the same classes (right); rmax 3.98e-18 (1.5e-18..2.5e-18); 73 min (20..35); peak 15.35 GB (16.4).
+The probe failed, which no forecast allowed for.
+F9: the run of 05:11 (direct-sum probe, A read back): classes and Y0 as full_run2, probe worst 0.998, exit 0, ends
+06:25..06:45, peak 15.4 GB.

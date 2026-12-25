@@ -1,0 +1,13 @@
+precision 160 bits (nk_fixed.P = 160, flint ctx.prec = 160)
+sha256 38603edad874409305b775be00dc60dfd7cd6b5c0302ee5fdd6b388e39178571  nk_point.py
+sha256 d3f3b95bd18eb55420d8115b23dd1fe92fddc55132c23849547ddd4d70e378f4  nk_fixed.py
+sha256 cca0c4c491c7ad59d1670ffa8040fbc06aa5a4e97a3b97e39545011d08c37b43  nk_cert.py
+sha256 187058667edd3d42b23460d77ae7f61917141c8a1a6151bcf871bbba19afaddd  second_361_run.py
+[    0 s] code nk_point.py 38603edad874, nk_fixed.py d3f3b95bd18e, nk_cert.py cca0c4c491c7; centre_36_m131.json inf 90 41 --Jc=130 --Mc=131 --rho=1/36 --M2=161 --dN=120 --dL=130 --mutate=shift
+[   54 s] inverse of the block: 3823
+[   54 s] centre 0: |F| 1.0e-31  Delta 1.4960227810077376
+[ 3476 s] D inf rho 0.027778 J 90 M 41, centre 130, 131: |Y| 19.856 |c| 1.6998 |E| 120.69 |X'| 6.20e+10 |X'A| 1.25e+09; q 0.00e+00 (0 steps, 0e+00 left), E within 0e+00; Op 486.3; defect outside the block 2.29e-13; R 2.89e+00
+[ 3476 s] columns: block 0.4074 at j 24, mu 1; next to it 0.6501 at j 91, mu 1 (cuts 2.3e-01, errors 2.2e-01); j > 91: 0.6520; |mu| > 161: 0.5971; w: 2.7e-01   Z = 0.6520
+[ 3476 s] |X' F''| <= inf (r2 0.02); r 1.66e+01: R + (Z - 1) r + C r^2/2 = inf, Z + C r = inf
+DOES NOT CLOSE: D inf J 90 M 41 rho 1/36: one solution within 1.7e+01 of the centre; Delta = nan
+precision at the end: nk_fixed.P = 160, flint ctx.prec = 160

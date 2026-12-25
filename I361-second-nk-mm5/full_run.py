@@ -1,14 +1,14 @@
 """full_run.py W CENTRE J,M,N TAG [Mw] : second_361_run.py's verify --dd --probe=8 at kappa 5,4,16 with a guard thread that
-stops this process (exit 3) when the footprint passes FOOT_GB (22), free memory falls under FREE_GB (3) or swap passes
-SWAP_GB (9.8); free memory is kern.memorystatus_level of 48 GB, the number memory_pressure prints"""
-import ctypes, os, sys, threading, time
+stops this process (exit 3) when the free memory memory_pressure prints stays under FREE_PCT (10) for FREE_S (120) seconds,
+when the disk has under DISK_GB (6) free (swap grows on it), or when the footprint passes FOOT_GB (22, the slot's ceiling)"""
+import ctypes, os, shutil, sys, threading, time
 W, centre, blk, tag = sys.argv[1:5]; Mw = int(sys.argv[5]) if len(sys.argv) > 5 else 1000
 sys.path.insert(0, W)
 import second_361_run as run
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 limit = lambda name, d: float(os.environ.get(name, d))
-FOOT, FREE, SWAP = limit("FOOT_GB", 22), limit("FREE_GB", 3), limit("SWAP_GB", 9.8)
+FOOT, FREE, WAIT, DISK = limit("FOOT_GB", 22), limit("FREE_PCT", 10), limit("FREE_S", 120), limit("DISK_GB", 6)
 libproc, libc = ctypes.CDLL("/usr/lib/libproc.dylib"), ctypes.CDLL("/usr/lib/libSystem.dylib")
 
 
@@ -23,18 +23,23 @@ def foot():
 
 
 def guard():
-    last = 0
+    last, low = 0, None
     while True:
-        now, high = foot(); free = 0.48 * sysctl(b"kern.memorystatus_level", ctypes.c_uint32).value
+        now, high = foot(); free = sysctl(b"kern.memorystatus_level", ctypes.c_uint32).value
         swap = sysctl(b"vm.swapusage", ctypes.c_uint64 * 4)[2] / 2 ** 30
-        line = f"{time.strftime('%H:%M:%S', time.gmtime())} UTC footprint {now:.2f} GB (highest {high:.2f}), free {free:.1f} GB, swap used {swap:.2f} GB"
-        bad = max(now, high) > FOOT or free < FREE or swap > SWAP
-        if bad or time.time() - last >= 60: print(line + (" -- STOPPING" if bad else ""), flush=True); last = time.time()
-        if bad: os._exit(3)
+        disk = shutil.disk_usage(OUT).free / 1e9
+        low = (low or time.time()) if free < FREE else None
+        why = (f"free memory under {FREE}% for {WAIT} s" if low and time.time() - low >= WAIT else f"disk under {DISK} GB" if disk < DISK
+               else f"footprint over {FOOT} GB" if max(now, high) > FOOT else None)
+        if why or time.time() - last >= 60:
+            print(f"{time.strftime('%H:%M:%S', time.gmtime())} UTC footprint {now:.2f} GB (highest {high:.2f}), free {free}%, swap used {swap:.2f} GB, "
+                  f"disk {disk:.1f} GB, load {os.getloadavg()[0]:.1f}" + (f" -- STOPPING: {why}" if why else ""), flush=True)
+            last = time.time()
+        if why: os._exit(3)
         time.sleep(5)
 
 
-print(f"start {time.strftime('%H:%M:%S', time.gmtime())} UTC, pid {os.getpid()}, limits: footprint {FOOT}, free {FREE}, swap {SWAP} GB", flush=True)
+print(f"start {time.strftime('%H:%M:%S', time.gmtime())} UTC, pid {os.getpid()}, limits: footprint {FOOT} GB, free {FREE}% for {WAIT} s, disk {DISK} GB, threads {os.environ.get('VECLIB_MAXIMUM_THREADS')}", flush=True)
 threading.Thread(target=guard, daemon=True).start()
 ok = run.verify(centre, tuple(map(int, blk.split(","))), (5.0, 4.0, 16.0), 130, Mw, None, 8, True, f"{OUT}/{tag}.json", f"{OUT}/keep_{tag}")
 now, high = foot()

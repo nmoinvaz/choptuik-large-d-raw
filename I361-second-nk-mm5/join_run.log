@@ -1,0 +1,21 @@
+02:43:20 UTC waiting for the block run, pid 49711
+Waiting for process 49711 to exit
+Process 49711 exited, after 26m21s at 03:09 UTC
+03:09:42 UTC block run has exited
+03:09:42 UTC step a_centre: point 160 in/I361-second-dh370/s2/centre_36_big.json inf 90 41 --Jc=130 --Mc=131 --rho=1/36 --M2=161 --dN=120 --dL=130 --centre=1 --save=centre_36_m131.json --goal=1e-33
+03:12:36 UTC step a_centre exit 0 (expected 0), 174 s, highest footprint 2.49 GB
+03:12:36 UTC sha256 5981245316894f4e0f1d6ef59bf104021eced83925287a1d93ba2d321214f731  centre_36_m131.json
+03:12:36 UTC sha256 2ca8109cb8fe0b59da2e63b7ebf6954edbed2abba58bc4799b661f3795928a7d  in/I361-second-dh370/s2/centre_36_big.json
+03:12:36 UTC step b_closing: point 160 centre_36_m131.json inf 90 41 --Jc=130 --Mc=131 --rho=1/36 --M2=161 --dN=120 --dL=130
+04:04:54 UTC step b_closing exit 0 (expected 0), 3138 s, highest footprint 8.34 GB
+04:04:54 UTC step d_join: join centre48_full2.json full.json centre_36_m131.json join_b_closing.log
+04:05:57 UTC step d_join exit 0 (expected 0), 63 s, highest footprint 0.44 GB
+04:05:57 UTC step d_join_shift: join centre48_full2.json full.json centre_36_m131.json join_b_closing.log --mutate=shift
+04:06:56 UTC step d_join_shift exit 1 (expected 1), 59 s, highest footprint 0.44 GB
+04:06:56 UTC step d_join_radius: join centre48_full2.json full.json centre_36_m131.json join_b_closing.log --mutate=radius
+04:07:59 UTC step d_join_radius exit 0 (expected 1), 63 s, highest footprint 0.45 GB
+04:07:59 UTC step d_join_delta: join centre48_full2.json full.json centre_36_m131.json join_b_closing.log --mutate=delta
+04:09:00 UTC step d_join_delta exit 1 (expected 1), 61 s, highest footprint 0.46 GB
+04:09:00 UTC step c_control: point 160 centre_36_m131.json inf 90 41 --Jc=130 --Mc=131 --rho=1/36 --M2=161 --dN=120 --dL=130 --mutate=shift
+05:06:57 UTC step c_control exit 1 (expected 1), 3477 s, highest footprint 8.34 GB
+05:06:57 UTC done
