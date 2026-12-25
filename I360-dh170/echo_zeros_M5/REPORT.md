@@ -267,8 +267,8 @@ Forecast first (forecast.md): start cleared 60%, start gap near 5e-9 25%; end ou
 1. **Start** (`startcmp.py`, log `logs/startcmp.log`). The box's W0 midpoint for the eight mixed pairs (j in 0, 1; k in
    2..5; start_data2, N = 135, 320 bits) against the Richardson derivative (error delta^4, delta 1e-10, s = +-1, +-2) of
    the first-variation columns that `certify_M.start_data` feeds the finite differences' integrator, taken at p^ + s
-   delta T_j. Largest |difference| over the 40 start components over max|W0|: 1.6e-24 or less in all eight pairs (worst
-   single entry, relative: 1.1e-22). Same N (the same series start). The control, the finite-difference side times 1 +
+   delta T_j. Largest |difference|  over max|W0|: 1.6e-24 or less in all eight pairs (worst
+   single entry, relative: 1.1e-22). The control, the finite-difference side times 1 +
    5e-9, shows 5.00e-9 in all eight. The start is cleared.
 2. **First variation at the end point** (`d1rich.py`, `logs/d1rich.log`). The box's LV0 midpoint against Dg(p^) T from
    the point files of directions 4 and 5, as (4 m(delta) - m(2 delta)) / 3 of the means of the +- points (error delta^4;
