@@ -5,6 +5,9 @@ Machine: win2 (NATHAN-PC, desktop-pc), 24-25 December 2026. Issue: https://githu
 `nk_box.py join` closes on [21/6250, 1/198] of e = 1/(D - 2): `box4-join.log` (exit 0). Both controls exit 1: `box4-join-center.log`,
 `box4-join-inverse0.log`. One solution with the third range at e = 21/6250: `box34-join.log` (exit 0; `--mutate=shift`, `box34-join-shift.log`, exit 1).
 Delta against the full solver and the single-D certificates: `box4-compare.log` (225 rows, 0 outside; shifted, `box4-compare-shift.log`, exit 1).
+The second program's intervals on D 240.1 to 299.6 (`nk_box_second.py`, I361-box-lower-macm3 and I361-box-lower2-macm3): Delta's enclosures meet at
+every shared D, `meet.py`, `box4-meet.log` (exit 0; `--mutate=shift`, `box4-meet-shift.log`, exit 1). `nk_box_probe.py spot` on range 4:
+`spot.log` (exit 0), `--mutate=half` in `spot-half.log` (exit 1), rows in `probe_spot*.csv`.
 The code is solver/inner_conv at 127a62bd8, the record is `solver/inner_conv/data/nk_box4.json` on wip/i361-box4 of the code repository.
 
 - `box4_join_inputs.tar.xz`: poly.json and the 55 samples `s55_<i>.npz` at dN 170, with the copies and end samples of the two controls.
