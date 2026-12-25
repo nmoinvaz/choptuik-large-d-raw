@@ -1,0 +1,8 @@
+D:\choptuik-361box4-out\code\nk_fixed.py:69: RuntimeWarning: overflow encountered in scalar multiply
+  return Fld((x - y) // ONE, z // ONE, s.N + t.N, s.L + t.L, 0.0 if drop_error else (s.e * t.norm() + t.e * s.norm() + 1.5 * n * ULP) * (1 + 1e-12))
+D:\choptuik-361box4-out\code\nk_fixed.py:74: RuntimeWarning: invalid value encountered in scalar multiply
+  a = a.real if isinstance(a, acb) else arb(a); k, d = fixed(a); return Fld(f.re * k // ONE, f.im * k // ONE, f.N, f.L, (f.e * up(abs(a)) + d * f.norm() + 1.5 * (f.N + 1) * (2 * f.L + 1) * ULP) * (1 + 1e-12))
+D:\choptuik-361box4-out\code\nk_fixed.py:99: RuntimeWarning: overflow encountered in exp
+  out.e += n ** (d * blocks) / up(f[d * blocks]) * np.exp(n) * 1.01
+node 27: e 4.2053e-03, 15 weights enclosed, 15 balls; largest rise 1.00000067 at radius 7.8e-06, constant 0.406
+node 16: e 4.7021e-03, 15 weights enclosed, 15 balls; largest rise 1.00000087 at radius 1.0e-05, constant 0.453
