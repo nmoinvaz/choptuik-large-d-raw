@@ -1,0 +1,40 @@
+Fri Dec 25 09:12:22 AM UTC 2026
+  M 256, nodes [0.02, 0.1539096268293228, 0.28781925365864564, 0.42172888048796847, 0.5556385073172913, 0.6895481341466142, 0.8234577609759369, 0.9573673878052598]
+    |F| 1.4e-4 eps 0.0023633175 at 3 s
+    f64 Jacobian 1 at 781 s
+    |F| 1.1e-10 eps 0.0023633175 at 784 s
+    |F| 7.3e-16 eps 0.0023633175 at 787 s
+    |F| 2.3e-20 eps 0.0023633175 at 791 s
+    |F| 6.8e-25 eps 0.0023633175 at 795 s
+    |F| 6.8e-25 eps 0.0023633175 at 800 s
+    |F| 4.1e-25 eps 0.0023633175 at 803 s
+  deps/dDelta -1.898966501892e-4, last refinement 1.1e-18
+  Newton |F| 1.4e-4 1.1e-10 7.3e-16 2.3e-20 6.8e-25 4.1e-25; Tol; 1 f64 Jacobians, 3 updates; 16129 unknowns, 837.7 s
+  a false root: the constraint is above 1.0e-3 or 1000 times the top quarter of harmonics
+NOT SOLVED D 3.0000055852696152 Delta 2.96581752723542254765316007 M 256; constraint 6.7e-6, top quarter of harmonics 1.4e-10, series ends: centre 3.0e-81, light cone 1.2e-36; constraint at x 0.5556385073172913
+Command exited with non-zero status 1
+	Command being timed: "timeout 5400 nice -n 10 ./rtshoot18 newton m256/scout_D3.0000055852706042_start.rts m256/scout_D3.0000055852706042_M256mu.rts --jac=f64 --kc=160 --steps=1 --near=5e4 --fix=mu --slope=1"
+	User time (seconds): 4726.12
+	System time (seconds): 7.81
+	Percent of CPU this job got: 559%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:06.76
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1159772
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 2454191
+	Voluntary context switches: 7036
+	Involuntary context switches: 161736
+	Swaps: 0
+	File system inputs: 88
+	File system outputs: 1120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+scout_D3.0000055852706042 M 256 rc 1
+Fri Dec 25 09:26:29 AM UTC 2026
