@@ -81,3 +81,33 @@
 2026-12-25 12:13:39 start 41: ./walk5.sh v n "60.93043 63.70336 66.238695 69.314901 72 75 78 82 86 90 95 100"
 2026-12-25 12:16:15 rc 0 of 41
 2026-12-25 12:20:35 start 42: ./walk5.sh w n "58.52882 60.93043 63.70336 66.238695 69.314901 72 75 78 82 86 90 95 100"
+2026-12-25 12:53:20 rc 0 of 42
+2026-12-25 12:53:20 start 43: ./walk5.sh x n "86 90 95 100"
+2026-12-25 12:58:25 rc 0 of 43
+2026-12-25 12:58:26 start 44: ./walk5.sh x n "86 90 95 100"
+2026-12-25 13:04:44 rc 0 of 44
+2026-12-25 13:09:35 start 45: ./walk5.sh y n "86 90 95 100"
+2026-12-25 13:26:55 rc 0 of 45
+2026-12-25 13:26:55 start 46: for d in 4 6 10; do ./cut.sh z reg_${d}_qd st/g$d.rts st/reg_$d.rts --prec=q --weak=80 --iter=6 --plan_tol=1e-42 --kt=50 --kc=90 --ks=90 --cut=1e-20; done
+2026-12-25 13:27:59 rc 0 of 46
+2026-12-25 13:27:59 start 47: for d in 100 40.020065; do ./cut.sh z break_$d st/n_${d}_qd.rts st/break_$d.rts --prec=q --weak=40 --iter=1 --plan_tol=1e-42 --kt=50 --kc=90 --ks=90 --cut=1e-20 --chord=1e-90 --dirs=log/dirs_break_$d.csv; done
+2026-12-25 13:35:18 rc 0 of 47
+2026-12-25 13:35:18 start 48: ./cut.sh z n_100_p_qd st/n_100_p_dd.rts st/n_100_pq.rts $A --cut=$B,1e-52,1e-55,1e-20 --dirs=log/dirs_n_100_pq.csv
+2026-12-25 13:46:37 rc 0 of 48
+2026-12-25 13:46:37 start 49: ./cut.sh z d100_mapped_qd st/d100_dd.rts st/d100_mapped_qd.rts $A $X --cut=$B --dirs=log/dirs_d100_mapped.csv
+2026-12-25 13:46:37 rc 0 of 49
+2026-12-25 13:46:37 start 50: ./checks3.sh z n 100 48 0 24
+2026-12-25 13:46:37 rc 0 of 50
+2026-12-25 13:46:38 start 51: ./cut.sh z n_100_p_qd st/n_100_p_dd.rts st/n_100_pq.rts $A --cut=$B --dirs=log/dirs_n_100_pq.csv
+2026-12-25 13:47:02 rc 0 of 51
+2026-12-25 13:47:02 start 52: ./cut.sh z d100_mapped_qd st/d100_dd.rts st/d100_mapped_qd.rts $A $X --cut=$B --dirs=log/dirs_d100_mapped.csv
+2026-12-25 14:00:04 rc 0 of 52
+2026-12-25 14:00:04 start 53: ./cut.sh z n_100_p_qd st/n_100_p_dd.rts st/n_100_pq.rts $A --cut=$B --dirs=log/dirs_n_100_pq.csv
+2026-12-25 14:09:12 rc 0 of 53
+2026-12-25 14:09:12 start 54: ./checks5.sh z n 100 p 0 48 24
+2026-12-25 14:10:07 rc 0 of 54
+2026-12-25 14:10:07 start 55: ./cut.sh z n_100_e_qd st/n_100_e_dd.rts st/n_100_eq.rts $A --cut=$B --dirs=log/dirs_n_100_eq.csv
+2026-12-25 14:20:24 rc 0 of 55
+2026-12-25 14:20:24 start 56: ./cut.sh z strong_20.043653_qd st/n_20.043653_d_dd.rts st/x.rts $A --cut=1e-14,1e-18,1e-22 --mutate=strong
+2026-12-25 14:34:12 rc 0 of 56
+2026-12-25 14:34:12 start 57: ./checks5.sh z n 100 48 24

@@ -304,3 +304,56 @@ the control with nothing left out fails; D 20.04 from a start changed by 1e-6 re
 1e-12 with a strong direction out; from the mapped state the walk's Delta(100) to 1e-17. 60 min.
 44: 18 points at 4 min: 75 min. Delta(250) within 1e-12 of delta_all.csv. The smallest singular value stops falling: the count left out peaks near D 60 to 100 and falls after
 (point 3 of the reading: the waves' turning point leaves the harmonics kept). False if more than 30 are left out at D 250.
+
+## 2026-12-25 12:58 UTC: the cuts must go lower with D
+At D 82 the harmonic 1.5 of d4 at the center has sigma 3.6e-38 and pulls on Delta by 0.04: it is left out below the cut 1e-36. Harmonic 0.5 (pull 1) is at 5.7e-35 and
+would be left out at D 100. The residual along a direction of sigma 1e-47 is 1e-63 and above, quad-double's floor 1e-66, so the cut can go to 1e-48. Stages 1e-40, 1e-44,
+1e-48 from D 86 on (jobs/43.sh, binary x). Forecast: 2 s a stage, steps below 1e-15, 24 left out at D 100, Delta(100) within 2e-15 of delta_all.csv.
+False if a stage's step exceeds 1e-13 or the constraint rises.
+Scored 13:00: false. The stage 1e-40 left |F| 7e-32 along the strong directions (the square of its step's error), which over 5e-43 made the next step 3e-10.
+So the cut 1e-20 goes between the low ones: it takes that residual out before the next stage. D 86 again (jobs/44.sh). Forecast: no step above 1e-13, one Jacobian after
+the first, 25 left out at D 86, 215 s.
+
+## 2026-12-25 13:10 UTC: --inner=1e-20 (binary y)
+Scored: jobs/44 false. D 86 failed at the cut 1e-44: the trial step's own square (5e-32) is a residual along strong directions, which over 5e-43 makes the
+next step longer than this one, so the monotone test refuses every length. --inner=s solves the directions above s again after every trial step, before
+the test. D 86 with cuts to 1e-48 (jobs/45.sh). Forecast: every step below 1e-13, all stages done, at most 26 left out, 260 s, Delta(86) moves below 1e-17.
+False if a stage fails or the constraint rises above 1e-13.
+Scored 13:18: right. D 86 and 90 solved in 245 and 243 s, 24 directions left out, steps at most 2.2e-16, Delta(86) 6.5e-18 and Delta(90) -1.1e-18 from
+delta_all.csv, constraint 1.1e-16 and 1.2e-16.
+
+## 2026-12-25 13:20 UTC: the checks at D 100 (jobs/46.sh, binary z), about 70 min
+Every solve ends within 1e-15 of delta_all.csv except: 24 points (1e-12, constraint about 1e-13) and the controls. d100 from the mapped state: as the walk to
+1e-17, though its left-out directions come from another start. p (start changed by 1e-6): to 1e-17. M 48: constraint below 1e-20, Delta to 1e-16.
+0 (nothing left out) fails. D 20 p: to 1e-20; with mu's direction left out it misses by 1e-9 or more. D 4, 6, 10: 25 digits of rt_values.csv.
+
+## 2026-12-25 13:28 UTC: do the weak directions break the constraint? (jobs/47.sh, before the checks)
+Reason: at D 100 the harmonic 1.5 of d4(0) has sigma 2.9e-44 and moves Delta by 0.04, and falls 0.34 digits per unit of D, so quad-double loses it near D 135
+and the walk cannot reach 1000 that way. In Gundlach's form the harmonic-1 and -3 pairs keep sigma near 1e-15 at D 240. The solver does not impose the constraint, so a
+direction may be a solution that breaks it. If a unit change along the low directions (0.5 to 4.5) breaks it by 0.01 or more, rows for the constraint would
+determine them. Forecast: a guess, 50:50. For the directions of 9.5 and up I expect the same answer as for the low ones.
+Scored 13:36: no. A unit change along the directions of harmonics 0.5 to 7.5 breaks the constraint by 1e-7 or less (its floor in this test is 1e-10), against the bar of
+0.01 (log/dirs_break_100.csv). They solve all the equations, so rows for the constraint would not determine them. This cure is refuted.
+
+## 2026-12-25 13:38 UTC: what sets the 1e-16 at D 100, and t5's control (jobs/48.sh)
+low: from the walk's solution, cuts to 1e-55. Harmonics 3.5 and 4.5 come in. Forecast: Delta moves by 5e-17 to 2e-16 towards the table, to within 5e-17 of it.
+d: the prediction with mu moved so that Delta is off by 1e-6. mu's direction (3.4e-40) is left out until the cut 1e-44, then found. Forecast: the walk's Delta to 1e-17.
+p: every coefficient of the solution changed by up to 1e-6. Harmonics 5.5 and up keep that change: 1e-6 times their pull 2e-6. Forecast: 2e-12 off, or less.
+False for d or p if Delta stays 1e-10 or more away: then the agreement came from the prediction.
+Scored 13:46: low right: cuts 1e-52 and 1e-55 move Delta by 6.4e-17 and 2.6e-17, to -1.9e-17 from the table. So the 1.1e-16 was the directions of 3.5 and 4.5, not M.
+d as run is false, by my first cut: a start 1e-6 off needs a first cut near its error's square over 1e-10, that is 1e-2, as in the checks at D 20 and 40.
+With 1e-10 the steps grew to 0.5. Again with the double-double stages 1e-2 to 1e-14 first (jobs/51.sh). Same forecast.
+13:49 At D 100 all 110 directions followed are below 1e-2 (largest 7.9e-3), so jobs/51 did not start; first cut 1e-3 instead (jobs/53.sh, 54.sh).
+14:03 --perturb=1e-6 of every coefficient ends in NaN on the walk's nodes at D 20 and D 100 (up to .9; the planted runs of last night had nodes to .8): the top
+harmonics' noise grows across the panels. 1e-7 gives |F| 7e-3. So 1e-8 (jobs/54.sh). Forecast D 20: Delta back to 1e-20, all found. D 100: the directions of
+5.5 and up keep 1e-8 times pulls of 2e-6, 1e-13 at most. Control "0" (cut 1e-90, nothing left out) must fail.
+The d run after its double-double stages: Delta 1.3e-7 off, because mu's direction (3.4e-40) is still the start's. The cuts below 1e-40 must bring it back.
+Scored 14:20: d refuted at 1e-6. After the double-double stages Delta is 1.3e-7 off and the step along mu's direction is 1.0e-8, of the right sign and size, but it is
+accepted only at 1/32 of its length, and the next one not at all. Reason proposed: the strong directions are solved again with the old Jacobian, whose error, 1e-8, over
+the smallest strong singular value, 3.4e-13, is no contraction. So the basin of the low cuts is a step of about 3e-10. Not a failure of the equations: the direction found is right.
+New run e (jobs/55.sh): the prediction moved by 1e-8 in Delta. Forecast: step 1e-10, accepted whole, Delta to 1e-17 of the walk's. If it fails too, the walk only confirms its predictor.
+14:12 --perturb=1e-8 ends in NaN too at D 20: on these nodes a random change of the top harmonics grows by 1e10 and more. That check is not usable on the walk's
+states. Instead (jobs/56.sh): "zero", no cut, from the walk's own predictions at D 20 and 100, forecast: not solved; D 20 with Delta moved by 1e-6, forecast: back to 1e-20;
+the same with mu's direction left out as well, forecast: off by 1e-9 or more.
+Scored 14:22: e comes back. Delta minus delta_all.csv after the cuts 1e-36, 1e-40, 1e-44, 1e-48, 1e-52, 1e-55: 1.3e-9, 7.4e-11, 1.1e-14, 5.9e-16, 4.8e-17, 5.2e-17; 7e-17 from
+the walk's own solution at the same cut (forecast 1e-17). The solve finds Delta, not the predictor. Its basin at D 100 is between 1e-8 and 1e-6 in Delta.

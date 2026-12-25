@@ -40,3 +40,6 @@
 - 2026-12-25 12:06 UTC: walk at D 51.691398, 3 min a point, constraints below 1e-16
 - 2026-12-25 12:31 UTC: walk at D 63.70336; a new Jacobian at cut 1e-20 and a last cut 1e-20 (t5) added (3eb32a5c2)
 - 2026-12-25 12:49 UTC: walk at D 75, note text drafted, SOLVED count fixed (binary x), cli tests 7 of 7
+- 2026-12-25 13:28 UTC: walk solved D 100 (13:26); --inner added; testing whether the weak directions break the constraint
+- 2026-12-25 14:20 UTC: control at D 100 (prediction moved in Delta): 1e-6 fails at the cut 1e-40 (step accepted at 1/32), 1e-8 comes back to 7.4e-11 at 1e-40, lower cuts running; D 4, 6, 10 return their digits; cli tests 7 of 7
+2026-12-25 14:36 note, tables and CSVs committed; all five lints exit 0; tip sent to t5. Next: the center-series test, then M 48 and 24 at D 100 (job 57 running).

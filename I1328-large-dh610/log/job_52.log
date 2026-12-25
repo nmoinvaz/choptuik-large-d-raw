@@ -1,0 +1,53 @@
+tests rc 0
+2026-12-25 13:51:26 rtshoot-z newton st/g4.rts st/reg_4.rts --prec=q --weak=80 --iter=6 --plan_tol=1e-42 --kt=50 --kc=90 --ks=90 --cut=1e-20
+  cut 1e-20 step 0: 0 weak of sigma 3.9e-4 up, next 3.9e-4; |F| 1.1e-30, |dz| 2.3e-29; Delta 3.44545240222782124653388040; 81 s
+    scale 1, then the steps 6.7e-58 9.8e-63 1.2e-62
+stage 1e-20 done: D 4 M 32, 0 left out, |F| 4.78e-63; Delta 3.44545240222782124653388040; constraint 1.3e-8, top quarter of harmonics 6.7e-8, series ends: centre 7.1e-58, light cone 3.1e-74; constraint at x 0.4
+SOLVED D 4 Delta 3.44545240222782124653388040 M 32; constraint 1.3e-8, top quarter of harmonics 6.7e-8, series ends: centre 7.1e-58, light cone 3.1e-74; constraint at x 0.4
+82.26 s elapsed, 290.03 s of CPU, peak 416480 KB
+rc 0 13:52:48
+2026-12-25 13:52:48 rtshoot-z newton st/g6.rts st/reg_6.rts --prec=q --weak=80 --iter=6 --plan_tol=1e-42 --kt=50 --kc=90 --ks=90 --cut=1e-20
+  cut 1e-20 step 0: 0 weak of sigma 3.7e-7 up, next 3.7e-7; |F| 1.2e-30, |dz| 3.6e-27; Delta 3.00948322049297423156123029; 84 s
+    scale 1, then the steps 4.5e-55 4.0e-60 4.0e-60
+stage 1e-20 done: D 6 M 32, 0 left out, |F| 5.69e-64; Delta 3.00948322049297423156123029; constraint 5.5e-11, top quarter of harmonics 1.2e-9, series ends: centre 3.9e-68, light cone 1.5e-87; constraint at x 0.5
+SOLVED D 6 Delta 3.00948322049297423156123029 M 32; constraint 5.5e-11, top quarter of harmonics 1.2e-9, series ends: centre 3.9e-68, light cone 1.5e-87; constraint at x 0.5
+84.61 s elapsed, 315.56 s of CPU, peak 416084 KB
+rc 0 13:54:13
+2026-12-25 13:54:13 rtshoot-z newton st/g10.rts st/reg_10.rts --prec=q --weak=80 --iter=6 --plan_tol=1e-42 --kt=50 --kc=90 --ks=90 --cut=1e-20
+  cut 1e-20 step 0: 0 weak of sigma 2.5e-12 up, next 2.5e-12; |F| 2.8e-31, |dz| 1.5e-23; Delta 2.52107891956194448317050566; 89 s
+    scale 1, then the steps 6.9e-48 5.6e-55 4.4e-55
+stage 1e-20 done: D 10 M 32, 0 left out, |F| 1.89e-63; Delta 2.52107891956194448317050566; constraint 4.3e-15, top quarter of harmonics 2.2e-11, series ends: centre 1.5e-74, light cone 6.0e-97; constraint at x 0.3
+SOLVED D 10 Delta 2.52107891956194448317050566 M 32; constraint 4.3e-15, top quarter of harmonics 2.2e-11, series ends: centre 1.5e-74, light cone 6.0e-97; constraint at x 0.3
+90.10 s elapsed, 339.17 s of CPU, peak 415708 KB
+rc 0 13:55:43
+2026-12-25 13:55:43 rtshoot-z newton st/n_20.043653_qd.rts st/n_20.043653_p_dd.rts --prec=d --weak=110 --iter=12 --cut=1e-2,1e-4,1e-6,1e-8,1e-10,1e-12,1e-14 --perturb=1e-6
+rtshoot: singular or non-finite pivot at column 1568 (NaN)
+Command exited with non-zero status 2
+2.93 s elapsed, 10.52 s of CPU, peak 204720 KB
+rc 2 13:55:46
+2026-12-25 13:55:46 rtshoot-z newton st/n_20.043653_p_dd.rts st/n_20.043653_p_qd.rts --prec=q --chord=1e-20 --weak=80 --iter=6 --plan_tol=1e-42 --kt=50 --kc=90 --ks=90 --cut=1e-14,1e-18,1e-22,1e-30,1e-36,1e-20 --inner=1e-20 --dirs=log/dirs_n_20.043653_p.csv
+rtshoot: st/n_20.043653_p_dd.rts: No such file or directory (os error 2)
+Command exited with non-zero status 2
+0.00 s elapsed, 0.00 s of CPU, peak 4264 KB
+rc 2 13:55:46
+2026-12-25 13:55:46 rtshoot-z newton st/n_20.043653_p_dd.rts st/n_20.043653_m_qd.rts --prec=q --chord=1e-20 --weak=80 --iter=6 --plan_tol=1e-42 --kt=50 --kc=90 --ks=90 --cut=1e-14,1e-18,1e-22 --mutate=strong
+rtshoot: st/n_20.043653_p_dd.rts: No such file or directory (os error 2)
+Command exited with non-zero status 2
+0.00 s elapsed, 0.00 s of CPU, peak 4136 KB
+rc 2 13:55:46
+2026-12-25 13:55:46 rtshoot-z newton st/d100_dd.rts st/d100_mapped_qd.rts --prec=q --chord=1e-20 --weak=80 --iter=6 --plan_tol=1e-42 --kt=50 --kc=90 --ks=90 --inner=1e-20 --cut=1e-10,1e-14,1e-18,1e-22,1e-30,1e-36,1e-40,1e-44,1e-48,1e-52,1e-55,1e-20 --dirs=log/dirs_d100_mapped.csv
+  cut 1e-10 step 0: 58 weak of sigma 4.5e-44 up, next 2.3e-10; |F| 4.7e-29, |dz| 3.0e-24; Delta 1.74502648443282311963004650; 129 s
+    scale 1, then the steps 3.5e-46 5.8e-57 2.2e-56
+stage 1e-10 done: D 100 M 32, 58 left out, |F| 1.72e-32; Delta 1.74502648443282311963004991; constraint 5.9e-20, top quarter of harmonics 1.2e-11, series ends: centre 1.0e-59, light cone 3.1e-98; constraint at x 0.1
+  cut 1e-14 step 0: 33 weak of sigma 4.5e-44 up, next 2.0e-12; |F| 1.7e-32, |dz| 3.2e-22; Delta 1.74502648443282311963004991; 131 s
+    scale 1, then the steps 5.1e-41 8.8e-55 1.7e-54
+stage 1e-14 done: D 100 M 32, 33 left out, |F| 1.77e-32; Delta 1.74502648443282311963005063; constraint 5.9e-20, top quarter of harmonics 1.2e-11, series ends: centre 1.0e-59, light cone 1.0e-98; constraint at x 0.1
+  cut 1e-18 step 0: 32 weak of sigma 4.5e-44 up, next 8.1e-16; |F| 1.8e-32, |dz| 1.9e-17; Delta 1.74502648443282311963005063; 134 s
+    scale 1, then the steps 8.1e-34 5.9e-42 5.1e-51 7.3e-52 3.6e-52 9.8e-52
+stage 1e-18 done: D 100 M 32, 32 left out, |F| 1.94e-61; Delta 1.74502648443282311963005063; constraint 6.8e-20, top quarter of harmonics 1.2e-11, series ends: centre 2.0e-73, light cone 1.7e-98; constraint at x 0.1
+  cut 1e-36 step 0: 32 weak of sigma 3.7e-75 up, next 8.1e-16; |F| 1.9e-61, |dz| 9.8e-52; Delta 1.74502648443282311963005063; 251 s
+    scale 1, then the steps 6.4e-52
+stage 1e-36 done: D 100 M 32, 32 left out, |F| 1.85e-61; Delta 1.74502648443282311963005063; constraint 6.8e-20, top quarter of harmonics 1.2e-11, series ends: centre 2.0e-73, light cone 1.7e-98; constraint at x 0.1
+SOLVED (32 directions left out, up to s 9.5e-63, Delta can move by 6.7e-2) D 100 Delta 1.74502648443282311963005063 M 32; constraint 6.8e-20, top quarter of harmonics 1.2e-11, series ends: centre 2.0e-73, light cone 1.7e-98; constraint at x 0.1
+257.87 s elapsed, 945.50 s of CPU, peak 511040 KB
+rc 0 14:00:04

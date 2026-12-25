@@ -1,0 +1,19 @@
+2026-12-25 14:01:49 rtshoot-z newton st/n_100_d_dd.rts st/n_100_dq.rts --prec=q --chord=1e-20 --weak=80 --iter=6 --plan_tol=1e-42 --kt=50 --kc=90 --ks=90 --inner=1e-20 --cut=1e-10,1e-14,1e-18,1e-22,1e-30,1e-36,1e-40,1e-44,1e-48,1e-52,1e-55,1e-20 --dirs=log/dirs_n_100_dq.csv
+  cut 1e-10 step 0: 33 weak of sigma 9.9e-41 up, next 9.2e-10; |F| 1.0e-25, |dz| 1.2e-24; Delta 1.74502661574198475822248269; 93 s
+    scale 1, then the steps 2.2e-45 7.1e-57 4.2e-57
+stage 1e-10 done: D 100 M 32, 33 left out, |F| 3.34e-34; Delta 1.74502661574198475822248269; constraint 1.2e-16, top quarter of harmonics 1.8e-11, series ends: centre 1.5e-65, light cone 3.6e-59; constraint at x 0.1
+  cut 1e-14 step 0: 32 weak of sigma 9.9e-41 up, next 3.4e-13; |F| 3.3e-34, |dz| 7.1e-22; Delta 1.74502661574198475822248269; 95 s
+    scale 1, then the steps 4.8e-39 1.1e-53 9.9e-54
+stage 1e-14 done: D 100 M 32, 32 left out, |F| 6.12e-48; Delta 1.74502661574198475822248269; constraint 1.2e-16, top quarter of harmonics 1.8e-11, series ends: centre 2.6e-73, light cone 3.6e-59; constraint at x 0.1
+  cut 1e-30 step 0: 32 weak of sigma 1.3e-59 up, next 3.4e-13; |F| 6.1e-48, |dz| 7.0e-54; Delta 1.74502661574198475822248269; 196 s
+    scale 1, then the steps 1.2e-53
+stage 1e-30 done: D 100 M 32, 32 left out, |F| 6.12e-48; Delta 1.74502661574198475822248269; constraint 1.2e-16, top quarter of harmonics 1.8e-11, series ends: centre 2.6e-73, light cone 3.6e-59; constraint at x 0.1
+  cut 1e-40 step 0: 31 weak of sigma 1.3e-59 up, next 3.4e-40; |F| 6.1e-48, |dz| 1.0e-8; Delta 1.74502661574198475822248269; 198 s
+    scale 0.03125, then the steps 1.0e-8
+  cut 1e-40 step 1: 24 weak of sigma 3.5e-49 up, next 4.1e-40; |F| 2.2e-36, |dz| 2.6e-11; Delta 1.74502661186973339054794114; 360 s
+    scale 0.00006103515625, then the steps 
+stage 1e-40 NOT done: D 100 M 32, 24 left out, |F| 2.17e-36; Delta 1.74502661186973339054794114; constraint 1.1e-16, top quarter of harmonics 1.8e-11, series ends: centre 3.3e-73, light cone 3.5e-59; constraint at x 0.1
+NOT SOLVED (24 directions left out, up to s 9.7e-41, Delta can move by 2.0e-10) D 100 Delta 1.74502661186973339054794114 M 32; constraint 1.1e-16, top quarter of harmonics 1.8e-11, series ends: centre 3.3e-73, light cone 3.5e-59; constraint at x 0.1
+Command exited with non-zero status 1
+433.51 s elapsed, 1236.94 s of CPU, peak 595796 KB
+rc 1 14:09:03
