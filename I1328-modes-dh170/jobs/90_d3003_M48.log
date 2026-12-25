@@ -1,0 +1,27 @@
+== box/solved_M48.rts --scan=-0.045,0.045,4 --plan_tol=1e-42 13:16:11
+modes: D 3.003 M 48 mu 0.1134434126296819 Delta 1.94106498880946325931721925
+  plans: order 60 at 1e-42, 47 steps; the coarser, order 50 at 1e-38, 52 steps
+  scan -0.045 ln|det| -183.632433697 sign -
+  scan -0.015 ln|det| -97.170367042 sign -
+  scan 0.015 ln|det| -9.250197843 sign +
+  scan 0.04500000000000001 ln|det| 79.843176396 sign +
+  4 values, 195.5 s, ratio to a coarser plan within 2.0e-5 of 1
+rc 0
+== box/solved_M48.rts --scan=0.7,0.7,1 13:19:27
+modes: D 3.003 M 48 mu 0.1134434126296819 Delta 1.94106498880946325931721925
+  plans: order 60 at 1e-38, 41 steps; the coarser, order 50 at 1e-34, 46 steps
+  scan 0.7 ln|det| 2022.566013874 sign -
+  1 values, 46.2 s, ratio to a coarser plan within 3.0e-1 of 1
+rc 0
+== box/d4_M16.rts --scan=0.7,0.7,1 --kt=8 --plan_tol=1e-3 13:20:13
+modes: D 4 M 16 mu 0.1683070789634500 Delta 3.44545240281481751316247611
+  plans: order 8 at 1e-3, 7 steps; the coarser, order 6 at 1e1, 7 steps
+  scan 0.7 ln|det| 824.792623041 sign -
+  1 values, 0.4 s, ratio to a coarser plan within 1.0e0 of 1: NOT SETTLED, take a smaller --plan_tol
+rc 1
+== box/d4_M16.rts --scan=0.7,0.7,1 --coarse=60,1e-38 13:20:13
+modes: D 4 M 16 mu 0.1683070789634500 Delta 3.44545240281481751316247611
+  plans: order 60 at 1e-38, 18 steps; the coarser, order 60 at 1e-38, 18 steps
+  the two plans are the same: NOT SETTLED, the ratio would compare nothing
+rc 1
+job done
