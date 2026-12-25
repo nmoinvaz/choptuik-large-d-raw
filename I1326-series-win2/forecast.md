@@ -140,3 +140,49 @@
 ## F22, written 10:36
 - lmrow.py for 7 at D 66 from the blend of 3 to 6 (no full-solve data): ends on 1.69771749 (M 17 J 130). Even chance.
 - walk of 6 from D 66 to infinity at a 0.030 (M 17 J 130): reaches D infinity; Delta between 1.17 and 1.19. 60 min.
+
+## F23, written 11:05: 6 at D 1291 and D infinity (walk6c running, past D 250)
+- From 5 and 7 at D infinity (A 5.439, 6.296; w/winf 1.338, 1.469): 6 has Delta 1.171 to 1.181, A 5.88 to 5.92, w/winf 1.404 to 1.412.
+- At D 1291: Delta 1.20 to 1.22.
+
+## Scored 11:18: F23
+- D infinity: Delta 1.1695257 (under the range by 1.5e-3), A 5.887 (met), w/winf 1.4056 (met). D 1291: 1.1962311 (under 1.20).
+
+## F24, written 11:19
+- 8 at D 74, M ladder J 130: M 21 moves Delta by about 1e-3 from M 17 (tail 2e-2), then falls.
+- 6 at D infinity, (25,130), (33,130), (33,140): change from M 17 about 2e-4; 25 to 33 below 2e-5; by J below 1e-5.
+- 7 second start polished at (17,130): ends on 1.69771749 (the first start) or stays at 1.698496 (a second root). Even.
+
+## F25, written 11:18: 8 at D 74 after the order of t5 (M 17 J 130 root to the floor, M 21 from it, M 17 from the 1.6197 state; 6 and 7 at the same size)
+- The M 17 state reaches |R| below 1e-12 with Delta within 1e-3 of 1.63448: less than even (it stalled at 3.3e-10 under Newton).
+- M 21 J 130 from it: a root with Delta 1.630 to 1.635: even chance.
+- M 17 from the 1.6197 state: comes back to the Delta of the first M 17 state: even chance.
+- 6 and 7 at (17,130): Delta 1.636290 and 1.633662, at the floor.
+
+## F26, written 11:26
+- a8 and c8 ended at minima, not roots: |R| 3.3e-10 (Delta 1.634483) and 1.3e-5 (1.615904). F25: both first two items not met.
+- (17,150) from the 3.3e-10 state: |R| stays above 1e-11 (the J 130 tail is 3e-4 only): better than even.
+- a 0.025 at (17,130): a root (|R| below 1e-12): less than even.
+- Blend at (21,130) from 3 to 7: center-held |R| near the M 17 value (3.5e-4); a root after release: less than even.
+
+## F27, written 11:35: fold test at the 3.3e-10 state (M 17 J 130 a 0.03)
+- One singular value far under the second (by 100 times or more), |u.R|/|R| above 0.9: better than even.
+- The pinned solve reaches |R| below 1e-12 within 0.1 of D = 74: even chance. The script prints the linear forecast of D first.
+
+## F28, written 11:40: ls.py, two weak directions
+- Planted: 7's stalled second start (D 66, |R| 1.5e-9, Delta 1.698503) reaches |R| below 1e-12 at Delta 1.69771749: better than even. 15 min.
+- 8 (D 74 stalled state): a root with |R| below 1e-12 near Delta 1.634 to 1.637, A 6.10: less than even, unless the planted test passes.
+
+## F29, written 11:41: solution 8 at D 74 (before the grid of g)
+- Delta 1.634 to 1.637, series A 6.10 (6.095 to 6.110), h3/A 0.177, omega 3.838 to 3.845, at M 17 and within 1e-3 of that at M 21.
+- Controls first: 7 stalled state to 1.697717; 6 at D 74 from two weak steps away back to 1.636290.
+- The ls8 run started beside the control was stopped before it printed a step (t5: controls first).
+
+## Scored 11:47: F28 (planted)
+- Met: 7 stalled state reached |R| 7.6e-14 at Delta 1.69771752 (first start 1.69771749), in 5.5 min.
+
+## Scored 11:50: F28 (control 2)
+- Met: 6 at D 74 from t = (0.2, -0.2) returned to Delta 1.63629035, |R| 7.0e-14.
+
+## F30, written 11:51: lsgrid.py for 8, half-width 1.5, 7 by 7
+- Winding +1 or -1 round the edge: better than even, since the linear step at the start is about 0.23. 20 min.

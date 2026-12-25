@@ -3,7 +3,7 @@ center harmonics and omega softly by Levenberg-Marquardt, then plain Newton"""
 import sys, time
 import numpy as np
 from conv_v import ConvV, newton
-kw = dict(v[2:].split("=", 1) for v in sys.argv[1:] if v.startswith("--")); states = {}
+kw = dict((v[2:].split("=", 1) + [""])[:2] for v in sys.argv[1:] if v.startswith("--")); states = {}
 for spec in (v for v in sys.argv[1:] if not v.startswith("--")):
     k, p = spec.split("=", 1); z = np.load(p); s = ConvV(int(z["M"]), int(z["J"]), float(z["a"]), float(z["e"])); states[int(k)] = z["x"]
 LAWS = {"n": lambda k: k, "1/(n+1)": lambda k: 1 / (k + 1), "1/(n+2)": lambda k: 1 / (k + 2), "sqrt": lambda k: k ** 0.5}
@@ -18,6 +18,7 @@ def line(tag, x):
 line("blend", z); mu = 1e-3
 for W, its in ((float(p), int(k)) for p, k in (c.split(":") for c in kw.get("W", "10:25,1:15").split(","))):
     R, Jm = s.res(z, True); F = np.linalg.norm(np.concatenate([R, W * (B @ z - d)]))
+    mu = 1e-3; slow = 0
     for it in range(its):
         H = np.concatenate([Jm, W * B]); r = np.concatenate([R, W * (B @ z - d)]); D = np.linalg.norm(H, axis=0); D = np.maximum(D, 1e-8 * D.max())
         while True:
@@ -26,8 +27,10 @@ for W, its in ((float(p), int(k)) for p, k in (c.split(":") for c in kw.get("W",
             if G < F or mu > 1e6: break
             mu *= 4
         if G >= F: break
+        slow = slow + 1 if G > 0.99 * F else 0
         z = z + dz; F = G; mu = max(mu / 3, 1e-6); R, Jm = s.res(z, True); line(f"W {W:g} it {it}", z)
         if "out" in kw: np.savez(kw["out"], M=s.M, J=s.J, a=s.a, e=s.e, x=z)
-        if np.linalg.norm(R) < 1e-7: break
+        if np.linalg.norm(R) < 1e-7 or slow >= 2: break
+if "held-only" in kw: sys.exit(0)
 x = newton(s, z, it=25, show=True)[0]; line("newton", x)
 if "out" in kw: np.savez(kw["out"].replace(".npz", "_newton.npz"), M=s.M, J=s.J, a=s.a, e=s.e, x=x)
