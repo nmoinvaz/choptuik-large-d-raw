@@ -223,7 +223,7 @@ Three checks made while it runs (no integration; scripts `remest.py`, `startd2.p
   be amplified by about 2.5×10³ and 1.3×10⁶ to reach them (a comparison of maxima over the columns, rough). Not an
   obvious cause; only a run settles that, and t5 stopped the N = 160 run.
 
-#### t5's H hypothesis (05:46 UTC): the fit and what it leaves (written 05:55 UTC 25 Dec)
+#### t5's H hypothesis (05:46 UTC): the fit and what it leaves (written 05:52 UTC 25 Dec)
 
 Forecast written before the fit (forecast.md): residual stays near the offsets 85%; absorbed 10%; in between 5%.
 
@@ -259,6 +259,32 @@ the box width (1e-16, 1e-18, 1e-20 gave the same), of delta and of the order 16 
 sources of the outer-inner second variation are the outer first-variation columns and the start data's mixed
 second-derivative columns W0 for those pairs. A test I have not made, and that needs an integration, is the point-run FD
 with the start data's N raised (the finite differences use the same `start_data` series start as the box).
+
+#### Start and end first variation cleared (t5's 05:52 UTC test, written 06:14 UTC 25 Dec)
+
+Forecast first (forecast.md): start cleared 60%, start gap near 5e-9 25%; end outer columns agree to 1e-12 85%.
+
+1. **Start** (`startcmp.py`, log `logs/startcmp.log`). The box's W0 midpoint for the eight mixed pairs (j in 0, 1; k in
+   2..5; start_data2, N = 135, 320 bits) against the Richardson derivative (error delta^4, delta 1e-10, s = +-1, +-2) of
+   the first-variation columns that `certify_M.start_data` feeds the finite differences' integrator, taken at p^ + s
+   delta T_j. Largest |difference| over the 40 start components over max|W0|: 1.6e-24 or less in all eight pairs (worst
+   single entry, relative: 1.1e-22). Same N (the same series start). The control, the finite-difference side times 1 +
+   5e-9, shows 5.00e-9 in all eight. The start is cleared.
+2. **First variation at the end point** (`d1rich.py`, `logs/d1rich.log`). The box's LV0 midpoint against Dg(p^) T from
+   the point files of directions 4 and 5, as (4 m(delta) - m(2 delta)) / 3 of the means of the +- points (error delta^4;
+   the plain means differ by 3.8e-10 and 8.5e-10 in the outer columns through their delta^2 term, 7e-14 in the inner
+   ones). Column gap over column maximum: outer 2.6e-16 and 7.0e-16, inner 2.7e-26, the same for both directions. The
+   outer gaps are of the size of the box width (1e-16), as expected for a midpoint over a box. The control, column 0
+   times 1 + 5e-9, shows 5.00e-9. This replaces the uninformative first-variation comparison above. The box record keeps
+   the first variation at the end point only, so the transport is checked there.
+3. **What is left.** The 5e-9 does not come from the start, from H, from the chart term, from the order of the
+   remainder, from delta or from the box width, and the outer first variations are right at the end. The sources of the
+   mixed second variation are then right, and the entry itself is wrong by 5e-9 relative against two independent copies
+   of the finite differences. The remaining places are the transport of W_jk along the path (source assembly D2F[V_j,
+   V_k] in the Lohner step, the mixed part of the remainder) or a bias shared by the finite-difference points (their
+   second derivative along inner directions is of the integrator at tol 1e-32, N = 30; the Richardson errors there are
+   1e-10 to 1e-7). The next test needs an integration: one box leg with the mixed source term replaced by the finite
+   differences' own, or a finite-difference point at a smaller delta with a higher N.
 
 ## Proposed findings row
 

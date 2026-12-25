@@ -162,3 +162,24 @@ offsets (hypothesis dead), 85%. Falls to the size of 3 Y err (fit absorbs it): 1
 Scored as: residual / offset norm >= 0.5 for both j: dead; <= 0.01 and max residual / tol (3 yerr + 1e-10 |FD|) <= 1: absorbed.
 Controls: a planted dH on a copy must come back (to 1e-6 relative); a random vector of the offsets' norm must keep a
 residual above 0.5 of its norm.
+
+## Start and transport test of t5's 05:52 UTC message (written 05:5x UTC 25 Dec by the clock, before either result)
+
+Question: is the ~5e-9 relative bias of the box midpoint in the 8 mixed entries (j in 0, 1; k in 2..5) already in the start (W0 midpoint
+against the differenced first-variation columns of the start data), or in the transport (outer first-variation columns at the end)?
+My forecast: start agrees to 1e-12 or better, start cleared 60%; start gap of about 5e-9 (3e-9 to 1e-8) 25%; in between 15%.
+Since the first variation's outer columns of the box differ from the (delta^2-corrected) FD means by less than 1e-9 in my
+d1cmp.py (3.8e-10, 8.5e-10 before the delta^2 correction), I expect step 2's outer-column gap at the end to be below 1e-9 (65%).
+The end-point comparison cannot see a 5e-9 gap if the first variation is accurate to 1e-9: then the transport of the mixed
+second variation itself (remainder, source assembly) is left.
+Scoring: gap/|W0| entrywise: <= 1e-12 start cleared; 3e-9 to 1e-8 start is the cause; end outer column gap >= 3e-9: transport cause.
+
+Step 2 (outer first-variation columns at the end point): the means of the +-delta points carry a delta^2 term (7.7e-10, 1.7e-9 in my d1cmp.py), so
+I use D0 = (4 m(delta) - m(2 delta)) / 3 with the s = +-1 and +-2 point files (error delta^4). Forecast: the box's LV0 midpoint columns 0, 1 agree with
+D0 to 1e-12 or better (inner columns agree to 7e-14 at the plain mean); a 5e-9 gap 15%.
+Scoring: column gap / column max <= 1e-11 clears the transport's first variation; >= 3e-9 is the cause. Control: D0 with column 0 scaled by 1 + 5e-9
+must show 5e-9; the plain mean (no Richardson) must show 7.7e-10 (it did).
+
+Scored 06:14 UTC 25 Dec: start cleared (forecast 60%): all eight (j, k) pairs agree to <= 1.6e-24 of max|W0| (worst entry relative 1.1e-22); planted 5e-9 shows as 5.00e-9 in all.
+Step 2 (forecast 85% agree to 1e-12): LV0 columns agree with the Richardson D0 to 2.6e-16 (column 0), 7.0e-16 (column 1), 2.7e-26 (inner); planted 5e-9 fires.
+So neither the start nor the end value of the first variation carries the 5e-9; it is in the transport of the mixed second variation, or in the FD points' own second derivative.
