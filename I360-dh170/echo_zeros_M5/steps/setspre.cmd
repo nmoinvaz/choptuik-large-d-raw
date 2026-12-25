@@ -1,0 +1,1 @@
+/home/nathan/Source/out-360s5/../venv-m937/bin/python /home/nathan/Source/out-360s5/sets_on_new.py /home/nathan/Source/out-360s5/boxes/box_M5_s2b_1e-16_j22fix2.json /home/nathan/Source/choptuik-large-d-raw-360s5 --selftest
