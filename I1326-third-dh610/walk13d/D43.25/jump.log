@@ -1,0 +1,21 @@
+  states: 0 form A, 9 form S (D 43.5, 43.75, 44, 44.25, 44.5, 44.75, 45, 46, 47)
+/home/nathan/Source/choptuik-1328s3/hp/form_s.py:1054: RankWarning: Polyfit may be poorly conditioned
+  c = np.polyfit(t, Y, deg)
+/home/nathan/Source/choptuik-1328s3/hp/form_s.py:1056: RankWarning: Polyfit may be poorly conditioned
+  c1 = np.polyfit(t, Y, max(deg - 1, 0))
+guess at D 43.25 from 9 states, D 43.5000 .. 47.0000, degree 8 in 1/n; degree 7 differs by 1.51e-07 (unknowns), 5.45e-11 (Delta)
+  53 Taylor steps; the guess's max |F| per block 3.9e-10 4.2e-11 5.9e-12 9.5e-13 2.0e-13 4.6e-13 4.0e-52
+  start: max |F| 3.919e-10, Delta 1.891394058536138554741447358811405741779
+  it 0 starts 03:22:17 UTC
+  it 0: |F| 3.919e-10 -> 9.913e-17, |dz| 1.18e-07, dDelta -1.324e-13, lam 1, Delta's gain 6.71e+14, gain |F| 6.65e-02, 37.8 s (J and solves 35 s), Delta 1.891394058536006111601103321191032999188
+  it 1 starts 03:22:55 UTC, predicted end 03:23 UTC (38 s)
+  it 1: |F| 9.913e-17 -> 5.545e-16, |dz| 2.79e-07, dDelta +8.428e-11, lam 1, Delta's gain 2.72e+19, gain |F| 1.51e+04, 78.0 s (J and solves 40 s), Delta 1.891394058620284025526224055357148873609
+  it 2 starts 03:24:13 UTC, predicted end 03:25 UTC (78 s)
+  it 2: |F| 5.545e-16 -> 3.892e-28, |dz| 2.36e-13, dDelta -2.514e-17, lam 1, Delta's gain 2.71e+19, gain |F| 1.06e-08, 3.1 s (J and solves 0 s), Delta 1.891394058620284000388914576769405729622
+  it 3 starts 03:24:16 UTC, predicted end 03:24 UTC (3 s)
+  it 3: |F| 3.892e-28 -> 1.596e-34, |dz| 1.50e-16, dDelta -4.354e-20, lam 1, Delta's gain 2.72e+19, gain |F| 4.33e-15, 41.5 s (J and solves 39 s), Delta 1.891394058620284000345376253370059032645
+  it 4 starts 03:24:58 UTC, predicted end 03:25 UTC (42 s)
+  it 4: |F| 1.596e-34 -> 1.074e-64, |dz| 1.24e-31, dDelta -1.376e-35, lam 1, Delta's gain 2.72e+19, gain |F| 2.92e-45, 37.0 s (J and solves 35 s), Delta 1.891394058620284000345376253370059018889
+  end state: od max |F| 1.074e-64; Delta's first-order bound gain |F| 2.92e-45 (gain 2.72e+19, the last step's Jacobian)
+  discretization (bars 1e-25): top harmonic 7.7e-09 relative (n0p); kc+20: |dF| 7.7e-38, gain |dF| 2.1e-18; ks+200: |dF| 1.3e-43, gain |dF| 3.6e-24; steps halved: |dF| 1.3e-54, gain |dF| 3.5e-35: over the 1e-25 bar: theta (M 32): top harmonic 7.7e-09
+  converged; Delta 1.891394058620284000345376253370059018889; saved /home/nathan/Source/raw-1328s3/I1326-third-dh610/walk13d/D43.25/jump_s_D43.2500.npz

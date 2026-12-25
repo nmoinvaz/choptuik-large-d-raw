@@ -1,0 +1,16 @@
+  states: 0 form A, 9 form S (D 37.7657, 38.0782, 38.5157, 39.0782, 39.4532, 39.7032, 39.8907, 40.0157, 40.0782)
+/home/nathan/Source/choptuik-1328s3/hp/form_s.py:1054: RankWarning: Polyfit may be poorly conditioned
+  c = np.polyfit(t, Y, deg)
+/home/nathan/Source/choptuik-1328s3/hp/form_s.py:1056: RankWarning: Polyfit may be poorly conditioned
+  c1 = np.polyfit(t, Y, max(deg - 1, 0))
+guess at D 37.2657 from 9 states, D 37.7657 .. 40.0782, degree 8 in 1/n; degree 7 differs by 7.75e-13 (unknowns), 3.85e-13 (Delta)
+  56 Taylor steps; the guess's max |F| per block 7.8e-18 2.8e-18 3.7e-18 5.5e-18 9.2e-18 1.2e-16 3.1e-77
+  start: max |F| 1.176e-16, Delta 1.973622151551285769101670076252115788285
+  it 0 starts 04:08:13 UTC
+  it 0: |F| 1.176e-16 -> 1.414e-32, |dz| 1.15e-15, dDelta +2.071e-17, lam 1, Delta's gain 5.60e+17, gain |F| 7.92e-15, 48.8 s (J and solves 46 s), Delta 1.973622151551285789807406109694503301126
+  it 1 starts 04:09:02 UTC, predicted end 04:09 UTC (49 s)
+  it 1: |F| 1.414e-32 -> 4.835e-33, |dz| 8.74e-16, dDelta -1.016e-19, lam 1, Delta's gain 5.76e+17, gain |F| 2.78e-15, 43.6 s (J and solves 41 s), Delta 1.973622151551285789705841633738532345808
+  floor stop (od residual): the step cut max |F| by 2.92x (< 10x); floor 4.835e-33, Delta's first-order bound 2.78e-15
+  end state: od max |F| 4.835e-33; Delta's first-order bound gain |F| 2.78e-15 (gain 5.76e+17, the last step's Jacobian)
+  discretization (bars 1e-25): top harmonic 2.1e-08 relative (n0p); kc+20: |dF| 1.8e-29, gain |dF| 1.0e-11; ks+200: |dF| 1.3e-42, gain |dF| 7.6e-25; steps halved: |dF| 1.6e-54, gain |dF| 9.3e-37: over the 1e-25 bar: theta (M 32): top harmonic 2.1e-08
+  NOT converged; Delta 1.973622151551285789705841633738532345808; saved /home/nathan/Source/raw-1328s3/I1326-third-dh610/walk13e/D37.2657/jump_s_D37.2657.npz

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1328s3/hp/third_low_walk.py", line 90, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/nathan/Source/choptuik-1328s3/hp/third_low_walk.py", line 71, in main
+    f0 = start_F(os.path.join(a.outdir, f"D{Ds}"))
+  File "/home/nathan/Source/choptuik-1328s3/hp/third_low_walk.py", line 31, in start_F
+    return float(m.group(1)) if m else float("inf")
+           ~~~~~^^^^^^^^^^^^
+ValueError: could not convert string to float: '2.459e-10,'

@@ -1,0 +1,19 @@
+  states: 0 form A, 9 form S (D 43, 43.25, 43.5, 43.75, 44, 44.25, 44.5, 44.75, 45)
+/home/nathan/Source/choptuik-1328s3/hp/form_s.py:1054: RankWarning: Polyfit may be poorly conditioned
+  c = np.polyfit(t, Y, deg)
+/home/nathan/Source/choptuik-1328s3/hp/form_s.py:1056: RankWarning: Polyfit may be poorly conditioned
+  c1 = np.polyfit(t, Y, max(deg - 1, 0))
+guess at D 42.75 from 9 states, D 43.0000 .. 45.0000, degree 8 in 1/n; degree 7 differs by 1.73e-08 (unknowns), 6.11e-12 (Delta)
+  53 Taylor steps; the guess's max |F| per block 1.1e-10 1.2e-11 1.7e-12 2.7e-13 5.6e-14 1.3e-13 8.5e-53
+  start: max |F| 1.089e-10, Delta 1.897359309135279420091643305443407079857
+  it 0 starts 03:28:45 UTC
+  it 0: |F| 1.089e-10 -> 6.132e-17, |dz| 9.04e-08, dDelta -1.520e-13, lam 1, Delta's gain 4.03e+15, gain |F| 2.47e-01, 46.4 s (J and solves 43 s), Delta 1.897359309135127412418536489661288425092
+  it 1 starts 03:29:31 UTC, predicted end 03:30 UTC (46 s)
+  it 1: |F| 6.132e-17 -> 1.398e-16, |dz| 1.41e-07, dDelta +1.836e-11, lam 1, Delta's gain 2.03e+19, gain |F| 2.83e+03, 74.9 s (J and solves 36 s), Delta 1.897359309153482789019104800066579432661
+  it 2 starts 03:30:46 UTC, predicted end 03:32 UTC (75 s)
+  it 2: |F| 1.398e-16 -> 4.741e-29, |dz| 8.33e-14, dDelta -1.420e-17, lam 1, Delta's gain 2.03e+19, gain |F| 9.61e-10, 2.8 s (J and solves 0 s), Delta 1.897359309153482774821049680926264790085
+  it 3 starts 03:30:49 UTC, predicted end 03:30 UTC (3 s)
+  it 3: |F| 4.741e-29 -> 1.451e-36, |dz| 1.46e-17, dDelta -5.335e-22, lam 1, Delta's gain 2.03e+19, gain |F| 2.94e-17, 38.9 s (J and solves 37 s), Delta 1.897359309153482774820516157826547090014
+  end state: od max |F| 1.451e-36; Delta's first-order bound gain |F| 2.94e-17 (gain 2.03e+19, the last step's Jacobian)
+  discretization (bars 1e-25): top harmonic 8.4e-09 relative (n0p); kc+20: |dF| 7.8e-37, gain |dF| 1.6e-17; ks+200: |dF| 1.7e-43, gain |dF| 3.5e-24; steps halved: |dF| 1.4e-54, gain |dF| 2.8e-35: over the 1e-25 bar: theta (M 32): top harmonic 8.4e-09
+  converged; Delta 1.897359309153482774820516157826547090014; saved /home/nathan/Source/raw-1328s3/I1326-third-dh610/walk13d/D42.75/jump_s_D42.7500.npz
