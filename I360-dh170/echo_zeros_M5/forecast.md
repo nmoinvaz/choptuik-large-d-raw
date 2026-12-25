@@ -150,3 +150,15 @@ N 160 stopped by t5 at 21:10 UTC (no result). Order 22 pending. My "12 to 20 min
 
 ### Order 22 forecast, written 2026-12-25 05:31 UTC while the run (i360s5-boxj22b) is at arc step ~450 (before any result)
 Forecast: the deviation falls at least 100x at (1,1,5) and d2check exits 0: 35%. Falls 10x to 100x: 15%. No change (within 2x of 3.5e-8, 2.8e-8, 5.3e-7, 9.6e-9): 50%. Reason: remJ/remH are balls whose midpoint may miss the cut, but a deviation that is identical in boxes of h 1e-16 to 1e-20 points to a part independent of the start box, which fits a per-step cut only if the cut is not amplified by the box. Hard stop 10:00 UTC (t5).
+
+## H fit of t5's 05:46 UTC hypothesis (written 05:47 UTC 25 Dec by the clock, before the fit; I had already looked at step 1)
+
+Step 1 first, what I saw before writing this: the chart file (`boxes/chart_M5_s2b.json`), the box and the FD file's chart all take
+the same C (the first-order chart's H, 4 x 2) as the same strings; the chart's p^ and the refinement's p^ differ only in the 50th
+digit of component 4. So dH from different H in the two files is, to 1e-50, zero by construction.
+
+Forecast of step 2 (the 24-equation fit of mid - FD for each j in {0, 1}, 4 unknowns dH[., j]): the residual stays near the
+offsets (hypothesis dead), 85%. Falls to the size of 3 Y err (fit absorbs it): 10%. In between: 5%.
+Scored as: residual / offset norm >= 0.5 for both j: dead; <= 0.01 and max residual / tol (3 yerr + 1e-10 |FD|) <= 1: absorbed.
+Controls: a planted dH on a copy must come back (to 1e-6 relative); a random vector of the offsets' norm must keep a
+residual above 0.5 of its norm.

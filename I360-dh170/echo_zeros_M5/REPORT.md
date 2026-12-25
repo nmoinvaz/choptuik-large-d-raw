@@ -223,6 +223,42 @@ Three checks made while it runs (no integration; scripts `remest.py`, `startd2.p
   be amplified by about 2.5×10³ and 1.3×10⁶ to reach them (a comparison of maxima over the columns, rough). Not an
   obvious cause; only a run settles that, and t5 stopped the N = 160 run.
 
+#### t5's H hypothesis (05:46 UTC): the fit and what it leaves (written 05:55 UTC 25 Dec)
+
+Forecast written before the fit (forecast.md): residual stays near the offsets 85%; absorbed 10%; in between 5%.
+
+1. **Same H in all three files** (strings, all stored digits): the first-order chart's H (4 x 2) is read by the finite
+   differences from the refinement record `data/A_M_refine_M5_s2b.json` (`certify_M2_fd.chart1`, exact arb) and by the
+   box from `chart_M5_s2b.json` (`C`, exact arb; the box file's C and Gamma are equal to the chart file's as strings).
+   The two C are equal as strings. The chart's p^ and the refinement's p^ differ only in the 51st digit of component 4
+   (1e-51). So no dH exists in the stored inputs.
+2. **The fit** (`d2hfit.py`, Y D2 of the finite differences as regressors, rows divided by |FD|, 24 equations and 4
+   unknowns per j, `la.lstsq`): residual over offset 0.28 for j = 0 and 0.13 for j = 1. The largest remaining |residual|
+   over tolerance is 49 and 59 (the offsets are 122 and 114). Fitted dH is 1e-15 to 2e-15. Controls: a planted dH comes
+   back to all printed digits (both j); a random vector of the offsets' norm keeps 0.92 and 0.94 of its norm. By the
+   scoring written first this is the in-between case (5% forecast), but read table by table (`logs/d2hfit_table.log`)
+   the fit absorbs only the two largest entries ((0,5) row 0 and (1,5) row 1); the other 22 equations per j stay at 5 to
+   60 tolerances. Not supported: dH is zero in the files, and the fit does not reach tolerance.
+3. **The offset is not specific to k = 4, 5** (`logs/d2hfit_pairs.log`, `d2hfit.py --pairs`). The relative offset
+   |mid - FD| / |FD|, median over rows, is 5e-9 to 8e-9 for every mixed pair (j in {0, 1}, k in 2..5), k = 2, 3 included. Those
+   pass only because their finite-difference error is 1e-7 of |FD| (3 Y err; 1e-10 at k = 4, 5). The inner-inner pairs
+   (2..5, 2..5) agree to 1e-16. The outer-outer pairs have huge finite-difference errors and say nothing. The two copies
+   (j, k) and (k, j) of the finite differences (taken with different steps) agree with each other to 4e-12 to 6e-9, and
+   the box midpoint differs from both by the same amount (`d2hfit.py --sym`). So the finite differences are
+   self-consistent and the box midpoint carries about 5e-9 relative in the mixed entries only. The signs alternate by
+   row, with similar sizes in rows 2 to 5 for every k (`--scale`); it is not one scale factor per outer direction.
+4. **Not the numerics' accuracy** (looked at, ruled out): the finite-difference points are integrated at tol 1e-32 with
+   N = 30 (`certify_M.py` line 721). The means of the ± points of directions 4 and 5 differ in the outer columns of Dgt
+   by 7.7e-10 and 1.7e-9 of the column maximum, but the ± points differ by 4.6e-3 and 1.1e-2 of it, so that is the
+   delta^2 term of the mean, and the comparison of the box's first variation with those means (3.8e-10, 8.5e-10 in the
+   outer columns; 7e-14 in the inner ones) cannot tell 1e-9 effects (`d1cmp.py`). It is no evidence either way.
+
+What is left: a bias of the box midpoint of about 5e-9 relative, only in mixed outer-inner entries, independent of k, of
+the box width (1e-16, 1e-18, 1e-20 gave the same), of delta and of the order 16 cut (remainder estimate). The shared
+sources of the outer-inner second variation are the outer first-variation columns and the start data's mixed
+second-derivative columns W0 for those pairs. A test I have not made, and that needs an integration, is the point-run FD
+with the start data's N raised (the finite differences use the same `start_data` series start as the box).
+
 ## Proposed findings row
 
 *certified*: Theorem A(5) at the second echoing zero (3.661910241, 1.102974183), box (10⁻¹⁶, 10⁻²⁴, 10⁻²⁵), H0–H3, sets
