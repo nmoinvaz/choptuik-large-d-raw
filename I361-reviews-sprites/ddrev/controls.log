@@ -1,0 +1,11 @@
+split exit 0 : split: beta 18 at inner size 16464; integer parts up to 18 bits; 2 beta + ceil(log2 n) = 51 against 53; products not exact: 0 of 15 
+split_beta exit 1 : split: beta 22 at inner size 16464; integer parts up to 22 bits; 2 beta + ceil(log2 n) = 59 against 53; products not exact: 1 of 15 
+md exit 0 : multidouble: two_sum/two_prod inexact 0; dd_add error/(|x|+|y|) 0.00e+00 (0.00 2^-106); mul2 relative error 4.11e-32 (3.33 2^-106); dd_matvec error/abs sum 1.43e-32; limit 3.16e-30 
+md_eps exit 1 : multidouble: two_sum/two_prod inexact 0; dd_add error/(|x|+|y|) 0.00e+00 (0.00 2^-106); mul2 relative error 4.11e-32 (3.33 2^-106); dd_matvec error/abs sum 1.43e-32; limit 3.08e-33 
+rounding exit 0 : rounding: n 200, beta 6; largest error 5.801e-15; largest error/bound 1.644e-02 (must be below 1); |error| over the bound's first term 3.796e-16 of 1/(n+8)U = 2.309e-14 
+cmp_omegacol exit 1 : compare FAILS 
+cmp_kappa exit 1 : compare FAILS 
+cmp_dfentry exit 1 : compare FAILS 
+cmp_base exit 0 : compare passes 
+chunks exit 0 : chunks: DF hi identical bit for bit: False; hi + lo differs (the BLAS orders its rounded products by the matrix shape) by at most 4.69e-27 of the column's largest |hi| (2^-85 = 2.58e-26); largest |colR default - small| 4.39e-12; relative change of err 2.49e-05
+done
