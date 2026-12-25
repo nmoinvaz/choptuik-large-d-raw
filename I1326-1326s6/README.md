@@ -10,3 +10,5 @@ I1326-owntails-fleet.
 
 s/<run>/D<D>.npz are states (load_o of hp/octo_corrector.py) with <state>.jsonl records, s/<run>/walk.jsonl one row per D,
 logs/ the output of each run, forecast.md the forecasts written before the runs.
+
+prior/ holds copies of two D 50 states from I1326-win2-ladder/grid (48 and 64 points), used by the table as a grid check only.
