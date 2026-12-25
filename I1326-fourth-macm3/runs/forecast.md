@@ -274,3 +274,11 @@ Delta 2.2019596422055, outside the forecast band by 7e-9. 26 min against 20. run
 
 F40 (18:27 UTC): m48x.sh 30 xl48 500 run48x (48 points, last node 0.8; one solve, asked by t5). Forecast: Delta within 1e-9 of the
 node-0.7 value 2.2019596328809, so 64 - 48 is the grid and not the node. |F| below 1e-28. About 15 min.
+
+F40 score (18:37 UTC, run48x/D30.log): missed. Delta 2.2019596422023987553, 9.3e-9 from the node-0.7 value and 3.1e-12 below the
+64-point one. |F| 2.6e-33, 9 min against 15. On 48 points the horizon rows do not move from ks 500 to 1200 at node 0.7 (4e-32)
+or at node 0.8 (0), so the node-0.7 row's 9.3e-9 is a grid error that depends on the last node.
+
+F41 (18:38 UTC): walk64.sh 24 (64 points, last node 0.8, D 28, 26, 24; --floor=3e-4 --up=1 --down=1, so h stays 2). Forecast:
+Delta 2.27060 +- 5e-5 at D 28, 2.35089 +- 3e-4 at D 26, 2.4462 +- 1e-3 at D 24 (cubic in 1/(D-2) through D 30, 32, 35, 40);
+tail below 1e-6 at D 24; ks check exit 0 at each D; 30-45 min a D, at most 2.5 h in all.

@@ -1,5 +1,5 @@
 """lastnode.py IN.npz QUOT M XLAST OUT.npz : the state on M points with its last node moved to XLAST, that node's fields set from the
-horizon series (the m and c rows of the horizon block are then 0; the p rows keep the tie's rounding). --mutate=off skips that setting, and the check below must fail."""
+horizon series (the m and c rows of the horizon block are then 0; the p rows keep the tie's rounding). --top=N and --kf=N are the solve's (33, 13); with --kf at --top, p1 is left as it is. --mutate=off skips that setting, and the check below must fail."""
 import json, sys
 sys.path[:0] = ["/Users/nathan/Source/choptuik-1328s4/hp", "/Users/nathan/Source/choptuik-1328s4/solver/proof"]
 import mpmath as mp
@@ -20,13 +20,18 @@ K = len(meta["nodes"])
 meta.update(kc=330, nodes=list(meta["nodes"][:-1]) + [xl], source="lastnode.py from " + src)
 z = [C(np.array(q)) for q in z8[:4]]
 quot = json.load(open(qf))["quotients"]
-z, q = with_tail(z, M, 5, 33, None, quot)        # p1 on its tie: the p rows also hold p1's high harmonics
+opt = dict(a[2:].split("=", 1) for a in sys.argv[6:])
+top, kf = int(opt.get("top", 33)), int(opt.get("kf", 13))
+q = {}
+if kf < top:
+    z, q = with_tail(z, M, 5, top, None, quot)        # p1 on its tie: the p rows also hold p1's high harmonics
 L = len(z[0])
 r0 = 3 * M * K
 last = np.s_[2 * M + 3 * M * (K - 1):L - 1 - M]
 o = np.zeros(L)
-c = setup(meta, meta["D_str"], 13, 500, 5, z[0])
-c.tie_tail({n: v for n, v in q.items() if n > 13})
+c = setup(meta, meta["D_str"], kf, 500, 5, z[0])
+if q:
+    c.tie_tail({n: v for n, v in q.items() if n > kf})
 if "--mutate=off" not in sys.argv:
     block = [np.asarray(x)[r0:r0 + 3 * M] for x in c.F(z)]
     d = [np.zeros(L) for _ in range(4)]

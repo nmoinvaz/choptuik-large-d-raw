@@ -6,7 +6,8 @@ import sys
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 STATES = dict(own=["again/D4[567].npz", "own32/D[0-9]*.npz"], walk2=["walk2/D[0-9]*.npz"], walk3=["walk3/D[0-9]*.npz"],
-              d46=["raw_try/s/d46/m48_*.npz", "pilot/lr46/m48_h2[13].npz"], lift48=["lift48/D[0-9]*.npz"], top33=["top33/D[0-9]*.npz"])
+              d46=["raw_try/s/d46/m48_*.npz", "pilot/lr46/m48_h2[13].npz"], lift48=["lift48/D[0-9]*.npz"], top33=["top33/D[0-9]*.npz"], top63=["top63/D[0-9]*.npz"],
+              top33n8=["top33n8/D[0-9]*.npz"], top23n8=["top23n8/D[0-9]*.npz"], top47=["top47/D[0-9]*.npz"])
 dest, done = sys.argv[1], set()
 
 
