@@ -1,0 +1,24 @@
+## selftest --mutate=shrink
+FAIL selftest (mutation shrink)
+exit 1
+## selftest --mutate=nosuper
+FAIL selftest (mutation nosuper)
+exit 1
+## check /home/sprite/in361b/centre_36_m131.json
+PASS check
+exit 0
+## check /home/sprite/in361b/centre_36_m131.json --mutate=wrongb
+FAIL check (mutation wrongb)
+exit 1
+## plant /home/sprite/in361b/centre_36_m131.json --J=80 --N=60
+PASS plant
+exit 0
+## plant /home/sprite/in361b/centre_36_m131.json --J=80 --N=60 --mutate=noresolvent
+FAIL plant (mutation noresolvent)
+exit 1
+## blocks /home/sprite/in361b/centre_36_m131.json cache/old_D.npz --J=120 --J0s=48,64 --old=/home/sprite/w361ehh/solver/inner_conv/data/mode_tail.csv --mutate=shrink
+FAIL blocks (mutation shrink)
+exit 1
+## blocks /home/sprite/in361b/centre_36_m131.json cache/old_D.npz --J=120 --J0s=48,64 --old=/home/sprite/w361ehh/solver/inner_conv/data/mode_tail.csv --mutate=nosuper
+FAIL blocks (mutation nosuper)
+exit 1
