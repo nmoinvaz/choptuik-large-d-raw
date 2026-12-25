@@ -1,0 +1,65 @@
+# 2026-12-25 00:39:35 UTC: nk_point.py center/start4.json inf 80 41 --Jc=130 --Mc=121 --goal=1e-20 --centre=1 --trace=1 --rho=1/60 --its=3 --save=center/trace_s4.json
+[    0 s] code nk_point.py 49c8b5d22e7d, nk_fixed.py ace7bd6ed191, nk_cert.py 79e511395518; center/start4.json inf 80 41 --Jc=130 --Mc=121 --goal=1e-20 --centre=1 --trace=1 --rho=1/60 --its=3 --save=center/trace_s4.json
+[   81 s] inverse of the block: 3403
+[   81 s] centre 0: |F| 3.3e-03  Delta 1.2986141556386994
+[   81 s]   |F|: block 3.27e-03, outside 1.36e-06
+      by power   2.8e-04 2.2e-03 7.7e-04 5.8e-05 2.0e-06 4.9e-08 1.0e-09 2.0e-11 3.8e-13 7.2e-15 1.3e-16 2.4e-18 4.2e-20 2.5e-22
+      by |mu|    8.2e-07 5.6e-05 3.1e-03 1.4e-04 2.9e-06 5.6e-08 1.0e-09 1.8e-11 2.9e-13 4.7e-15 7.1e-17 1.1e-18 8.9e-21
+[   81 s]   step: block 2.98e-02, outside 1.36e-06
+      by power   2.5e-02 4.2e-03 9.6e-04 7.2e-05 2.6e-06 6.6e-08 1.3e-09 2.4e-11 4.0e-13 7.2e-15 1.3e-16 2.4e-18 4.2e-20 2.5e-22
+      by |mu|    2.5e-02 1.2e-03 3.5e-03 2.0e-04 4.3e-06 5.6e-08 1.0e-09 1.8e-11 2.9e-13 4.7e-15 7.1e-17 1.1e-18 8.9e-21
+[   81 s]   step of omega 1.42e-03
+[  134 s] centre 1: |F| 3.7e-05  Delta 1.2989964786668193
+[  134 s]   |F|: block 3.51e-05, outside 1.55e-06
+      by power   3.2e-05 2.5e-06 9.8e-07 6.1e-07 1.3e-07 1.2e-08 6.5e-10 2.5e-11 7.9e-13 2.2e-14 5.7e-16 1.5e-17 3.6e-19 2.8e-21
+      by |mu|    3.4e-05 9.1e-07 3.4e-07 6.1e-08 1.4e-06 1.1e-07 3.5e-09 1.1e-10 3.2e-12 9.1e-14 2.5e-15 6.8e-17 9.6e-19
+[  134 s]   step: block 7.23e+02, outside 1.55e-06
+      by power   7.0e+02 2.2e+01 7.2e-01 2.2e-02 5.8e-04 1.3e-05 2.3e-07 3.4e-09 1.4e-11 2.2e-14 5.7e-16 1.5e-17 3.6e-19 2.8e-21
+      by |mu|    6.7e+02 4.7e+01 2.2e+00 8.3e-02 1.5e-03 1.1e-07 3.5e-09 1.1e-10 3.2e-12 9.1e-14 2.5e-15 6.8e-17 9.6e-19
+[  134 s]   step of omega 1.81e+02
+C:\Users/nathan/Source/choptuik-361msdd/solver/inner_conv\nk_fixed.py:69: RuntimeWarning: overflow encountered in scalar multiply
+  return Fld((x - y) // ONE, z // ONE, s.N + t.N, s.L + t.L, 0.0 if drop_error else (s.e * t.norm() + t.e * s.norm() + 1.5 * n * ULP) * (1 + 1e-12))
+[  194 s] centre 2: |F| 1.4e+86  Delta -0.035684822049136602
+[  195 s]   |F|: block 1.22e+70, outside 1.36e+86
+      by power   3.6e+16 2.0e+28 5.8e+37 8.2e+45 1.3e+53 2.3e+59 6.9e+64 4.4e+69 7.4e+73 3.6e+77 5.9e+80 3.5e+83 8.3e+85 5.3e+85
+      by |mu|    9.2e+85 2.2e+85 1.1e+85 5.8e+84 3.0e+84 1.5e+84 7.1e+83 3.1e+83 1.3e+83 5.2e+82 2.0e+82 7.0e+81 7.1e+80
+[  195 s]   step: block 5.15e+81, outside 1.36e+86
+      by power   4.8e+81 3.4e+80 1.2e+79 4.0e+77 1.2e+76 2.9e+74 5.5e+72 9.3e+70 7.4e+73 3.6e+77 5.9e+80 3.5e+83 8.3e+85 5.3e+85
+      by |mu|    9.2e+85 2.2e+85 1.1e+85 5.8e+84 3.0e+84 1.5e+84 7.1e+83 3.1e+83 1.3e+83 5.2e+82 2.0e+82 7.0e+81 7.1e+80
+[  195 s]   step of omega 8.92e+80
+Traceback (most recent call last):
+  File "<string>", line 11, in <module>
+    script = sys.argv[1]; sys.argv = sys.argv[1:]; sys.path.insert(0, os.path.dirname(script)); runpy.run_path(script, run_name="__main__")
+                                                                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:/Users/nathan/Source/choptuik-361msdd/solver/inner_conv/nk_point.py", line 356, in <module>
+    if CUT: g2 = np.exp(s.rf * (n["E"] + n["Y"] * r2 + r2 * r2 / 2) / 2); return XA * k * k * g2 * g2 * (n["Y"] + r2) / s.rf if k < np.inf else np.inf       # the majorants of the projected exponential, trunc_bound.py's Lemma C
+                            ^^^^^^
+  File "C:/Users/nathan/Source/choptuik-361msdd/solver/inner_conv/nk_point.py", line 343, in main
+    def land(M2):
+    
+  File "C:/Users/nathan/Source/choptuik-361msdd/solver/inner_conv/nk_point.py", line 286, in newton
+    for it in range(its):
+    
+  File "C:/Users/nathan/Source/choptuik-361msdd/solver/inner_conv/nk_point.py", line 255, in defect
+    L, Mc = s.L, s.Mc; s.Ya, s.w = Ya, w; s.st = State(Fld.of(Ya, Mc), w, s.e, s.rho, s.N, L, Eh, rigorous=rig, its=its if rig else 0); s.r = s.st.AG.rows(); s.big = [[(y - v) for y, v in zip(p, q[L - Mc:L + Mc + 1])] for p, q in zip(Ya, s.r)]
+                                                 ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:/Users/nathan/Source/choptuik-361msdd/solver/inner_conv/nk_point.py", line 72, in __init__
+    new, c, W, Z, P = s.phi(E); s.E, eps, s.eps, s.out = E, 0.0, 0.0, new.e; s.Eh = mid(add(new, YY, 1, -1)) if e != 0 else None
+                      ~~~~~^^^
+  File "C:/Users/nathan/Source/choptuik-361msdd/solver/inner_conv/nk_point.py", line 81, in phi
+    c = exponential(scale(integral(E, s.rho), arb(1) / 2), s.N, s.L); W = (c * s.Y).cut(s.N, s.L); Z = apply_B(W, s.w, s.rho)
+  File "C:\Users/nathan/Source/choptuik-361msdd/solver/inner_conv\nk_fixed.py", line 90, in exponential
+    while len(pw) <= d: pw.append((pw[-1] * q).cut(N, L))
+                                  ~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users/nathan/Source/choptuik-361msdd/solver/inner_conv\nk_fixed.py", line 58, in cut
+    a, b = s.lists(); d, l, n, S = max(0, s.L - L), min(L, s.L), min(N, s.N), s.S; pad = [fmpz(0)] * (S - 2 * l - 1); out = total(moduli(a[(n + 1) * S:], b[(n + 1) * S:])) if n < s.N else 0.0; keep = ([], [])
+                                                                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users/nathan/Source/choptuik-361msdd/solver/inner_conv\nk_fixed.py", line 19, in moduli
+    def moduli(a, b): return np.hypot(np.fromiter((int(x) for x in a), float, len(a)), np.fromiter((int(x) for x in b), float, len(b))) * ULP
+                                      ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OverflowError: int too large to convert to float
+# peak_gb 1.03
+# exit 1

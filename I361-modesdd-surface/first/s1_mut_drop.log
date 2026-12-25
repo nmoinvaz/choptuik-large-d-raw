@@ -1,0 +1,31 @@
+# 2026-12-25 00:23:19 UTC: mode_second.py center/s1.json spectrum --prec=dd --tj=0.7 --tj_count=0.85 --J=40 --M=21 --claim=3 --from=float64/s1_J40_M21/spectrum_J40_M21.json --mutate=drop --out=res/s1_mut
+fields in 192-bit fixed point to power 42 in 9 s
+block entries in 13 s
+block assembled in 1 s: N = 902, complex order 1804
+float64 list: 7 eigenvalues with Re >= -1.5, |Im| <= 3.822136, 3 of them with Re >= -0.1
+C:\Users/nathan/Source/choptuik-361msdd/solver/inner_conv\mode_dd.py:291: RuntimeWarning: overflow encountered in multiply
+  dk = (-rkf - Q @ dh + ctop(k) * dz) / p
+C:\Users/nathan/Source/choptuik-361msdd/solver/inner_conv\mode_dd.py:291: RuntimeWarning: invalid value encountered in divide
+  dk = (-rkf - Q @ dh + ctop(k) * dz) / p
+C:\Users\nathan\Source\venv-i1326u\Lib\site-packages\numpy\linalg\_linalg.py:2782: RuntimeWarning: overflow encountered in dot
+  sqnorm = x_real.dot(x_real) + x_imag.dot(x_imag)
+C:\Users/nathan/Source/choptuik-361msdd/solver/inner_conv\mode_dd.py:295: RuntimeWarning: invalid value encountered in scalar divide
+  size = max(abs(dz) / (1 + abs(z[0] + 1j * z[2])), float(np.linalg.norm(dh) / np.linalg.norm(ctop(h))))
+C:\Users/nathan/Source/choptuik-361msdd/solver/inner_conv\mode_dd.py:267: RuntimeWarning: invalid value encountered in divide
+  A, C, Q, _, d2 = B64; S, p = schur(B64, z); w = h / np.vdot(h, h).real
+  +2.000000-0.000000i -> +nan+nani  moved nan  step nan  residual nan  condition 5.4e+00  11 LU, 25 s  NOT CONVERGED
+  +1.000000+0.000000i -> +0.284108382354380-3.822135904958050i  moved 3.9e+00  step 6.5e-27  residual 9.1e-29  condition 5.7e+00  4 LU, 4 s
+  +0.000000-0.000000i -> +0.284108382354380-3.822135904958050i  moved 3.8e+00  step 2.3e-26  residual 2.4e-28  condition 6.4e+00  4 LU, 4 s
+  -1.270058-3.415809i -> -1.715891617645620-3.822135904958050i  moved 6.0e-01  step 2.2e-16  residual 1.5e-30  condition 3.8e+00  3 LU, 4 s
+  -1.270058+3.415809i -> -1.715891617645620+3.822135904958050i  moved 6.0e-01  step 1.1e-26  residual 5.7e-29  condition 3.8e+00  2 LU, 4 s
+  -1.381665+3.822136i -> -1.715891617645620+3.822135904958050i  moved 3.3e-01  step 2.2e-16  residual 1.4e-30  condition 4.0e+00  3 LU, 3 s
+  -1.381665-3.822136i -> -1.715891617645620-3.822135904958050i  moved 3.3e-01  step 3.0e-26  residual 1.2e-29  condition 4.0e+00  2 LU, 3 s
+refined: 1 in the strip with Re >= -1.5, 1 with Re >= -0.1; closest two nan apart; 3 starts reached an eigenvalue already found, 1 did not converge
+errors of the modes 0, 1, 2: nan, nan, nan
+winding count along Re -0.1 and 210 (the largest row sum of moduli plus 1), |Im| <= 3.822136, at the radial scaling 0.85, checked against 0.80
+    point 1: z = 210.161+0.955534i  (0.2 s a point)
+    point 21: z = 10.5424+3.82214i  (0.2 s a point)
+    point 41: z = 2.28307+3.82214i  (0.2 s a point)
+winding: the argument does not settle near (2.284137597557402+3.8221359087801865j)
+# peak_gb 0.39
+# exit 1

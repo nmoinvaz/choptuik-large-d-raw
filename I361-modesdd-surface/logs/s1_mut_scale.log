@@ -1,0 +1,25 @@
+# 2026-12-25 00:22:15 UTC: mode_second.py center/s1.json spectrum --prec=dd --tj=0.7 --tj_count=0.85 --J=40 --M=21 --claim=3 --from=float64/s1_J40_M21/spectrum_J40_M21.json --mutate=scale --out=res/s1_mut
+fields in 192-bit fixed point to power 42 in 9 s
+block entries in 14 s
+block assembled in 1 s: N = 902, complex order 1804
+float64 list: 7 eigenvalues with Re >= -1.5, |Im| <= 3.822136, 3 of them with Re >= -0.1
+  +2.000000-0.000000i -> +2.000429977181478+0.000000000000000i  moved 4.3e-04  step 6.9e-18  residual 2.3e-31  condition 2.7e+02  2 LU, 2 s
+  +1.000000+0.000000i -> +1.000040898798834-0.000000000000000i  moved 4.1e-05  step 6.1e-18  residual 2.1e-31  condition 1.9e+03  2 LU, 2 s
+  +0.000000-0.000000i -> +0.000221167781095+0.000000000000000i  moved 2.2e-04  step 9.0e-18  residual 2.3e-31  condition 4.9e+03  2 LU, 2 s
+  -1.270058-3.415809i -> -1.269358376339390-3.416179519990898i  moved 7.9e-04  step 3.5e-18  residual 2.1e-31  condition 1.3e+07  2 LU, 3 s
+  -1.270058+3.415809i -> -1.269358376339390+3.416179519990898i  moved 7.9e-04  step 1.9e-26  residual 8.6e-29  condition 1.3e+07  1 LU, 3 s
+  -1.381665+3.822136i -> -1.382594057062167+3.822135904957904i  moved 9.3e-04  step 5.5e-18  residual 2.0e-31  condition 3.5e+07  2 LU, 3 s
+  -1.381665-3.822136i -> -1.382594057062167-3.822135904957904i  moved 9.3e-04  step 1.3e-18  residual 2.0e-31  condition 3.5e+07  3 LU, 3 s
+refined: 7 in the strip with Re >= -1.5, 3 with Re >= -0.1; closest two 4.2e-01 apart; 0 starts reached an eigenvalue already found, 0 did not converge
+errors of the modes 0, 1, 2: 2.21e-04, 4.09e-05, 4.30e-04
+winding count along Re -0.1 and 210 (the largest row sum of moduli plus 1), |Im| <= 3.822136, at the radial scaling 0.85, checked against 0.80
+    point 1: z = 210.165+0.955534i  (0.2 s a point)
+    point 21: z = 82.8258+3.82214i  (0.2 s a point)
+    point 41: z = 27.5462+3.82214i  (0.2 s a point)
+    point 61: z = 0.582979+3.82214i  (0.2 s a point)
+    point 81: z = -0.1+1.07498i  (0.2 s a point)
+winding 3.0000 from 97 points in 20 s: 3 eigenvalues with Re >= -0.1; largest |M^-1| on the contour 8.0e+05 at (-0.1+3.8221359087801865j); the two scalings differ by 6.9e-11 in log f at the eight worst points
+total 62 s
+FAIL spectrum_J40_M21_dd (mutation scale)
+# peak_gb 0.39
+# exit 1

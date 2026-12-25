@@ -1,0 +1,30 @@
+# 2026-12-25 00:25:58 UTC: mode_second.py center/s1.json spectrum --prec=dd --tj=0.7 --tj_count=0.85 --J=40 --M=21 --claim=3 --from=float64/s1_J40_M21/spectrum_J40_M21.json --mutate=lost --out=res/s1_mut
+fields in 192-bit fixed point to power 42 in 10 s
+block entries in 13 s
+block assembled in 1 s: N = 902, complex order 1804
+float64 list: 7 eigenvalues with Re >= -1.5, |Im| <= 3.822136, 3 of them with Re >= -0.1
+  +2.000000-0.000000i -> +2.000000000000000+0.000000000000000i  moved 5.3e-13  step 3.8e-29  residual 1.9e-31  condition 2.7e+02  1 LU, 1 s
+  +1.000000+0.000000i -> +0.999999999999999-0.000000000000000i  moved 5.6e-12  step 1.7e-18  residual 1.9e-31  condition 1.9e+03  2 LU, 2 s
+  +0.000000-0.000000i -> +0.000000000000004-0.000000000000000i  moved 2.6e-12  step 5.1e-20  residual 2.0e-31  condition 4.9e+03  3 LU, 2 s
+  -1.270058-3.415809i -> -1.270057991071723-3.415808977451217i  moved 1.8e-08  step 1.7e-18  residual 1.9e-31  condition 1.4e+07  2 LU, 7 s
+  -1.270058+3.415809i -> -1.270057991071723+3.415808977451217i  moved 2.6e-08  step 9.5e-28  residual 2.0e-31  condition 1.4e+07  2 LU, 6 s
+  -1.381665+3.822136i -> -1.381665447227161+3.822135904957906i  moved 7.5e-08  step 5.3e-23  residual 1.9e-31  condition 3.5e+07  3 LU, 7 s
+  -1.381665-3.822136i -> -1.381665447227161-3.822135904957906i  moved 4.9e-08  step 1.2e-17  residual 2.8e-31  condition 3.5e+07  2 LU, 5 s
+Traceback (most recent call last):
+  File "<string>", line 11, in <module>
+    script = sys.argv[1]; sys.argv = sys.argv[1:]; sys.path.insert(0, os.path.dirname(script)); runpy.run_path(script, run_name="__main__")
+                                                                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:/Users/nathan/Source/choptuik-361msdd/solver/inner_conv/mode_second.py", line 533, in <module>
+    if __name__ == "__main__": sys.exit(main())
+                                        ~~~~^^
+  File "C:/Users/nathan/Source/choptuik-361msdd/solver/inner_conv/mode_second.py", line 529, in main
+    return mode_dd.spectrum(arg[0], kw, finish, float_block)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users/nathan/Source/choptuik-361msdd/solver/inner_conv\mode_dd.py", line 487, in spectrum
+    i = next(i for i, z in enumerate(refined) if z.real >= line and min(abs(z - a) for a in (0, 1, 2)) > 0.1); del refined[i]; del pairs[i]
+StopIteration
+# peak_gb 0.30
+# exit 1

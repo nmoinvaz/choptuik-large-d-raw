@@ -1,0 +1,14 @@
+# 2026-12-25 01:45:24 UTC: mode_second.py center/s4.json check --direct --out=res/check_s4
+center: max |(2j+1+i mu w) Y - c Z| for j < 100, |mu| <= 150: 1.013e-12
+mode 0: closed-form eigenvector, relative residual of lambda h - L(h, k) for j < 90, |mu| <= 120: 1.723e-12
+mode 1: closed-form eigenvector, relative residual of lambda h - L(h, k) for j < 90, |mu| <= 120: 2.059e-11
+mode 2: closed-form eigenvector, relative residual of lambda h - L(h, k) for j < 90, |mu| <= 120: 1.374e-11
+control: h of mode 0 at lambda = 0.37: |h - K h| / |h| = 1.399e-01 (must be large)
+mode 0: |h - K(lambda) h| / |h| = 4.096e-14
+mode 1: |h - K(lambda) h| / |h| = 1.929e-15
+mode 2: |h - K(lambda) h| / |h| = 2.453e-14
+random lambda: |(lambda - L)(h, B h)_h - (lambda + D1)(1 - K(lambda)) h| / size = 2.117e-16
+the block (20, 11) built by matrices and by the theta-form agree: 4.737e-17
+PASS check
+# peak_gb 0.14
+# exit 0

@@ -1,0 +1,49 @@
+s1_dd_J40_M21	2026-12-24 23:44:46	52	0.45	0	mode_second.py center/s1.json spectrum --prec=dd --J=40 --M=21 --tj=0.7 --claim=3 --compare --from=float64/s1_J40_M21/spectrum_J40_M21.json --out=res/s1_J40_M21
+s1_dd_J60_M31	2026-12-24 23:46:04	429	1.53	1	mode_second.py center/s1.json spectrum --prec=dd --J=60 --M=31 --tj=0.7 --claim=3 --compare --from=float64/s1_J60_M31/spectrum_J60_M31.json --out=res/s1_J60_M31
+s1_plant_J40_M21	2026-12-24 23:53:13	112	0.38	0	mode_second.py center/s1.json spectrum --prec=dd --J=40 --M=21 --tj=0.7 --plant=0.5+1j --claim=4 --out=res/s1_plant
+s1_plant_mut_J40_M21	2026-12-24 23:55:05	104	0.37	1	mode_second.py center/s1.json spectrum --prec=dd --J=40 --M=21 --tj=0.7 --plant=0.5+1j --claim=4 --mutate=plant --out=res/s1_plant
+s3_dd_J60_M31	2026-12-24 23:46:04	931	1.57	1	mode_second.py center/s3.json spectrum --prec=dd --J=60 --M=31 --tj=0.7 --claim=7 --compare --from=float64/s3_J60_M31/spectrum_J60_M31.json --out=res/s3_J60_M31
+s1_dd_J60_M31	2026-12-25 00:14:24	337	1.52	0	mode_second.py center/s1.json spectrum --prec=dd --tj=0.7 --tj_count=0.85 --J=60 --M=31 --claim=3 --compare --from=float64/s1_J60_M31/spectrum_J60_M31.json --out=res/s1_J60_M31
+s1_full_J40_M21	2026-12-25 00:20:01	70	1.11	0	mode_second.py center/s1.json spectrum --prec=dd --tj=0.7 --tj_count=0.85 --J=40 --M=21 --claim=3 --from=float64/s1_J40_M21/spectrum_J40_M21.json --compare --full=0 --out=res/s1_J40_M21
+s1_mut_omega	2026-12-25 00:21:11	64	0.39	1	mode_second.py center/s1.json spectrum --prec=dd --tj=0.7 --tj_count=0.85 --J=40 --M=21 --claim=3 --from=float64/s1_J40_M21/spectrum_J40_M21.json --mutate=omega --out=res/s1_mut
+s1_mut_scale	2026-12-25 00:22:15	64	0.39	1	mode_second.py center/s1.json spectrum --prec=dd --tj=0.7 --tj_count=0.85 --J=40 --M=21 --claim=3 --from=float64/s1_J40_M21/spectrum_J40_M21.json --mutate=scale --out=res/s1_mut
+s1_mut_drop	2026-12-25 00:23:19	84	0.39	1	mode_second.py center/s1.json spectrum --prec=dd --tj=0.7 --tj_count=0.85 --J=40 --M=21 --claim=3 --from=float64/s1_J40_M21/spectrum_J40_M21.json --mutate=drop --out=res/s1_mut
+s1_mut_line	2026-12-25 00:24:43	76	0.39	1	mode_second.py center/s1.json spectrum --prec=dd --tj=0.7 --tj_count=0.85 --J=40 --M=21 --claim=3 --from=float64/s1_J40_M21/spectrum_J40_M21.json --mutate=line --out=res/s1_mut
+s1_mut_lost	2026-12-25 00:25:58	55	0.30	1	mode_second.py center/s1.json spectrum --prec=dd --tj=0.7 --tj_count=0.85 --J=40 --M=21 --claim=3 --from=float64/s1_J40_M21/spectrum_J40_M21.json --mutate=lost --out=res/s1_mut
+s3_dd_J60_M31	2026-12-25 00:14:24	899	1.57	0	mode_second.py center/s3.json spectrum --prec=dd --tj=0.7 --tj_count=0.85 --J=60 --M=31 --claim=7 --compare --from=float64/s3_J60_M31/spectrum_J60_M31.json --out=res/s3_J60_M31
+start_decay	2026-12-25 00:29:57	0	0.03	0	_decay_tmp.py 
+s1_mut_drop	2026-12-25 00:29:57	102	0.39	1	mode_second.py center/s1.json spectrum --prec=dd --tj=0.7 --tj_count=0.85 --J=40 --M=21 --claim=3 --from=float64/s1_J40_M21/spectrum_J40_M21.json --mutate=drop --out=res/s1_mut
+s1_mut_lost	2026-12-25 00:31:39	75	0.39	1	mode_second.py center/s1.json spectrum --prec=dd --tj=0.7 --tj_count=0.85 --J=40 --M=21 --claim=3 --from=float64/s1_J40_M21/spectrum_J40_M21.json --mutate=lost --out=res/s1_mut
+trace_s3	2026-12-25 00:33:12	206	0.43	0	nk_point.py center/start3.json inf 60 31 --Jc=130 --Mc=121 --goal=1e-20 --centre=1 --trace=1 --rho=1/45 --its=3 --save=center/trace_s3.json
+trace_s5	2026-12-25 00:36:38	177	1.05	1	nk_point.py center/start5.json inf 80 41 --Jc=130 --Mc=121 --goal=1e-20 --centre=1 --trace=1 --rho=1/55 --its=3 --save=center/trace_s5.json
+trace_s4	2026-12-25 00:39:35	205	1.03	1	nk_point.py center/start4.json inf 80 41 --Jc=130 --Mc=121 --goal=1e-20 --centre=1 --trace=1 --rho=1/60 --its=3 --save=center/trace_s4.json
+fresh_s4	2026-12-25 00:43:18	911	1.23	0	nk_point.py center/start4.json inf 80 41 --Jc=130 --Mc=121 --goal=1e-20 --centre=1 --trace=1 --fresh=1 --its=10 --rho=1/60 --save=center/s4.json
+damp_s5	2026-12-25 01:13:42	595	1.04	0	nk_point.py center/start5b.json inf 80 41 --Jc=130 --Mc=121 --goal=1e-20 --centre=1 --fresh=1 --damp=8 --its=16 --rho=1/63 --save=center/s5.json
+diag_step_s5	2026-12-25 01:23:18	396	1.04	0	_diag_step_tmp.py center/start5b.json 80 41 1/63
+diag_cond_s5	2026-12-25 01:30:22	161	1.00	0	_diag_cond_tmp.py center/start5b.json 80 41 1/63
+s3_dd_J60_M45	2026-12-25 00:49:19	2637	2.89	0	mode_second.py center/s3.json spectrum --prec=dd --tj=0.7 --tj_count=0.85 --J=60 --M=45 --claim=7 --compare --from=float64/s3_J60_M45/spectrum_J60_M45.json --out=res/s3_J60_M45
+diag_cond_s3	2026-12-25 01:33:02	59	0.41	0	_diag_cond_tmp.py center/start3.json 60 31 1/45
+diag_cond_s4	2026-12-25 01:34:01	122	0.99	0	_diag_cond_tmp.py center/start4.json 80 41 1/60
+diag_cond_s5_J60	2026-12-25 01:37:11	74	0.42	0	_diag_cond_tmp.py center/start5b.json 60 31 1/63
+diag_cond_s4_J60	2026-12-25 01:38:25	72	0.41	0	_diag_cond_tmp.py center/start4.json 60 31 1/60
+check_s4	2026-12-25 01:43:50	83	0.14	1	mode_second.py center/s4.json check --direct --out=res/check_s4
+check_s4	2026-12-25 01:45:24	77	0.14	0	mode_second.py center/s4.json check --direct --out=res/check_s4
+lift_s5_M33	2026-12-25 01:52:00	0	0.02	1	/c/Users/nathan/Source/out-361msdd/lift.py center/s5_conv_M25.npz center/s5_conv_M33.npz 33 60
+lift_s5_M33	2026-12-25 01:52:06	89	1.75	0	../../../out-361msdd/lift.py center/s5_conv_M25.npz center/s5_conv_M33.npz 33 60
+lin_s5	2026-12-25 01:57:29	267	0.50	0	../../../out-361msdd/diag_lin.py center/start5c.json 60 31 1/63
+lin_s3	2026-12-25 02:01:57	274	0.49	0	../../../out-361msdd/diag_lin.py center/start3.json 60 31 1/45
+s4_f64_J60_M31	2026-12-25 02:06:26	246	0.82	1	mode_second.py center/s4.json spectrum --J=60 --M=31 --tj=0.7 --direct --cond=1 --claim=9 --out=res/s4_J60_M31
+s4_f64_J60_M31_t85	2026-12-25 02:10:42	72	0.81	1	mode_second.py center/s4.json spectrum --J=60 --M=31 --tj=0.85 --direct --claim=9 --out=res/s4_J60_M31_t85
+s4_f64_J60_M31_t10	2026-12-25 02:11:54	71	0.81	1	mode_second.py center/s4.json spectrum --J=60 --M=31 --tj=1.0 --direct --claim=9 --out=res/s4_J60_M31_t10
+s4_f64_J60_M31_t55	2026-12-25 02:13:16	78	0.81	1	mode_second.py center/s4.json spectrum --J=60 --M=31 --tj=0.55 --direct --claim=9 --out=res/s4_J60_M31_t55
+s4_f64_J60_M31_t45	2026-12-25 02:14:34	73	0.81	1	mode_second.py center/s4.json spectrum --J=60 --M=31 --tj=0.45 --direct --claim=9 --out=res/s4_J60_M31_t45
+trunc_s4	2026-12-25 02:16:05	3	0.11	0	../../../out-361msdd/diag_trunc.py center/s4.json 0.7
+trunc_s3	2026-12-25 02:16:07	2	0.11	0	../../../out-361msdd/diag_trunc.py center/s3.json 0.7
+res_s4	2026-12-25 02:17:50	9	0.25	0	../../../out-361msdd/diag_res.py center/s4.json 40 21 0.7
+res_s3	2026-12-25 02:17:59	10	0.24	0	../../../out-361msdd/diag_res.py center/s3.json 40 21 0.7
+res_s4	2026-12-25 02:18:16	10	0.25	0	../../../out-361msdd/diag_res.py center/s4.json 40 21 0.7
+res_s3	2026-12-25 02:18:26	9	0.24	0	../../../out-361msdd/diag_res.py center/s3.json 40 21 0.7
+res_s4_J60	2026-12-25 02:18:45	11	0.78	0	../../../out-361msdd/diag_res.py center/s4.json 60 31 0.7
+res_s3_J60	2026-12-25 02:18:56	11	0.78	0	../../../out-361msdd/diag_res.py center/s3.json 60 31 0.7
+s3_dd_J40_M21	2026-12-25 02:19:15	120	0.40	1	mode_second.py center/s3.json spectrum --prec=dd --tj=0.7 --tj_count=0.85 --J=40 --M=21 --claim=7 --out=res/s3_J40_M21
+default_s3	2026-12-25 02:21:36	670	0.48	0	nk_point.py center/start3.json inf 60 31 --Jc=130 --Mc=121 --rho=1/45 --goal=1e-20 --its=14 --centre=1 --save=center/s3_again.json

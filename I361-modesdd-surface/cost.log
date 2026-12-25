@@ -1,0 +1,10 @@
+block  J  M   N=(J+1)(M+1)  complex order 2N  real order of the complex system 4N
+  (60,31)   1952   3904   7808
+  (60,45)   2806   5612  11224
+  (80,45)   3726   7452  14904
+n = 1000: dd_solve without refinement 0.3 s, with 0.3 s; peak so far 0.11 GB
+n = 1000: dd_inv without refinement 1.2 s; peak so far 0.16 GB
+n = 2000: dd_solve without refinement 2.3 s, with 2.4 s; peak so far 0.29 GB
+N = 1952: dd_matvec 0.064 s; complex float64 matmul 1.3 s; complex float64 LU 0.5 s; peak so far 0.29 GB
+N = 2806: dd_matvec 0.161 s; complex float64 matmul 3.8 s; complex float64 LU 1.4 s; peak so far 0.53 GB
+N = 3726: dd_matvec 0.322 s; complex float64 matmul 9.0 s; complex float64 LU 3.3 s; peak so far 0.89 GB
