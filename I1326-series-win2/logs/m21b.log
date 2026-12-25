@@ -1,0 +1,40 @@
+### next_solution.py 6 21:60 2=D:\choptuik-1326ser-out\states\c2_17_80_46.npz,3=D:\choptuik-1326ser-out\states\c3_17_80_46.npz,4=D:\choptuik-1326ser-out\states\c4_17_80_46.npz,5=D:\choptuik-1326ser-out\states\c5_17_80_46.npz --law=sqrt --a=0.045 --dry=1 --out=D:\choptuik-1326ser-out\states\blend6_21.npz 
+solution 6 from [2, 3, 4, 5] in sqrt, a 0.0450: |R| 1.7e+02  Delta 1.9342962512  A 5.3017224
+[wrap] wall 0 s, cpu 0 s, peak working set 0.03 GiB, peak commit 0.05 GiB
+exit 0 
+### conv_v.py go D:\choptuik-1326ser-out\states\blend6_21.npz 21:60:0.045:46 --out=D:\choptuik-1326ser-out\states\nb6 --show=1 
+    it 0: |R| 1.5e+02  step 1.5e+03, in omega 2.4e+00  damping 0.031
+    it 1: |R| 1.4e+02  step 1.6e+02, in omega 5.4e-01  damping 0.25
+    it 2: |R| 8.9e+01  step 6.4e+01, in omega 6.9e-02  damping 1
+    it 3: |R| 1.1e+01  step 4.1e+01, in omega 1.1e-02  damping 1
+    it 4: |R| 8.3e+00  step 2.7e+01, in omega 7.8e-03  damping 0.5
+    it 5: |R| 2.6e+00  step 7.7e+00, in omega 6.3e-04  damping 1
+    it 6: |R| 2.1e-02  step 1.4e+00, in omega 3.3e-03  damping 1
+    it 7: |R| 1.4e-05  step 2.0e-02, in omega 7.9e-05  damping 1
+    it 8: |R| 2.5e-12  step 6.7e-06, in omega 1.1e-08  damping 1
+    it 9: |R| 1.9e-13  step 2.6e-11, in omega 2.9e-13  damping 1
+D 46 M 21 J 60 a 0.045: |R| 2e+02 -> 2e-13 step 3e-13  Delta 1.866543192346  A 5.174175419  radius in v 1.191  tails 3e-04 1e-01  73 s
+[wrap] wall 73 s, cpu 133 s, peak working set 0.76 GiB, peak commit 0.81 GiB
+exit 0 
+### conv_seed.py D:\choptuik-1326ser-out\rows\full6.json states/6_D46 21:60 --a=0.045 --L=2 --base=D:\choptuik-1326ser-out\states\blend6_21.npz --go=1 --show=1 --out=D:\choptuik-1326ser-out\states\m21b.npz 
+   weight 1000: |R| 1.6e+02, data missed by 1.7e-05 (relative), damping 0.12, Delta 1.93203667
+   weight 1000: |R| 1.5e+02, data missed by 2.4e-05 (relative), damping 0.062, Delta 1.93203787
+   weight 100: |R| 1.5e+02, data missed by 4.1e-04 (relative), damping 0.031, Delta 1.93209178
+   weight 100: |R| 1.5e+02, data missed by 7.7e-04 (relative), damping 0.031, Delta 1.93215719
+   weight 10: |R| 1.5e+02, data missed by 4.8e-03 (relative), damping 0.016, Delta 1.93325653
+   weight 10: |R| 1.5e+02, data missed by 6.9e-03 (relative), damping 0.0078, Delta 1.93383691
+   weight 1: |R| 1.2e+02, data missed by 2.4e-01 (relative), damping 0.25, Delta 1.95320610
+   weight 1: |R| 1.1e+02, data missed by 6.0e-01 (relative), damping 0.5, Delta 1.96392301
+   weight 0.1: |R| 1.1e+02, data missed by 8.0e-01 (relative), damping 0.5, Delta 1.93566357
+    it 0: |R| 5.7e+01  step 1.2e+02, in omega 1.5e-01  damping 0.25
+    it 1: |R| 4.9e+01  step 4.0e+01, in omega 1.0e-01  damping 0.5
+    it 2: |R| 1.2e+01  step 1.5e+01, in omega 2.3e-02  damping 1
+    it 3: |R| 2.2e-01  step 3.0e+00, in omega 1.1e-02  damping 1
+    it 4: |R| 2.2e-01  step 1.7e+01, in omega 2.8e-01  damping 0.031
+    it 5: |R| 2.2e-01  step 1.4e+01, in omega 2.6e-01  damping 0.031
+    it 6: |R| 2.2e-01  step 1.1e+01, in omega 2.4e-01  damping 0.062
+    it 7: |R| 1.9e-01  step 4.8e+00, in omega 1.9e-01  damping 0.25
+    it 8: |R| 1.9e-01  step 1.5e+02, in omega 4.8e-01  damping 0.00098
+states/6_D46 M 21 J 60 a 0.0450 L 2: |R| 1.1e+02 -> 1.9e-01, step 5e-01, Delta 1.9614773635  A 5.1436624  w/w_inf 0.838090  radius 1.166 tails 3e-04 9e-02  137 s
+[wrap] wall 138 s, cpu 250 s, peak working set 0.93 GiB, peak commit 0.98 GiB
+exit 0 

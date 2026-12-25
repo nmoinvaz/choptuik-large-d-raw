@@ -1,0 +1,34 @@
+### next_solution.py 6 17:80 3=D:\choptuik-1326ser-out\states\c3_17_80_46.npz,4=D:\choptuik-1326ser-out\states\c4_17_80_46.npz,5=D:\choptuik-1326ser-out\states\c5_17_80_46.npz --center=D:\choptuik-1326ser-out\rows\c6_from345.json 
+6_n: center row from [3, 4, 5]: Delta 1.9356810216  A 5.2744087  |Y_(0,3)|/A 0.18702
+6_1/(n+1): center row from [3, 4, 5]: Delta 1.9276359879  A 5.2915222  |Y_(0,3)|/A 0.18537
+6_1/(n+2): center row from [3, 4, 5]: Delta 1.9288371181  A 5.2958680  |Y_(0,3)|/A 0.18575
+6_sqrt: center row from [3, 4, 5]: Delta 1.9335729798  A 5.3002293  |Y_(0,3)|/A 0.18702
+[wrap] wall 0 s, cpu 0 s, peak working set 0.03 GiB, peak commit 0.05 GiB
+exit 0 
+### next_solution.py 6 17:80 2=D:\choptuik-1326ser-out\states\c2_17_80_46.npz,3=D:\choptuik-1326ser-out\states\c3_17_80_46.npz,4=D:\choptuik-1326ser-out\states\c4_17_80_46.npz,5=D:\choptuik-1326ser-out\states\c5_17_80_46.npz --center=D:\choptuik-1326ser-out\rows\c6_from2345.json 
+6_n: center row from [2, 3, 4, 5]: Delta 1.9331803627  A 5.3280746  |Y_(0,3)|/A 0.18605
+6_1/(n+1): center row from [2, 3, 4, 5]: Delta 1.9301189590  A 5.2977679  |Y_(0,3)|/A 0.18600
+6_1/(n+2): center row from [2, 3, 4, 5]: Delta 1.9312610558  A 5.3002033  |Y_(0,3)|/A 0.18626
+6_sqrt: center row from [2, 3, 4, 5]: Delta 1.9342962512  A 5.3017224  |Y_(0,3)|/A 0.18658
+[wrap] wall 0 s, cpu 0 s, peak working set 0.03 GiB, peak commit 0.05 GiB
+exit 0 
+### conv_seed.py D:\choptuik-1326ser-out\rows\c6_from2345.json 6_sqrt 7:30,9:40,11:50,13:60,15:70,17:80 --a=0.04 --go=1 --out=D:\choptuik-1326ser-out\states\s6p_a40.npz 
+6_sqrt M 7 J 30 a 0.0400 L 3: |R| 4.6e-01 -> 4.6e-01, step 2e+00, Delta 2.0447802387  A 5.2919039  w/w_inf 0.803946  radius 1.077 tails 4e-02 2e-01  5 s
+6_sqrt M 9 J 40 a 0.0400 L 3: |R| 3.2e+01 -> 1.7e-13, step 2e-12, Delta 1.6868591909  A 5.6851934  w/w_inf 0.974529  radius 1.157 tails 3e-03 2e-01  4 s
+6_sqrt M 11 J 50 a 0.0400 L 3: |R| 8.1e+01 -> 7.4e-01, step 3e-01, Delta 1.6776448611  A 5.6173448  w/w_inf 0.979882  radius 1.203 tails 2e-04 2e-01  28 s
+6_sqrt M 13 J 60 a 0.0400 L 3: |R| 6.7e+01 -> 2.5e-13, step 1e-14, Delta 1.7230316630  A 5.7027108  w/w_inf 0.954071  radius 1.196 tails 1e-04 2e-01  33 s
+C:\Users\nathan\Source\venv-forms-rate\Lib\site-packages\numpy\linalg\_linalg.py:2784: RuntimeWarning: overflow encountered in dot
+  sqnorm = x.dot(x)
+6_sqrt M 15 J 70 a 0.0400 L 3: |R| 1.1e+02 -> 9.5e+01, step 4e+02, Delta 1.8096796646  A 5.5484263  w/w_inf 0.908389  radius 1.176 tails 3e-04 3e-01  10 s
+6_sqrt M 17 J 80 a 0.0400 L 3: |R| 1.4e+02 -> 1.1e-13, step 2e-11, Delta 1.8632070443  A 5.4877315  w/w_inf 0.882293  radius 1.081 tails 4e-05 7e-02  47 s
+[wrap] wall 126 s, cpu 223 s, peak working set 0.90 GiB, peak commit 0.95 GiB
+exit 0 
+### conv_seed.py D:\choptuik-1326ser-out\rows\c6_from345.json 6_sqrt 7:30,9:40,11:50,13:60,15:70,17:80 --a=0.045 --go=1 --out=D:\choptuik-1326ser-out\states\s6p_a45.npz 
+6_sqrt M 7 J 30 a 0.0450 L 3: |R| 1.3e+00 -> 1.3e+00, step 8e-01, Delta 2.0012901234  A 5.2987426  w/w_inf 0.821417  radius 1.020 tails 3e-01 7e-01  2 s
+6_sqrt M 9 J 40 a 0.0450 L 3: |R| 2.4e+02 -> 6.2e-01, step 1e+01, Delta 2.0702890915  A 5.3435049  w/w_inf 0.794041  radius 1.165 tails 2e-03 2e-01  9 s
+6_sqrt M 11 J 50 a 0.0450 L 3: |R| 5.9e+01 -> 6.4e-01, step 8e-02, Delta 1.9028085500  A 4.9195115  w/w_inf 0.863930  radius 1.150 tails 9e-05 6e-02  25 s
+6_sqrt M 13 J 60 a 0.0450 L 3: |R| 1.5e+01 -> 6.5e-14, step 2e-13, Delta 1.8802270608  A 5.0988468  w/w_inf 0.874306  radius 1.122 tails 1e-04 9e-02  27 s
+6_sqrt M 15 J 70 a 0.0450 L 3: |R| 3.2e+01 -> 6.8e-14, step 5e-11, Delta 1.9064974843  A 5.0080095  w/w_inf 0.862259  radius 1.052 tails 2e-04 6e-02  23 s
+6_sqrt M 17 J 80 a 0.0450 L 3: |R| 2.0e+01 -> 6.8e-14, step 8e-14, Delta 1.9030493104  A 5.0130471  w/w_inf 0.863821  radius 1.026 tails 2e-04 6e-02  37 s
+[wrap] wall 124 s, cpu 222 s, peak working set 0.90 GiB, peak commit 0.95 GiB
+exit 0 

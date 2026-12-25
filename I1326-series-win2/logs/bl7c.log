@@ -1,0 +1,23 @@
+### D:\choptuik-1326ser-out\scripts\wrap.py D:\choptuik-1326ser-out\scripts\blend.py --D=60.666667 --a=0.030 --J=110 --n=7 --out=D:\choptuik-1326ser-out\states\bl37 3=D:\choptuik-1326ser-out\raw_in\I361-ladder-dh610\walk3_M13\D60.66666667.npz 4=D:\choptuik-1326ser-out\raw_in\I361-ladder-dh610\walk4_M17\D60.66666667.npz 5=D:\choptuik-1326ser-out\raw_in\I361-ladder-dh610\walk5_M17\D60.66666667.npz 6=D:\choptuik-1326ser-out\states\walk6\D59.npz 
+Traceback (most recent call last):
+  File "D:\choptuik-1326ser-out\scripts\wrap.py", line 18, in <module>
+    runpy.run_path(sys.argv[0], run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\choptuik-1326ser-out\scripts\wrap.py", line 18, in <module>
+    runpy.run_path(sys.argv[0], run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\choptuik-1326ser-out\scripts\blend.py", line 21, in <module>
+    x = s.pack(recompose(Y, r, J), recompose(Z, r, J), w); r0 = np.linalg.norm(s.res(x)); x, res, st = newton(s, x, it=25); res = np.linalg.norm(s.res(x)); h = s.report(x); y = s.unpack(x)[0][0, s.o[s.p]]
+  File "D:\choptuik-1326ser\solver\inner_conv\conv_v.py", line 33, in pack
+    x = np.empty(s.n + 1); h = np.stack([Y, Z]); x[:s.n:2], x[1:s.n:2], x[s.n] = h.real.ravel(), h.imag.ravel(), w
+                                                 ~^^^^^^^^
+ValueError: could not broadcast input array from shape (8436,) into shape (1998,)
+[wrap] wall 0 s, cpu 0 s, peak working set 0.03 GiB, peak commit 0.08 GiB
+[wrap] wall 0 s, cpu 0 s, peak working set 0.03 GiB, peak commit 0.08 GiB
+exit 1 

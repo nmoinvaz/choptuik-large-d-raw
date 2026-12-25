@@ -1,0 +1,18 @@
+### next_solution.py check D:\choptuik-1326ser-out\raw_in\I361-ladder-dh610 
+solution 1: |R| 1e-14  Delta 1.8580737952  A 2.7693457
+solution 2: |R| 1e-14  Delta 1.8528299078  A 3.6404664
+solution 3: |R| 2e-14  Delta 1.8611815687  A 4.2229820
+solution 4: |R| 2e-14  Delta 1.8787680751  A 4.6612129
+ok   from the sqrt-law blend of 1, 2, 3: |R| 3e-14  Delta 1.8787680751  A 4.6612129, solution 4 (wanted 4)
+PASS
+[wrap] wall 129 s, cpu 232 s, peak working set 0.33 GiB, peak commit 0.38 GiB
+exit 0 
+### next_solution.py check D:\choptuik-1326ser-out\raw_in\I361-ladder-dh610 --mutate=nodeflate 
+solution 1: |R| 1e-14  Delta 1.8580737952  A 2.7693457
+solution 2: |R| 1e-14  Delta 1.8528299078  A 3.6404664
+solution 3: |R| 2e-14  Delta 1.8611815687  A 4.2229820
+solution 4: |R| 2e-14  Delta 1.8787680751  A 4.6612129
+FAIL from the sqrt-law blend of 1, 2, 3: |R| 2e-14  Delta 1.8611815687  A 4.2229820, solution 3 (wanted 4)
+FAILED
+[wrap] wall 61 s, cpu 111 s, peak working set 0.35 GiB, peak commit 0.40 GiB
+exit 1 

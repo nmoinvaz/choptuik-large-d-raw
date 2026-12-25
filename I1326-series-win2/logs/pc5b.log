@@ -1,0 +1,33 @@
+### D:\choptuik-1326ser-out\scripts\exactrow.py D:\choptuik-1326ser-out\rows\x5.json D:\choptuik-1326ser-out\states\ref5_17_80_46.npz 5_exact 
+5_exact Delta 1.905440853148173 A 5.009025975252855 Y01 (5.27628700436644e-29-5.009025975252855j)
+[wrap] wall 0 s, cpu 0 s, peak working set 0.03 GiB, peak commit 0.05 GiB
+exit 0 
+### next_solution.py 5 17:80 2=D:\choptuik-1326ser-out\states\c2_17_80_46.npz,3=D:\choptuik-1326ser-out\states\c3_17_80_46.npz,4=D:\choptuik-1326ser-out\states\c4_17_80_46.npz --center=D:\choptuik-1326ser-out\rows\c5_from234.json 
+5_n: center row from [2, 3, 4]: Delta 1.9054725761  A 4.9593812  |Y_(0,3)|/A 0.17369
+5_1/(n+1): center row from [2, 3, 4]: Delta 1.8954041815  A 4.9932113  |Y_(0,3)|/A 0.17063
+5_1/(n+2): center row from [2, 3, 4]: Delta 1.8969131559  A 5.0017222  |Y_(0,3)|/A 0.17136
+5_sqrt: center row from [2, 3, 4]: Delta 1.9020547648  A 5.0109256  |Y_(0,3)|/A 0.17346
+[wrap] wall 0 s, cpu 0 s, peak working set 0.03 GiB, peak commit 0.05 GiB
+exit 0 
+### conv_seed.py D:\choptuik-1326ser-out\rows\x5.json 5_exact 7:30,9:40,11:50,13:60,15:70,17:80 --a=0.04 --go=1 --out=D:\choptuik-1326ser-out\states\pc5_exact.npz 
+5_exact M 7 J 30 a 0.0400 L 3: |R| 3.4e-01 -> 4.5e-14, step 2e-15, Delta 1.9206294220  A 5.1794971  w/w_inf 0.855914  radius 1.109 tails 6e-03 1e-01  2 s
+5_exact M 9 J 40 a 0.0400 L 3: |R| 1.7e+01 -> 4.7e+00, step 2e+00, Delta 1.6311605228  A 5.4804247  w/w_inf 1.007806  radius 1.154 tails 1e-03 1e-01  3 s
+5_exact M 11 J 50 a 0.0400 L 3: |R| 3.7e+01 -> 8.7e-14, step 5e-14, Delta 1.7127718540  A 5.4885888  w/w_inf 0.959786  radius 1.167 tails 1e-04 1e-01  15 s
+5_exact M 13 J 60 a 0.0400 L 3: |R| 3.6e+01 -> 2.2e-13, step 1e-13, Delta 1.7230316630  A 5.7027108  w/w_inf 0.954071  radius 1.196 tails 1e-04 2e-01  30 s
+C:\Users\nathan\Source\venv-forms-rate\Lib\site-packages\numpy\linalg\_linalg.py:2784: RuntimeWarning: overflow encountered in dot
+  sqnorm = x.dot(x)
+5_exact M 15 J 70 a 0.0400 L 3: |R| 1.1e+02 -> 9.5e+01, step 4e+02, Delta 1.8096796646  A 5.5484263  w/w_inf 0.908389  radius 1.176 tails 3e-04 3e-01  10 s
+5_exact M 17 J 80 a 0.0400 L 3: |R| 1.4e+02 -> 1.4e-13, step 2e-11, Delta 1.8632070443  A 5.4877315  w/w_inf 0.882293  radius 1.081 tails 4e-05 7e-02  50 s
+[wrap] wall 110 s, cpu 199 s, peak working set 0.90 GiB, peak commit 0.95 GiB
+exit 0 
+### conv_seed.py D:\choptuik-1326ser-out\rows\c5_from1234.json 5_sqrt 7:30,9:40,11:50,13:60,15:70,17:80 --a=0.04 --go=1 --L=2 --out=D:\choptuik-1326ser-out\states\pc5_sqrtL2.npz 
+5_sqrt M 7 J 30 a 0.0400 L 2: |R| 1.4e-01 -> 3.5e-14, step 3e-15, Delta 1.9206294220  A 5.1794971  w/w_inf 0.855914  radius 1.109 tails 6e-03 1e-01  3 s
+5_sqrt M 9 J 40 a 0.0400 L 2: |R| 1.7e+01 -> 4.7e+00, step 2e+00, Delta 1.6311605228  A 5.4804247  w/w_inf 1.007806  radius 1.154 tails 1e-03 1e-01  3 s
+5_sqrt M 11 J 50 a 0.0400 L 2: |R| 3.7e+01 -> 7.0e-14, step 1e-13, Delta 1.7127718540  A 5.4885888  w/w_inf 0.959786  radius 1.167 tails 1e-04 1e-01  14 s
+5_sqrt M 13 J 60 a 0.0400 L 2: |R| 3.6e+01 -> 2.3e-13, step 4e-13, Delta 1.7230316630  A 5.7027108  w/w_inf 0.954071  radius 1.196 tails 1e-04 2e-01  31 s
+C:\Users\nathan\Source\venv-forms-rate\Lib\site-packages\numpy\linalg\_linalg.py:2784: RuntimeWarning: overflow encountered in dot
+  sqnorm = x.dot(x)
+5_sqrt M 15 J 70 a 0.0400 L 2: |R| 1.1e+02 -> 9.5e+01, step 4e+02, Delta 1.8096796646  A 5.5484263  w/w_inf 0.908389  radius 1.176 tails 3e-04 3e-01  10 s
+5_sqrt M 17 J 80 a 0.0400 L 2: |R| 1.4e+02 -> 1.1e-13, step 3e-11, Delta 1.8632070443  A 5.4877315  w/w_inf 0.882293  radius 1.081 tails 4e-05 7e-02  50 s
+[wrap] wall 111 s, cpu 200 s, peak working set 0.90 GiB, peak commit 0.95 GiB
+exit 0 

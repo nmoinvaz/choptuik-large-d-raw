@@ -1,0 +1,3 @@
+next_solution.py 6 21:60 2=D:\choptuik-1326ser-out\states\c2_17_80_46.npz,3=D:\choptuik-1326ser-out\states\c3_17_80_46.npz,4=D:\choptuik-1326ser-out\states\c4_17_80_46.npz,5=D:\choptuik-1326ser-out\states\c5_17_80_46.npz --law=sqrt --a=0.045 --dry=1 --out=D:\choptuik-1326ser-out\states\blend6_21.npz
+conv_v.py go D:\choptuik-1326ser-out\states\blend6_21.npz 21:60:0.045:46 --out=D:\choptuik-1326ser-out\states\nb6 --show=1
+conv_seed.py D:\choptuik-1326ser-out\rows\full6.json states/6_D46 21:60 --a=0.045 --L=2 --base=D:\choptuik-1326ser-out\states\blend6_21.npz --go=1 --show=1 --out=D:\choptuik-1326ser-out\states\m21b.npz
