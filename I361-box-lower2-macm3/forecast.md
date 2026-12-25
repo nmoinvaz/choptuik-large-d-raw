@@ -86,3 +86,16 @@ The queue ran faster than forecast (6.5 min an interval at lower load), so one m
 [41/10000, 21/5000]: new center `centre_r5` (degree 9, J_c 80), then 5 intervals, J 66, disc 1/8000, degree 11.
 The top disc reaches e_r 0.00432, inside the 0.004338 at which Lemma 1 closes. Z at (67, 1) 0.96, at e = 21/5000
 (1 - Z)^2 about 0.0016 against 2 Z2 Y0 about 6e-4: all five close. Center 20 min, intervals 35 min.
+
+## Final score (03:42)
+
+| forecast | made | found |
+|---|---|---|
+| F0: J 66 closes just above 9/2500 | yes | yes, Z 0.901 |
+| F0: e = 1/250 needs disc 1/4000, little room | Z 0.94 | yes, Z 0.943 |
+| F0: e = 1/198 does not close at any J, disc or rho | program change | not run; Lemma 1 scans agree |
+| F0: lowest D 250 to 265 | | 240.1: past 1/250 more than I expected, Lemma 1's q had room |
+| F0: interval 7 to 9 min, 10 GB | | 6.5 to 23 min by load, 9.4 to 10.5 GB |
+| F4: the two above 1/250 close, Z 0.96, 0.965 | | 0.960, 0.967; probe 0 of 12 above |
+| F4: controls exit 1 | | all four |
+| F5: [41/10000, 21/5000] closes, Z 0.96, (1 - Z)^2 0.0016 | | closes, Z 0.966, 0.0011 |
