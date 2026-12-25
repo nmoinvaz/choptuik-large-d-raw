@@ -282,3 +282,22 @@ or at node 0.8 (0), so the node-0.7 row's 9.3e-9 is a grid error that depends on
 F41 (18:38 UTC): walk64.sh 24 (64 points, last node 0.8, D 28, 26, 24; --floor=3e-4 --up=1 --down=1, so h stays 2). Forecast:
 Delta 2.27060 +- 5e-5 at D 28, 2.35089 +- 3e-4 at D 26, 2.4462 +- 1e-3 at D 24 (cubic in 1/(D-2) through D 30, 32, 35, 40);
 tail below 1e-6 at D 24; ks check exit 0 at each D; 30-45 min a D, at most 2.5 h in all.
+
+F42 (19:49): sixth_grid.py (TOP 47) at D 28 on 48 points, from the guess through D 30, 32, 35, 40 (miss about 6e-6). 10 to 25 min on
+3 threads. Delta within 2e-11 of the 64-point 2.270590708031247. --mutate=ties (2 threads, beside it) moves Delta by over 1e-12.
+
+F42 score (20:12): missed. top47s ended NOT SOLVED after 200 outer steps, 1397 s: |s| stayed at 1.3e-20, Delta 2.270647669921
+(5.7e-5 from the 64-point value). The ties control stalled the same way.
+F43 (20:12): sixth_grid.py with its own --top=23 at D 28, 48 points (the one more try t5 asked for). Fails the same way (p 0.85):
+|s| floors above 1e-25 and Delta stays over 1e-6 from 2.2705907080. About 25 min on 3 threads.
+
+F44 (20:13): walk48.sh top47w 26 2 2 (48 points, last node 0.8, p1 to 47, held solver), D 28 to 26 on 2 threads.
+Delta 2.35086 +- 1e-4 (cubic through D 28, 30, 32, 35: 2.3508634), tail 1e-6 to 1e-5, horizon check exit 0, 20 to 50 min.
+
+F43 score (20:21): held. --top=23 stalled the same way: |s| 1.3e-20 over 44 outer steps, Delta 2.2706476785
+(5.7e-5 off). Ended by hand at 493 s.
+F44 ran on 2 threads for 8 min (top47w_2threads, held it 0: 209 s), then restarted on 5 threads: 15 to 35 min.
+
+F44 score (20:53): held. D 26: Delta 2.3508575526 (forecast 2.35086), tail 7.7e-7, horizon check 0.0, 32 min on 5 threads.
+F45 (20:55): walk48.sh top47w 20 2 5, D 24, 22, 20 from 26. Delta(24) 2.44605 +- 1e-4, Delta(22) 2.5609 +- 5e-4,
+Delta(20) 2.702 +- 2e-3 (cubics in 1/(D-2)). Tail 2e-6, 6e-6, 2e-5. 30 to 45 min each, all three solved.

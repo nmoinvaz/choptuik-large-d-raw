@@ -1,4 +1,4 @@
-# I1326-fourth-macm3: the fourth echoing solution walked down from D 45 to 30 (Gundlach's form and RT)
+# I1326-fourth-macm3: the fourth echoing solution walked down from D 45 (Gundlach's form and RT)
 
 Machine macbook-air-m3. Issues https://github.com/nmoinvaz/choptuik-large-d/issues/1326 and
 https://github.com/nmoinvaz/choptuik-large-d/issues/1328. Code: branch wip/i1328-fourth-low (hp/fourth_low_walk.py,
@@ -22,3 +22,6 @@ hp/fourth_solution_low.py).
   earlier 64-point stall (`ks_64.log`: at the last node 0.7 the horizon series is not converged at 500 terms);
   `runs/ks_check.log` the check and its failing control; `runs/lift64b/` the stalled solve.
 
+- Below D 30: `s/top63/D28.npz` (64 points, p1 to 63), then `s/top47w/` (48 points, last node 0.8, p1 to 47, held
+  solver), made by `runs/walk48.sh`. `runs/top47s`, `runs/top23` and `runs/ctl47` are `hp/sixth_grid.py` failing its
+  test at D 28; `runs/top47w_2threads` is a walk ended early to restart on more threads.
