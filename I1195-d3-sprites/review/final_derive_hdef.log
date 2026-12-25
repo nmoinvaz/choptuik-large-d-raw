@@ -1,0 +1,32 @@
+1. the W row
+  ok   Omega_1^+ + Omega_1^- has no w_t
+  ok   W_x has no pole in eps
+  ok   derived R1t equals the note's R1t, term by term
+  ok   at eps = 0: R1t = 4 W (s3 - s2): R1t(eps=0) = -4*W*s2 + 4*W*s3
+  ok   at eps = 0 the W row is homogeneous: no term without W, linear in W
+2. the rows of s_i, d_i against the note's (with the eps terms of the old rows)
+  ok   d_2x = s_2 + xi s_2x + s_2t / mu (parity of omega^+-)
+  ok   T2 has no pole in eps
+  ok   derived T2 equals the note's
+  ok   d_3x = s_3 + xi s_3x + s_3t / mu (parity of omega^+-)
+  ok   T3 has no pole in eps
+  ok   derived T3 equals the note's
+  ok   d_4x = s_4 + xi s_4x + s_4t / mu (parity of omega^+-)
+  ok   T4 has no pole in eps
+  ok   derived T4 equals the note's
+  ok   eps = 0: R2 = W^2 - s2^2 + d2^2
+  ok   eps = 0: T3 = xi R3 / (2 mu), R3 = -W^2/2 - (s4^2 - d4^2)/2 (W only through R3)
+  ok   eps = 0: T4 has no W
+3. xi W / H from the definitions of omega_i
+  FAIL s2 - s3 = 2 mu H_x / H, H = mu + Q xi^2 (the definitions, any zeta and Q)
+  ok   (xi W / H)' = eps G / H with G polynomial in the fields
+  ok   G = -eps W (1 - xi s2 / (2 mu)) - xi (2 W^2 + 2 eps^2 d2^2 + 4 d3 d2 - 2 (s4^2 + d4^2)) / (8 mu): G at eps = 0: xi*(-W**2 - 2*d2*d3 + d4**2 + s4**2)/(4*mu)
+4. the cone from Omega_2^- at xi = 1
+  ok   Omega_2^- at xi = 1 depends on the t-derivative only through p_t
+  ok   4 Omega_2^-(1) = W^2 + 2 eps h W + c, h = 2 mu - s2(1), c = 4 (mu m - p_t) + n2 (p - m)^2 - (p + m)^2
+  ok   eps = 0: the cone is W^2 + c = 0, c = 4 (mu m - p_t - p m)
+5. the eps = 0 rows with W, s_i = coefficient / xi, d_i of lower order, t-independent leading coefficients
+   equations: [-(a**2 - b2**2 + 2*b2*mup)/(2*mup), (a**2 + 4*b3*mup + b4**2)/(4*mup), b2*b4/(2*mup), a*(b2 - b3)/(2*mup)]
+  ok   with a != 0 the balance forces a^2 = 8 mu^2, s2 = s3 = -2 mu / xi, s4 = o(1/xi): solutions [{a: 0, b2: 0, b3: -b4**2/(4*mup)}, {a: 0, b2: 2*mup, b3: 0, b4: 0}, {a: 0, b2: 2*mup, b3: 0, b4: 0}, {a: -2*sqrt(2)*mup, b2: -2*mup, b3: -2*mup, b4: 0}, {a: 2*sqrt(2)*mup, b2: -2*mup, b3: -2*mup, b4: 0}]
+   solutions with a = 0 (W regular): [{a: 0, b2: 0, b3: -b4**2/(4*mup)}, {a: 0, b2: 2*mup, b3: 0, b4: 0}, {a: 0, b2: 2*mup, b3: 0, b4: 0}]
+FAILED: s2 - s3 = 2 mu H_x / H, H = mu + Q xi^2 (the definitions, any zeta and Q)

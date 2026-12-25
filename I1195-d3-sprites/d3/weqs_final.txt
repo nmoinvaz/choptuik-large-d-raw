@@ -1,0 +1,39 @@
+1. the new rows are the old ones with w = W / eps
+ok   R2
+ok   R3
+ok   R4
+ok   T2
+ok   T3
+ok   T4
+ok   xi W' = eps xi w'
+ok   constraint: eps C(w) = C(W)
+2. no pole at eps = 0
+ok   R1t
+ok   R2
+ok   R3
+ok   T2
+ok   T3
+ok   T4
+ok   W row
+ok   constraint
+3. the light cone's quadratic
+ok   eps^2 ((w+h)^2 - h^2 + c/n3) = W^2 + 2 eps h W + c
+4. what the rows become at eps = 0
+ok   R1t(eps = 0) = 4 W (s3 - s2)
+ok   the W row at eps = 0 is homogeneous of degree 1 in W
+ok   R1t at the centre's order 0 (W = s = 0) vanishes at eps = 0
+ok   R2(eps = 0) = W^2 - s2^2 + d2^2
+ok   R3(eps = 0) = -W^2 / 2 - (s4^2 - d4^2) / 2
+ok   T3(eps = 0) has W only through R3
+ok   T2(eps = 0) has W only through R2
+5. the symmetry (eps, W) -> (-eps, -W)
+ok   R2 even
+ok   R3 even
+ok   R4 even
+ok   T2 even
+ok   T3 even
+ok   T4 even
+ok   R1t odd
+ok   xi W' row odd
+ok   constraint odd
+exit 0

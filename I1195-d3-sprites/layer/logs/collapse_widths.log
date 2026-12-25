@@ -1,0 +1,14 @@
+four eps: {'spaced': [0.00502, 0.00372, 0.00312, 0.00247], 'lowest': [0.00268, 0.00262, 0.0025, 0.00247]}
+  spaced  d3  own widths: t max 0.268 rms 0.062   xi max 0.173 rms 0.048
+  spaced  W   own widths: t max 0.209 rms 0.095   xi max 0.082 rms 0.022
+  spaced  s3  own widths: t max 0.089 rms 0.037   xi max 0.168 rms 0.047
+  lowest  d3  own widths: t max 0.373 rms 0.069   xi max 0.168 rms 0.037
+  lowest  W   own widths: t max 0.040 rms 0.021   xi max 0.027 rms 0.010
+  lowest  s3  own widths: t max 0.034 rms 0.012   xi max 0.090 rms 0.020
+pass (own spread in t and xi below 0.2): 0.268, 0.173 -> FAIL
+  control: d3 with the widths of W : t max 0.328 (1.23x)   xi max 0.075 (0.43x)
+  control: d3 with the widths of s2: t max 0.401 (1.50x)   xi max 0.082 (0.47x)
+  control: d3 with the widths of s3: t max 0.163 (0.61x)   xi max 0.152 (0.88x)
+  control: d3 with the widths of s4: t max 0.139 (0.52x)   xi max 0.173 (1.00x)
+  control: d3 with the widths of d4: t max 0.155 (0.58x)   xi max 0.098 (0.57x)
+control (W, s2 widths worse in t by 2.0x): FAIL

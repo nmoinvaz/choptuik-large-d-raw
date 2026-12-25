@@ -1,0 +1,8 @@
+52 columns, D or eps 0.05477225575051765: largest relative difference with differences of F (h 1e-12): exact Jacobian 1.3e-9, f64 Jacobian 2.2e-8; ok
+jac_check  exit 0
+52 columns, D or eps 0.05477225575051765: largest relative difference with differences of F (h 1e-12): exact Jacobian 3.0e-2, f64 Jacobian 3.0e-2; FAIL
+jac_check --fd_mutate=eps exit 1
+52 columns, D or eps 0.05477225575051765: largest relative difference with differences of F (h 1e-12): exact Jacobian 1.1e0, f64 Jacobian 1.1e0; FAIL
+jac_check --fd_mutate=wsrc exit 1
+52 columns, D or eps 3.003: largest relative difference with differences of F (h 1e-12): exact Jacobian 7.0e-11, f64 Jacobian 3.7e-7; ok
+jac_check (w and D state) exit 0

@@ -1,0 +1,80 @@
+6a. c and W at the light cone along the walk (rt_d3_profile.csv, every third state)
+          eps    M     c_min     c_max   W1_min   W1_max       mu
+      0.05916   96  -0.11281  -0.03953   0.1719   0.2988  0.11374
+      0.05407   96  -0.11189  -0.03852   0.1717   0.3006  0.11340
+      0.04917   96  -0.11132  -0.03762   0.1716   0.3026  0.11316
+      0.03717   96  -0.11172  -0.03581   0.1723   0.3103  0.11307
+      0.03317  128  -0.11263  -0.03537   0.1729   0.3141  0.11327
+      0.02917   96  -0.11417  -0.03505   0.1738   0.3187  0.11362
+      0.02917  128  -0.11417  -0.03505   0.1738   0.3187  0.11362
+      0.02517  128  -0.11652  -0.03489   0.1750   0.3245  0.11419
+      0.01767  128  -0.12459  -0.03521   0.1791   0.3406  0.11609
+      0.01387  128  -0.13214  -0.03590   0.1826   0.3534  0.11772
+      0.01127  128  -0.13990  -0.03674   0.1860   0.3656  0.11926
+      0.00887  128  -0.15087  -0.03795   0.1902   0.3815  0.12115
+      0.00722  128  -0.16262  -0.03918   0.1941   0.3974  0.12284
+      0.00602  128  -0.17533  -0.04040   0.1978   0.4136  0.12438
+      0.00522  128  -0.18789  -0.04148   0.2008   0.4289  0.12564
+      0.00502  128  -0.19176  -0.04180   0.2017   0.4334  0.12599
+      0.00467  128  -0.19975  -0.04243   0.2034   0.4427  0.12667
+      0.00442  128  -0.20662  -0.04294   0.2047   0.4505  0.12721
+      0.00392  128  -0.22504  -0.04422   0.2081   0.4706  0.12849
+      0.00362  128  -0.24044  -0.04526   0.2107   0.4867  0.12947
+      0.00347  128  -0.25038  -0.04590   0.2122   0.4969  0.13006
+      0.00332  128  -0.26201  -0.04518   0.2105   0.5084  0.13074
+      0.00317  128  -0.27637  -0.04367   0.2069   0.5223  0.13155
+      0.00302  128  -0.29509  -0.04176   0.2024   0.5399  0.13257
+      0.00290  128  -0.31445  -0.03987   0.1978   0.5575  0.13360
+      0.00284  128  -0.32690  -0.03880   0.1951   0.5685  0.13422
+      0.00278  128  -0.34071  -0.03764   0.1922   0.5804  0.13494
+      0.00272  128  -0.35653  -0.03637   0.1889   0.5938  0.13579
+      0.00268  128  -0.36977  -0.03553   0.1867   0.6048  0.13642
+      0.00265  128  -0.38157  -0.03469   0.1844   0.6144  0.13707
+      0.00262  128  -0.39327  -0.03405   0.1827   0.6238  0.13762
+  ok   c_max < 0 on every row (c_max at most -0.034): max c_max -0.034052 at eps 0.00262
+    c_max: closest to 0 at eps 0.00262 (-0.03405); lowest -0.04590 at eps 0.00347; last row -0.03405 at eps 0.00262
+    c_min: -0.1128 at eps 0.0592, -0.1113 at its largest, -0.3933 at eps 0.00262; falls monotonically as eps falls from 0.04: True
+    resolved rows (eps >= 0.003, 24 of 31): c_max in [-0.0459, -0.0349], W1_min in [0.1716, 0.2122]
+    slope of c_max against eps over the rows with eps < 0.0035 (a slope of the last 11 rows, not a law): -14.5
+  ok   c_max at the resolved end (eps 0.003) is farther from 0 than at eps 0.0252: -0.04176 against -0.03489
+6b. the newer solves against the walk's rows at the same D (the walk's M 128 rows below eps 0.003 are called unresolved)
+               D-3        eps  pts                  Delta         walk row Delta      diff
+    9.748500000e-06  0.0031223  192      2.185696769346658      2.185696769341660   5.0e-12
+    7.205200000e-06  0.0026843  192      2.265437887918346      2.265437887811088   1.1e-10
+    6.981515451e-06  0.0026423  192      2.279846385823487      2.279846385577943   2.5e-10
+    6.886700000e-06  0.0026243  192      2.286815391627830      2.286815391353488   2.7e-10
+    6.745737000e-06  0.0025973  192      2.298377325440120                    nan       nan
+    6.704245000e-06  0.0025893  128      2.302097934692505                    nan       nan
+    6.662881000e-06  0.0025813  128      2.305970987570205                    nan       nan
+    6.621645000e-06  0.0025733  128      2.310008113174850                    nan       nan
+    6.549790000e-06  0.0025593  128      2.317507917735120                    nan       nan
+  ok   every new row that has a walk row at the same D agrees with it to 1e-8
+    local d Delta / d eps between neighbouring new rows: 0.00290: -182, 0.00266: -343, 0.00263: -387, 0.00261: -428, 0.00259: -465, 0.00259: -484, 0.00258: -505, 0.00257: -536
+  ok   Delta rises monotonically as eps falls through all nine new rows (no turning point reached): lowest eps 0.0025593, Delta 2.317508
+6c. the note's turning-point fit by window (rt_d3_fit.fold_fit: Delta = a + b sqrt(eps - e) + c (eps - e)), against the new rows
+               window rows  best e_s   e_s range (rms<3x)      rms  max miss at new rows verdict
+    0.0047-0.0097   13   0.00294      0.00264-0.00320  1.6e-05                   nan REFUTED (e_s 0.00294 >= lowest new eps 0.00256)
+    0.0030-0.0097   33   0.00292      0.00271-0.00300  5.0e-04                   nan REFUTED (e_s 0.00292 >= lowest new eps 0.00256)
+    0.0030-0.0060   25   0.00284      0.00266-0.00294  2.1e-04                   nan REFUTED (e_s 0.00284 >= lowest new eps 0.00256)
+    0.0030-0.0040   16   0.00272      0.00265-0.00278  2.1e-05                   nan REFUTED (e_s 0.00272 >= lowest new eps 0.00256)
+    0.0035-0.0070   18   0.00309      0.00300-0.00317  4.0e-05                   nan REFUTED (e_s 0.00309 >= lowest new eps 0.00256)
+    0.0040-0.0080   14   0.00318      0.00315-0.00321  4.2e-06                   nan REFUTED (e_s 0.00318 >= lowest new eps 0.00256)
+    0.0047-0.0120   15   0.00280      0.00233-0.00317  3.1e-05                   nan REFUTED (e_s 0.00280 >= lowest new eps 0.00256)
+    0.0030-0.0130   37   0.00293      0.00275-0.00301  5.5e-04                   nan REFUTED (e_s 0.00293 >= lowest new eps 0.00256)
+    0.0060-0.0130   12   0.00223      0.00186-0.00255  1.1e-05               1.2e-01 REFUTED (miss 1.2e-01 against max(10 rms, 1e-5) = 1.1e-04)
+    0.0026-0.0040   37   0.00254      0.00245-0.00259  3.4e-04               1.1e-02 REFUTED (miss 1.1e-02 against max(10 rms, 1e-5) = 3.4e-03)
+    0.0026-0.0035   31   0.00251      0.00245-0.00255  1.4e-04               4.7e-03 REFUTED (miss 4.7e-03 against max(10 rms, 1e-5) = 1.4e-03)
+    0.0026-0.0030   21   0.00247      0.00245-0.00249  1.5e-05               1.0e-03 REFUTED (miss 1.0e-03 against max(10 rms, 1e-5) = 1.5e-04)
+  ok   the note's headline window (0.0047-0.0097, e_s about 0.0030) is refuted by the new rows
+  FAIL control of the criterion: the fold law fitted to the new rows themselves is not refuted by them: miss 1.0e-03, 10 rms 1.5e-04 (a fit to the rows it is tested on: it checks the criterion, it is not a result)
+6d. the same windows for mu (the note: e_s 0.0028, 0.0026-0.0031); no new mu is given, so only e_s against the lowest new eps
+    0.0047-0.0097: best e_s 0.00280, range 0.00252-0.00304; above the lowest solved eps, refuted
+    0.0030-0.0097: best e_s 0.00289, range 0.00274-0.00297; above the lowest solved eps, refuted
+    0.0030-0.0060: best e_s 0.00282, range 0.00267-0.00292; above the lowest solved eps, refuted
+    0.0030-0.0040: best e_s 0.00271, range 0.00264-0.00276; above the lowest solved eps, refuted
+    0.0035-0.0070: best e_s 0.00303, range 0.00297-0.00309; above the lowest solved eps, refuted
+    0.0040-0.0080: best e_s 0.00307, range 0.00302-0.00312; above the lowest solved eps, refuted
+    0.0047-0.0120: best e_s 0.00266, range 0.00226-0.00300; above the lowest solved eps, refuted
+    0.0030-0.0130: best e_s 0.00290, range 0.00277-0.00297; above the lowest solved eps, refuted
+    0.0060-0.0130: best e_s 0.00219, range 0.00195-0.00242
+FAILED: control of the criterion: the fold law fitted to the new rows themselves is not refuted by them
