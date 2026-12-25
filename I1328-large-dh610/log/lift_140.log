@@ -1,0 +1,29 @@
+st/n_140_r1_8.rts [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8] 2017
+2026-12-25 18:52:05 rtshoot-q newton st/n_140_r1_8.rts st/n_140_r1_leap.rts --prec=q --chord=1e-20 --inner=1e-20 --leap=1 --weak=80 --iter=1 --plan_tol=1e-42 --kt=50 --kc=90 --ks=220 --cut=1e-26 --stage=st/n_140_r1_leap.rts
+  cut 1e-26 step 0: 31 weak of sigma 1.3e-47 up, next 1.9e-26; |F| 3.6e-36, |dz| 6.7e-11; Delta 1.71663596899308247796947584; 192 s
+stage 1e-26 NOT done: D 140 M 32, 31 left out, |F| 1.34e-4; Delta 1.71663596818227104421588747; constraint 1.4e-16, top quarter of harmonics 5.0e-11, series ends: centre 2.5e-67, light cone 5.4e-30; constraint at x 0.2
+NOT SOLVED (31 directions left out, up to s 3.6e-27, Delta can move by 1.0e26) D 140 Delta 1.71663596818227104421588747 M 32; constraint 1.4e-16, top quarter of harmonics 5.0e-11, series ends: centre 2.5e-67, light cone 5.4e-30; constraint at x 0.2
+Command exited with non-zero status 1
+200.67 s elapsed, 459.63 s of CPU, peak 342436 KB
+rc 1 18:55:25
+  M 32, nodes [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+2026-12-25 18:55:26 rtshoot-q newton st/n_140_r1_9.rts st/n_140_r1_qd.rts --prec=q --chord=1e-20 --weak=80 --iter=5 --plan_tol=1e-42 --kt=50 --kc=90 --ks=90 --cut=1e-10,1e-14
+  cut 1e-10 step 0: 33 weak of sigma 9.6e-26 up, next 8.4e-10; |F| 1.3e-12, |dz| 1.3e-12; Delta 1.71663596818227104421588747; 227 s
+    scale 1, then the steps 5.8e-23 3.6e-31 2.0e-39 2.4e-47 1.4e-55 2.3e-57 2.1e-57
+stage 1e-10 done: D 140 M 32, 33 left out, |F| 3.60e-35; Delta 1.71663596818217370155648037; constraint 1.4e-16, top quarter of harmonics 5.0e-11, series ends: centre 1.8e-66, light cone 1.1e-52; constraint at x 0.2
+  cut 1e-14 step 0: 32 weak of sigma 9.6e-26 up, next 2.3e-13; |F| 3.6e-35, |dz| 1.1e-22; Delta 1.71663596818217370155648037; 232 s
+    scale 1, then the steps 1.1e-27 1.0e-32 9.9e-38 9.5e-43 9.1e-48 7.0e-53 8.3e-54 2.8e-54 6.9e-55 1.9e-54
+stage 1e-14 done: D 140 M 32, 32 left out, |F| 6.25e-55; Delta 1.71663596818217370155648037; constraint 1.4e-16, top quarter of harmonics 5.0e-11, series ends: centre 5.9e-73, light cone 6.6e-53; constraint at x 0.2
+SOLVED (32 directions left out, up to s 1.0e-14, Delta can move by 5.8e-48) D 140 Delta 1.71663596818217370155648037 M 32; constraint 1.4e-16, top quarter of harmonics 5.0e-11, series ends: centre 5.9e-73, light cone 6.6e-53; constraint at x 0.2
+244.08 s elapsed, 571.37 s of CPU, peak 410000 KB
+rc 0 18:59:30
+2026-12-25 18:59:30 n_140_r1 SOLVED (32 directions left out, up to s 1.0e-14, Delta can move by 5.8e-48) D 140 Delta 1.71663596818217370155648037 M 32; constraint 1.4e-1
+st/n_140_r2_8.rts [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8] 2017
+2026-12-25 18:59:30 rtshoot-q newton st/n_140_r2_8.rts st/n_140_r2_leap.rts --prec=q --chord=1e-20 --inner=1e-20 --leap=1 --weak=80 --iter=1 --plan_tol=1e-42 --kt=50 --kc=90 --ks=220 --cut=1e-26 --stage=st/n_140_r2_leap.rts
+  cut 1e-26 step 0: 31 weak of sigma 2.8e-49 up, next 1.9e-26; |F| 1.0e-37, |dz| 2.1e-16; Delta 1.71663596818217370155648037; 223 s
+stage 1e-26 NOT done: D 140 M 32, 31 left out, |F| 1.27e-15; Delta 1.71663596818217120841687829; constraint 1.4e-16, top quarter of harmonics 5.0e-11, series ends: centre 3.8e-73, light cone 3.1e-63; constraint at x 0.2
+NOT SOLVED (31 directions left out, up to s 3.6e-27, Delta can move by 5.1e6) D 140 Delta 1.71663596818217120841687829 M 32; constraint 1.4e-16, top quarter of harmonics 5.0e-11, series ends: centre 3.8e-73, light cone 3.1e-63; constraint at x 0.2
+Command exited with non-zero status 1
+240.44 s elapsed, 480.80 s of CPU, peak 343160 KB
+rc 1 19:03:30
+  M 32, nodes [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]

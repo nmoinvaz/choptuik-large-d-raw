@@ -49,3 +49,5 @@
 - 17:16 t5 asks for: the note with four parts (benchmark tables, why form S needs fewer digits, digits table, two dead ends). solver/rt/gundlach_sigma.py written: form S's weakest direction by number of harmonics solved; D 100: 2.0e-11 with 3, 6.3e-28 with 13. Walk: D 110 done 17:13.
 - 17:34 .7 layout re-opened (low harmonics gain 28-33 decades at D 100); forecast at D 130-150 written; D 130 solved at .9 (+2.5e-14 off the table); seven.sh queued after the walk; note's four parts drafted (scratch/note.py).
 - 2026-12-25 18:32 UTC: note with the four parts pushed; D 130 at last node .8 solves to the cut 1e-30 (Delta 2.53e-14 off, as at .9), stalls at 1e-34; building --leap for D 140
+- 2026-12-25 18:55 UTC: first leap at D 140 on .8: Delta 7.2e-10 to -9.0e-11 off, |F| 1.3e-4; strong solve on .9 running. --leap needed a second build (option list in main.rs)
+- 2026-12-25 19:12 UTC: D 140 by the loop: 7.2e-10, -9.0e-11, -2.6e-12 off; note and report pushed; round 3 running, D 150 next, test ends 20:00
