@@ -42,3 +42,24 @@ Scored F6 17:11: met in part. M 21 J 150 root: |R| 7.3e-14, Delta 1.64037006, A 
 
 ## F8, written 17:11: M 25 J 150 from the M 21 root, same route
 - Delta within 1e-3 of 1.64037 (so M 17 was the coarse one): even chance. About 30 min.
+
+F8 stopped 17:14 before a result (t5: J first). F7: stopped too, its reduction refused from a free-LM state with |R| 3.3e-5 (10 times 9's own stall).
+
+## F9, written 17:14: M 17 J 170 from the J 150 root
+- Delta within 1e-4 of 1.63485173 (J 130's own jstep was -4.3e-3 against the measured -4.2e-3): better than even. 10 min.
+
+## F10, written 17:16: second start from 5, 6, 7, 8, law sqrt, M 17 J 130 (no state of 9)
+- Ends on the root of F3 there (Delta 1.63901629, A 6.34409) within 1e-6: even chance. 40 min.
+
+Scored F9 17:24: met. M 17 J 170: |R| 6.0e-14, Delta 1.63485671 (+5.0e-6 from J 150, as jstep 4.98e-6), A 6.3481707. So J 150 is enough and J 130 was short.
+F8 restarted now (M 25 J 150 from the M 21 root).
+
+Scored F10 17:34: met. From 5, 6, 7, 8 by the sqrt law (no state of 9): |R| 6.6e-14, Delta 1.63901629, A 6.34409 at M 17 J 130, the root of F3.
+
+## F11, written 17:34: a 0.033 (M 17 J 150) and a 0.028 (M 17 J 170) from the a 0.030 roots
+- a 0.033 within 1e-5 of 1.6348517. a 0.028 within 1e-3 (J may be short there). 30 min.
+
+Scored F8 17:43: met. M 25 J 150: |R| 6.4e-14, Delta 1.6398097639, A 6.3413196. Steps in M: 17->21 +5.5e-3, 21->25 -5.6e-4.
+
+## F12, written 17:43: solution 8 at M 21 J 150 at the seven walked D (ninth_lift.py, weak2 solve)
+- Delta moves from M 17 by under 3e-4 at every D. 12 min each, 1.5 h.
