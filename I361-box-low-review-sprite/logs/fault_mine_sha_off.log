@@ -1,0 +1,13 @@
+  mine   fault sha_off       case base      exit 0 expected 0
+  mine   fault sha_off       case gap       exit 1 expected 1
+  mine   fault sha_off       case first     exit 1 expected 1
+  mine   fault sha_off       case last      exit 1 expected 1
+  mine   fault sha_off       case endpoint  exit 1 expected 1
+  mine   fault sha_off       case sha       exit 0 expected 1   <-- differs
+  mine   fault sha_off       case radius    exit 1 expected 1
+  mine   fault sha_off       case open      exit 1 expected 1
+  mine   fault sha_off       case om_fail   exit 1 expected 1
+  mine   fault sha_off       case om_pass   exit 0 expected 0
+  mine   fault sha_off       case y_fail    exit 1 expected 1
+  mine   fault sha_off       case y_pass    exit 0 expected 0
+the copy differs from the expected answers on: sha

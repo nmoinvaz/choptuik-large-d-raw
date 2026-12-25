@@ -1,0 +1,13 @@
+  theirs fault rmin_dropped  case base      exit 0 expected 0
+  theirs fault rmin_dropped  case gap       exit 1 expected 1
+  theirs fault rmin_dropped  case first     exit 1 expected 1
+  theirs fault rmin_dropped  case last      exit 1 expected 1
+  theirs fault rmin_dropped  case endpoint  exit 1 expected 1
+  theirs fault rmin_dropped  case sha       exit 1 expected 1
+  theirs fault rmin_dropped  case radius    exit 1 expected 1
+  theirs fault rmin_dropped  case open      exit 1 expected 1
+  theirs fault rmin_dropped  case om_fail   exit 0 expected 1   <-- differs
+  theirs fault rmin_dropped  case om_pass   exit 0 expected 0
+  theirs fault rmin_dropped  case y_fail    exit 0 expected 1   <-- differs
+  theirs fault rmin_dropped  case y_pass    exit 0 expected 0
+the copy differs from the expected answers on: om_fail, y_fail

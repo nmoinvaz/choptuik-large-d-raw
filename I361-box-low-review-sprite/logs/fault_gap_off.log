@@ -1,0 +1,13 @@
+  theirs fault gap_off       case base      exit 0 expected 0
+  theirs fault gap_off       case gap       exit 0 expected 1   <-- differs
+  theirs fault gap_off       case first     exit 0 expected 1   <-- differs
+  theirs fault gap_off       case last      exit 1 expected 1
+  theirs fault gap_off       case endpoint  exit 0 expected 1   <-- differs
+  theirs fault gap_off       case sha       exit 1 expected 1
+  theirs fault gap_off       case radius    exit 1 expected 1
+  theirs fault gap_off       case open      exit 1 expected 1
+  theirs fault gap_off       case om_fail   exit 1 expected 1
+  theirs fault gap_off       case om_pass   exit 0 expected 0
+  theirs fault gap_off       case y_fail    exit 1 expected 1
+  theirs fault gap_off       case y_pass    exit 0 expected 0
+the copy differs from the expected answers on: gap, first, endpoint

@@ -1,0 +1,25 @@
+fault none exit 0: the copy gives every expected answer
+fault om_dropped exit 1: the copy differs from the expected answers on: om_fail
+fault y_dropped exit 1: the copy differs from the expected answers on: y_fail
+fault rmin_dropped exit 1: the copy differs from the expected answers on: om_fail, y_fail
+fault rmin_right exit 1: the copy differs from the expected answers on: om_fail, y_fail
+fault rmin_twice exit 1: the copy differs from the expected answers on: om_pass, y_pass
+fault gap_off exit 1: the copy differs from the expected answers on: gap, first, endpoint
+fault top_off exit 1: the copy differs from the expected answers on: last
+fault radius_off exit 1: the copy differs from the expected answers on: radius
+fault sha_off exit 1: the copy differs from the expected answers on: sha
+fault joins_off exit 1: the copy differs from the expected answers on: om_fail, y_fail
+fault mine:none exit 0: the copy gives every expected answer
+fault mine:om_dropped exit 1: the copy differs from the expected answers on: om_fail
+fault mine:rmin_dropped exit 1: the copy differs from the expected answers on: om_fail, y_fail
+fault mine:rmin_right exit 1: the copy differs from the expected answers on: om_fail, y_fail
+fault mine:gap_off exit 1: the copy differs from the expected answers on: gap, first, endpoint
+fault mine:top_off exit 1: the copy differs from the expected answers on: last
+fault mine:radius_off exit 1: the copy differs from the expected answers on: radius
+fault mine:sha_off exit 1: the copy differs from the expected answers on: sha
+lebesgue none exit 0
+lebesgue markov49 exit 0
+lebesgue coarse exit 0
+lebesgue nomarkov exit 0
+lebesgue mean exit 1
+lebesgue scale exit 1

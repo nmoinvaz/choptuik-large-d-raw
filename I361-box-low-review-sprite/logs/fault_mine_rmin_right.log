@@ -1,0 +1,13 @@
+  mine   fault rmin_right    case base      exit 0 expected 0
+  mine   fault rmin_right    case gap       exit 1 expected 1
+  mine   fault rmin_right    case first     exit 1 expected 1
+  mine   fault rmin_right    case last      exit 1 expected 1
+  mine   fault rmin_right    case endpoint  exit 1 expected 1
+  mine   fault rmin_right    case sha       exit 1 expected 1
+  mine   fault rmin_right    case radius    exit 1 expected 1
+  mine   fault rmin_right    case open      exit 1 expected 1
+  mine   fault rmin_right    case om_fail   exit 0 expected 1   <-- differs
+  mine   fault rmin_right    case om_pass   exit 0 expected 0
+  mine   fault rmin_right    case y_fail    exit 0 expected 1   <-- differs
+  mine   fault rmin_right    case y_pass    exit 0 expected 0
+the copy differs from the expected answers on: om_fail, y_fail
