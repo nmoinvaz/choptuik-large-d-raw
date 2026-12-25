@@ -161,3 +161,98 @@ Solved, 214 s: Delta 1.74502648443282311963, delta_all.csv ...8231125426: 7.1e-1
 is 4e-46 (forecast 1e-29, wrong): 32 directions lie below 1e-30, all of d4 at the center, then none up to 8e-16. d4(0) of harmonic 0.5 is about 1 there
 and moves Delta by 4 per unit, so in double-double it is the start's own value. The double-double residual (1e-33) over 1e-46 says nothing, so
 the estimate needs quad-double (job 15, stages 1e-31, 1e-34, 1e-38). Forecast: Delta unchanged to 1e-16, estimate below 1e-12.
+
+## 2026-12-25 03:49 walk2 from 17.63 to 40.02
+D 20.04 from the last five states failed: its stage 1e-12 ended on a false root (constraint 1.5e-7 after 5e-13, top harmonics 1e-5).
+Leave-one-out at 15.5 and 17.63 (scratch/pred2.py): predictor off by 1e-5 with 5 states over a step of 2.1; step errors go as the step.
+Forecast: 18.44 (step 0.8, 6 states) solved, start off by about 1e-6; then every table D to 40.02 with at most three middle points; 8 min a point,
+about 2 h. Constraint below 1e-14 at each. Fails if the middle points do not help.
+
+## 2026-12-25 04:05 the last node before the light cone, against the weak directions
+Smallest singular value, qd, M 32 (log/job_17.log), last node .9 / .8 / .7 / .6 / .5: D 30 7e-30 / 1e-24 / 1e-21 / 8e-19 / 1e-15; D 40 9e-37 / 2e-29 /
+2e-25 / 2e-22 / 2e-17; D 100 (.96: 4e-46) 9e-40 / 2e-31 / 8e-24 / 5e-19 / 6e-15 (light-cone series not resolved at .5: 0.2, at .6: 4e-9, orders 80).
+The 1-norm of J grows as sigma does (D 100: 2e7, 2e13, 3e19, 2e26, 2e33): what sigma gains, the cone data's columns lose.
+Test (job 18): the start at D 20.04 that ended on the false root, on nodes to .7, .6, .5. Forecast: solved at .7 and .6 with fewer stages,
+constraint 1e-16; no better than before at .5, where the cone's columns are 1e8 and more.
+Scored 2026-12-25 04:28: refuted. On nodes to .7 the start's |F| is 9e-2 (8.8e-5 on nodes to .9), its stages go to the false root as early as
+cut 1e-2 (constraint 3.3e-7, top harmonics 1e-5) and stop at 1e-12 (log/cut_L7_20_dd.log). The cone's data grow by the same factor over the
+longer panel, so an error of the start does too. The smallest singular value alone does not measure how good a start must be. .6 and .5 not run.
+
+## 2026-12-25 05:22 the walk in D^-1/2 instead of 1/D
+D 25.83 from six states failed at stage 1e-17: its start was 4.2e-6 off in Delta (the weak directions carry the predictor's error), and eight steps
+of 1e-6 along them did not end; constraint 1e-13. On the solved states (scratch/pred3.py) the predictor in D^-1/2 for sqrt(D) x fields misses D 23.83
+by 5.7e-8 from six states and 3.4e-9 from eight, against 6.9e-7 and 1.3e-7 in 1/D. The variable is chosen on RT's own states only.
+Forecast: with eight states every table D to 49.4 (ratio 1.08) solved without a middle point, two dd stages and one step a qd stage, 6 min a point.
+Scored for D 25.83 and 28.06 (05:43 UTC): solved, Delta 2.4e-19 and 3e-18 off, 9 to 10 min each (forecast 6: a stage takes two Jacobians, not one).
+## 2026-12-25 05:45 the walk from 49.4 to 100 (job 23)
+Same settings, the light cone's last node at .9 as in the walk's own states. Smallest singular value at D 100: 1e-39 (sig, mapped start). Every
+point solved, at most one middle point; Delta within 1e-14, constraint below 1e-15; at D 100 nothing left out by cut 1e-44. 10 to 12 min a point, 1.8 h.
+Fails if qd's floor (1e-62) x 1e39 = 1e-23 is not what stops it.
+Scored 2026-12-25 06:27 UTC: 30.46 and 33.09 solved without a middle point, 35.83 failed at stage 1e-22 (start 5e-9 off, steps 1e-9 that do not shrink).
+From the states in hand (scratch/pred4.py) the predictor's miss at 33.09 falls on with more states: 8 1.0e-9, 10 6.8e-11, 12 1.2e-11, 14 2.0e-12.
+Job 23 changed before it ran: 16 states (from D 10 on), ratio of steps 1.03 to 1.09, stages three to six decades apart. Forecast: every point to 100
+solved with at most two middle points, 8 min a point, 2.2 h; the start's miss below 1e-11 throughout.
+## 2026-12-25 07:35 what stops the walk at M 32 above D 36
+The predictor's miss in d4(0), harmonics 4.5 to 9.5, grows 15 times a point from D 35.8 on (scratch/loo2.py: 2e-14, 3e-14, 5e-13 at 35.8, 37.3, 38.9),
+though its orders agree to 1e-14. A tighter end of Newton (--last=1e-26) does not change it. Reason proposed: the products' aliases at M 32, times the
+focusing factor (1e36 here), so the M 32 solution itself leaves the true one. Test: M 48 at D 38.855379 from the M 32 state. If true, d4(0) at M 48
+agrees with the predictor from D <= 37.3 to about 1e-13 and differs from M 32's by 5e-13. If M 48 agrees with M 32's to 1e-14, the proposal is wrong.
+Scored 07:50: WRONG. M 48 (14 left out below 1e-38) gives M 32's Delta to all 27 digits and constraint 3.9e-27 after 1.4e-17; aliases are not it.
+Cause found with `resid` on the solved state: the Taylor steps are planned for a truncation of 1e-30 (--plan_tol's default) on the start of each solve, so
+the solved states carry a residual of 6e-30 (another plan gives another), and the center's d4 has 6e-30 / sigma(harmonic). M 48 started from the M 32 state
+and shares its plan, so it could not see this. Cure: plan_tol 1e-50 with --kt=58 (cheapest order for it, 2.7 times the work) in quad-double.
+Forecast: the states from D 28 on solved again on that plan move by 1e-19 at D 28 to 5e-13 at D 38.9, in d4(0), harmonics 5 to 9; after that
+starts from 14 and 16 states at D 40.02 differ by less than 1e-14 (1.6e-13 now), and their miss there is as small.
+Scored 08:12 UTC: the plan's noise is there (|F| 6e-34 to 3e-33 on the finer plan; the states move by 4.5e-20 at D 33.1, 1.7e-18, 5e-18, 4e-16 at 37.3,
+about 1.5e-14 at 38.9), but it does NOT explain the predictor's miss: with the finer states it is still 2e-14 at 37.3 and 5e-13 at 38.9 for 10 to 16 states.
+So d4(0) has a part of its own that grows 20 to 25 times per 4 per cent of D, in harmonics 4.5 to 8.5, the same at M 32 and M 48. Reading: the ingoing wave's
+part of d4(0), its amplitude at the cone times the focusing factor. A polynomial in D^-1/2 does not follow an exponential unless a step multiplies it by
+less than about 2. Forecast: at D 40.02 the miss in d4(0) is 4e-12 to 1e-11 (harmonics 5 to 8), at 45 above 1e-9.
+## 2026-12-25 08:20 the walk to large D in double-double alone, from own states
+Extrapolated from RT's own states of D 15.5 to 37.3 straight to D 100, d4(0) agrees with Gundlach's mapped one in harmonics 0.5 to 5.5 to one digit.
+So the walk need not solve the weak directions at each D: leave them out (cut 1e-14), let them follow the predictor, and go in longer steps. The step's
+error in them moves Delta by error x pull (1e-11 to 1e-15 at D 40 and 100). Steps of 5 to 25 per cent, list walk/big.txt.
+Forecast: D 40 to 100 in 8 steps, 2 to 4 min each; Delta within 1e-14 of the table to D 100; constraint below 1e-14. Risk: the start's error in the
+directions above the cut at 60 to 100, and a component left out that grows (the exponential part), seen in the constraint and in M 48.
+Scored 08:27 UTC: stopped at D 53.7. The double-double walk drifts: Delta minus the table -1.8e-14 (D 42.2), -2.0e-13 (45.6), -1.1e-12 (49.4), -5.0e-12
+(53.7); constraint 7e-17 to 2.6e-14. The table of directions says why: harmonics 0.5 and 1.5 of d4 have sigma 1e-24 and 3e-28 (left out by any cut of
+double-double) and pull on Delta by 2.7 and 0.1. They must be solved, so the walk needs quad-double. Harmonics 7.5 and up (sigma below 1e-36) pull by 2e-6.
+## 08:30 is the predictor's miss at D 38.9 an alias of M 32?
+Miss 5e-13 at 38.9 and 2e-14 at 37.3 grows like 1/sigma: a fixed residual of 2e-51 / sigma. M 48's state kept M 32's values in its 14 directions left out,
+so it did not test this. Test: solve M 48 with nothing left out. Forecast if it is the alias: d4(0) harmonics 4.5 to 6.5 move by 5e-13 onto the predictor's
+start; if the solution itself has the part they stay to 1e-14. 10 to 15 min.
+Scored 08:36 UTC: refuted. M 48 with nothing left out (sigma from 1.3e-41 up) moves by 3.9e-18 only, constraint 3.0e-28: it is not an alias. What is left:
+two roots close together in the weak directions (one step of 1e-14 changes the smallest sigma 6 times), so 38.9 may sit on a neighbour of the walk's root.
+## 08:40 walk w: quad-double, last cut 1e-36, harmonics 7.5 and up of d4 follow the start
+D 38.86 again, then 40.02 to 100 in steps of 4 to 5 per cent. 10 min a point, 22 points, to 12:30 UTC. Forecast: Delta within 1e-14 of the table up to
+100; constraint falls again above D 60. Risk: the start is off by more than a stage can take near D 50; then more stages or middle points.
+Scored 08:50 UTC: D 38.86 solved again from the walk's list without its old state: the same root to 5e-22 in Delta, 654 s on the loaded machine (load 25).
+So the start's miss of 1.9e-12 is the predictor's, in the directions of sigma 1e-26 to 1e-31. --chord=1 keeps one Jacobian over the stages. Forecast: the
+quad-double part falls from 6 Jacobians to 2 or 3, 250 to 400 s a point, with the same Delta.
+
+## 2026-12-25 09:20 UTC: constants of D were rounded to double-double inside the quad-double solves
+
+Reason: multidouble's lanes read a parameter as a double-double (`mulp`), so 1/(n + D - 2) of the centre series, 1/(D - 3),
+(D - 3)(D - 2) and k + D - 2 carry a rounding of 1e-32 that jumps with D. The weak directions multiply it by 1/sigma:
+the start's miss grows with 1/sigma, not with the step, M 32 and M 48 share it, and orders 10 to 16 agree on the wrong value.
+Forecast, if this is the cause: with the constants in octo-double (1) the states of D 38.86 and 40.02 move by about 1e-12 in
+d4's harmonics 2.5 to 5.5, (2) the predicted start from corrected states agrees with the solution to 1e-14 or better at D 40.02,
+(3) Delta(40.020065) moves by -5.7e-16 to 1.888451664490615395, hp's value without its pins (I610-mac), (4) a solve takes 1 or 2 steps.
+False if d4 moves by less than 1e-14. Cost: 11 states x 4 min.
+Scored 09:21 UTC (log/cut_n_40.020065_qd.log): (1) moved 1.8e-12, yes; (3) Delta(40.020065) = 1.88845166449061539504005873 against hp's
+1.88845166449061539504027635 without pins, 2.2e-22 apart, yes: the constants were the cause. (4) from the old state 2 Jacobians; (2) open.
+
+## 2026-12-25 09:22 UTC: the walk n, all states from D 15.5 solved again, then to 100 (jobs/34.sh)
+Start straight into quad-double. Forecast: 33 points at 3 to 5 min, done by 11:45 UTC; starts good to 1e-13 at steps of 5%;
+Delta within the reference's error at every D of delta_all.csv, or 1.6e-15 where hp's pins enter; no middle points below D 60.
+
+## Job 34 stopped, 2026-12-25 10:05 UTC: the first predicted start was too far for quad-double alone
+D 23.83 from 12 states that end at 21.91 started at |F| 2.4e-9 and constraint 6e-11 and went down by 2x a Jacobian. The old walk had
+solved it in double-double first. Its states exist, made from RT's own low D, so job 35 solves them again with the new constants
+(9 points, 23.8 to 38.9, 2-4 min each on the loaded machine) and starts predicting at 42.18, where the list has 21 states.
+Forecast: re-solves done by 10:35; 20 predicted points at 4-8 min: D 60 near 11:45, D 100 near 13:00 UTC.
+
+Scored 2026-12-25 10:50 UTC, D 42.18 (the first predicted point with the new constants): solved, 11 left out below 1e-36, Delta 4.7e-16 from
+delta_all.csv (its err 2e-15; the first-order estimate of what is left out 6e-20), constraint 6.2e-16, 8.5 min on the loaded machine (forecast 4-8). The start was
+6e-12 off in d4 at the center, not 1e-14: the forecast of (2) is wrong, d4 has a part the polynomial does not follow, as found at 08:12.
+New times: D 60 near 11:55, D 100 near 13:30 UTC.

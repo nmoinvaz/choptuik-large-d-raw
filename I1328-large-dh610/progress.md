@@ -15,3 +15,22 @@
 - 2026-12-25 03:00 M 48 at D 40 from the mapped start poor (1.7e-12, the map's own error); will start it from the M 32 solution. The walk from D 4, 6, 10 is running (job 11), then D 100 (12), M 48 (13)
 - 2026-12-25 03:08 D 100 solved in dd from the mapped start: 7e-18 from delta_all.csv, constraint 5.9e-20, 214 s; low walk (plain Newton D 10 to 14) running
 - 2026-12-25 03:24 plain walk reached D 14 (945 s); cut walk from 11, 12.5, 14 to 15.5 ... 40 running (job 14)
+- 2026-12-25 03:49 own walk: 15.5 (-2e-26) and 17.63 (1.4e-19) solved, 20.04 a false root (constraint 1.5e-7), stopped; restart with closer D's (job 17); D 100 qd running (job 15)
+- 2026-12-25 04:21 D 40 M 48: constraint 4.6e-24 (M 32: 1.5e-15), Delta within 4.5e-16; 36 directions below 1e-31 against 16 at M 32. Last node test at D 20.04 running (job 19)
+- 2026-12-25 04:28 last node at .7: refuted at D 20.04 (worse start, not solved); walk2 with closer D's started (job 20)
+- 2026-12-25 04:50 own walk with closer D's: 18.44 (6.7e-20), 20.04 (1.7e-20) solved with nothing left out, 21.91 in its last stage; about 7 min a point
+- 2026-12-25 05:18 D 25.83 failed from 1/D (start 4e-6 off in the weak directions). Predictor in D^-1/2 with 8 states misses by 3e-9 instead of 1e-7; coded, building, walk goes on with it (job 22)
+- 2026-12-25 05:34 own walk: D 25.83 solved from the D^-1/2 start with nothing left out, Delta 2.4e-19 off, 9 min; going on to 49.4 (job 22)
+- 2026-12-25 05:55 own walk: 28.06 (3e-18), 30.46 solved, nothing left out; 33.1 running; the walk to 100 is queued (job 23)
+- 2026-12-25 06:25 own walk: 33.09 solved, 35.83 failed at stage 1e-22 (start 5e-9 off). 14 to 16 states instead of 8 make the start 500 times better; the walk goes on with them (job 23)
+- 2026-12-25 06:42 own walk: 35.83 solved from 16 states in one step a stage (start 3e-16 off in Delta), 7.7 min; 38.86 running
+- 2026-12-25 07:21 own walk: 37.28 and 38.86 solved; the start's miss grows 15 times a point from there; M 48 at 38.86 runs to see whether M 32's aliases do it
+- 2026-12-25 08:06 M 48 at D 38.86 gives M 32's Delta to 27 digits, constraint 1.4e-17 to 3.9e-27. d4 at the center has a part that grows 20 times per 4% of D, which the predictor cannot follow; 40.02 runs with more stages and a finer Taylor plan
+- 2026-12-25 08:26 walk in double-double alone drifts: Delta off by 1.8e-14 at D 42 to 5e-12 at D 54, since d4 harmonics 0.5 and 1.5 at the center are below its cut and pull on Delta by 2.7 and 0.1. The walk needs quad-double. Testing whether M 32's alias is what grows in d4
+- 2026-12-25 08:52 D 38.86 solved a second time from the walk's list, same root to 5e-22 in Delta. The walk goes on in quad-double to cut 1e-36, one Jacobian kept over the stages (--chord=1)
+2026-12-25 09:11 UTC: found D's constants rounded to double-double in the qd solves; fixed in eqs.rs, building; walk at 42.18 stopped
+2026-12-25 09:28 UTC: walk with the new constants: 15.5 to 20.04 re-solved, 21.91 running, then 23.8 on; rebase on main started
+- 2026-12-25 09:52 UTC: branch rebuilt on origin/main 7e0f794e7 (3 commits, tip a8708d6ec): constants hold an octo-double value for quad and octo lanes and the parameter's own for jets. Unit test passes, and fails (6e-33) on the old form; cli.rs 5 of 5; --slope against difference quotients at D 4 and 3.05: 1.5e-8 and 5.3e-7, a quarter of that at half the step, same digits before and after; dd state at D 3.05 same bytes as main. Walk at 23.83
+- 2026-12-25 10:06 UTC: job 34 stopped at 23.83 (start too far for quad-double alone); job 35 re-solves the old walk's points to 38.86 and predicts from 42.18
+- 2026-12-25 10:31 UTC: 9 points re-solved to 38.86 with the new constants; 42.18 stopped on a Jacobian kept from a poorer state, fixed in strong.rs, job 36 builds and walks on from 42.18. SOLVED line names what is left out; tests of --cut and --harm added, cli.rs 7 of 7
+- 2026-12-25 10:50 UTC: D 42.18 solved from the predicted start: 11 left out below 1e-36, Delta 4.7e-16 from the table, constraint 6.2e-16, 8.5 min; walk goes on to 100 (job 36)

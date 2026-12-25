@@ -1,1 +1,1 @@
-./cut.sh h d40M48r_dd st/d40_31_M48.rts st/d40M48r_dd.rts --prec=d --weak=170 --iter=12 --cut=1e-2,1e-3,1e-7,1e-8,1e-9,1e-14 && ./cut.sh h d40M48r_qd st/d40M48r_dd.rts st/d40M48r_qd.rts --prec=q --weak=90 --iter=8 --cut=1e-19,1e-25,1e-31 --dirs=log/dirs_d40M48.csv
+./build.sh i

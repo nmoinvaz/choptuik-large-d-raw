@@ -1,0 +1,1 @@
+./cut.sh k o38M48_full st/o38M48_qd.rts st/o38M48_full.rts --prec=q --weak=40 --iter=3 --last=1e-22 --cut=1e-90 --plan_tol=1e-50 --kt=58 --kc=100 --ks=100 --keep=st/o38M48_fk.rts --dirs=log/dirs_o38M48f.csv

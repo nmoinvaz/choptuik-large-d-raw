@@ -1,0 +1,32 @@
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling crossbeam-deque v0.8.8
+   Compiling rayon-core v1.13.0
+   Compiling either v1.19.0
+   Compiling rayon v1.12.0
+   Compiling multidouble v10.5.1
+   Compiling multisolver v0.10.0 (https://github.com/nmoinvaz/multisolver?rev=d708a6d04e39556166ddf10b8f9bf81850e48b9d#d708a6d0)
+   Compiling multishoot v12.0.0
+   Compiling rtshoot v0.1.0 (/home/nathan/Source/choptuik-1328d/solver/rt/shoot)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 29.84s
+     Running unittests src/main.rs (/home/nathan/Source/out-1328d/target-main/debug/build/rtshoot/f5940cd3f6a0c592/out/rtshoot-f5940cd3f6a0c592)
+
+running 2 tests
+test eqs::tests::constants_of_d_keep_their_derivative ... ok
+test eqs::tests::constants_of_d_have_the_lanes_precision ... FAILED
+
+failures:
+
+---- eqs::tests::constants_of_d_have_the_lanes_precision stdout ----
+
+thread 'eqs::tests::constants_of_d_have_the_lanes_precision' (1248125) panicked at src/eqs.rs:643:9:
+5.9572993345111226e-33
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    eqs::tests::constants_of_d_have_the_lanes_precision
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--bin rtshoot`
