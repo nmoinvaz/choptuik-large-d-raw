@@ -12,6 +12,8 @@ The bound of E's contraction constant on its whole ball is asserted inside every
 code with q / 1.02 in the assert (`assertq.diff`) stops at node 0 with AssertionError (exit 1; it fires through the assert's 1 + 1e-9, the rise at
 that State being below float64). `nk_box.py margin` measures the rise: `margin-full-stopped.log` (nodes 0 to 3; the run was stopped on the
 coordinator's order, so it has no verdict) and `margin[ABC].log` (`margin_nodes.py`, the same function at the listed nodes).
+Points below D = 200, no box: `cert200.log`, `pt175.log`, `pt150.log` (all close), their centers in `points_below_200.tar.xz`, against the full
+solver's rows in `pts-compare.log` (`pts_compare.py`, exit 0; `--mutate=shift`, `pts-compare-shift.log`, exit 1). `forecast.md`: the forecasts and scores.
 The code is solver/inner_conv at 127a62bd8, the record is `solver/inner_conv/data/nk_box4.json` on wip/i361-box4 of the code repository.
 
 - `box4_join_inputs.tar.xz`: poly.json and the 55 samples `s55_<i>.npz` at dN 170, with the copies and end samples of the two controls.
