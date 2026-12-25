@@ -8,6 +8,10 @@ Delta against the full solver and the single-D certificates: `box4-compare.log` 
 The second program's intervals on D 240.1 to 299.6 (`nk_box_second.py`, I361-box-lower-macm3 and I361-box-lower2-macm3): Delta's enclosures meet at
 every shared D, `meet.py`, `box4-meet.log` (exit 0; `--mutate=shift`, `box4-meet-shift.log`, exit 1). `nk_box_probe.py spot` on range 4:
 `spot.log` (exit 0), `--mutate=half` in `spot-half.log` (exit 1), rows in `probe_spot*.csv`.
+The bound of E's contraction constant on its whole ball is asserted inside every sample (`nk_point.py`, `State`). `assertq.log`: a copy of the
+code with q / 1.02 in the assert (`assertq.diff`) stops at node 0 with AssertionError (exit 1; it fires through the assert's 1 + 1e-9, the rise at
+that State being below float64). `nk_box.py margin` measures the rise: `margin-full-stopped.log` (nodes 0 to 3; the run was stopped on the
+coordinator's order, so it has no verdict) and `margin[ABC].log` (`margin_nodes.py`, the same function at the listed nodes).
 The code is solver/inner_conv at 127a62bd8, the record is `solver/inner_conv/data/nk_box4.json` on wip/i361-box4 of the code repository.
 
 - `box4_join_inputs.tar.xz`: poly.json and the 55 samples `s55_<i>.npz` at dN 170, with the copies and end samples of the two controls.

@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "D:\choptuik-361box4-out\assert-code\nk_box.py", line 172, in <module>
+    if __name__ == "__main__": sys.exit(main())
+                                        ~~~~^^
+  File "D:\choptuik-361box4-out\assert-code\nk_box.py", line 161, in main
+    elif a[0] == "sample": s.sample(int(a[7]), int(a[8]))
+                           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\choptuik-361box4-out\assert-code\nk_box.py", line 93, in sample
+    x = node(i, N); p = s.point(x); s.read(p); X = s.at(p, x, mutate); xs = sorted([float(node(k, N)) for k in range(N)]); g = [-1.0] + [(u + v) / 2 for u, v in zip(xs, xs[1:])] + [1.0]; r = xs.index(float(x)); gap = max(g[r + 1] - xs[r], xs[r] - g[r]) * (1 + 1e-9)
+                                                   ~~~~^^^^^^^^^^^^^^
+  File "D:\choptuik-361box4-out\assert-code\nk_box.py", line 83, in at
+    t = cheb(ball(x), s.K); t = t[:1] + [v * 0 for v in t[1:]] if m == "center" else t; add = lambda C: [[sum((v * c for v, c in zip(q, t)), Z0) for q in zip(*r)] for r in zip(*C)]; p.defect(add(s.Y), sum((v * c for v, c in zip(s.w, t)), arb(0)), Fld.of([[v.mid() for v in r] for r in add(s.Eh)], p.L), True, 5)
+                                                                                                                                                                                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\choptuik-361box4-out\assert-code\nk_point.py", line 249, in defect
+    L, Mc = s.L, s.Mc; s.Ya, s.w = Ya, w; s.st = State(Fld.of(Ya, Mc), w, s.e, s.rho, s.N, L, Eh, rigorous=rig, its=its if rig else 0); s.r = s.st.AG.rows(); s.big = [[(y - v) for y, v in zip(p, q[L - Mc:L + Mc + 1])] for p, q in zip(Ya, s.r)]
+                                                 ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\choptuik-361box4-out\assert-code\nk_point.py", line 74, in __init__
+    g = np.exp(r / 2 * eps); z0, w0 = Z.norm(), W.norm(); z1 = z0 + w0 * (g - 1) / r; s.q1 = up(e1) * r * (add(P, E, 1, -2).norm() + 2 * eps + up(e) * r * (z1 - z0) * (z1 + z0) / 2 + (E.norm() + eps) * up(e) * r * z1 * w0 * g / 2) + up(e) * r * z1 * w0 * g / 2; State.seen.append((eps, s.q1 * (1 + 1e-9), q)); assert s.q1 * (1 + 1e-9) <= q / 1.02, (s.q1, q / 1.02)          # q holds on the whole ball of radius eps
+                                                                                                                                                                                                                                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (np.float64(0.12119626084846222), np.float64(0.12119626084846225))
