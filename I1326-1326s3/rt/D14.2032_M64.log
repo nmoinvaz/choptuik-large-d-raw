@@ -1,0 +1,31 @@
+$ C:\Users\nathan\Source\venv-forms-rate\Scripts\python.exe D:\choptuik-1326s3\hp\..\solver\rt\rt_shoot_map.py D:/choptuik-raw-1326s3/I1326-1326s3/rt\D14.2032_M64.A.npz D:/choptuik-raw-1326s3/I1326-1326s3/rt\D14.2032_M64.probe.rts --M=64
+D:/choptuik-raw-1326s3/I1326-1326s3/rt\D14.2032_M64.A.npz: D 14.2032 M 48 Delta 3.0325706908188392; lam 0.4811561526372370 mu 0.1161146755076227; steps 98 fields, 188 w^-, 105 w^+; 3.3 s
+  matching of our nodes 1.2e-06; light-ray equations 2.3e-13 on the grid, 8.2e-07 between its angles; inversion 3.3e-13; Delta by RT's formula minus ours -3.2e-09; ok; 4.0 s
+  D:/choptuik-raw-1326s3/I1326-1326s3/rt\D14.2032_M64.probe.rts: M 64, harmonics to 18 kept, floor of the rest 4.2e-06
+$ C:\Users\nathan\Source\venv-forms-rate\Scripts\python.exe D:\choptuik-1326s3\hp\..\solver\rt\rt_shoot_map.py D:/choptuik-raw-1326s3/I1326-1326s3/rt\D14.2032_M64.A.npz D:/choptuik-raw-1326s3/I1326-1326s3/rt\D14.2032_M64.start.rts --M=64 --nodes=0.054428754144198135,0.17395928808239894,0.29348982202059976,0.41302035595880054,0.53255088989700139,0.65208142383520229,0.77161195777340297,0.89114249171160376
+D:/choptuik-raw-1326s3/I1326-1326s3/rt\D14.2032_M64.A.npz: D 14.2032 M 48 Delta 3.0325706908188392; lam 0.4811561526372370 mu 0.1161146755076227; steps 98 fields, 188 w^-, 105 w^+; 2.2 s
+  matching of our nodes 1.2e-06; light-ray equations 2.3e-13 on the grid, 8.2e-07 between its angles; inversion 3.3e-13; Delta by RT's formula minus ours -3.2e-09; ok; 3.0 s
+  D:/choptuik-raw-1326s3/I1326-1326s3/rt\D14.2032_M64.start.rts: M 64, harmonics to 18 kept, floor of the rest 4.2e-06
+$ C:/Users/nathan/Source/target-1326s3/release/rtshoot.exe newton D:/choptuik-raw-1326s3/I1326-1326s3/rt\D14.2032_M64.start.rts D:/choptuik-raw-1326s3/I1326-1326s3/rt\D14.2032_M64.rts --cut=1e-14 --weak=200
+  cut 1e-14 step 0: 16 weak of sigma 7.1e-16 up, next 1.0e-14; |F| 4.3e-5, |dz| 5.0e-1; Delta 3.03257068759656687872776931; 167 s
+    scale 0.125, then the steps 4.3e-1
+  cut 1e-14 step 1: 9 weak of sigma 3.0e-16 up, next 1.3e-14; |F| 3.8e-5, |dz| 1.2e-1; Delta 3.03257072800174013939916381; 311 s
+    scale 0.25, then the steps 7.2e-2
+  cut 1e-14 step 2: 10 weak of sigma 4.6e-17 up, next 1.1e-14; |F| 2.8e-5, |dz| 5.3e-2; Delta 3.03257095827601233974201917; 443 s
+    scale 0.5, then the steps 2.8e-2
+  cut 1e-14 step 3: 23 weak of sigma 1.2e-16 up, next 1.0e-14; |F| 1.9e-5, |dz| 1.3e-2; Delta 3.03257116053662907106112831; 582 s
+    scale 0.5, then the steps 9.2e-3
+  cut 1e-14 step 4: 18 weak of sigma 3.4e-17 up, next 1.0e-14; |F| 9.9e-6, |dz| 9.0e-3; Delta 3.03257144581866425983272554; 742 s
+    scale 0.5, then the steps 4.6e-3
+  cut 1e-14 step 5: 20 weak of sigma 3.1e-18 up, next 1.1e-14; |F| 4.3e-6, |dz| 3.9e-3; Delta 3.03257152281265718873682154; 860 s
+    scale 0.5, then the steps 2.5e-3
+  cut 1e-14 step 6: 24 weak of sigma 1.9e-18 up, next 1.0e-14; |F| 2.2e-6, |dz| 6.6e-3; Delta 3.03257189423581958586745316; 998 s
+    scale 0.5, then the steps 4.5e-3
+  cut 1e-14 step 7: 32 weak of sigma 1.2e-17 up, next 1.0e-14; |F| 1.1e-6, |dz| 9.2e-3; Delta 3.03257214684945824304177727; 1152 s
+    scale 1, then the steps 2.3e-3
+  cut 1e-14 step 8: 28 weak of sigma 2.6e-17 up, next 1.1e-14; |F| 4.5e-7, |dz| 2.6e-3; Delta 3.03257203494075392969070907; 1250 s
+    scale 0.5, then the steps 1.8e-3
+  cut 1e-14 step 9: 34 weak of sigma 1.6e-17 up, next 1.1e-14; |F| 2.4e-7, |dz| 1.9e-3; Delta 3.03256556785507301403066340; 1426 s
+    scale 1, then the steps 5.5e-4
+  cut 1e-14 step 10: 39 weak of sigma 7.1e-18 up, next 1.1e-14; |F| 1.4e-7, |dz| 2.1e-3; Delta 3.03255365811113663909876959; 1617 s
+    scale 0.5, then the steps 1.5e-3
