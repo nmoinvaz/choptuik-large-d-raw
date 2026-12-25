@@ -1,0 +1,86 @@
+#### D 3.3, M 96 from M 64: old nodes in the old build, the warning, the placed nodes
+== new4/shoot/target/quick/rtshoot regrid states/low/rt1_D3.3_M64.rts out/k96old.rts --M=96 01:57:06 load: 10.91, 12.15, 13.54
+0.02 s wall, 0.02 s user, 4768 kB
+rc 0
+== new4/shoot/target/quick/rtshoot newton out/k96old.rts out/k96olds.rts --jac=f64 01:57:06 load: 10.91, 12.15, 13.54
+  Newton |F| 4.5e-6 4.0e-6 4.0e-6; Refused; 2 f64 Jacobians, 0 updates; 6049 unknowns, 25.6 s
+NOT SOLVED D 3.3 Delta 3.26721127507224340644729585 M 96; constraint 1.5e-6, top quarter of harmonics 1.6e-12, series ends: centre 2.3e-7, light cone 2.5e-8
+Command exited with non-zero status 1
+26.38 s wall, 98.06 s user, 257824 kB
+rc 1
+== new5/shoot/target/quick/rtshoot newton out/k96old.rts out/k96x.rts --iter=0 --jac=f64 01:57:32 load: 11.69, 12.25, 13.53
+  warning: the end nodes are far in for 96 points, growth 28.9 and 28.9; regrid gives 0.0518,0.1725,0.2931,0.4138,0.5344,0.6550,0.7757,0.8963
+  Newton |F| 4.5e-6; MaxIter; 0 f64 Jacobians, 0 updates; 6049 unknowns, 0.1 s
+NOT SOLVED D 3.3 Delta 3.26721112174070327869000674 M 96; constraint 1.7e-6, top quarter of harmonics 1.2e-32, series ends: centre 1.1e-26, light cone 7.7e-28
+Command exited with non-zero status 1
+0.83 s wall, 1.33 s user, 53588 kB
+rc 1
+== new5/shoot/target/quick/rtshoot regrid states/low/rt1_D3.3_M64.rts out/k96.rts --M=96 01:57:33 load: 11.69, 12.25, 13.53
+  M 96, nodes [0.0518359611672465, 0.17247769209556943, 0.29311942302389227, 0.4137611539522153, 0.5344028848805382, 0.6550446158088611, 0.7756863467371841, 0.896328077665507]
+0.16 s wall, 0.31 s user, 24228 kB
+rc 0
+== new5/shoot/target/quick/rtshoot newton out/k96.rts out/k96s.rts --jac=f64 01:57:33 load: 11.69, 12.25, 13.53
+  Newton |F| 4.7e-6 6.7e-13 4.5e-19 1.2e-25 2.0e-29; Tol; 1 f64 Jacobians, 3 updates; 6049 unknowns, 18.2 s
+SOLVED D 3.3 Delta 3.26721256738747038965351143 M 96; constraint 8.4e-21, top quarter of harmonics 4.4e-18, series ends: centre 3.2e-55, light cone 7.6e-56
+18.99 s wall, 68.90 s user, 177948 kB
+rc 0
+#### a wrong equation is now called a false root
+== new5/shoot/target/quick/rtshoot newton out/w/s48_3.05.rts out/c2b.rts --mutate=coef 01:57:52 load: 13.33, 12.60, 13.62
+  Newton |F| 1.9e-4 9.1e-7 5.1e-10 8.0e-13 2.4e-15 2.8e-18 6.7e-21 2.1e-23 1.8e-25 1.5e-27 1.6e-29; Tol; 1 f64 Jacobians, 8 updates; 3025 unknowns, 2.4 s
+  a false root: the constraint is above 1.0e-3 or 1000 times the top quarter of harmonics
+NOT SOLVED D 3.05 Delta 2.48411414753867570311306365 M 48; constraint 9.5e-4, top quarter of harmonics 4.5e-8, series ends: centre 3.0e-24, light cone 2.3e-30
+Command exited with non-zero status 1
+2.65 s wall, 8.59 s user, 57792 kB
+rc 1
+#### good states stay solved
+== new5/shoot/target/quick/rtshoot newton out/u48.rts out/good.rts 01:57:55 load: 12.98, 12.54, 13.60
+  Newton |F| 3.1e-29; Tol; 0 f64 Jacobians, 0 updates; 3025 unknowns, 0.0 s
+SOLVED D 3.05 Delta 2.48492716378791551371692286 M 48; constraint 1.2e-6, top quarter of harmonics 4.5e-8, series ends: centre 3.1e-24, light cone 2.3e-30
+0.33 s wall, 0.41 s user, 23296 kB
+rc 0
+== new5/shoot/target/quick/rtshoot newton out/v64.rts out/good.rts 01:57:55 load: 12.98, 12.54, 13.60
+  Newton |F| 2.6e-29; Tol; 0 f64 Jacobians, 0 updates; 4033 unknowns, 0.1 s
+SOLVED D 3.05 Delta 2.48492716378791258222498175 M 64; constraint 1.3e-9, top quarter of harmonics 5.0e-10, series ends: centre 4.6e-48, light cone 2.5e-58
+0.49 s wall, 0.70 s user, 31360 kB
+rc 0
+== new5/shoot/target/quick/rtshoot newton out/u96.rts out/good.rts 01:57:56 load: 12.98, 12.54, 13.60
+  Newton |F| 6.6e-29; Tol; 0 f64 Jacobians, 0 updates; 6049 unknowns, 0.2 s
+SOLVED D 3.05 Delta 2.48492716378791258222281157 M 96; constraint 2.9e-15, top quarter of harmonics 1.1e-14, series ends: centre 5.0e-48, light cone 1.1e-53
+1.07 s wall, 1.57 s user, 53972 kB
+rc 0
+== new5/shoot/target/quick/rtshoot newton out/u128.rts out/good.rts 01:57:57 load: 12.98, 12.54, 13.60
+  Newton |F| 7.2e-29; Tol; 0 f64 Jacobians, 0 updates; 8065 unknowns, 0.2 s
+SOLVED D 3.05 Delta 2.48492716378791258222281157 M 128; constraint 6.5e-23, top quarter of harmonics 2.6e-19, series ends: centre 4.6e-39, light cone 1.5e-43
+1.78 s wall, 3.00 s user, 85096 kB
+rc 0
+== new5/shoot/target/quick/rtshoot newton out/v192.rts out/good.rts 01:57:59 load: 12.98, 12.54, 13.60
+  Newton |F| 1.1e-28; Tol; 0 f64 Jacobians, 0 updates; 13441 unknowns, 0.9 s
+SOLVED D 3.05 Delta 2.48492716378791258222281157 M 192; constraint 2.6e-27, top quarter of harmonics 6.1e-28, series ends: centre 2.3e-49, light cone 7.4e-54
+4.65 s wall, 8.86 s user, 172896 kB
+rc 0
+== new5/shoot/target/quick/rtshoot newton states/a4.rts out/good.rts --jac=f64 01:58:03 load: 13.46, 12.65, 13.63
+  Newton |F| 3.4e-13 4.5e-24 2.3e-30; Tol; 1 f64 Jacobians, 1 updates; 3025 unknowns, 1.8 s
+SOLVED D 4 Delta 3.44545240222782134997151187 M 48; constraint 5.6e-13, top quarter of harmonics 1.7e-11, series ends: centre 2.2e-51, light cone 2.8e-42
+2.10 s wall, 6.69 s user, 56864 kB
+rc 0
+== new5/shoot/target/quick/rtshoot newton states/a6.rts out/good.rts --jac=f64 01:58:05 load: 13.91, 12.76, 13.66
+  Newton |F| 6.2e-10 1.3e-18 2.3e-24 3.8e-31; Tol; 1 f64 Jacobians, 2 updates; 3025 unknowns, 1.9 s
+SOLVED D 6 Delta 3.00948322049297423149619450 M 48; constraint 9.7e-17, top quarter of harmonics 4.0e-14, series ends: centre 1.4e-52, light cone 2.0e-52
+2.17 s wall, 7.05 s user, 57948 kB
+rc 0
+== new5/shoot/target/quick/rtshoot newton states/a10.rts out/good.rts --jac=f64 01:58:08 load: 13.91, 12.76, 13.66
+  Newton |F| 2.1e-15 1.7e-22 3.3e-24 1.8e-27 1.1e-30; Tol; 1 f64 Jacobians, 2 updates; 3025 unknowns, 2.0 s
+SOLVED D 10 Delta 2.52107891956194448317050565 M 48; constraint 3.4e-22, top quarter of harmonics 1.0e-16, series ends: centre 4.9e-47, light cone 1.4e-46
+2.27 s wall, 7.68 s user, 57796 kB
+rc 0
+#### the placed nodes at M 192, from the M 48 solution
+== new5/shoot/target/quick/rtshoot regrid out/w/s48_3.05.rts out/k192.rts --M=192 01:58:10 load: 13.75, 12.74, 13.65
+  M 192, nodes [0.02124269684019082, 0.1549958267658233, 0.2887489566914557, 0.4225020866170884, 0.5562552165427208, 0.6900083464683533, 0.8237614763939858, 0.9575146063196184]
+0.10 s wall, 0.18 s user, 18884 kB
+rc 0
+== new5/shoot/target/quick/rtshoot newton out/k192.rts out/k192s.rts --jac=f64 01:58:10 load: 13.75, 12.74, 13.65
+  Newton |F| 2.0e-6 1.2e-12 1.5e-18 1.1e-22 1.0e-28; Tol; 1 f64 Jacobians, 3 updates; 12097 unknowns, 208.2 s
+SOLVED D 3.05 Delta 2.48492716378791258222281157 M 192; constraint 1.9e-27, top quarter of harmonics 7.0e-28, series ends: centre 4.3e-55, light cone 9.0e-56
+211.80 s wall, 803.92 s user, 652616 kB
+rc 0
+done

@@ -1,0 +1,75 @@
+Waiting for a line matching '^done' in new/solves1.txt
+new/solves1.txt has a line matching '^done', after 1m58s at 23:07 UTC
+  done
+== nice -n 10 new/shoot/target/quick/rtshoot newton states/rt1_D3.05_M64.rts out/m64-dtn.rts --ends=dtn 23:07:18 load: 10.80, 12.95, 16.01
+  Newton |F| 1.1e-5 1.1e-11 3.4e-14 1.7e-16 8.6e-19 8.4e-21 6.6e-23 1.7e-26 1.5e-28 1.5e-28; Floor { cut: 6.170854890367085, dz: 6.337199354794596e-28 }; 2 f64 Jacobians, 7 updates; 4033 unknowns, 11.5 s
+SOLVED D 3.05 Delta 2.48492716378791258222498172 M 64; constraint 1.4e-9, top quarter of harmonics 7.5e-11, series ends: centre 2.8e-24, light cone 6.1e-31
+11.81 s wall, 43.96 s user, rc 0
+== nice -n 10 new/shoot/target/quick/rtshoot newton states/rt1_D3.05_M64.rts out/m64-dd.rts --ends=dd 23:07:29 load: 11.11, 12.95, 15.97
+  Newton |F| 1.1e-5 1.1e-11 2.4e-14 2.1e-16 5.8e-19 3.5e-21 2.8e-23 1.3e-25 1.5e-28 1.5e-28; Floor { cut: 3.3833705357142856, dz: 6.096431287085854e-28 }; 2 f64 Jacobians, 7 updates; 4033 unknowns, 12.6 s
+SOLVED D 3.05 Delta 2.48492716378791258222498172 M 64; constraint 1.4e-9, top quarter of harmonics 7.5e-11, series ends: centre 2.8e-24, light cone 6.1e-31
+12.90 s wall, 48.57 s user, rc 0
+== nice -n 10 new/shoot/target/quick/rtshoot regrid out/rt1_D3.05_M48-f64.rts out/n48.rts --nodes=0.05,0.15,0.28,0.42,0.56,0.7,0.82,0.91 23:07:42 load: 10.29, 12.68, 15.84
+0.09 s wall, 0.16 s user, rc 0
+== nice -n 10 new/shoot/target/quick/rtshoot resid out/rt1_D3.05_M48-f64.rts 23:07:42 load: 10.29, 12.68, 15.84
+D 3.05 M 48 nodes [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8] steps [3, 3, 4, 5, 4, 3, 5]
+  block 0: 3.1e-29 2.6e-31 2.0e-31 8.1e-31 4.1e-31 4.5e-31 2.9e-31
+  block 1: 2.0e-31 2.1e-31 4.2e-31 5.9e-31 7.1e-31 4.9e-31 6.9e-31
+  block 2: 9.9e-31 3.2e-31 3.6e-31 4.9e-31 9.3e-31 6.7e-31 7.5e-31
+  block 3: 4.4e-31 1.8e-31 3.7e-31 4.4e-31 3.8e-31 4.6e-31 4.9e-31
+  block 4: 2.5e-31 4.1e-31 3.9e-31 5.3e-31 2.7e-31 2.2e-31 2.5e-31
+  block 5: 2.0e-31 4.5e-31 5.2e-31 2.8e-31 3.1e-31 1.9e-31 1.9e-31
+  block 6: 1.4e-31 4.1e-31 3.8e-31 2.5e-31 2.6e-31 2.7e-31 2.8e-31
+  block 7: 9.9e-32 2.6e-31 3.3e-31 1.7e-31 1.8e-31 2.4e-31 2.5e-31
+  block 8: 5.5e-29 2.3e-30 1.8e-30 4.4e-31 4.2e-31 3.6e-31 3.1e-31
+  phase 1.1e-30; max|F| 5.47e-29; Delta 2.48492716378791551371692286
+  constraint 1.2e-6, top quarter of harmonics 4.5e-8, series ends: centre 3.1e-24, light cone 2.3e-30
+0.18 s wall, 0.26 s user, rc 0
+== nice -n 10 new/shoot/target/quick/rtshoot resid out/n48.rts 23:07:43 load: 10.29, 12.68, 15.84
+D 3.05 M 48 nodes [0.05, 0.15, 0.28, 0.42, 0.56, 0.7, 0.82, 0.91] steps [3, 4, 6, 6, 5, 6, 7]
+  block 0: 0.0e0 0.0e0 0.0e0 0.0e0 0.0e0 0.0e0 0.0e0
+  block 1: 1.1e-25 3.4e-26 4.5e-26 2.7e-25 2.9e-25 1.3e-25 1.6e-25
+  block 2: 8.9e-31 2.7e-31 3.0e-31 1.1e-30 1.0e-30 6.4e-31 7.7e-31
+  block 3: 7.8e-31 2.7e-31 2.9e-31 9.5e-31 1.1e-30 5.7e-31 7.3e-31
+  block 4: 4.7e-31 4.1e-31 3.6e-31 4.4e-31 6.1e-31 2.7e-31 2.7e-31
+  block 5: 2.5e-31 3.7e-31 3.8e-31 4.4e-31 4.5e-31 3.4e-31 3.4e-31
+  block 6: 5.1e-29 1.9e-30 1.5e-30 4.4e-31 4.4e-31 4.6e-31 3.8e-31
+  block 7: 1.2e-31 3.0e-31 3.0e-31 1.6e-31 1.5e-31 2.1e-31 2.2e-31
+  block 8: 0.0e0 0.0e0 0.0e0 0.0e0 0.0e0 0.0e0 0.0e0
+  phase 1.1e-30; max|F| 2.92e-25; Delta 2.48492716378791551371692286
+  constraint 1.1e-6, top quarter of harmonics 1.0e-7, series ends: centre 5.0e-48, light cone 9.4e-58
+0.19 s wall, 0.29 s user, rc 0
+== nice -n 10 new/shoot/target/quick/rtshoot newton out/n48.rts out/n48-80.rts --kc=80 --ks=80 23:07:43 load: 10.29, 12.68, 15.84
+  Newton |F| 2.9e-25 3.3e-29; Tol; 1 f64 Jacobians, 0 updates; 3025 unknowns, 2.3 s
+SOLVED D 3.05 Delta 2.48492716378791551371692289 M 48; constraint 1.1e-6, top quarter of harmonics 1.0e-7, series ends: centre 5.0e-48, light cone 9.4e-58
+2.48 s wall, 8.79 s user, rc 0
+== nice -n 10 new/shoot/target/quick/rtshoot newton out/n48.rts out/n48-60.rts --kc=60 --ks=60 23:07:45 load: 10.29, 12.68, 15.84
+  Newton |F| 2.9e-25 3.3e-29; Tol; 1 f64 Jacobians, 0 updates; 3025 unknowns, 2.0 s
+SOLVED D 3.05 Delta 2.48492716378791551371692289 M 48; constraint 1.1e-6, top quarter of harmonics 1.0e-7, series ends: centre 8.3e-36, light cone 9.3e-44
+2.25 s wall, 7.86 s user, rc 0
+== nice -n 10 new/shoot/target/quick/rtshoot newton out/n48.rts out/n48-50.rts --kc=50 --ks=50 23:07:48 load: 10.58, 12.70, 15.83
+  Newton |F| 2.9e-25 3.3e-29; Tol; 1 f64 Jacobians, 0 updates; 3025 unknowns, 2.1 s
+SOLVED D 3.05 Delta 2.48492716378791551371692289 M 48; constraint 1.1e-6, top quarter of harmonics 1.0e-7, series ends: centre 1.1e-29, light cone 1.5e-35
+2.28 s wall, 7.82 s user, rc 0
+== nice -n 10 new/shoot/target/quick/rtshoot newton out/n48.rts out/n48-40.rts --kc=40 --ks=40 23:07:50 load: 10.58, 12.70, 15.83
+  Newton |F| 7.8e-25 1.5e-29; Tol; 1 f64 Jacobians, 0 updates; 3025 unknowns, 1.7 s
+SOLVED D 3.05 Delta 2.48492716378791551371692280 M 48; constraint 1.1e-6, top quarter of harmonics 1.0e-7, series ends: centre 1.4e-23, light cone 5.1e-28
+1.85 s wall, 6.56 s user, rc 0
+== nice -n 10 new/shoot/target/quick/rtshoot regrid out/rt1_D3.05_M48-f64.rts out/r96.rts --M=96 23:07:52 load: 10.58, 12.70, 15.83
+0.01 s wall, 0.01 s user, rc 0
+== nice -n 10 new/shoot/target/quick/rtshoot regrid out/m64-dd.rts out/n96.rts --M=96 --nodes=0.05,0.15,0.28,0.42,0.56,0.7,0.82,0.91 23:07:52 load: 10.58, 12.70, 15.83
+0.12 s wall, 0.21 s user, rc 0
+== nice -n 10 new/shoot/target/quick/rtshoot newton out/n96.rts out/n96-f64.rts --ends=f64 23:07:52 load: 10.58, 12.70, 15.83
+  Newton |F| 2.3e-9 1.3e-18 2.3e-27 3.5e-29; Tol; 1 f64 Jacobians, 2 updates; 6049 unknowns, 24.9 s
+SOLVED D 3.05 Delta 2.48492716378791258222281157 M 96; constraint 2.9e-15, top quarter of harmonics 1.1e-14, series ends: centre 5.9e-48, light cone 2.9e-53
+25.57 s wall, 98.11 s user, rc 0
+== nice -n 10 new/shoot/target/quick/rtshoot newton out/n96.rts out/n96-dtn.rts --ends=dtn 23:08:17 load: 9.79, 12.30, 15.59
+  Newton |F| 2.3e-9 1.3e-18 2.3e-27 6.0e-29; Tol; 1 f64 Jacobians, 2 updates; 6049 unknowns, 24.1 s
+SOLVED D 3.05 Delta 2.48492716378791258222281157 M 96; constraint 2.9e-15, top quarter of harmonics 1.1e-14, series ends: centre 5.2e-48, light cone 1.3e-53
+24.74 s wall, 95.20 s user, rc 0
+== nice -n 10 new/shoot/target/quick/rtshoot newton out/n96.rts out/n96-dd.rts --ends=dd 23:08:42 load: 9.43, 12.05, 15.44
+  Newton |F| 2.3e-9 1.3e-18 2.3e-27 2.8e-29; Tol; 1 f64 Jacobians, 2 updates; 6049 unknowns, 27.5 s
+SOLVED D 3.05 Delta 2.48492716378791258222281157 M 96; constraint 2.9e-15, top quarter of harmonics 1.1e-14, series ends: centre 5.4e-48, light cone 7.5e-54
+28.10 s wall, 107.81 s user, rc 0
+== nice -n 10 new/shoot/target/quick/rtshoot newton out/r96.rts out/r96-dd.rts --ends=dd 23:09:10 load: 9.47, 11.82, 15.25
+  Newton |F| 3.3e-6 3.3e-6; Refused; 1 f64 Jacobians, 0 updates; 6049 unknowns, 28.4 s

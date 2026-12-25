@@ -1,0 +1,63 @@
+== n96-dtn halves 1 23:11:23 load: 14.69, 13.21, 15.32
+M 96, 6049 unknowns, kt 40, kc 80, ks 80, steps [3, 4, 6, 7, 9, 11, 16], 4 threads
+  plan    0.0872 s
+  residual    0.1405 s, serial    0.3192 s, max|F| 5.99e-29
+  prepare    0.0233 s
+  light cone's series    0.0308 s of one thread
+  double-double column by block (ms): 10.50 28.29 38.79 57.75 66.99 77.61 106.42 154.49 51.20; all columns 379.7 s of one thread
+  eight f64 columns by block (ms): 13.55 30.41 40.12 59.76 69.65 89.98 74.86 106.89 48.43; all columns 43.0 s of one thread
+  f64 Jacobian Fun<4>           with its staircase LU    15.520 s, solve   0.0227 s
+  f64 Jacobian Fun<8>           with its staircase LU    18.297 s, solve   0.0235 s
+== n96-dtn fft 1 23:12:04 load: 15.37, 13.57, 15.35
+  products by FFT: Ok(1.0) Ok(-1.0)
+M 96, 6049 unknowns, kt 40, kc 80, ks 80, steps [3, 4, 6, 7, 9, 11, 16], 4 threads
+  plan    0.1063 s
+  residual    0.1230 s, serial    0.3032 s, max|F| 5.99e-29
+  prepare    0.0289 s
+  light cone's series    0.0317 s of one thread
+  double-double column by block (ms): 11.55 30.10 38.49 56.89 67.50 89.32 110.01 153.69 70.19; all columns 397.8 s of one thread
+  eight f64 columns by block (ms): 13.16 30.02 39.74 59.93 69.36 89.80 110.70 125.66 49.94; all columns 47.6 s of one thread
+  f64 Jacobian Fun<4>           with its staircase LU    15.474 s, solve   0.0243 s
+  f64 Jacobian Fun<8>           with its staircase LU    17.641 s, solve   0.0228 s
+== n96-dtn dense 1 23:12:44 load: 14.98, 13.71, 15.32
+M 96, 6049 unknowns, kt 40, kc 80, ks 80, steps [3, 4, 6, 7, 9, 11, 16], 4 threads
+  plan    0.1041 s
+  residual    0.1358 s, serial    0.2958 s, max|F| 5.99e-29
+  prepare    0.0273 s
+  light cone's series    0.0286 s of one thread
+  double-double column by block (ms): 9.56 27.25 36.20 54.38 63.92 89.04 99.86 146.59 68.73; all columns 377.3 s of one thread
+  eight f64 columns by block (ms): 14.43 32.86 44.50 66.88 77.33 99.52 121.28 183.18 80.61; all columns 57.7 s of one thread
+  f64 Jacobian Fun<4>           with its staircase LU    14.752 s, solve   0.0231 s
+  f64 Jacobian Fun<8>           with its staircase LU    20.891 s, solve   0.0226 s
+== n96-dtn halves 2 23:13:27 load: 15.58, 14.07, 15.37
+M 96, 6049 unknowns, kt 40, kc 80, ks 80, steps [3, 4, 6, 7, 9, 11, 16], 4 threads
+  plan    0.1003 s
+  residual    0.1375 s, serial    0.2910 s, max|F| 5.99e-29
+  prepare    0.0270 s
+  light cone's series    0.0301 s of one thread
+  double-double column by block (ms): 10.16 28.51 37.96 57.15 66.52 74.85 102.57 148.29 58.78; all columns 372.7 s of one thread
+  eight f64 columns by block (ms): 13.42 30.07 40.20 43.59 67.04 90.71 96.52 160.75 76.04; all columns 49.2 s of one thread
+  f64 Jacobian Fun<4>           with its staircase LU    17.521 s, solve   0.0244 s
+  f64 Jacobian Fun<8>           with its staircase LU    21.292 s, solve   0.0239 s
+== n96-dtn fft 2 23:14:13 load: 15.40, 14.22, 15.36
+  products by FFT: Ok(1.0) Ok(-1.0)
+M 96, 6049 unknowns, kt 40, kc 80, ks 80, steps [3, 4, 6, 7, 9, 11, 16], 4 threads
+  plan    0.0901 s
+  residual    0.1055 s, serial    0.2892 s, max|F| 5.99e-29
+  prepare    0.0168 s
+  light cone's series    0.0311 s of one thread
+  double-double column by block (ms): 11.18 29.87 39.79 59.90 70.15 89.55 110.15 161.19 77.44; all columns 410.3 s of one thread
+  eight f64 columns by block (ms): 13.93 32.31 44.04 63.82 75.30 95.26 116.51 173.07 79.51; all columns 55.4 s of one thread
+  f64 Jacobian Fun<4>           with its staircase LU    17.658 s, solve   0.0241 s
+  f64 Jacobian Fun<8>           with its staircase LU    20.609 s, solve   0.0188 s
+== n96-dtn dense 2 23:14:59 load: 15.60, 14.44, 15.38
+M 96, 6049 unknowns, kt 40, kc 80, ks 80, steps [3, 4, 6, 7, 9, 11, 16], 4 threads
+  plan    0.0950 s
+  residual    0.1109 s, serial    0.2731 s, max|F| 5.99e-29
+  prepare    0.0252 s
+  light cone's series    0.0319 s of one thread
+  double-double column by block (ms): 10.69 29.17 38.76 53.49 46.34 86.70 107.71 157.47 79.27; all columns 383.3 s of one thread
+  eight f64 columns by block (ms): 16.10 38.48 51.49 79.55 84.54 110.01 134.76 195.86 82.06; all columns 63.7 s of one thread
+  f64 Jacobian Fun<4>           with its staircase LU    16.254 s, solve   0.0244 s
+  f64 Jacobian Fun<8>           with its staircase LU    22.851 s, solve   0.0254 s
+done

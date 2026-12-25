@@ -1,0 +1,72 @@
+#### the false-root rule: the default passes, a bar under the constraint must exit 1
+== lanes 8 nice -n 10 new3/shoot/target/quick/rtshoot newton out/w/s48_3.05.rts out/c0.rts 00:52:33 load: 11.70, 12.33, 12.65
+  Newton |F| 3.1e-29; Tol; 0 f64 Jacobians, 0 updates; 3025 unknowns, 0.0 s
+SOLVED D 3.05 Delta 2.48492716378791551371692286 M 48; constraint 1.2e-6, top quarter of harmonics 4.5e-8, series ends: centre 3.1e-24, light cone 2.3e-30
+0.29 s wall, 0.39 s user, 21656 kB
+rc 0
+== lanes 8 nice -n 10 new3/shoot/target/quick/rtshoot newton out/w/s48_3.05.rts out/c1.rts --constraint=1e-9 00:52:33 load: 11.70, 12.33, 12.65
+  Newton |F| 3.1e-29; Tol; 0 f64 Jacobians, 0 updates; 3025 unknowns, 0.0 s
+  a false root: the constraint is above 1.0e-9
+NOT SOLVED D 3.05 Delta 2.48492716378791551371692286 M 48; constraint 1.2e-6, top quarter of harmonics 4.5e-8, series ends: centre 3.1e-24, light cone 2.3e-30
+Command exited with non-zero status 1
+0.30 s wall, 0.40 s user, 22012 kB
+rc 1
+#### a wrong equation must not give the same Delta
+== lanes 8 nice -n 10 new3/shoot/target/quick/rtshoot newton out/w/s48_3.05.rts out/c2.rts --mutate=coef 00:52:34 load: 11.96, 12.38, 12.66
+  factors, 8 lanes, 2.67 s
+  Newton |F| 1.9e-4 9.1e-7 5.1e-10 8.0e-13 2.4e-15 2.8e-18 6.7e-21 2.1e-23 1.8e-25 1.5e-27 1.6e-29; Tol; 1 f64 Jacobians, 8 updates; 3025 unknowns, 3.2 s
+SOLVED D 3.05 Delta 2.48411414753867570311306365 M 48; constraint 9.5e-4, top quarter of harmonics 4.5e-8, series ends: centre 3.0e-24, light cone 2.3e-30
+3.48 s wall, 11.55 s user, 61304 kB
+rc 0
+== lanes 8 nice -n 10 new3/shoot/target/quick/rtshoot newton out/w/s48_3.05.rts out/c3.rts --mutate=cone 00:52:37 load: 11.96, 12.38, 12.66
+  factors, 8 lanes, 1.85 s
+  factors, 8 lanes, 1.74 s
+  factors, 8 lanes, 1.36 s
+  Newton |F| 8.5e-2 8.0e-2 7.8e-2 7.8e-2; Refused; 3 f64 Jacobians, 0 updates; 3025 unknowns, 5.2 s
+  Newton |F| 8.5e-2 8.0e-2 7.8e-2 7.8e-2; Refused; full Jacobians; 3025 unknowns, 27.0 s
+NOT SOLVED D 3.05 Delta 2.34066062116670225241468098 M 48; constraint 5.7e-1, top quarter of harmonics 1.1e-7, series ends: centre 3.1e-11, light cone 4.0e-12
+Command exited with non-zero status 1
+32.47 s wall, 122.27 s user, 148904 kB
+rc 1
+#### D 4, 6, 10: f64 against the exact Jacobian
+== lanes 8 nice -n 10 new3/shoot/target/quick/rtshoot newton states/a4.rts out/c_a4-f.rts --jac=f64 00:53:10 load: 11.79, 12.30, 12.63
+  factors, 8 lanes, 1.82 s
+  Newton |F| 3.4e-13 4.5e-24 2.3e-30; Tol; 1 f64 Jacobians, 1 updates; 3025 unknowns, 1.9 s
+SOLVED D 4 Delta 3.44545240222782134997151187 M 48; constraint 5.6e-13, top quarter of harmonics 1.7e-11, series ends: centre 2.2e-51, light cone 2.8e-42
+2.13 s wall, 7.46 s user, 61884 kB
+rc 0
+== lanes 8 nice -n 10 new3/shoot/target/quick/rtshoot newton states/a4.rts out/c_a4-d.rts --jac=full 00:53:12 load: 11.79, 12.30, 12.63
+  Newton |F| 3.4e-13 4.5e-26 2.6e-30; Tol; full Jacobians; 3025 unknowns, 23.2 s
+SOLVED D 4 Delta 3.44545240222782134997151187 M 48; constraint 5.6e-13, top quarter of harmonics 1.7e-11, series ends: centre 2.2e-51, light cone 2.8e-42
+23.43 s wall, 89.14 s user, 133124 kB
+rc 0
+== lanes 8 nice -n 10 new3/shoot/target/quick/rtshoot newton states/a6.rts out/c_a6-f.rts --jac=f64 00:53:35 load: 12.13, 12.34, 12.63
+  factors, 8 lanes, 1.84 s
+  Newton |F| 6.2e-10 1.3e-18 2.3e-24 3.8e-31; Tol; 1 f64 Jacobians, 2 updates; 3025 unknowns, 2.0 s
+SOLVED D 6 Delta 3.00948322049297423149619450 M 48; constraint 9.7e-17, top quarter of harmonics 4.0e-14, series ends: centre 1.4e-52, light cone 2.0e-52
+2.16 s wall, 7.55 s user, 61624 kB
+rc 0
+== lanes 8 nice -n 10 new3/shoot/target/quick/rtshoot newton states/a6.rts out/c_a6-d.rts --jac=full 00:53:37 load: 12.13, 12.34, 12.63
+  Newton |F| 6.2e-10 1.3e-18 4.6e-30; Tol; full Jacobians; 3025 unknowns, 24.0 s
+SOLVED D 6 Delta 3.00948322049297423149619450 M 48; constraint 9.7e-17, top quarter of harmonics 4.0e-14, series ends: centre 3.5e-52, light cone 5.4e-52
+24.28 s wall, 92.47 s user, 132136 kB
+rc 0
+== lanes 8 nice -n 10 new3/shoot/target/quick/rtshoot newton states/a10.rts out/c_a10-f.rts --jac=f64 00:54:02 load: 11.89, 12.27, 12.60
+  factors, 8 lanes, 2.12 s
+  Newton |F| 2.1e-15 1.7e-22 3.3e-24 1.8e-27 1.1e-30; Tol; 1 f64 Jacobians, 2 updates; 3025 unknowns, 2.3 s
+SOLVED D 10 Delta 2.52107891956194448317050565 M 48; constraint 3.4e-22, top quarter of harmonics 1.0e-16, series ends: centre 4.9e-47, light cone 1.4e-46
+2.53 s wall, 8.90 s user, 62164 kB
+rc 0
+== lanes 8 nice -n 10 new3/shoot/target/quick/rtshoot newton states/a10.rts out/c_a10-d.rts --jac=full 00:54:04 load: 11.74, 12.23, 12.59
+  Newton |F| 2.1e-15 1.4e-24 8.0e-31; Tol; full Jacobians; 3025 unknowns, 25.2 s
+SOLVED D 10 Delta 2.52107891956194448317050565 M 48; constraint 3.4e-22, top quarter of harmonics 1.0e-16, series ends: centre 2.8e-47, light cone 1.4e-46
+25.43 s wall, 96.73 s user, 134248 kB
+rc 0
+#### quad-double
+== lanes 8 nice -n 10 new3/shoot/target/quick/rtshoot newton out/w/s48_3.05.rts out/cq.rts --prec=q 00:54:30 load: 11.83, 12.22, 12.58
+  factors, 8 lanes, 1.84 s
+  Newton |F| 3.2e-29 3.5e-37 1.0e-44 1.4e-51 2.5e-58; Tol; 1 f64 Jacobians, 3 updates; 3025 unknowns, 3.1 s
+SOLVED D 3.05 Delta 2.48492716378791551371692286 M 48; constraint 1.2e-6, top quarter of harmonics 4.5e-8, series ends: centre 3.1e-24, light cone 2.3e-30
+3.37 s wall, 10.36 s user, 66236 kB
+rc 0
+done

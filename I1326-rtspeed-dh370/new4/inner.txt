@@ -1,0 +1,19 @@
+#### M 64: ends as in the bad run, inner nodes as in the good one
+== new4/shoot/target/quick/rtshoot newton out/sep.rts out/seps.rts --jac=f64 01:36:20 load: 14.53, 13.90, 13.60
+  Newton |F| 3.3e-6 3.3e-6; Refused; 1 f64 Jacobians, 0 updates; 4033 unknowns, 8.0 s
+NOT SOLVED D 3.05 Delta 2.48492716378791551371692286 M 64; constraint 3.7e-6, top quarter of harmonics 1.6e-32, series ends: centre 9.7e-11, light cone 6.4e-11
+Command exited with non-zero status 1
+8.44 s wall, 28.45 s user, 89896 kB
+rc 1
+#### M 64: ends as in the good run, inner nodes as in the bad one
+== new4/shoot/target/quick/rtshoot newton out/sep.rts out/seps.rts --jac=f64 01:36:28 load: 14.81, 13.96, 13.62
+  Newton |F| 2.3e-6 1.3e-12 1.9e-18 3.2e-23 3.3e-29; Tol; 1 f64 Jacobians, 3 updates; 4033 unknowns, 11.4 s
+SOLVED D 3.05 Delta 2.48492716378791258222498175 M 64; constraint 1.4e-9, top quarter of harmonics 5.0e-10, series ends: centre 4.6e-48, light cone 2.5e-58
+11.95 s wall, 41.92 s user, 87480 kB
+rc 0
+#### M 192: ends as in the bad run, inner nodes as in the good one
+== new4/shoot/target/quick/rtshoot newton out/sep.rts out/seps.rts --jac=f64 01:36:41 load: 15.03, 14.06, 13.66
+Command exited with non-zero status 124
+600.07 s wall, 2255.46 s user, 1088428 kB
+rc 124
+done

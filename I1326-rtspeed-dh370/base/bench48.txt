@@ -1,0 +1,13 @@
+M 48, 3025 unknowns, kt 40, kc 80, ks 80, steps [3, 3, 4, 4, 5, 7, 9], 4 threads
+  plan    0.0404 s
+  residual    0.0963 s, serial    0.1392 s, max|F| 3.44e-13
+  prepare    0.0261 s
+  double-double column by block (ms): 7.78 16.07 15.99 19.60 19.29 25.32 34.17 44.72 72.70; all columns 74.2 s of one thread
+  double-double Jacobian    19.670 s
+  double-double LU     0.687 s, pivots (0.0656632563225249, 50.86332951253121)
+  double-double solve    0.0284 s
+  f64 Jacobian Fu           5.105 s; with the staircase LU     3.603 s  max|J~ - J| 1.8e-11 of 4.1e1
+  f64 Jacobian Fun<4>       3.067 s; with the staircase LU     3.130 s  max|J~ - J| 1.7e-11 of 4.1e1
+  f64 Jacobian Fun<8>       3.681 s; with the staircase LU     3.772 s  max|J~ - J| 1.7e-11 of 4.1e1
+  f64 Jacobian Dtn<4>       5.694 s; with the staircase LU     5.536 s  max|J~ - J| 1.9e-11 of 4.1e1
+  f64 Jacobian Dtn<8>       6.436 s; with the staircase LU     5.313 s  max|J~ - J| 1.9e-11 of 4.1e1

@@ -1,0 +1,15 @@
+M 96, 6049 unknowns, kt 40, kc 80, ks 80, steps [5, 6, 7, 8, 9, 12, 16], 4 threads
+  plan    0.2065 s
+  residual    0.4862 s, serial    0.5668 s, max|F| 6.27e-12
+  prepare    0.1545 s
+  double-double column by block (ms): 25.02 86.18 101.18 115.36 114.88 117.86 163.98 217.58 181.23; all columns 694.2 s of one thread
+  double-double Jacobian   203.336 s
+  double-double LU     3.769 s, pivots (0.04495285133001337, 95.95557022933433)
+  double-double solve    0.0817 s
+  f64 Jacobian Fu          33.982 s; with the staircase LU    37.208 s  max|J~ - J| 9.8e-1 of 8.3e1
+  f64 Jacobian Fun<4>      31.152 s; with the staircase LU    27.893 s  max|J~ - J| 9.8e-1 of 8.3e1
+  f64 Jacobian Fun<8>      33.427 s; with the staircase LU    41.037 s  max|J~ - J| 9.8e-1 of 8.3e1
+  f64 Jacobian Dtn<4>      59.935 s; with the staircase LU    60.181 s  max|J~ - J| 1.6e-5 of 8.3e1
+  f64 Jacobian Dtn<8>      64.279 s; with the staircase LU    84.422 s  max|J~ - J| 1.6e-5 of 8.3e1
+bench96 rc 0
+ 14:36:12 up 25 days, 15:48,  2 users,  load average: 20.40, 19.95, 17.52

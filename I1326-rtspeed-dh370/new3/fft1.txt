@@ -1,0 +1,18 @@
+== bench M 192 halves 00:44:13 load: 14.06, 13.50, 12.96
+M 192, 13441 unknowns, kt 40, kc 80, ks 80, steps [5, 7, 9, 12, 16, 22, 26, 25], 4 threads
+  eight f64 columns by block (ms): 22.15 93.82 119.81 153.15 290.89 413.84 548.07 688.77 656.38 187.63; all columns 520.9 s of one thread
+== bench M 192 dense 00:45:53 load: 13.08, 13.23, 12.91
+M 192, 13441 unknowns, kt 40, kc 80, ks 80, steps [5, 7, 9, 12, 16, 22, 26, 25], 4 threads
+  eight f64 columns by block (ms): 37.85 151.69 223.64 284.68 375.18 493.04 678.28 537.75 504.93 144.62; all columns 565.9 s of one thread
+== bench M 192 fft 00:47:33 load: 13.73, 13.26, 12.95
+  products by FFT: Ok(1.0) Ok(-1.0)
+M 192, 13441 unknowns, kt 40, kc 80, ks 80, steps [5, 7, 9, 12, 16, 22, 26, 25], 4 threads
+  eight f64 columns by block (ms): 27.22 107.61 150.64 174.65 258.96 231.35 311.66 373.44 364.63 196.36; all columns 354.5 s of one thread
+== bench M 192 halves 00:49:13 load: 13.26, 13.21, 12.96
+M 192, 13441 unknowns, kt 40, kc 80, ks 80, steps [5, 7, 9, 12, 16, 22, 26, 25], 4 threads
+  eight f64 columns by block (ms): 20.01 87.36 107.59 134.55 179.03 212.98 305.38 371.75 370.81 171.31; all columns 317.1 s of one thread
+== bench M 192 fft 00:50:53 load: 11.53, 12.66, 12.79
+  products by FFT: Ok(1.0) Ok(-1.0)
+M 192, 13441 unknowns, kt 40, kc 80, ks 80, steps [5, 7, 9, 12, 16, 22, 26, 25], 4 threads
+  eight f64 columns by block (ms): 17.51 65.80 91.47 116.77 158.92 265.17 450.76 502.54 484.04 169.82; all columns 378.6 s of one thread
+done
