@@ -1,0 +1,1 @@
+{ echo "$(date -u '+%F %T') rtshoot-h walk walk/low st/g4.rts st/g6.rts st/g10.rts --to=14 --by=1/D --step=0.0625 --max_step=1"; RAYON_NUM_THREADS=4 nice -n 10 /usr/bin/time -f "%e s elapsed, %U s of CPU, peak %M KB" bin/rtshoot-h walk walk/low st/g4.rts st/g6.rts st/g10.rts --to=14 --by=1/D --step=0.0625 --max_step=1 --prec=d; echo "rc $?"; } > log/walk_low.log 2>&1

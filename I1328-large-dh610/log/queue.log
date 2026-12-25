@@ -13,3 +13,15 @@
 2026-12-25 02:27:11 start 7: ./cut.sh h dirs40 st/d40_31.rts st/d40_31f.rts --prec=q --weak=66 --iter=2 --cut=1e-31 --dirs=log/dirs_d40.csv
 2026-12-25 02:29:47 rc 0 of 7
 2026-12-25 02:29:47 start 8: ./cut.sh h d40_coef /home/nathan/Source/out-rtC/hs2/d40n_M32.rts st/d40_coef.rts --prec=d --weak=110 --iter=12 --cut=1e-2,1e-3,1e-7,1e-8,1e-9,1e-14 --mutate=coef --dirs=log/dirs_d40_coef.csv; ./cut.sh h d40_coef_qd st/d40_coef.rts st/d40_coef_qd.rts --prec=q --weak=66 --iter=8 --cut=1e-19,1e-25,1e-31 --mutate=coef --dirs=log/dirs_d40_coef_qd.csv
+2026-12-25 02:44:52 rc 0 of 8
+2026-12-25 02:44:52 start 9: ./cut.sh h d40M48_dd /home/nathan/Source/out-rtC/hs/d40_M48.rts st/d40M48_dd.rts --prec=d --weak=170 --iter=12 --cut=1e-2,1e-3,1e-7,1e-8,1e-9,1e-14 --dirs=log/dirs_d40M48_dd.csv
+2026-12-25 03:00:12 rc 0 of 9
+2026-12-25 03:00:12 start 10: ./cut.sh h d40M48_qd st/d40M48_dd.rts st/d40M48_qd.rts --prec=q --weak=66 --iter=8 --cut=1e-19,1e-25,1e-31 --dirs=log/dirs_d40M48.csv
+2026-12-25 03:00:21 rc 0 of 10
+2026-12-25 03:00:22 start 11: ./walk.sh h own "12 14 16.7825 20.043653 23.82972 28.059543 33.088922 40.020065" st/g4.rts st/g6.rts st/g10.rts
+2026-12-25 03:04:36 rc 0 of 11
+2026-12-25 03:04:36 start 12: ./cut.sh h d100_dd st/d100_M32.rts st/d100_dd.rts --prec=d --weak=200 --iter=12 --cut=1e-2,1e-3,1e-5,1e-7,1e-8,1e-9,1e-11,1e-14 --dirs=log/dirs_d100_dd.csv
+2026-12-25 03:08:11 rc 0 of 12
+2026-12-25 03:08:11 start 13: { echo "$(date -u '+%F %T') rtshoot-h walk walk/low st/g4.rts st/g6.rts st/g10.rts --to=14 --by=1/D --step=0.0625 --max_step=1"; RAYON_NUM_THREADS=4 nice -n 10 /usr/bin/time -f "%e s elapsed, %U s of CPU, peak %M KB" bin/rtshoot-h walk walk/low st/g4.rts st/g6.rts st/g10.rts --to=14 --by=1/D --step=0.0625 --max_step=1 --prec=d; echo "rc $?"; } > log/walk_low.log 2>&1
+2026-12-25 03:23:55 rc 0 of 13
+2026-12-25 03:23:55 start 14: O=5 ./walk.sh h own "15.5 17.629495 20.043653 23.82972 28.059543 33.088922 40.020065"

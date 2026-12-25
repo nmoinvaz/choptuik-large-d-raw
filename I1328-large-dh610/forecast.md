@@ -143,3 +143,21 @@ closer states, not another cut.
 From D 4, 6, 10 (RT's own, no mapped state) to 12, 14, 16.78, 20.04, 23.83, 28.06, 33.09, 40.02: cubic in 1/D from the last four, each solved down to
 1e-29. Expected start errors: 1e-2 at D 12 (the risk), 1e-3 at 14, then falling below 1e-4. 8 min a point, 1.1 h. Delta within 1e-13 of delta_all.csv,
 constraint below 1e-14. It fails if a stage does not end; then closer points.
+
+### M 48 at D 40.02, double-double from the mapped start hs/d40_M48 (03:03 UTC, log/cut_d40M48_dd.log): poor
+
+|F| of that start is 1.6e-8 (its map is an older one; the M 32 map has 5e-14). It ends at Delta 1.888451664489, 1.7e-12 low, constraint 1.2e-13.
+Next (job 12): start M 48 from the solved M 32 state with zeros in harmonics 17 to 24. Forecast: Delta within 1e-14, constraint below 1e-17.
+
+### The walk from D 4, 6, 10: first jump failed (03:04 UTC, log/cut_own_12_dd.log)
+
+D 12 from a parabola in 1/D through D 4, 6, 10 starts 5e-2 off (Delta 0.03 high), 5 times my forecast, and stops at stage 1e-8: same cause as D 36 (e^2 > s).
+Next (job 13): up to D 14 RT's plain Newton with everything in, which works there (singular values 1e-7 at D 6, 1e-10 at 10), in steps of D
+from 0.06 with the last four states; then the cut method from those. Forecast: 15 steps, 10 min, Delta within 1e-13 of the table at D 12 and 14.
+
+### D 100 from the mapped start, double-double: score (03:08 UTC, log/cut_d100_dd.log)
+
+Solved, 214 s: Delta 1.74502648443282311963, delta_all.csv ...8231125426: 7.1e-18 (forecast 1e-14). Constraint 5.9e-20. The smallest singular value
+is 4e-46 (forecast 1e-29, wrong): 32 directions lie below 1e-30, all of d4 at the center, then none up to 8e-16. d4(0) of harmonic 0.5 is about 1 there
+and moves Delta by 4 per unit, so in double-double it is the start's own value. The double-double residual (1e-33) over 1e-46 says nothing, so
+the estimate needs quad-double (job 15, stages 1e-31, 1e-34, 1e-38). Forecast: Delta unchanged to 1e-16, estimate below 1e-12.

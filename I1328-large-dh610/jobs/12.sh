@@ -1,1 +1,1 @@
-./walk.sh h own "12 14 16.7825 20.043653 23.82972 28.059543 33.088922 40.020065" st/g4.rts st/g6.rts st/g10.rts
+./cut.sh h d100_dd st/d100_M32.rts st/d100_dd.rts --prec=d --weak=200 --iter=12 --cut=1e-2,1e-3,1e-5,1e-7,1e-8,1e-9,1e-11,1e-14 --dirs=log/dirs_d100_dd.csv

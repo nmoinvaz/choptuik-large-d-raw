@@ -12,3 +12,6 @@
 - 2026-12-25 01:44 planted D 10 from 1e-7: 27 digits. queue.sh running D 20 planted, then D 40, 100; an rtshoot-b job of mine ran beside from 01:26 to 01:45 (5 threads), ended
 - 2026-12-25 02:13 D 40.02 solved in 84 s (dd); qd down to 1e-31 stable, 1e-33 breaks. Predictor in 1/D. D 100 and D 36 queued
 - 2026-12-25 02:25 D 36 from D 20+30 failed at stage 1e-9 (start 6e-3 off). Queue: t5's three checks at D 40 (jobs 7-10), D 100 (11), walk from D 4, 6, 10 (12)
+- 2026-12-25 03:00 M 48 at D 40 from the mapped start poor (1.7e-12, the map's own error); will start it from the M 32 solution. The walk from D 4, 6, 10 is running (job 11), then D 100 (12), M 48 (13)
+- 2026-12-25 03:08 D 100 solved in dd from the mapped start: 7e-18 from delta_all.csv, constraint 5.9e-20, 214 s; low walk (plain Newton D 10 to 14) running
+- 2026-12-25 03:24 plain walk reached D 14 (945 s); cut walk from 11, 12.5, 14 to 15.5 ... 40 running (job 14)
