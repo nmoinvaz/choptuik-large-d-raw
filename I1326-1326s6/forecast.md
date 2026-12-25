@@ -23,3 +23,15 @@ Pilot (two points): P1 = D 82 on M 32 from D 63, 68, 74. P2 = D 74 on M 48 from 
 - walk down at 32 points, D 68 63 58 54 50 47 45 40 35, 1 thread: about 35 min a point, so D 45 by 23:30. Delta at 32 points within
   2e-3 of the 48-point values (1.6779, 1.7193 at D 68, 63; about 1.869 at D 50; 1.933 at D 46).
 - 48 points at D 74 from the 32-point state: Delta 1.6359223 +- 1e-6 (the march's extrapolation).
+
+## Scores, 2026-12-25 20:59 UTC
+
+- P1 (D 82, 32 points): Delta 1.5897371 against 1.5897 +- 1e-4, hit. Time about 17 min against 10, miss.
+- P2 (D 74, 48 points): Delta 1.6359223235 against 1.6359223 +- 1e-6, hit. Time over 4 h of attempts against 40 min, a large miss;
+  the solve that worked took 6890 s from a start extrapolated from the march states.
+- Down walk: D 68 to 54 took 1900 to 2500 s a point against 35 min, hit. Delta within 2e-3 of the 48-point values, hit.
+
+## Added 2026-12-25 20:59 UTC
+
+- D 63 with the last node 0.8 added: Delta moves by less than 1e-7 from 1.7192818723319; 1 h at 1 thread.
+- D 120 on 48 points: Delta within 5e-5 of the 32-point 1.4557179; 2 to 3 h at 2 threads.
