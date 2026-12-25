@@ -186,3 +186,8 @@
 
 ## F30, written 11:51: lsgrid.py for 8, half-width 1.5, 7 by 7
 - Winding +1 or -1 round the edge: better than even, since the linear step at the start is about 0.23. 20 min.
+
+## F31, written 12:12: 8 at D 74, M 25 J 130; M 17 J 150; second start
+- M 25: |R| below 5e-14, Delta 1.63557 +- 3e-4 (7 moved +1.9e-4 from M 21 to 25), A 6.1025 to 6.1035. 20 min.
+- J 150 at M 17: Delta within 2e-5 of 1.63555820.
+- ls.py from the center-held blend of 5,6,7 (lr8s, not from any 8 state) ends on Delta 1.63555820 within 1e-6: even chance.

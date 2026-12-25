@@ -33,13 +33,13 @@ def show(tag, t, x, g):
     print(f"{tag}: |g| {np.linalg.norm(g):.3e}  |R| {np.linalg.norm(s.res(x)):.3e}  t {t[0]:+.4e} {t[1]:+.4e}  Delta {h['Delta']:.8f}  A {abs(Y[0]):.5f}  h3 {abs(Y[1] / Y[0]):.4f}  {time.time() - t0:.0f} s", flush=True)
 t = np.array([float(v) for v in kw.get("shift", "0,0").split(",")]); x, g, n, Hi = inner(t, z0 + V @ t / D, U.T @ R, bordered(z0)); Hi = bordered(x); show("start", t, x, g); print(f"   strong miss at the start {n:.1e}", flush=True); delta = float(kw.get("delta", 0.1))
 for it in range(int(kw.get("it", 30))):
-    if np.linalg.norm(g) < 1e-13: break
+    if np.linalg.norm(g) < float(kw.get("tol", 1e-13)): break
     Mg = Hi[N:, N:]; dt = -np.linalg.solve(Mg, g); want = np.linalg.norm(dt)
     print(f"   dg/dt singular values {' '.join(f'{v:.2e}' for v in np.linalg.svd(Mg, compute_uv=False))}; the 2 by 2 Newton step is {want:.2e}, radius {delta:.1e}", flush=True)
     if want > delta: dt *= delta / want
     y, h, m, H2 = inner(t + dt, x + Hi[:N, N:] @ dt / D, g + Mg @ dt, Hi)
     if m < 1e-12 and np.linalg.norm(h) < np.linalg.norm(g):
-        good = np.linalg.norm(h) < 0.5 * np.linalg.norm(g); t, x, g = t + dt, y, h; Hi = bordered(x); show(f"it {it}", t, x, g); delta = delta * 2 if good else delta
+        good = np.linalg.norm(h - g - Mg @ dt) < 0.25 * np.linalg.norm(Mg @ dt); t, x, g = t + dt, y, h; Hi = bordered(x); show(f"it {it}", t, x, g); delta = delta * 2 if good else delta
         if "out" in kw: np.savez(kw["out"], M=M, J=J, a=A, e=e, x=x)
     else:
         print(f"   it {it}: refused (inner miss {m:.1e}, |g| {np.linalg.norm(h):.3e})  {time.time() - t0:.0f} s", flush=True); delta = min(delta, np.linalg.norm(dt)) / 4
