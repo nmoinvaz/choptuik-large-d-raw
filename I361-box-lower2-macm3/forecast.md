@@ -43,3 +43,14 @@ At 1/4000 the disc is 12.5 half widths, so degree 9 would put about 0.09 into Z.
 
 Score p6 (23:24): closes, Z 0.9013 at (67, 1) (forecast 0.90), r in [1.0e-13, 5.2e-12]. Time 19 min against 8: the
 machine also runs another job's solver on 3 threads and two more Python runs.
+
+Score p15 (23:40): closes, Z 0.9429 at (67, 1) (forecast 0.93 to 0.98), Delta(1/250) = 1.68463267045. So e = 1/250
+closes, as forecast for the disc 1/4000. Time 15 min.
+
+## F2, the queue and the stop (23:41)
+
+- `queue.sh`: intervals 7 to 14 of the same cut, disc 1/2000 up to e = 0.00376 and 1/4000 above. All close, Z from
+  0.90 to 0.94. 8 runs of 13 to 16 min: about 01:45.
+- Above 1/250: a center on [1/250, 41/10000] (degree 9, J_c 80). At J 66 on the disc 1/4000, Lemma 1's q is 0.91 at
+  e = 0.00403 and 0.93 at 0.0041, so it fails somewhere in [0.0040, 0.0041]. Z is not near 1 there (0.95). Center:
+  about 20 min.

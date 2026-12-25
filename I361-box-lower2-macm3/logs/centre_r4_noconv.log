@@ -1,0 +1,31 @@
+start 2026-12-24 23:40:53 args centre --amin=1/250 --bmax=41/10000 --JC=80 --cdeg=9 --out=/Users/nathan/Source/out-361low2/centre_r4.json.gz
+Traceback (most recent call last):
+  File "/Users/nathan/Source/out-361low2/old_program/nk_box_second.py", line 1396, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/nathan/Source/out-361low2/old_program/nk_box_second.py", line 1391, in main
+    make_centre(cfg.out, cfg.J, cfg.M, cfg.L, Fraction(cfg.amin), Fraction(cfg.bmax), cfg.cdeg); return 0
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/out-361low2/old_program/nk_box_second.py", line 1167, in make_centre
+    import conv
+ModuleNotFoundError: No module named 'conv'
+        0.29 real         0.23 user         0.04 sys
+            51560448  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                5676  page reclaims
+                  44  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   3  voluntary context switches
+                  45  involuntary context switches
+          1188014950  instructions retired
+           520796179  cycles elapsed
+            34406856  peak memory footprint
+exit 1
+end 2026-12-24 23:40:53
