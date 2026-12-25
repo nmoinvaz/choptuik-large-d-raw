@@ -69,3 +69,10 @@ Scored F11 18:09: met. M 17: a 0.028 J 170 1.6348565072, a 0.030 J 170 1.6348567
 ## F13, written 18:09: profile test (ninth_check.py, M 21 against M 25) and walk of 9, M 17 J 150, D 76 to 97
 - Differs from 1 to 8 by 10 times its M change: better than even (nearest is 8, about 0.25; own change about 1e-3).
 - Walk: 10 min a point; Delta falls with D, as solution 8's.
+
+## F14, written 19:03: solution 8 walked from D 130 to infinity, M 21 J 130, a 0.030 (ninth_walk.py, predictor from its own states)
+- Nine points, 5 to 10 min each at 2 threads, 1 to 1.5 h, peak 5 GiB. Stops after 4 refused points. Every point taken with |R| below 1e-12.
+- No forecast of the limit is made here: the coordinator holds one, and this solve does not read it.
+
+## F15, written 19:11: a second route to infinity, M 17 J 150, other steps in D, from the M 17 states of 8
+- Ends at infinity within 1e-3 of the M 21 J 130 walk (M 17 to 21 moved 8 by 2e-4 at D 130). 1 to 1.5 h, 3 GiB.
