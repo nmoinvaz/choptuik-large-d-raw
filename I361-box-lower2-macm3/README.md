@@ -8,7 +8,14 @@ records of I361-box-lower-macm3 (branch `wip/i361-box-lower2`; a copy is in `old
 | files | what |
 |---|---|
 | `centre_r3.json.gz` | center of the range [21/6250, 1/250] |
-| `box_r4` | interval records above e = 9/2500 |
-| `logs` | every run, with its command, exit code and `/usr/bin/time` |
+| `centre_r4.json.gz` | center of the range [1/250, 41/10000] |
+| `box_r4` | interval records above e = 9/2500: intervals 6 to 15 of 16 on [21/6250, 1/250] |
+| `box_r5` | interval records above e = 1/250, and the controls on the upper one |
+| `cover` | the joins of all ranges, and the three mutations of the join check |
+| `logs` | every run, with its command, exit code and `/usr/bin/time`; `disc_J*` are the disc steps alone |
 | `forecast.md` | forecasts and scores |
-| `drive.sh`, `diag`, `old_program` | what started the runs, the forecast model, the program |
+| `queue.sh`, `after.sh`, `drive.sh` | what started the runs |
+| `diag` | forecast model, node residuals, `disc_only.py` and `scan_lemma.sh` (where Lemma 1 stops) |
+| `old_program` | the program |
+
+The other ranges of `cover` are in I361-box-lower-macm3.
