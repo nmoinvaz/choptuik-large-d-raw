@@ -308,3 +308,12 @@ Own short test (t5 step 3), real leg from the stored arc end with --mutate=ballm
 
 Scored 09:25 UTC, ballmid control (unit i360s5-ballmid, real leg from the arc end, 485 s): d2check exit 1 (hit), worst midpoint ratio 122, the four entries 122/114/91/55 and 24 entries over 1, the same as the stored box (hit, 100 to 150), W05 end gap against the FD 6.74e-10 (hit, 5e-10 to 9e-10), control (x 1 + 5e-9) 4.8e-9, time 485 s (forecast 700 to 1000 s: missed, the machine was less loaded than for the fixed run's 1065 s). So the old code at the box level gives the stored failure and the fixed code removes it, from the same start and the same finite difference. mulmid.py: exit 0 (series 2.67e-9, poly 2.67e-9, loop 0 of the relative radius), --mutate=shift exit 1, --mutate=enclose exit 1.
 Full run i360s5-boxfix started 09:14:54 UTC; at 09:24 the ray leg is at step 100 (585 s). Expected end about 18:00 UTC (8.8 h, range 16:30 to 23:30).
+
+10:23 UTC check of the full run: ray step 600 (t 0.103668, h 2.23e-04) at 4064 s; the stored order-22 run had the same t, h and radii (state 1.30e-17, V0 8.29e-16, W 8.15e-12) at 4646 s. So the fixed run is on the same path; the end estimate stays 8.8 h (about 18:00 UTC), the pace so far points to 15:30 to 18:00.
+
+Scored 15:25 UTC 25 Dec, the full order-22 rerun with the fixed code (unit i360s5-boxfix, 09:14:54 to 15:19:04 UTC, box 21839 s; orders [28,22], steps [2336, 999, 117], mutate []): all five rc as forecast (box 0, d2check 0, d2check --mutate=fd 1, selftest 0, sets check 0).
+- constants within 2% of the stored ones: HIT (q radius 2.280e-22 equal, V radius 4.314e+03 equal, W radius 1.192e+26 against 1.205e+26 = 1.1%; same as the j22 box); centre c within 1e-40: HIT (6e-62); V within 1e-20: HIT (5e-27).
+- d2check exit 0: HIT; worst midpoint ratio 1.39e-4 (within a factor 3 of 1.3e-4: HIT); 0 of 126 over 1: HIT; the four entries 1.39e-4, 1.12e-4, 9.66e-5, 9.26e-5; --mutate=fd exit 1: HIT; selftest exit 0: HIT; sets check PASS with its five mutations failing: HIT.
+- time: forecast 8.8 h (7 to 14 h): MISSED, 6.07 h box + 4 min checks (the machine was lighter than for the 24924 s run, and the ray leg ran 12% faster at equal steps).
+- W05 end gap against the finite difference from the new run's own arc end: not measured (no arc-end checkpoint kept); the d2check ratio and the real-leg tests above stand in for it.
+New file sha256 prefix fa0fe2d860fbfb7c.
