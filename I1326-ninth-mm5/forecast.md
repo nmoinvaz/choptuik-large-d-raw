@@ -27,3 +27,18 @@ Scored F4 (in part) 16:20: jstep at J 130 is -4.3e-3 (forecast below 1e-4: misse
 ## F5, written 16:20: lad2.sh, J 150
 - M 17 -> 21 moves Delta by under 1e-3, 21 -> 25 by under 5e-4. a 0.033 within 1e-4 of a 0.030. a 0.025 needs J 170 and comes within 1e-3.
   J 170 at M 17 within 1e-5 of J 150. About 1 h.
+
+Scored F5 (in part) 16:57: the padded M 21 state has |R| 25; the reduction from it walked away (killed at Delta 1.624 and still moving), and the
+center-held solve stalled at 3.3e-6. Walk of 8 (F2): 7 points to D 130; at D 170 the reduction stalls in the weak directions from the predictor. Stopped.
+
+## F6, written 16:57: ninth_lift.py to M 21 (new harmonics first), then weak2 solve
+- |R| after the new harmonics below 0.1: even chance. Then a root within 1e-3 of 1.634852: better than even. 30 min.
+
+## F7, written 16:57: second start of 9 at J 150 from 6, 7, 8 only, law 1/(n+2) (no state of 9)
+- A root with Delta 1.634852 within 1e-5 and A 6.34817: even chance. 40 to 60 min.
+
+Scored F6 17:11: met in part. M 21 J 150 root: |R| 7.3e-14, Delta 1.64037006, A 6.3410498, jstep +5.4e-6. M 17 -> 21 moves Delta by
++5.5e-3, far above the 1e-3 forecast (solution 8 moved 3.4e-5).
+
+## F8, written 17:11: M 25 J 150 from the M 21 root, same route
+- Delta within 1e-3 of 1.64037 (so M 17 was the coarse one): even chance. About 30 min.
