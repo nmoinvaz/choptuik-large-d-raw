@@ -136,6 +136,7 @@ Times are UTC. The command is the arguments of `rtshoot modes` unless it names a
 | jobs/90_d3003_M48.log | `box/d4_M16.rts --scan=0.7,0.7,1 --coarse=60,1e-38` | 13:20:13 | D 4 M 16; exit 1 |
 | jobs/92_ring.log | `box/d4_M16.rts --beyn=0.18,0,0.24,0.12,32,0` | 13:28:25 | D 4 M 16; exit 0 |
 | jobs/92_ring.log | `box/d4_M16.rts --beyn=0.55,0,0.5,0.2,32,0` | 13:29:32 | D 4 M 16; exit 0 |
+| jobs/94_ring3003.log | `box/solved_M48.rts --beyn=1.275,0,1.225,0.25,64,0 --plan_tol=1e-42` | 13:41:56 | D 3.003 M 48; exit 0 |
 | modes.log | `d4_M32` |  | D 4 M 32; no exit code (stopped or running) |
 | pole_d4_M16.log | `got/d4_M16.rts --box=0.085,0.125,0.48,0.52 --trend=1` | 00:59:13 | D 4 M 16; box 0.085..0.125 + (0.48..0.52)i: -1; exit 0 |
 | ref.log | `got/d4_M16.rts --vectors=bey/v_d4_M16.bin --refine=2 --out=bey/r_d4_M16.bin` | 01:17:39 | D 4 M 16; 9 vectors; exit 0 |
