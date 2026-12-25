@@ -1,0 +1,4 @@
+source ~/Source/out-1326n9/env.sh; cd ~/Source/out-1326n9/raw
+cp ~/Source/out-1326n9/*.log ~/Source/out-1326n9/*.sh I1326-ninth-mm5/ 
+[ -f I1326-ninth-mm5/README.md ] || printf '%s\n' '# I1326-ninth-mm5: a ninth echoing solution by the series around the center, and solution 8 in D' '' 'Machine: mm5 (macmini-m5-pro)' 'Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1326' '' 'Runs of solver/inner_conv/ (branch wip/i1326-ninth). Numerical evidence.' '' 'd74/: the start and solve of solution 9 at D 74. ladder9/: its sizes and map parameters. walk8/: solution 8 in D.' 'forecast.md: each long run, written before it, and its score. scripts/: helpers.' > I1326-ninth-mm5/README.md
+python3 make_index.py >/dev/null && git add I1326-ninth-mm5 INDEX.md && git commit -qm "I1326-ninth-mm5: ${1:-progress}" && git pull -q --rebase && git push -q origin HEAD:main; echo rc=$?; git log --oneline -1; git config user.email; du -sh I1326-ninth-mm5
