@@ -1,0 +1,18 @@
+Fri Dec 25 05:27:41 PM UTC 2026
+setup prop J=8 N=30 K=64 m=30: exit 0: J=8 N=30 K=64 m=30 prec=128: monodromy |M|_F 3.4240e+03, max entry radius 2.41e-15, Frobenius radius 3.65e-14  (13 s)
+  check                                                        exit 0 (want 0)  ok   PASS check
+  check --mutate=dropentry                                     exit 1 (want 1)  ok   FAIL check (mutation dropentry)
+  taylor                                                       exit 0 (want 0)  ok   PASS taylor
+  taylor --mutate=norem                                        exit 1 (want 1)  ok   FAIL taylor (mutation norem)
+  rescheck                                                     exit 0 (want 0)  ok   PASS rescheck
+  rescheck --mutate=halve                                      exit 1 (want 1)  ok   FAIL rescheck (mutation halve)
+  plant                                                        exit 0 (want 0)  ok   PASS plant
+  plant --mutate=noresolvent                                   exit 1 (want 1)  ok   FAIL plant (mutation noresolvent)
+  planted weak coupling (closes)                               exit 0 (want 0)  ok   PASS planted
+  planted beta 3 (closes, 2 outside)                           exit 0 (want 0)  ok   PASS planted
+  planted beta 3 (closes, 2 outside) --mutate=nosuper          exit 1 (want 1)  ok   FAIL planted (mutation nosuper)
+  planted beta 3 (closes, 2 outside) --mutate=dropcell         exit 1 (want 1)  ok   AssertionError: the profile's cells do not cover [0, pi]
+  planted beta 300 (refused, counts differ)                    exit 0 (want 0)  ok   PASS planted
+PASS controls
+END rc 0
+Fri Dec 25 05:32:45 PM UTC 2026
