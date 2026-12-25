@@ -1,0 +1,32 @@
+2026-12-25 15:45:38 load average: 7.17, 14.20, 17.82; busy: 300% choptuik-dh610-i1328s3-me2 0;98% no localsearch-3;
+  states: 5 form A, 0 form S (D )
+guess at D 100.0 from 5 states, D 82.0000 .. 105.0000, degree 4 in 1/n; degree 3 differs by 3.23e-09 (unknowns), 2.51e-09 (Delta)
+  41 Taylor steps; the guess's max |F| per block 3.7e-13 5.6e-13 1.1e-12 2.3e-12 4.3e-12 3.6e-11 3.7e-56
+  p1's harmonics 5-13 at the guess's values (kfreeze 3 with the held offset)
+  ladder stage 0: dd residual, at most 12 steps
+  start: max |F| 3.594e-11, Delta 1.745026484403812888599590138895582525888
+  it 0 starts 15:45:44 UTC
+  it 0: |F| 3.594e-11 -> 1.276e-21, |dz| 4.69e-11, dDelta +2.970e-11, lam 1, Delta's gain 5.13e+08, gain |F| 6.55e-13, 4.3 s (J and solves 4 s), Delta 1.745026484433511390709728313861329436734
+  it 1 starts 15:45:48 UTC, predicted end 15:45 UTC (4 s)
+  it 1: |F| 1.276e-21 -> 1.212e-29, |dz| 7.29e-15, dDelta +1.443e-15, lam 1, Delta's gain 5.13e+08, gain |F| 6.22e-21, 4.7 s (J and solves 5 s), Delta 1.745026484433512833361012950073317768771
+  end state: qd max |F| 1.094e-29; Delta's first-order bound gain |F| 5.61e-21 (gain 5.13e+08, the last step's Jacobian)
+  the full system (kfreeze 13) at the held solution: max |F| 4.302e-23, first-order dDelta -6.858e-13 (Delta's gain sum |dDelta/dF| 1.17e+20)
+  converged; Delta 1.745026484433512833361012950073317768771; saved /home/nathan/Source/out-1328d/bench/g100_B/jump_s_D100.0000.npz
+{'rc': 0, 'wall': 23.2, 'cpu': 67.0, 'peak_mb': 226, 'kinds': {'residual_s': {'n': 6, 'mean': 1.749, 'total': 10.5}, 'jacobian_s': {'n': 3, 'mean': 4.04, 'total': 12.1}, 'dd_solve': {'n': 5, 'mean': 0.029, 'total': 0.1}}, 'start_utc': '2026-12-25 15:45:39'}
+rc 0 of jump 15:46:02
+release_joint from jump_s_D100.0000.npz: D 100, Delta 1.745026484433512833361012950073317768771, harmonics 5..31, target Jacobian qq, inner dd, od residual
+  inner solve at the state's held values: converged in 2 steps (|F| 1.22e-59), target |F| 4.30e-23, Delta 1.745026484433512833361013508406511754932 (30 s)
+  outer 0 starts 15:46:32 UTC
+    target |F| 4.30e-23, largest harmonic step 4.45e+01 (45 s)
+    trial lam 1: inner NOT converged in 1 steps, target |F| 4.30e-23 against 4.30e-23 (97 s)
+    trial lam 0.5: inner NOT converged in 1 steps, target |F| 4.30e-23 against 4.30e-23 (149 s)
+    trial lam 0.25: inner NOT converged in 1 steps, target |F| 4.30e-23 against 4.30e-23 (203 s)
+    trial lam 0.125: inner NOT converged in 1 steps, target |F| 4.30e-23 against 4.30e-23 (253 s)
+    trial lam 0.0625: inner NOT converged in 1 steps, target |F| 4.30e-23 against 4.30e-23 (306 s)
+    trial lam 0.03125: inner NOT converged in 1 steps, target |F| 4.30e-23 against 4.30e-23 (359 s)
+  outer 0: target |F| 4.30e-23 -> 4.30e-23, largest harmonic step 4.45e+01 (full step's dDelta +1.68e-11), lam 0, Delta 1.745026484433512833361013508406511754932 (358.8 s)
+  outer step rejected: not released
+{'rc': 1, 'wall': 389.1, 'cpu': 846.0, 'peak_mb': 387, 'kinds': {'residual_s': {'n': 59, 'mean': 5.396, 'total': 318.4}, 'jacobian_s': {'n': 9, 'mean': 7.741, 'total': 69.7}, 'dd_solve': {'n': 17, 'mean': 0.024, 'total': 0.4}, 'QDLu': {'n': 1, 'mean': 0.079, 'total': 0.1}, 'qd_solve': {'n': 1, 'mean': 0.002, 'total': 0.0}}, 'start_utc': '2026-12-25 15:46:02'}
+rc 1 of release_joint 15:52:31
+2026-12-25 15:52:31 load average: 7.60, 9.24, 14.18; busy: 299% choptuik-dh610-i1328s3-me2 0;
+end

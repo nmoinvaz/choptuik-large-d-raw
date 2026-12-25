@@ -111,3 +111,9 @@
 2026-12-25 14:20:24 start 56: ./cut.sh z strong_20.043653_qd st/n_20.043653_d_dd.rts st/x.rts $A --cut=1e-14,1e-18,1e-22 --mutate=strong
 2026-12-25 14:34:12 rc 0 of 56
 2026-12-25 14:34:12 start 57: ./checks5.sh z n 100 48 24
+2026-12-25 14:50:38 rc 0 of 57
+2026-12-25 15:23:53 start 58: ./cut.sh z n_100_48m_qd st/n_100_48m_dd.rts st/n_100_48m_qd.rts --prec=q --chord=1e-20 --inner=1e-20 --weak=100 --iter=6 --plan_tol=1e-42 --kt=50 --kc=90 --ks=90 --cut=1e-14,1e-36,1e-40,1e-44,1e-48,1e-52,1e-20 --dirs=log/dirs_n_100_48m.csv
+2026-12-25 15:37:58 rc 0 of 58
+2026-12-25 15:37:58 start 59: ./walk5.sh z n "105 110 115 122 130 140 150"
+2026-12-25 15:42:35 rc 0 of 59
+2026-12-25 15:42:35 start 60: ./cut.sh z n_100_48w_qd st/n_100_48_dd.rts st/n_100_48w_qd.rts --prec=q --chord=1e-20 --inner=1e-20 --weak=100 --iter=6 --plan_tol=1e-42 --kt=50 --kc=90 --ks=90 --cut=1e-14,1e-40,1e-44,1e-48,1e-52,1e-20 --dirs=log/dirs_n_100_48w.csv

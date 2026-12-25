@@ -357,3 +357,65 @@ states. Instead (jobs/56.sh): "zero", no cut, from the walk's own predictions at
 the same with mu's direction left out as well, forecast: off by 1e-9 or more.
 Scored 14:22: e comes back. Delta minus delta_all.csv after the cuts 1e-36, 1e-40, 1e-44, 1e-48, 1e-52, 1e-55: 1.3e-9, 7.4e-11, 1.1e-14, 5.9e-16, 4.8e-17, 5.2e-17; 7e-17 from
 the walk's own solution at the same cut (forecast 1e-17). The solve finds Delta, not the predictor. Its basin at D 100 is between 1e-8 and 1e-6 in Delta.
+
+## The center series beyond the cone (t5's idea, 14:39)
+At D 100 the cone is u = 1.2/98 = 0.01224, so u = 0.03 is xi = 1.565 and the series' radius 0.069 is xi = 2.37. Test: center series of the walk's solved
+state (M 32) to order 100 in u, 400 bits, coefficients of d4 by harmonic times 0.03^j; the same with 1e-3 added to one harmonic (1.5, 2.5, 3.5) of d4(0).
+Forecast: the solved state's fall as (0.03/0.069)^j = 0.435^j until the errors it carries show; a change of 1e-3 along harmonic h brings a part sigma_h * 1e-3 * 2.45^j,
+which passes the falling part at j about 62 (1.5), 67 (2.5), 71 (3.5), so t5's order 60-100 is enough, and the size at j = 100 is about 1e-8 (1.5), 1e-12 (2.5), 1e-15 (3.5).
+The top harmonics grow first: (m xi/2mu)^2j / (j! (nu+1)...(nu+j)) reaches about 1e40 at j 70 for harmonic 15.5, 1e7 at j 16 for 5.5. Then the second
+step: the singular values of "orders J..J+k of d4 are zero" for the weak directions. Dropped if the moved states' tails do not grow, or if those singular values are
+no better than the light cone's.
+Scored 14:46: solved falls at 0.44-0.46 an order where the state is clean (D 20.04, 30.46): right. The moved ones grow far faster than sigma * 2.45^j (1e-12 in
+harmonic 1.5 shows at j 12, not 1e-3 at j 62): wrong on the safe side; the singular part in xi has exponent i m/mu, whose coefficients carry e^(pi m / 2 mu) (reason proposed, not tested).
+Not forecast: the D 100 M 32 state's own series grows from j 6 (harmonics above 10 are aliases, 1e-13).
+
+## --tail=J in rtshoot (14:46)
+After each solve of the strong directions, the amplitudes of the directions below the cut come from "order J in u of d4 is zero" (M conditions) by Newton with finite differences on the
+center data only; the whole state moves along the directions, the strong solve then removes the square. Reason: planted returns above. Forecast at D 100, M 32, cut 1e-20 (32 left out):
+J 8, 10, 12: Delta - table 1e-10, 1e-12, 1e-14 (10 to 100 times the error of harmonic 1.5: 3e-11, 2e-13, 3e-14), from a start moved by 1e-6 in Delta as well, which the cuts alone cannot do.
+Control: --mutate=tail (the order-J coefficient set to 1e-3, not 0) must move Delta by more than 1e-8.
+(14:53, before the first run; option is --centre=J.) In double-double, one cut in the gap (1e-14 to 1e-28): only the subspace of the weak directions matters, not their sizes, so
+double-double is enough at D 100. M 48, J 12 and 20: Delta 2 to 5 e-13 and below 1e-16 off the table, two or three Jacobians of 60 s each. Control --mutate=centre from the planted start: 1e-7 to 1e-6 off.
+--centre=J at D 100 M 32, J 8 and 12: refuted (15:17): Newton's step 4e0 and 9e-3, no solve. Cause measured (scratch/ldump.py): slope of the order-12 coefficient along the true weak direction (harmonic 1.5,
+0.09 of d4) is 1e-4, along d4(0) alone 2e3. The test of 14:40 moved d4 alone, which breaks the strong equations.
+Test of the true directions to order 100: forecast (first reasoning again): the change along harmonic 1.5 x 0.03^j falls like the solution's to about j 50 and grows after j ~ 60 = log(1/2.9e-44)/log(5.6); earlier by the
+factor e^(pi m/mu) if the singular part has it (j ~ 40).
+(15:18) t5's window test, D 100 M 32, all of d2, d3, d4, mu moved along the true singular directions (state st/n_100_qd.rts), order 60, 66, 72, moves 1e-10 and 1e-6 of the direction. Forecast:
+change of the order-J coefficient (x (1.2/98)^J, so 1 at the cone) per unit = singular value x 5.66^J within a factor 10: harmonic 1.5 (2.9e-44) 4e1 at 60, 1e6 at 66, 4e10 at 72 (units of the cone's radius: these x the falling
+factor 5.66^-J of the disc). One Newton step on the 5 lowest directions returns a planted 1e-10 to 1e-14 or better; a planted 1e-6 to about 1e-10. Control at order 12: no return.
+Rounding: strong residual 1e-58 at best x 5.66^J, against 2.9e-44 x move: a move of 1e-10 is seen with 4 digits, of the third direction (7.5e-48) with 1.
+Result of t5's window test (15:23, log/order_100.log): FAILS at order 60 to 72 as well. The change per unit, at the cone's radius, is 1e33 to 1e35 at order 60 for every direction alike, not 1e-44 to 1e-59: the directions of
+harmonics 13.5 and 1.5 have the same size to a factor 30. The solution's own coefficient is 8e14 at order 60. Reading: on M 32 points the products fold harmonics above 16 back (1e-13 of the state, order one of a direction), so the
+discrete solution's series has a smaller radius than the cone's; the growth is that of the fold, not of the light cone. A row at order J therefore measures aliasing. Line stopped.
+
+### Job 58: M 48 at D 100, start moved 1e-8 in Delta (forecast 15:23, 3 threads, 35 min)
+Delta - table: 7e-11 at the cut 1e-40, 1e-14 at 1e-44, 6e-16 at 1e-48, 5e-17 at 1e-52, as at M 32 to a factor 3 (the weak directions of low harmonics do not depend on M). Constraint 5e-26 (M 32: 1.2e-16).
+### Job 59: the walk past 100, M 32 (forecast, 3 threads, 330 s and 430 MB a point)
+Next singular values from the fits D 82-100 (mu 0.2 digits per unit of D, harmonic 1.5 0.34): mu 4e-41, 4e-42, 4e-44, 1e-45, 1e-47, 1e-49 at D 105, 110, 122, 130, 140, 150; harmonic 1.5 6e-46, 1e-47, 8e-52, 2e-54, 7e-58, 3e-61.
+|Delta - table|: below 1e-15 to D 122, 1e-14 at 130, 1e-13 at 140, 1e-12 to 1e-11 at 150 (the predictor's own error there); the solve's own estimate passes 1e-8 at D 105 and 1e-6 at D 130.
+### Global series in RT's variables (scratch/rtser.py), D 100 (15:26); stop 18:30 UTC if Delta is not within 1e-8 of the table
+J 2 to 12 leave one direction with singular value 1e-6 to 1e-12 (mean of d2, d3, with harmonic 0.5 of d4 and mu): no root found. Expected: below the order where singular value x 5.66^J reaches 1 (53 to 58) the truncated system has the free
+direction of the formal series in 1/D. Forecast: from J 60 on the smallest singular value rises to 1e-4 or more, Newton converges from the state's first orders, Delta within 1e-6 at H 8 and 1e-10 at H 16.
+Job 58 stopped (15:37): its double-double part went from the moved start straight to the cut 1e-10 and ended 1.65e-4 off in Delta, so the start was spoiled before the quad-double cuts. My choice of cuts, not M 48. Rerun after the walk from st/n_100_48_dd.rts, not moved.
+## Benchmark RT against Gundlach's form, D 100 and D 1000 (2026-12-25 15:43; t5, for Nathan; cap 17:15)
+Set-up: M 32 in both, 4 threads pinned to P cores (taskset -c 0,2,4,6), one at a time. Gundlach's form: form_s.py jump, D 100's stored recipe (mob 8, ks 820, kc 146, kt 36), quad-double Jacobian and solve, octo-double residual, all harmonics free from the start (no pins).
+Two starts, D 100 left out of both. A: each form's own neighbors (RT 14 walk states, Gundlach the integer D 94 to 106). B: the same five D in both forms, 82 86 90 95 105, degree 4. A's guess may be within 1e-12 before any step, so A alone would time the predictor.
+| | RT | Gundlach |
+|---|---|---|
+| guess's Delta error, A / B | 3e-13 / 1e-9 | 1e-14 / 1e-9 |
+| seconds to the first Delta within 1e-12, B | 200 | 60 |
+| seconds to the end | 290 | 150 |
+| Newton steps | 25 (3 Jacobians) | 5 (5 Jacobians) |
+| seconds per Jacobian / per factorization | 60 / 60 | 12 / 3 |
+| peak memory MB | 430 | 700 |
+| final Delta minus the table | 1e-16 | 1e-16 (M 32's own cut) |
+D 1000: Gundlach M 32 solves in 400 s to 1e-12, 900 s to the end, difference 1e-20 or less at the table's harmonics. RT: the mapped start holds Delta to 1e-8; the cut 1e-10 leaves 32 directions out, |F| falls to 1e-25, Delta stays the start's to 1e-9; the cut at 1e-40 fails or changes nothing.
+Digits RT needs at D 1000 (item 3): 200 to 300, two shapes 100 apart.
+## Last node nearer to the center, quad-double, good starts (2026-12-25 15:53; t5's (a))
+Start: the solved states with the outer nodes dropped (scratch/drop_nodes.py; exact, no regrid). M 32, no cut, one full Jacobian a step.
+Series order at the cone for last terms below 1e-60: .9 / .8 / .7 / .6: D 40 90 / 160 / 240 / 340; D 100 100 / 200 / 320 / 480.
+Smallest singular value at D 100: 9e-40, 2e-31, 8e-24, 5e-19 (04:05's values). 1-norm 2e7, 2e13, 3e19, 2e26.
+Newton's noise in the weak directions = 1e-65 x norm / sigma: D 100 2e-18, 1e-21, 4e-23, 4e-21. So .7 is the best, 4 to 5 digits over .9, not 16.
+Predictions: D 40 solves uncut on all four (it does on .9). D 100 uncut: each of them keeps |F| at its floor from the solved state; from the predicted
+start bench/rt100_B (|F| 1e-5) none converges without a cut, since the first step is |F| / sigma. At .7 the lowest cut can be 1e-24 with nothing left out.

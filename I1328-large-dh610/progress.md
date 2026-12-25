@@ -43,3 +43,6 @@
 - 2026-12-25 13:28 UTC: walk solved D 100 (13:26); --inner added; testing whether the weak directions break the constraint
 - 2026-12-25 14:20 UTC: control at D 100 (prediction moved in Delta): 1e-6 fails at the cut 1e-40 (step accepted at 1/32), 1e-8 comes back to 7.4e-11 at 1e-40, lower cuts running; D 4, 6, 10 return their digits; cli tests 7 of 7
 2026-12-25 14:36 note, tables and CSVs committed; all five lints exit 0; tip sent to t5. Next: the center-series test, then M 48 and 24 at D 100 (job 57 running).
+2026-12-25 14:46 center-series test done: moved states' series grow, solved one's falls; d4's tail returns planted harmonics at D 30.46. Next --tail=J in strong.rs.
+2026-12-25 15:17 CORRECTION: tail3's moved states moved d4(0) alone, off the light cone's regularity; along the true weak direction the order-12 coefficient is 1e6-1e7 times less sensitive; --centre=J at J 4-12 fails (steps 1e-2 to 1). t5 told.
+2026-12-25 16:43 benchmark (1) sent (RT 202 s against Gundlach 27 s pinned, 805 s to harmonic 11); radius of the cone series 0.935 to 0.484 from D 20 to 105; layouts .8 and .7 judged by three numbers; Gundlach at D 1000 running since 16:33 (cap 17:03).

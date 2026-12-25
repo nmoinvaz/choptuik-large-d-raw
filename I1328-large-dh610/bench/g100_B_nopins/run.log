@@ -1,0 +1,13 @@
+2026-12-25 15:43:11 load average: 10.91, 18.20, 19.49; busy: 434% no auto;298% choptuik-dh610-i1328s3-me2 0;298% choptuik-dh610-i1328s3-me2 0;
+args --states /home/nathan/Source/choptuik-large-d-raw/T140-win/chain_d6/anm_pin3_D82.0000.npz,/home/nathan/Source/choptuik-large-d-raw/T140-win/chain_d6/anm_pin3_D86.0000.npz,/home/nathan/Source/choptuik-large-d-raw/T140-win/chain_d6/anm_pin3_D90.0000.npz,/home/nathan/Source/choptuik-large-d-raw/T140-win/chain_d6/anm_pin3_D95.0000.npz,/home/nathan/Source/choptuik-large-d-raw/T140-win/chain_d6/anm_pin3_D105.0000.npz, --deg 4 --D 100.0 --kfreeze none --mob 8 --ks 820 --kc 146 --delta fit --jac qq --res od --tol 1e-40 --delta_tol 0 --it_max 12 --ham 0 --disc 0
+  states: 5 form A, 0 form S (D )
+guess at D 100.0 from 5 states, D 82.0000 .. 105.0000, degree 4 in 1/n; degree 3 differs by 3.23e-09 (unknowns), 2.51e-09 (Delta)
+  41 Taylor steps; the guess's max |F| per block 3.7e-13 5.6e-13 1.1e-12 2.3e-12 4.3e-12 3.6e-11 3.7e-56
+  start: max |F| 3.594e-11, Delta 1.745026484403812888599590138895582525888
+  it 0 starts 15:43:27 UTC
+  it 0: |F| 3.594e-11 -> 3.594e-11, |dz| 2.90e-01, dDelta +1.701e-11, lam 0, Delta's gain 4.63e+14, gain |F| 1.66e+04, 95.0 s (J and solves 46 s), Delta 1.745026484403812888599590138895582525888
+  end state: od max |F| 3.594e-11; Delta's first-order bound gain |F| 1.66e+04 (gain 4.63e+14, the last step's Jacobian)
+  NOT converged; Delta 1.745026484403812888599590138895582525888; saved /home/nathan/Source/out-1328d/bench/g100_B/jump_s_D100.0000.npz
+{'rc': 1, 'wall': 114.1, 'cpu': 294.6, 'peak_mb': 349, 'kinds': {'residual_s': {'n': 12, 'mean': 5.635, 'total': 67.6}, 'QDLu': {'n': 1, 'mean': 0.067, 'total': 0.1}, 'dd_solve': {'n': 1, 'mean': 0.03, 'total': 0.0}, 'qd_solve': {'n': 1, 'mean': 0.002, 'total': 0.0}}, 'start_utc': '2026-12-25 15:43:12'}
+rc 1 15:45:06
+2026-12-25 15:45:06 load average: 9.06, 15.37, 18.32; busy: 299% choptuik-dh610-i1328s3-me2 0;73% no auto;

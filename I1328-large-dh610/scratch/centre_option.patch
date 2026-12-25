@@ -1,0 +1,280 @@
+diff --git a/solver/rt/shoot/src/galerkin.rs b/solver/rt/shoot/src/galerkin.rs
+index 21490073d..b301fa05a 100644
+--- a/solver/rt/shoot/src/galerkin.rs
++++ b/solver/rt/shoot/src/galerkin.rs
+@@ -97,6 +97,11 @@ impl<'a, P: Precision<Native>, const B: usize> Galerkin<'a, P, B> {
+         split::<P>(&x)
+     }
+ 
++    /// the harmonics of a field of omega_4 at the points of t, by rising harmonic
++    pub fn odd(&self, f: impl Fn(usize) -> P::Scalar) -> Vec<P::Scalar> {
++        self.basis[1].1.iter().map(|e| P::dot(e.iter().enumerate().map(|(j, &v)| (v, f(j))))).collect()
++    }
++
+     /// what unknown i is: its place, field and harmonic
+     pub fn name(&self, i: usize) -> String {
+         let Some(b) = self.cols.iter().rposition(|c| c.1 <= i).filter(|_| i + 1 < self.n) else { return "mu".into() };
+diff --git a/solver/rt/shoot/src/main.rs b/solver/rt/shoot/src/main.rs
+index 417383769..fae826270 100644
+--- a/solver/rt/shoot/src/main.rs
++++ b/solver/rt/shoot/src/main.rs
+@@ -1587,14 +1587,15 @@ fn run() -> Result<bool, String> {
+         Some("wsrc") => MUT_WSRC,
+         Some("eps") => MUT_EPS,
+         Some("strong") => strong::MUT_STRONG,
+-        Some(k) => return Err(format!("--mutate={k}: coef, cone, early, wsrc, eps or strong")),
++        Some("centre") => strong::MUT_CENTRE,
++        Some(k) => return Err(format!("--mutate={k}: coef, cone, early, wsrc, eps, strong or centre")),
+     };
+     let known = [
+         "jac", "ends", "lanes", "jkt", "jks", "kt", "kc", "ks", "plan_tol", "iter", "prec", "mutate", "slow", "M", "nodes", "to",
+         "step", "min_step", "max_step", "var", "order", "theta", "err", "jump", "constraint", "constraint_ratio", "top", "Ms",
+         "tail", "kmax", "ks_max", "steps", "ends_in", "keep", "fix", "near", "slope", "det", "vars", "root",
+         "rates", "tol", "scan", "box", "trend", "beyn", "out", "vectors", "refine", "poly", "poly_bar", "span", "lu",
+-        "harm", "cut", "weak", "sweeps", "last", "chord", "inner", "perturb", "stage", "dirs", "by", "taper",
++        "harm", "cut", "weak", "sweeps", "last", "chord", "inner", "perturb", "stage", "dirs", "by", "taper", "centre",
+     ];
+     if let Some(k) = kw.keys().find(|k| !known.contains(&k.as_str())) {
+         return Err(format!("unknown option --{k}"));
+diff --git a/solver/rt/shoot/src/strong.rs b/solver/rt/shoot/src/strong.rs
+index 80d9a7985..fc6201180 100644
+--- a/solver/rt/shoot/src/strong.rs
++++ b/solver/rt/shoot/src/strong.rs
+@@ -13,6 +13,10 @@ use rayon::prelude::*;
+ 
+ type Vecs<P> = Vec<Vec<<P as Precision<Native>>::Scalar>>;
+ 
++fn split<P: Precision<Native>>(x: &[P::Scalar]) -> Vec<Vec<f64>> {
++    (0..P::PARTS).map(|q| x.iter().map(|&v| P::part(v, q)).collect()).collect()
++}
++
+ fn dot<P: Precision<Native>>(a: &[P::Scalar], b: &[P::Scalar]) -> P::Scalar {
+     P::dot(a.iter().copied().zip(b.iter().copied()))
+ }
+@@ -131,7 +135,141 @@ fn weak<P: TransposeSolve<Native>>(f: &Factors<P>, v: &mut Vecs<P>, sweeps: usiz
+ }
+ 
+ /// mu's direction left out with the weak ones, the control of the cut
+-pub const MUT_STRONG: u8 = 3;
++pub const MUT_STRONG: u8 = 5;
++/// the centre series' conditions dropped, the control of --centre
++pub const MUT_CENTRE: u8 = 6;
++
++/// y of a y + b = 0, a by columns, by elimination with the largest entry left as the pivot; rows without a pivot are not used.
++/// The entries of a column grow with its harmonic, to 1e25 times the smallest, so scaled rows would lose the small ones.
++fn eliminate<P: Precision<Native>>(mut a: Vecs<P>, mut b: Vec<P::Scalar>) -> Vec<P::Scalar> {
++    let (n, m) = (a.len(), b.len());
++    let (mut rows, mut cols): (Vec<usize>, Vec<usize>) = ((0..m).collect(), (0..n).collect());
++    let mut done = vec![];
++    for _ in 0..n {
++        let (mut r, mut c) = (0, 0);
++        for (p, &i) in rows.iter().enumerate() {
++            for (q, &j) in cols.iter().enumerate() {
++                if hi::<P>(a[j][i]).abs() > hi::<P>(a[cols[c]][rows[r]]).abs() {
++                    (r, c) = (p, q);
++                }
++            }
++        }
++        let (i, j) = (rows.swap_remove(r), cols.swap_remove(c));
++        let x = a[j][i];
++        let s = rsqrt::<P>(x * x);
++        let inv = s * s * x;
++        for &k in &rows {
++            let f = a[j][k] * inv;
++            for &c in &cols {
++                a[c][k] = a[c][k] - f * a[c][i];
++            }
++            b[k] = b[k] - f * b[i];
++        }
++        done.push((i, j, inv));
++    }
++    let mut y = vec![P::ZERO; n];
++    for (p, &(i, j, inv)) in done.iter().enumerate().rev() {
++        let rest = P::dot(done[p + 1..].iter().map(|q| (a[q.1][i], y[q.1])));
++        y[j] = -((b[i] + rest) * inv);
++    }
++    y
++}
++
++/// The amplitudes along the weak directions from the centre: the series in xi^2 of a solution that is regular past the light
++/// cone has a larger radius than the cone's, and of any other one the cone's, so the coefficient of order `order` of omega_4^-
++/// is zero to (1.2 / 0.069 / (D - 2))^order of the wrong amplitude. One equation for each harmonic of t.
++struct Centre<'a, P: Precision<Native>, const B: usize> {
++    g: &'a Galerkin<'a, P, B>,
++    eq: Box<dyn Fn(usize) -> Rt<B> + Sync + 'a>,
++    /// the orders J gone through, all of them at the start and the last one after it
++    orders: Vec<usize>,
++}
++
++impl<P: Precision<Native>, const B: usize> Centre<'_, P, B> {
++    fn load(&self, x: &[P::Scalar]) -> ([Fl<P::V, B>; 3], P::Scalar) {
++        let z = self.g.state(&split::<P>(x).iter().map(|v| &v[..]).collect::<Vec<_>>());
++        let at = |i: usize| P::load_field::<B>(&z.iter().map(|p| &p[i * 8 * B..(i + 1) * 8 * B]).collect::<Vec<_>>());
++        ([at(0), at(1), at(2)], P::new(&z.iter().map(|p| *p.last().unwrap()).collect::<Vec<_>>()))
++    }
++
++    fn value(&self, eq: &Rt<B>, x: &[P::Scalar]) -> Vec<P::Scalar> {
++        let (z, mu) = self.load(x);
++        let f = eq.centre(&z, P::splat(mu), &Rate::ZERO)[eqs::D4][eq.kc];
++        self.g.odd(|j| P::field_get(&f, j))
++    }
++
++    fn slope(&self, eq: &Rt<B>, x: &[P::Scalar], q: &[P::Scalar]) -> Vec<P::Scalar> {
++        let ((z, mu), (dz, dmu)) = (self.load(x), self.load(q));
++        let data: [Fl<P::U, B>; 3] = std::array::from_fn(|i| P::field_dual(&z[i], &dz[i]));
++        let f = P::field_coef(&eq.centre(&data, P::dual(P::splat(mu), P::splat(dmu)), &Rate::ZERO)[eqs::D4][eq.kc], 1);
++        self.g.odd(|j| P::field_get(&f, j))
++    }
++
++    /// Newton's method for x + sum a_i q_i, on the equations of as many of the top harmonics as there are directions; its
++    /// last step
++    fn solve(&self, x: &mut [P::Scalar], q: &[Vec<P::Scalar>], from_low: bool) -> Result<f64, String> {
++        let all = 8 * B;
++        if q.len() > all {
++            return Err(format!("--centre gives {all} conditions, for {} directions below the cut", q.len()));
++        }
++        let skip = (all - q.len()) / 2 * 2;
++        let from = if from_low { 0 } else { self.orders.len() - 1 };
++        let mut trail = vec![];
++        let mut size = f64::NAN;
++        for &order in &self.orders[from..] {
++            let (eq, mut past) = ((self.eq)(order), f64::INFINITY);
++            for _ in 0..20 {
++                let a: Vecs<P> = q.par_iter().map(|v| self.slope(&eq, x, v)[skip..].to_vec()).collect();
++                let step = |x: &[P::Scalar]| eliminate::<P>(a.clone(), self.value(&eq, x)[skip..].to_vec());
++                if trail.is_empty() {
++                    if let Ok(p) = std::env::var("DUMP") {
++                        let show = |v: &[P::Scalar]| v.iter().map(|&a| (0..P::PARTS).map(|k| format!("{:e}", P::part(a, k))).collect::<Vec<_>>().join("|")).collect::<Vec<_>>().join(" ") + "\n";
++                        let mut s = String::new();
++                        for v in q {
++                            let (z, m) = self.load(v);
++                            let mut all: Vec<P::Scalar> = z.iter().flat_map(|f| (0..8 * B).map(|j| P::field_get(f, j)).collect::<Vec<_>>()).collect();
++                            all.push(m);
++                            s += &show(&all);
++                            let c = self.slope(&eq, x, v);
++                            let mut to = x.to_vec();
++                            add::<P>(&mut to, of::<P>(1e-22), v);
++                            let mut d = self.value(&eq, &to);
++                            let f = self.value(&eq, x);
++                            d.iter_mut().zip(&f).for_each(|(d, &f)| *d = (*d - f) * of::<P>(1e22));
++                            s += &(show(&c) + &show(&d));
++                        }
++                        s += &show(&self.value(&eq, x));
++                        std::fs::write(p, s).unwrap();
++                    }
++                }
++                let y = step(x);
++                size = max::<P>(&y);
++                trail.push(format!("{size:.1e}"));
++                if !size.is_finite() || size >= 0.5 * past && size < 1e-10 {
++                    break;
++                }
++                let mut lam = 1.0;
++                loop {
++                    let mut to = x.to_vec();
++                    y.iter().zip(q).for_each(|(&a, v)| add::<P>(&mut to, a * of::<P>(lam), v));
++                    if max::<P>(&step(&to)) <= (1.0 - 0.25 * lam) * size || (lam == 1.0 && size < 1e-10) {
++                        x.copy_from_slice(&to);
++                        break;
++                    }
++                    lam *= 0.5;
++                    if lam < 1e-3 {
++                        return Err(format!("the centre's conditions at order {order}: no step after {}", trail.join(" ")));
++                    }
++                }
++                past = size;
++            }
++        }
++        if from_low {
++            println!("    the centre's conditions, steps {}", trail.join(" "));
++        }
++        Ok(size)
++    }
++}
+ 
+ /// Newton's method without the weak directions, once per value of --cut, each from the last one's solution.
+ /// Options: --weak=n directions followed (all those below the cut must be among them), --sweeps=n of inverse iteration,
+@@ -146,6 +284,9 @@ pub const MUT_STRONG: u8 = 3;
+ /// end it, and at the first cut below s: a Jacobian formed at a start with an error e shows no singular value below about e^2.
+ /// --inner=s solves the directions above s again after each step of a cut below s. The square of a step in weak directions is a
+ /// residual in the strong ones, too large for the next cut.
++/// --centre=[I,...]J takes the amplitudes along the directions below the cut from the centre series, whose order J in xi^2 of
++/// omega_4^- is set to zero (`Centre`), when they are no more than the points of t: one cut in the gap below the strong
++/// directions is enough, and double-double is. Two values of J show its error; the orders before J bring a far start near. Its control --mutate=centre drops the conditions.
+ /// The control --mutate=strong leaves out mu's direction as well.
+ pub fn solve_in<P: TransposeSolve<Native>, const B: usize>(s: &StateFile, o: &Opts, np: usize) -> Result<Solved, String> {
+     let sh = layout::<B>(s, o)?;
+@@ -157,7 +298,7 @@ pub fn solve_in<P: TransposeSolve<Native>, const B: usize>(s: &StateFile, o: &Op
+     let (eps, tol) = (if np == 4 { 1e-62 } else { 1e-31 }, num("tol", 1e-16)?);
+     let last = num("last", tol)?;
+     let read = |y: &[Vec<f64>]| (0..n).map(|i| P::new(&y.iter().map(|p| p[i]).collect::<Vec<_>>())).collect::<Vec<_>>();
+-    let parts = |x: &[P::Scalar]| (0..P::PARTS).map(|q| x.iter().map(|&v| P::part(v, q)).collect()).collect::<Vec<Vec<f64>>>();
++    let parts = |x: &[P::Scalar]| split::<P>(x);
+     let state = |x: &[P::Scalar]| StateFile { z: g.state(&parts(x).iter().map(|v| &v[..]).collect::<Vec<_>>()), ..s.clone() };
+     let residual = |x: &[P::Scalar]| g.residual(&parts(x).iter().map(|v| &v[..]).collect::<Vec<_>>(), true);
+     let mut x = read(&g.coefficients(&s.parts(np)));
+@@ -179,6 +320,12 @@ pub fn solve_in<P: TransposeSolve<Native>, const B: usize>(s: &StateFile, o: &Op
+     let chord = near != 0.0;
+     let mut far = true;
+     let inner = num("inner", 0.0)?;
++    let orders = o.kw.get("centre").map_or(Ok(vec![]), |v| v.split(',').map(|j| j.parse::<usize>()).collect());
++    let orders = orders.map_err(|e| format!("--centre: {e}"))?;
++    let order = orders.last().copied().unwrap_or(0);
++    let eq = |j: usize| Rt { wvar: s.w, ..Rt::new(s.d, 2 * j, 0, s.nodes[0], *s.nodes.last().unwrap()) };
++    let centre = Centre { g: &g, eq: Box::new(eq), orders };
++    let from_low = std::cell::Cell::new(true);
+     let mut kept = None;
+     // the first step's contraction
+     let mut theta = None;
+@@ -226,7 +373,19 @@ pub fn solve_in<P: TransposeSolve<Native>, const B: usize>(s: &StateFile, o: &Op
+                 let size = max::<P>(&dz);
+                 (dz, size)
+             };
+-            let step = |f: Vec<P::Scalar>| without(f, &held, &uw);
++            // the step in the strong directions at x, then the amplitudes of the weak ones from the centre
++            let step = |x: &[P::Scalar], f: Vec<P::Scalar>| {
++                let (mut dz, mut size) = without(f, &held, &uw);
++                if order > 0 && count <= 8 * B && o.mutate != MUT_CENTRE {
++                    let mut to = x.to_vec();
++                    add::<P>(&mut to, P::ONE, &dz);
++                    let was = to.clone();
++                    centre.solve(&mut to, &vs[..count], from_low.replace(false))?;
++                    dz.iter_mut().zip(&to).zip(&was).for_each(|((d, &a), &b)| *d = *d + (a - b));
++                    size = max::<P>(&dz);
++                }
++                Ok::<_, String>((dz, size))
++            };
+             let hold = sv.iter().filter(|&&s| s < inner).count();
+             // the residual, after steps in the directions above --inner alone
+             let settled = |to: &mut Vec<P::Scalar>| {
+@@ -242,7 +401,7 @@ pub fn solve_in<P: TransposeSolve<Native>, const B: usize>(s: &StateFile, o: &Op
+                 Ok::<_, String>(f)
+             };
+             let fmax = max::<P>(&f);
+-            let (mut dz, mut size) = step(f);
++            let (mut dz, mut size) = step(&x, f)?;
+             println!("  cut {cut:.0e} step {it}: {count} weak of sigma {low:.1e} up, next {next:.1e}; |F| {fmax:.1e}, |dz| {size:.1e}; Delta {}; {:.0} s",
+                 show(delta(&state(&x))), t.elapsed().as_secs_f64());
+             // what the rounding of F leaves in the step
+@@ -253,7 +412,7 @@ pub fn solve_in<P: TransposeSolve<Native>, const B: usize>(s: &StateFile, o: &Op
+             while size.is_finite() && lam > 1e-4 {
+                 let mut to = x.clone();
+                 add::<P>(&mut to, of::<P>(lam), &dz);
+-                match settled(&mut to).map(step) {
++                match settled(&mut to).and_then(|f| step(&to, f)) {
+                     Ok((d, s)) if s <= (1.0 - 0.5 * lam) * size || (lam == 1.0 && size < floor) => {
+                         x = to;
+                         theta.get_or_insert(s / size);
+@@ -318,7 +477,11 @@ pub fn solve_in<P: TransposeSolve<Native>, const B: usize>(s: &StateFile, o: &Op
+             text += &format!("{s:.2e},{},{c:.2e},{pull:.2e},{r:.2e},{:.2e},{missing:.2e},{breaks:.2e},{}\n", u8::from(i < out), -r / s, names.join("; "));
+         }
+         if out > 0 {
+-            left_out = format!(" ({out} directions left out, up to s {:.1e}, Delta can move by {moves:.1e})", sv[out - 1]);
++            left_out = if order > 0 && out <= 8 * B {
++                format!(" ({out} directions, up to s {:.1e}, from order {order} of the centre series)", sv[out - 1])
++            } else {
++                format!(" ({out} directions left out, up to s {:.1e}, Delta can move by {moves:.1e})", sv[out - 1])
++            };
+         }
+         if let Some(p) = o.kw.get("dirs") {
+             std::fs::write(p, text).map_err(|e| format!("{p}: {e}"))?;
