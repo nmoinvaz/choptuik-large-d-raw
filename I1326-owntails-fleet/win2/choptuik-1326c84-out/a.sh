@@ -1,0 +1,1 @@
+exec bash D:/choptuik-1326c84-out/resolve.sh D:/choptuik-1326c84-out D:/choptuik-1326c76 C:/Users/nathan/Source/venv-forms-rate/Scripts/python.exe 2 10 5:63:fifth_t/D63.npz 5:68:fifth_t/D68.npz > D:/choptuik-1326c84-out/laneA.log 2>&1

@@ -1,0 +1,1 @@
+cd D:/choptuik-1326c84-out; base64 -d s650.b64 | tar xz; exec bash D:/choptuik-1326c84-out/resolve2.sh D:/choptuik-1326c84-out D:/choptuik-1326c76 C:/Users/nathan/Source/venv-forms-rate/Scripts/python.exe 4 10 grid:6:50:std_6/D50.npz > D:/choptuik-1326c84-out/laneC.log 2>&1
