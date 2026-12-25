@@ -34,3 +34,9 @@
 - 2026-12-25 10:06 UTC: job 34 stopped at 23.83 (start too far for quad-double alone); job 35 re-solves the old walk's points to 38.86 and predicts from 42.18
 - 2026-12-25 10:31 UTC: 9 points re-solved to 38.86 with the new constants; 42.18 stopped on a Jacobian kept from a poorer state, fixed in strong.rs, job 36 builds and walks on from 42.18. SOLVED line names what is left out; tests of --cut and --harm added, cli.rs 7 of 7
 - 2026-12-25 10:50 UTC: D 42.18 solved from the predicted start: 11 left out below 1e-36, Delta 4.7e-16 from the table, constraint 6.2e-16, 8.5 min; walk goes on to 100 (job 36)
+- 2026-12-25 11:02 UTC: D 45.63 stopped: noise in d4's last harmonics at the center (quad-double's floor over sigma), kept by the cut, grew 60 times a point through the predictor. They now start at zero (--center_top=12); walk again from 40.02 (job 37)
+- 2026-12-25 11:28 UTC: starting d4's last harmonics from zero made it worse (off the solution by 6e-15, constraint 1.4e-14); option removed. Now the predictor takes the high harmonics from fewer states (--taper=7), walk again from 40.02 (job 39)
+- 2026-12-25 11:45 UTC: D 40.02 with the cut falling from 1e-10 instead of 1e-20: 207 s, constraint 1.2e-17, Delta 3.3e-23 from hp's value without pins; walk on (job 40)
+- 2026-12-25 12:06 UTC: walk at D 51.691398, 3 min a point, constraints below 1e-16
+- 2026-12-25 12:31 UTC: walk at D 63.70336; a new Jacobian at cut 1e-20 and a last cut 1e-20 (t5) added (3eb32a5c2)
+- 2026-12-25 12:49 UTC: walk at D 75, note text drafted, SOLVED count fixed (binary x), cli tests 7 of 7

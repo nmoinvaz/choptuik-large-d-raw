@@ -256,3 +256,51 @@ Scored 2026-12-25 10:50 UTC, D 42.18 (the first predicted point with the new con
 delta_all.csv (its err 2e-15; the first-order estimate of what is left out 6e-20), constraint 6.2e-16, 8.5 min on the loaded machine (forecast 4-8). The start was
 6e-12 off in d4 at the center, not 1e-14: the forecast of (2) is wrong, d4 has a part the polynomial does not follow, as found at 08:12.
 New times: D 60 near 11:55, D 100 near 13:30 UTC.
+Corrected 10:52 UTC: the sentence above on the start is wrong. scratch/d4cmp.py of the start and the solution at D 42.18: d4 at the center differs by 6e-19
+or less in harmonics 0.5 to 8.5, 1e-15 or less in 9.5 to 13.5, 7e-15 and 1e-13 in 14.5 and 15.5. So forecast (2) holds but for the last harmonic, and there is no part
+the polynomial does not follow: what grew 20 times a point (07:35, 08:12, 08:36) was the rounding of the constants. The steps of 6e-12 at cut 1e-36 go out and come
+back; the first of them uses the Jacobian of the start.
+
+## 2026-12-25 11:02 UTC: D 45.63 stopped; the last harmonics at the center carry noise from point to point
+Its start had |F| 2.2e-12 and went to a state with constraint 5.8e-12 (D 42.18: 6.2e-16). scratch/h.py: d4's harmonics at the center fall by 13 each down to
+the last in every state to D 38.86 (5e-18 to 8e-18 there), but at D 40.02, solved with nothing left out, the last holds 4e-15: the floor of quad-double (6e-53, dirs) over
+sigma (3e-40). The 8 and 11 directions left out keep the start's values, and a prediction multiplies noise by sum|w| (scratch/noise.py: 1e3 at 5%, 1e4 at 8%), so it
+grew 60 times a point: 4e-15, 2e-13, 6e-12.
+Cure (hp's, notes/LARGE_D_WALL.md): d4's harmonics above 12 at the center start at zero (--center_top=12); their own size there is 5e-15 and below, times a
+pull on Delta of 1e-8. Again from D 40.02 on states to 38.86 (jobs/37.sh, binary t), 43.9 put in to halve the 8% step.
+Forecast: |F| of the starts below 1e-14, one or two Jacobians a stage, 5 to 8 min a point, no growth of the last harmonics (below 1e-14 at all D); D 60 near 13:00,
+D 100 near 14:30 UTC. False if the last harmonics grow again.
+
+## 2026-12-25 11:28 UTC: --center_top scored: worse. Next, a taper in the predictor
+Forecast "|F| of the starts below 1e-14" wrong: 5.2e-14 at D 40.02, and the solve ended with constraint 1.4e-14 (5.5e-17 without the option), the low
+harmonics moved by 2e-12 on the way. Reason: 6e-15 set to zero at the center alone is a step off the solution; its square, 1e-28, is far above the cut 1e-36 and
+the pseudo-inverse multiplies it. The start without it is right to 5e-19 in d4's harmonics 0.5 to 8.5 (scratch/d4cmp.py) and has clean last ones (3e-17, 1e-17).
+So the start must stay on the solution to about sqrt(cut) = 1e-18. Option removed.
+New reason: the noise is multiplied by the predictor's weights, and scratch/order.py shows the last harmonics do not need 14 states: at D 38.86 harmonic 12.5
+is right to 5e-19 from 5 states (sum|w| 24), 14.5 to 2e-18 from 3 (7), while 14 (178) give no more. --taper=7: harmonic k > 7 from 14 - 1.5 (k - 7) states, 3 at least.
+D 40.02 stays at cut 1e-36, so its last harmonics keep the clean predicted values. jobs/39.sh, binary u.
+Forecast: starts with |F| below 1e-17, constraint 1e-16 to 1e-15, last harmonics falling by 13 each at every D; 5 min a point; D 60 near 13:00, D 100 near 14:15 UTC.
+False if a last harmonic at the center rises above the one before it.
+
+## 2026-12-25 11:43 UTC: taper scored; the first cut is too low for the first step
+The taper does what it should (start right to 1e-18 in the last harmonics but 13.5 to 15.5, where s_40 carries the noise), yet the solve again ended at constraint 2.2e-14.
+scratch/alld.py: the start is within 1e-16 of the solution at every node and |F| 5.2e-14 comes from the outer fields, so the step of 7.9e-12 at cut 1e-20 is wrong:
+the square of the start's error, about 1e-32, over the smallest sigma kept, 1.5e-20. It puts 1e-12 into d4's low harmonics at the center; the later cuts take that back and
+leave 1e-12 in the last ones. So the first cut must be near 1e-12 and each next one come in after the strong part has converged.
+Test: D 40.02, cuts 1e-10, 1e-14, 1e-18, ..., 1e-34, 1e-36, --weak=90. Forecast: first step below 1e-15, no step above 1e-14 in any stage, one or two Jacobians in all,
+constraint 1e-16 or less, last harmonics clean. False if a stage's first step exceeds 1e-12.
+Scored 11:45: as forecast. First step 4.5e-16, no stage's first step above 6.7e-15, two Jacobians, 207 s, constraint 1.2e-17, Delta 1.88845166449061539504030888: 3.3e-23 from
+hp's value without pins (1.88845166449061539504027635). The walk goes on with these cuts (jobs/40.sh). Forecast: 4 min a point, 20 points, D 60 at 12:35, D 100 at 13:30 UTC; constraints 1e-17 to 1e-15.
+
+## 2026-12-25 12:22 UTC: a kept Jacobian that hid the small singular values
+D 58.53 and 60.93 were called solved with nothing left out: false. Their one Jacobian was formed at the start, whose error e lifts every small singular value to about
+e^2 (6e-29 there; 2e-41 a point before, where a second Jacobian was formed by luck). Now --chord=1e-20 forms one again at the first cut below 1e-20. Both points again
+(jobs/42.sh, binary w). t5's last cut 1e-20 ends each solve (|F| to the floor); the count of directions left out is that of the lowest cut.
+Forecast: 58.53: 26 left out, |F| below 1e-50 after the last cut, Delta unchanged to 1e-18, 3.5 min a point.
+
+## 2026-12-25 12:40 UTC: checks at D 100 (jobs/43.sh), then the walk to 250 (jobs/44.sh)
+43: from the start changed by 1e-6 and at M 24 and 48 the same Delta(100): p to 1e-18, 24 to 1e-13 (its last harmonics are 1e-9), 48 to 1e-16 with a constraint below 1e-20;
+the control with nothing left out fails; D 20.04 from a start changed by 1e-6 returns rt_values.csv's Delta to 1e-19 with all directions in, and misses it by more than
+1e-12 with a strong direction out; from the mapped state the walk's Delta(100) to 1e-17. 60 min.
+44: 18 points at 4 min: 75 min. Delta(250) within 1e-12 of delta_all.csv. The smallest singular value stops falling: the count left out peaks near D 60 to 100 and falls after
+(point 3 of the reading: the waves' turning point leaves the harmonics kept). False if more than 30 are left out at D 250.

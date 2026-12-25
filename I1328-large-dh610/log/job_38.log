@@ -1,0 +1,25 @@
+   Compiling rtshoot v0.1.0 (/home/nathan/Source/choptuik-1328d/solver/rt/shoot)
+    Finished `quick` profile [optimized] target(s) in 5m 21s
+2026-12-25 11:05:50 rtshoot-t newton st/n_40.020065_p.rts st/n_40.020065_qd.rts --prec=q --chord=1 --weak=60 --iter=4 --plan_tol=1e-42 --kt=50 --kc=90 --ks=90 --cut=1e-20,1e-28,1e-36 --center_top=12 --dirs=log/dirs_n_40.020065.csv
+  cut 1e-20 step 0: 19 weak of sigma 3.3e-27 up, next 1.6e-20; |F| 5.2e-14, |dz| 6.6e-12; Delta 1.88845166449061538533086502; 109 s
+    scale 1, then the steps 6.7e-16
+  cut 1e-20 step 1: 30 weak of sigma 5.6e-39 up, next 2.3e-20; |F| 2.1e-24, |dz| 6.1e-16; Delta 1.88845166449061547353699092; 201 s
+    scale 1, then the steps 1.2e-25 4.1e-28 7.9e-38 3.5e-40 1.6e-46 3.9e-47 4.1e-47
+stage 1e-20 done: D 40.020065 M 32, 30 left out, |F| 1.32e-37; Delta 1.88845166449061515041994955; constraint 1.3e-17, top quarter of harmonics 1.1e-13, series ends: centre 3.4e-69, light cone 5.6e-82; constraint at x 0.7
+  cut 1e-28 step 0: 24 weak of sigma 5.6e-39 up, next 8.5e-28; |F| 1.3e-37, |dz| 9.4e-14; Delta 1.88845166449061515041994955; 206 s
+    scale 1, then the steps 2.2e-17 1.9e-18 1.5e-22 6.8e-24 1.4e-27 3.7e-29 1.0e-32 1.9e-34 5.8e-38 2.5e-39 4.0e-39
+stage 1e-28 done: D 40.020065 M 32, 24 left out, |F| 9.11e-42; Delta 1.88845166449061540227666091; constraint 1.3e-17, top quarter of harmonics 1.1e-13, series ends: centre 3.4e-69, light cone 2.2e-86; constraint at x 0.7
+  cut 1e-36 step 0: 6 weak of sigma 5.6e-39 up, next 1.0e-36; |F| 9.1e-42, |dz| 1.8e-9; Delta 1.88845166449061540227666091; 210 s
+    scale 0.5, then the steps 1.4e-11
+  cut 1e-36 step 1: 8 weak of sigma 4.1e-39 up, next 1.1e-36; |F| 8.5e-21, |dz| 5.9e-10; Delta 1.88845166449061539865090727; 298 s
+    scale 0.125, then the steps 5.4e-10
+  cut 1e-36 step 2: 6 weak of sigma 4.6e-39 up, next 1.0e-36; |F| 7.5e-21, |dz| 8.4e-10; Delta 1.88845166449061539855400341; 382 s
+    scale 1, then the steps 7.9e-12 2.6e-13 3.2e-14
+  cut 1e-36 step 3: 8 weak of sigma 2.9e-39 up, next 1.0e-36; |F| 4.3e-24, |dz| 1.9e-14; Delta 1.88845166449061539102046528; 465 s
+    scale 1, then the steps 2.0e-18 1.4e-19 3.1e-23 1.7e-25 5.2e-29 2.3e-30 1.1e-30 9.0e-31
+stage 1e-36 done: D 40.020065 M 32, 8 left out, |F| 2.28e-46; Delta 1.88845166449061539100628815; constraint 1.4e-14, top quarter of harmonics 7.5e-11, series ends: centre 1.4e-62, light cone 1.2e-80; constraint at x 0.1
+SOLVED (8 directions left out, up to s 2.3e-37, Delta can move by 4.8e-16) D 40.020065 Delta 1.88845166449061539100628815 M 32; constraint 1.4e-14, top quarter of harmonics 7.5e-11, series ends: centre 1.4e-62, light cone 1.2e-80; constraint at x 0.1
+468.91 s elapsed, 1793.37 s of CPU, peak 599852 KB
+rc 0 11:13:39
+2026-12-25 11:13:39 solved 40.020065
+Terminated                 V=60 X=--center_top=12 ./walk5.sh t n "40.020065 42.180364 43.90625 45.634923 47.740642 49.406905 51.691398 53.741398 55.972648 58.52882 60.93043 63.70336 66.238695 69.314901 72 75 78 82 86 90 95 100"
