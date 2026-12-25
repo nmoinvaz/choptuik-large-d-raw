@@ -188,3 +188,39 @@ F27 control 10:57 UTC: D 40.75 miss +4.0e-10 (passes), --mutate=miss exit 2; 574
 F25, F27 scored 11:06 UTC: RIGHT. D 41.75, 40.75, 40 missed by +9.9e-10, +4.0e-10, +7.5e-10; Delta(40) 1.96786061707 (forecast 1.96791 +- 1e-4); both --mutate=miss runs exit 2; 570 s a point on 2 threads.
 F26 scored 11:10 UTC: WRONG in size. Delta(42.75) fell by 7.8e-11, under the forecast's range 3e-10 to 1e-8;
 sign right; 30 min, as forecast.
+
+## F28, written 12:12 UTC, before any solve at D 32 or 30: Delta of the fourth solution there
+The 32-point walk carried by polynomials in 1/(D-2) (diag/forecast30.log): D 32 2.1425796 +- 6e-7, D 30 2.201958 +- 2e-6
+(the spread of four point sets). The 32-point grid error grows about 20 times per 5 units of D (-1.3e-8 at 40, -2.8e-7 at
+35), so on 48 points: Delta(32) = 2.142579 +- 3e-6 and Delta(30) = 2.20195 +- 2e-5.
+Cut at 23 moved to 33, 48 points: D 35 under 1e-9 (7.8e-11 at 42.75), D 30 about 1e-8. RT on 48 points against Gundlach on
+48 at D 30: apart by the cut, about 1e-8, so over the 1e-10 bar unless p1's cut is raised.
+F28 part, 12:25 UTC: the cut at D 35 moves Delta by +1.9e-10 (48 points, top33 - top23): under 1e-9, RIGHT.
+F28 score, 13:15 UTC: the walk's 32-point D 32 2.1425797657 and D 30 2.2019588167 (forecast 2.1425796 +- 6e-7 and 2.201958 +- 2e-6): RIGHT.
+F28 score, 13:21 UTC: 48 points: D 32 2.1425797118 (forecast 2.142579 +- 3e-6) and D 30 2.2019596316 (forecast 2.20195 +- 2e-5): RIGHT.
+F28 score, 13:33 UTC: the cut at D 30 moves Delta by +1.3e-9 (forecast about 1e-8): WRONG, 8 times smaller.
+
+## F29, written 13:35 UTC, before the first RT solve from RT's own states
+Delta (diag/forecast_rt.log, spread of three point sets): D 29 2.234987 +- 3e-6, D 27 2.30909 +- 2e-5,
+D 25 2.39634 +- 1e-4, D 22 2.5609 +- 5e-4, D 20 2.7023 +- 1.5e-3.
+The smallest singular value rose from 4.8e-19 (D 35) to 6.2e-17 (D 30), a factor 130 per 5 units of D. So none is below
+1e-14 near D 24, and the first D where nothing left out moves Delta above 1e-10 lies between D 25 and D 20 if the solve
+converges with cuts that low (at D 35 the stage at 1e-8 did not). Time: 15 min a D on 3 threads.
+
+## F30, written 13:50 UTC, after the first Newton step at D 28 only
+RT seed predicted from RT's states at D 35, 32, 30: Delta 2.270470 (rt/D28.log, step 0). The Gundlach points give 2.270591 +- 2e-5
+(diag/forecast_rt.py 28). If the RT equations fix Delta, the solve moves it by +1.2e-4 to the Gundlach value. If the left-out
+directions fix it, it stays near the seed.
+
+## F31, written 13:58 UTC, before D 29.75 from the RT states at 35, 32, 30
+D 29 and D 28 did not converge (rt/D29_cut1e-2.log, rt/D28_step2.log: |F| 0.78 and 0.26, line search to 1e-4). A quadratic
+predictor's error falls about 6x from a step of 1 to 0.25. Forecast: |F| at step 0 near 0.1, converged in 10 steps or fewer
+(odds 50%). Gundlach polynomial: Delta(29.75) from diag/forecast_rt.py.
+F31 scored 14:12 UTC: |F| at step 0 4.1e-2 (forecast near 0.1, RIGHT); converged to the noise, |F| 1.0e-9, in 17 steps
+(forecast 10 or fewer, WRONG). Its Delta 2.2099799119 is 1.06e-5 below the Gundlach polynomial.
+F30 scored: D 28 did not converge, so no test. F29 so far: no D with fewer left out (93 to 96 at D 30 to 35), WRONG to D 29.75.
+
+## F32, written 14:13 UTC, before the quad-double cut table at D 30, 48 points (t5's step 1)
+Cuts 1e-4 down to 1e-40 by 1e4, from rt/D30_s.rts. A step takes about 6 min (double-double: 45 s on 3 threads).
+Delta starts at 2.2019596316 (the 23-harmonic seed) and, if the low directions are fixed by the equations, moves toward the
+33-harmonic value 2.2019596329 (+1.3e-9) as the cut falls (odds 40%).

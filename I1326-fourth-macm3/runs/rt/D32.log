@@ -1,0 +1,33 @@
+D 32.0: Delta 2.142579711768173, kc 330, ks 500; saved rt/A32.npz
+rt/A32.npz: D 32.0 M 48 Delta 2.142579711768173; lam 0.5967981202731573 mu 0.1017547216900905; steps 42 fields, 85 w^-, 50 w^+; 0.5 s
+  matching of our nodes 7.7e-10; light-ray equations 1.1e-13 on the grid, 3.2e-10 between its angles; inversion 1.9e-13; Delta by RT's formula minus ours +2.2e-15; ok; 0.7 s
+  rt/m32.rts: M 48, harmonics to 18 kept, floor of the rest 2.7e-09
+  cut 1e-2 step 0: 95 weak of sigma 9.4e-17 up, next 1.0e-2; |F| 1.3e-3, |dz| 1.7e-8; Delta 2.14257971176817487463430538; 49 s
+    scale 0.125, then the steps 1.4e-8
+  cut 1e-2 step 1: 90 weak of sigma 2.1e-16 up, next 1.1e-2; |F| 1.1e-3, |dz| 1.4e-8; Delta 2.14257971183827751261917028; 90 s
+    scale 0.125, then the steps 1.2e-8
+  cut 1e-2 step 2: 89 weak of sigma 2.4e-16 up, next 1.0e-2; |F| 1.0e-3, |dz| 1.1e-8; Delta 2.14257971186361009391166425; 131 s
+    scale 1, then the steps 2.6e-9
+  cut 1e-2 step 3: 91 weak of sigma 9.5e-16 up, next 1.0e-2; |F| 5.2e-7, |dz| 5.0e-9; Delta 2.14257971198972404025640350; 172 s
+    scale 0.5, then the steps 2.4e-9
+  cut 1e-2 step 4: 91 weak of sigma 3.0e-16 up, next 1.0e-2; |F| 3.2e-7, |dz| 2.5e-9; Delta 2.14257971187926054978201712; 213 s
+    scale 1, then the steps 1.1e-9
+  cut 1e-2 step 5: 92 weak of sigma 9.3e-16 up, next 1.0e-2; |F| 2.1e-7, |dz| 1.9e-9; Delta 2.14257971177473801290502982; 255 s
+    scale 1, then the steps 3.6e-10 1.8e-10
+  cut 1e-2 step 6: 93 weak of sigma 3.5e-16 up, next 1.0e-2; |F| 6.4e-8, |dz| 8.0e-10; Delta 2.14257971177704477169240483; 295 s
+    scale 1, then the steps 2.2e-10 7.0e-11
+  cut 1e-2 step 7: 94 weak of sigma 2.1e-16 up, next 1.0e-2; |F| 4.6e-9, |dz| 4.9e-10; Delta 2.14257971177539660069904943; 335 s
+    scale 1, then the steps 5.6e-11
+  cut 1e-2 step 8: 94 weak of sigma 7.2e-17 up, next 1.0e-2; |F| 1.8e-8, |dz| 2.3e-10; Delta 2.14257971177564283713071527; 375 s
+    scale 1, then the steps 2.2e-11
+  cut 1e-2 step 9: 94 weak of sigma 2.2e-16 up, next 1.0e-2; |F| 1.4e-9, |dz| 1.5e-10; Delta 2.14257971177554668382884741; 414 s
+    scale 1, then the steps 2.7e-11
+  cut 1e-2 step 10: 95 weak of sigma 2.0e-16 up, next 1.1e-2; |F| 1.4e-9, |dz| 9.7e-11; Delta 2.14257971177527109451073607; 455 s
+    scale 1, then the steps 2.8e-11
+  cut 1e-2 step 11: 94 weak of sigma 2.1e-16 up, next 1.0e-2; |F| 4.9e-10, |dz| 7.0e-11; Delta 2.14257971177351404536517156; 495 s
+    scale 1, then the steps 1.8e-11
+  cut 1e-2 step 12: 94 weak of sigma 1.5e-16 up, next 1.0e-2; |F| 3.5e-10, |dz| 5.4e-11; Delta 2.14257971177578218193987657; 534 s
+    scale 1, then the steps 2.2e-11
+stage 1e-2 NOT done: D 32 M 48, 94 left out, |F| 9.16e-10; Delta 2.14257971177675925378161768; constraint 1.6e-9, top quarter of harmonics 2.7e-8, series ends: centre 1.1e-8, light cone 2.8e-10; constraint at x 0.1
+./rtmap.sh: line 10:  6911 Terminated: 15          nice -n 12 caffeinate -is ./rtshoot-n newton rt/m$t.rts rt/D$t.rts --prec=d --weak=140 --iter=12 --cut=1e-2,1e-4,1e-6 --stage=rt/D${t}_s.rts
+D 32 rt exit 143 13:42
