@@ -1,16 +1,17 @@
 # REPORT: Theorem A(5) at the second echoing solution's zero (#360, #1326)
 
-Machine dh170-fedora, branch `wip/i360-echo-m5` (made from `origin/wip/base-echo-m5`), raw folder `I360-dh170/echo_zeros_M5/`.
-Start about 23:15 UTC 23 Dec. Finished by the cap, 21:15 UTC 24 Dec; times below are from `date -u` or file mtimes.
+Machine dh170-fedora, branch `wip/i360-echo-m5` (made from `origin/wip/base-echo-m5`), raw folder
+`I360-dh170/echo_zeros_M5/`. Start about 23:15 UTC 23 Dec. Finished by the cap, 21:15 UTC 24 Dec; times below are from
+`date -u` or file mtimes.
 
 ## Verdict
 
-At (A, ω/ω∞) = (3.661910241, 1.102974183), M = 5, the parts of a certificate that the task names all hold:
-the box (Krawczyk, full box and sub-box), H0, H1, H2 (covering), H3, the sets check, and the frame test (6 of 6).
-Theorem A(5) is *certified* at this zero, conditional on Braaksma's theorem, with the trusted code named in
-proof/A_lemmas_M.md 7.3. Two checks that are not on the task's list did not give a clean result, and the follow-up (below) found the cause of one:
-`crosscheck 5` disagrees at p̂ by 1.3×10⁻⁵ because `inner_np` is float64 (not an error of p̂), and `d2check` fails for a
-reason that is not the finite-difference step and is not found.
+At (A, ω/ω∞) = (3.661910241, 1.102974183), M = 5, the parts of a certificate that the task names all hold: the box
+(Krawczyk, full box and sub-box), H0, H1, H2 (covering), H3, the sets check, and the frame test (6 of 6). Theorem A(5)
+is *certified* at this zero, conditional on Braaksma's theorem, with the trusted code named in proof/A_lemmas_M.md 7.3.
+Two checks that are not on the task's list did not give a clean result, and the follow-up (below) found the cause of
+one: `crosscheck 5` disagrees at p̂ by 1.3×10⁻⁵ because `inner_np` is float64 (not an error of p̂), and `d2check` fails
+for a reason that is not the finite-difference step and is not found.
 
 ## Commits (tip: see the last line of the hc message)
 
@@ -60,7 +61,8 @@ fd53fb00a, db9b52a9a, 78b57b237 data: refinements, finite differences, chart, bo
 
 - `d2check` at M = 5 fails (exit 1) on the stored finite differences: see the follow-up.
 - `krawczyk --hier` exits 1: `HIER[5]` is the fundamental zero's point.
-- `crosscheck 5` printed DISAGREE at p̂ (1.3×10⁻⁵); its cause is found in the follow-up (float64 rounding in `inner_np`).
+- `crosscheck 5` printed DISAGREE at p̂ (1.3×10⁻⁵); its cause is found in the follow-up (float64 rounding in
+  `inner_np`).
 - The zero has not been rerun on another machine or build. No Windows or arm64 comparison was made.
 
 ## Wrong or stale in the notes
@@ -68,8 +70,8 @@ fd53fb00a, db9b52a9a, 78b57b237 data: refinements, finite differences, chart, bo
 - proof/A_lemmas_M.md 7.2, the closing paragraph "What the same certificate needs at M = 5 for the second zero", says
   "Nothing here has been run beyond the start data" and gives estimates (1000 to 1500 discs, 25 to 50 h, a box near
   10⁻²³). Measured: 476 discs, 19.5 h of process time, box (10⁻¹⁶, 10⁻²⁴, 10⁻²⁵). I did not edit 7.2; 7.3 says so.
-- `start_cover_M2.py --rerun` and `theorem_A_sets_M.py --M=5` compare against the fundamental zero's stored runs, so they
-  report NOT COVERED or the wrong inputs at this zero. AGENTS.md describes both as applying at M = 5.
+- `start_cover_M2.py --rerun` and `theorem_A_sets_M.py --M=5` compare against the fundamental zero's stored runs, so
+  they report NOT COVERED or the wrong inputs at this zero. AGENTS.md describes both as applying at M = 5.
 - `lemma6b1_cover_M.py`'s `c1check --mutate=nov` does not fire at h = 10⁻¹⁶ (smallest excess 4.8×10⁻¹⁶ is below the
   inflation 10⁻¹¹). Its help says so for h below 10⁻¹³; `--mutate=far` is the control that fires.
 - `h0M5.py --mutate=shift` (centre moved by 0.5 in A) still verifies, so it is not a control; `widen` is.
@@ -134,17 +136,18 @@ forecast, except seed 2.
   1.06×10⁻⁶ at 10⁻¹⁸. Noise ∝ 1/δ would have made it fall 10⁴-fold.
 - The quotients at 10⁻²² and 10⁻²⁰ differ by 9.2×10⁻¹⁰ of the column maximum (δ² truncation). Numerics tolerance
   10⁻³² → 10⁻⁴² and order 30 → 36 change the k = 5 quotient at δ = 10⁻²⁰ by 2.4×10⁻³³.
-- The deviation (3.5×10⁻⁸ to 5.4×10⁻⁷ |FD|; 10⁻²³ of the largest entry; at most 10⁻¹² of the radius) is the same to three
-  digits in the boxes with h = 10⁻¹⁶, 10⁻¹⁸, 10⁻²⁰, and the radius does not shrink with the box. The rigorous enclosure
-  contains FD at all steps. So it is a fixed offset of the midpoint from the converged quotient, and its cause is not
-  found; candidates not tested: the numerics' series start against the rigorous start at the same p, and the
+- The deviation (3.5×10⁻⁸ to 5.4×10⁻⁷ |FD|; 10⁻²³ of the largest entry; at most 10⁻¹² of the radius) is the same to
+  three digits in the boxes with h = 10⁻¹⁶, 10⁻¹⁸, 10⁻²⁰, and the radius does not shrink with the box. The rigorous
+  enclosure contains FD at all steps. So it is a fixed offset of the midpoint from the converged quotient, and its cause
+  is not found; candidates not tested: the numerics' series start against the rigorous start at the same p, and the
   second-order chart conversion for k = 4, 5. Steps for k = 0 to 3 were not varied.
 - To t5's "if the d2check fails for a reason in the certificate, stop and tell me": the failure is not in the step
   and not in the numerics; I cannot say it is in the certificate, and I cannot rule it out. The Krawczyk test does not
   read this check.
 
 Files: `data/A_M2_fd_M5_s2b_d18.json`, `data/A_M2_fd_M5_s2b_d20.json` (k = 0 to 3 from the stored points), logs
-`logs/A_M2_d2check_M5_s2b_d{18,20}*.log`; scripts and raw output in the raw folder (`cc_*.py`, `d2rows.py`, `d2cmp.py`, `tolcmp.py`, `fdtol.py`, `fdd.sh`, `cc/`, `fd18/`, `fd20/`, `fd20t/`).
+`logs/A_M2_d2check_M5_s2b_d{18,20}*.log`; scripts and raw output in the raw folder (`cc_*.py`, `d2rows.py`, `d2cmp.py`,
+`tolcmp.py`, `fdtol.py`, `fdd.sh`, `cc/`, `fd18/`, `fd20/`, `fd20t/`).
 
 ### d2check: order 22 and N 160 reruns (t5's test, 20:53 UTC on)
 
@@ -167,19 +170,19 @@ Files: `data/A_M2_fd_M5_s2b_d18.json`, `data/A_M2_fd_M5_s2b_d20.json` (k = 0 to 
   while the radius covers it. The real leg takes h up to 6.6×10⁻³ (log line `real t 0.135515 h 6.62e-03`), where the cut
   h^17 relative to h^23 is a factor of about 10¹³ for a unit ratio of coefficients. Whether this is the 5×10⁻⁷ |FD| is
   what the order 22 run decides.
-- The order 16 repeat (`boxes/box_M5_s2b_1e-16_rep16.json`, unit `i360s5-boxj22`, by mistake) is not bit-identical to the
-  stored box. Same `steps` [2336, 999, 117], `orders`, `prec`, `p`, `chart`, `w`; the `sets` differ from the 90th digit
-  (centre of the first entry -0.000211039304872288722594228320309274106075568231538351813100102924… against …103570…,
-  radius 2.85e-91 against 2.26e-91). No setting differs that I found: same command line, worktree, venv (python-flint
-  0.9.0), thread variables (`OPENBLAS_NUM_THREADS=OMP_NUM_THREADS=1`), `NTAY` 28 and `NJAC` 16; no commit touched
-  `certify_M*.py`, `validated_int.py`, `lemma6_common.py` or `fixed_point_M.py` between them. What differs is the
-  history: the stored run was stopped in the real leg (step 25) and resumed from the end-of-arc checkpoint
+- The order 16 repeat (`boxes/box_M5_s2b_1e-16_rep16.json`, unit `i360s5-boxj22`, by mistake) is not bit-identical to
+  the stored box. Same `steps` [2336, 999, 117], `orders`, `prec`, `p`, `chart`, `w`; the `sets` differ from the 90th
+  digit (centre of the first entry -0.000211039304872288722594228320309274106075568231538351813100102924… against
+  …103570…, radius 2.85e-91 against 2.26e-91). No setting differs that I found: same command line, worktree, venv
+  (python-flint 0.9.0), thread variables (`OPENBLAS_NUM_THREADS=OMP_NUM_THREADS=1`), `NTAY` 28 and `NJAC` 16; no commit
+  touched `certify_M*.py`, `validated_int.py`, `lemma6_common.py` or `fixed_point_M.py` between them. What differs is
+  the history: the stored run was stopped in the real leg (step 25) and resumed from the end-of-arc checkpoint
   (`logs/box_1e-16_stopped.log`, `box_1e-16r.log`), the repeat ran uninterrupted. The ray and arc legs match in rejected
-  steps (752, 1071) and in every printed radius; the real leg does not: 33 rejected trials and state radius 3.86e-7 in the
-  resumed run, 1104 and 3.82e-7 in the repeat. `integrate2` starts the real leg at h0 in both (the checkpoint stores h0 at
-  a leg end), so the start step is not the cause; the reloaded sets are. Not tested: that the checkpoint's string form
-  of the sets differs from the in-memory balls in the last digits (needs a save/load comparison). So a resumed run does
-  not give the stored bits of an uninterrupted one here, and the stored box is the resumed one.
+  steps (752, 1071) and in every printed radius; the real leg does not: 33 rejected trials and state radius 3.86e-7 in
+  the resumed run, 1104 and 3.82e-7 in the repeat. `integrate2` starts the real leg at h0 in both (the checkpoint stores
+  h0 at a leg end), so the start step is not the cause; the reloaded sets are. Not tested: that the checkpoint's string
+  form of the sets differs from the in-memory balls in the last digits (needs a save/load comparison). So a resumed run
+  does not give the stored bits of an uninterrupted one here, and the stored box is the resumed one.
 
 #### What each outcome of the order 22 run means (written 05:45 UTC 25 Dec, before the run ends)
 
@@ -191,26 +194,34 @@ Files: `data/A_M2_fd_M5_s2b_d18.json`, `data/A_M2_fd_M5_s2b_d20.json` (k = 0 to 
 
 Three checks made while it runs (no integration; scripts `remest.py`, `startd2.py` in the raw folder):
 
-- **Size of the first remainder term** (`remest.py`, one Taylor series of H at a stored state, Psi_0 = 0 as in `_step`, columns
-  of the stored first variation): at the stored final state (real leg, t0 = 1) the relative size of the first remainder,
-  max over rows of |h^17 Psi_17| against the sum of |h^l Psi_l| for l ≤ 16, is 2.8×10⁻⁴⁰ at h = 10⁻³, 2.3×10⁻²⁴ at 10⁻² and
-  1.4×10⁻²¹ at 1.5×10⁻² (the largest h of the real leg is 1.46×10⁻²; the coefficient ratio h|Psi_17/Psi_16| is 0.026). At the
-  mid-arc state of the order 22 run (t0 0.3356, the arc takes h of 7×10⁻⁴) it is 1.3×10⁻³⁶ at 7×10⁻⁴ and 1.4×10⁻¹⁵ at
-  1.5×10⁻². So one step's first remainder is at least 14 orders below the offset (3.5×10⁻⁸ to 5.4×10⁻⁷ of |FD|). It is the same
-  to three digits for the columns with max(j, k) ≤ 3 and ≥ 4 (the stored V columns are probably nearly parallel there, not
-  checked), so this estimate does not tell k = 4, 5 from k ≤ 3. It is an estimate at the centre point, not a bound: the
-  run's remainder uses the a-priori sets. It says the order 16 cut is not the offset; I expect the order 22 run to leave the
-  deviation where it is. My forecast of 35% for a drop was written before this estimate and is now lower, about 5%.
-- **The chart term cannot be the cause for k = 4, 5** (read, `certify_M2.py` lines 605 to 610): `d2check` adds
-  `D1[:, i] Gamma[i-2][j+k]` to the converted differences only for j, k in {0, 1}, so entries with a direction 4 or 5 take no
-  chart term from the differences' side. All 24 failing entries have a direction 4 or 5. The chart-Gamma test t5 names
-  would not move them.
-- **The start's second-derivative truncation bound against the start columns** (`startd2.py`, one `start_data2` call, 507 s):
-  the bound `eta_d2` is 1.97×10⁻¹³ (absolute, N = 135); the start columns W0 have max |mid| of 5.8×10⁻⁵ (pair (4, 5)) to 0.50
-  (pair (1, 5)), so eta_d2 is 4×10⁻¹³ to 3.4×10⁻⁹ of them, 1.4×10⁻¹¹ at (0, 5) and 4×10⁻¹³ at (1, 5), where the deviation
-  is the largest (5.3×10⁻⁷ of |FD| at (1,1,5)). A rigorous bound, not the midpoint's error. It would need a 10³ times larger
-  amplification of the error than of the signal in the (1, 5) column, so the N = 135 start is not an obvious cause either;
-  only a run settles that, and t5 stopped the N = 160 run.
+- **Size of the first remainder term** (`remest.py`, one Taylor series of H at a stored state, Psi_0 = 0 as in `_step`,
+  columns of the stored first variation): at the stored final state (real leg, t0 = 1) the relative size of the first
+  remainder, max over rows of |h^17 Psi_17| against the sum of |h^l Psi_l| for l ≤ 16, is 2.8×10⁻⁴⁰ at h = 10⁻³,
+  2.3×10⁻²⁴ at 10⁻² and 1.4×10⁻²¹ at 1.5×10⁻² (the largest h of the real leg is 1.46×10⁻²; the coefficient ratio
+  h|Psi_17/Psi_16| is 0.026). At the mid-arc state of the order 22 run (t0 0.3356, the arc takes h of 7×10⁻⁴) it is
+  1.3×10⁻³⁶ at 7×10⁻⁴ and 1.4×10⁻¹⁵ at 1.5×10⁻². The h at the mid-arc checkpoint is 7×10⁻⁴ and grows ×1.25 per step, so
+  1.5×10⁻² is an upper test case there. One step's first remainder is thus 16 orders below the offset (3.5×10⁻⁸ to
+  5.4×10⁻⁷ of
+  |FD|) on the real leg and 8 orders below it at the largest h tried on the arc. The failing pairs and the others give
+  the same numbers to three digits, so this estimate does not tell them apart (a maximum over pairs and rows, which I
+  did not split further). It is an estimate at the centre point, with relative sizes, not a bound of the accumulated
+  midpoint offset, not a bound: the run's remainder uses the a-priori sets. It says the order 16 cut is
+  not the offset; I expect the order 22 run to leave the deviation where it is. My forecast of 35% for a drop was
+  written before this estimate and is now lower, about 5%.
+- **The chart term cannot be the cause of these entries** (read, `certify_M2.py` lines 605 to 610): `d2check` adds
+  `D1[:, i] Gamma[i-2][j+k]` to the converted differences only for j, k in {0, 1}, so entries with a direction 4 or 5
+  take no chart term from the differences' side. Counted from the stored box (`d2count.py`): 24 of 126 entries fail,
+  all with the pair (j, k) in {(0, 4), (0, 5), (1, 4), (1, 5)} and each of the six rows i, so one of the two wide
+  directions against one narrow one. (4, 4), (4, 5), (5, 5) and every pair with 2 or 3 pass. The chart-Gamma test t5
+  names, with Gamma changed for k = 4, 5 only, would not move them unless it enters through the first-variation
+  columns D1; I did not check that.
+- **The start's second-derivative truncation bound against the start columns** (`startd2.py`, one `start_data2` call,
+  507 s): the bound `eta_d2` is 1.97×10⁻¹³ (absolute, N = 135); the start columns W0 have max |mid| of 5.8×10⁻⁵ (pair
+  (4, 5)) to 0.50 (pair (1, 5)), so eta_d2 is 4×10⁻¹³ to 3.4×10⁻⁹ of them, 1.4×10⁻¹¹ at (0, 5) and 4×10⁻¹³ at (1, 5),
+  where the deviation is the largest (5.3×10⁻⁷ of |FD| at (1,1,5)). A rigorous bound, not the midpoint's error. The
+  offsets of the first entries are 3.5×10⁻⁸ and 5.3×10⁻⁷ of |FD| at (0, 5) and (1, 5), so the start bound would have to
+  be amplified by about 2.5×10³ and 1.3×10⁶ to reach them (a comparison of maxima over the columns, rough). Not an
+  obvious cause; only a run settles that, and t5 stopped the N = 160 run.
 
 ## Proposed findings row
 
@@ -223,9 +234,9 @@ Conditional on Braaksma's theorem. proof/A_lemmas_M.md 7.3, data/excited_echo_ze
 ## Proposed issue comment
 
 Theorem A(5) is certified at the zero of the second echoing solution, (A, ω/ω∞) = (3.661910241, 1.102974183), M = 5,
-conditional on Braaksma's theorem. Box (10⁻¹⁶, 10⁻²⁴, 10⁻²⁵) with Krawczyk margins +0.969 to +0.991; H0, H1, H2
-(22 rows, 476 discs), H3 (ρ₆ₐ 0.12675) and the sets check hold; the frame test passes 6 of 6. `crosscheck 5`'s
-disagreement (1.3×10⁻⁵) is float64 rounding in `inner_np`: an mpmath code reaches |J| ≤ 4×10⁻²¹ at p̂ (30 digits).
-Open: `d2check` fails by a fixed 5×10⁻⁷ offset in directions k = 4, 5, not from the step; the rigorous enclosure contains
-the finite difference. No other machine. Branch `wip/i360-echo-m5`, section 7.3, `data/excited_echo_zeros_M5.csv`, raw
+conditional on Braaksma's theorem. Box (10⁻¹⁶, 10⁻²⁴, 10⁻²⁵) with Krawczyk margins +0.969 to +0.991; H0, H1, H2 (22
+rows, 476 discs), H3 (ρ₆ₐ 0.12675) and the sets check hold; the frame test passes 6 of 6. `crosscheck 5`'s disagreement
+(1.3×10⁻⁵) is float64 rounding in `inner_np`: an mpmath code reaches |J| ≤ 4×10⁻²¹ at p̂ (30 digits). Open: `d2check`
+fails by a fixed 5×10⁻⁷ offset in directions k = 4, 5, not from the step; the rigorous enclosure contains the finite
+difference. No other machine. Branch `wip/i360-echo-m5`, section 7.3, `data/excited_echo_zeros_M5.csv`, raw
 `I360-dh170/echo_zeros_M5/`.
