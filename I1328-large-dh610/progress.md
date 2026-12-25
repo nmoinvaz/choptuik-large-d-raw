@@ -51,3 +51,5 @@
 - 2026-12-25 18:32 UTC: note with the four parts pushed; D 130 at last node .8 solves to the cut 1e-30 (Delta 2.53e-14 off, as at .9), stalls at 1e-34; building --leap for D 140
 - 2026-12-25 18:55 UTC: first leap at D 140 on .8: Delta 7.2e-10 to -9.0e-11 off, |F| 1.3e-4; strong solve on .9 running. --leap needed a second build (option list in main.rs)
 - 2026-12-25 19:12 UTC: D 140 by the loop: 7.2e-10, -9.0e-11, -2.6e-12 off; note and report pushed; round 3 running, D 150 next, test ends 20:00
+- 2026-12-25 19:30 UTC: D 140 solved to -2.6e-13 (four rounds); D 150's strong solve running from the prediction
+- 2026-12-25 19:55 UTC: D 145 -6.6e-11 after two rounds, D 150 not started; note, report and branch pushed; test ended

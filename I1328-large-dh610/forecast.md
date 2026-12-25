@@ -454,3 +454,16 @@ What is left sits in the directions held: harmonic 0.5 of d4(0) (sigma 3.6e-27, 
 Delta - table -2.1e-12 (from -9.0e-11): forecast below 1e-12, missed by 2. |dz| 4.2e-10, |F| after it 6.5e-4. Round 2 forecast unchanged: near 1e-14.
 #### D 150 by the same loop
 Start: the prediction from the walk with D 140's new state (weights up to about 8e3 on errors up to 2.5e-14: 1e-10 to 1e-9 off). Cut 1e-32 on .8 (harmonic 1.5 near 1e-31). Forecast: Delta - table below 1e-11 after round 1, 1e-13 after round 2; constraint 1.5e-16. Fails if the first strong solve on .9 lands more than 1e-8 off.
+#### Round 2 at the cut 1e-31, D 140: score (19:15)
+Delta - table -2.15e-12 and the step is 1.3e-13: converged for mu, 0.5 and 1.5, so near 1e-14 was wrong. The rest is harmonic 2.5 (sigma 1.6e-34, held). Next: one round at the cut 1e-34. Forecast: below 1e-13; what then stays is harmonic 3.5 and up, whose values are at the residual's own level (1e-39 to 1e-37).
+D 150 after it: strong solve from the prediction (10 states, weights up to 859), rounds at 1e-32, 1e-32, then 1e-35.
+#### Score of D 140's round at the cut 1e-34, and D 150 (19:41)
+D 140: Delta - table -2.6e-13 (forecast below 1e-13: missed by 2.6, inside the goal of 1e-12).
+D 150: its strong solve from the prediction (|F| 7.3e-6 to 1.1e-5) stood 2.3e-7 off the table at step 4 of 5 (|F| 6.4e-7), past the 1e-8 the forecast calls a failure. Stopped by hand at 19:39.
+### D 145 by the same loop (19:41)
+Reason: the start is closer. Predicted from 14 states of the walk its |F| is 2.5e-7 (D 150: 7e-6) and its Delta 1.1e-12 off.
+Forecast: the strong solve ends near 1e-8 off (between D 140's 7e-10 and D 150's 2e-7) in 5 to 8 min; one leap at 1e-28 brings it to about 1e-9. No more than that fits before 20:00. Fails if the strong solve ends more than 1e-7 off.
+#### D 145's strong solve: score (19:46)
+|F| 1.8e-54, constraint 1.4e-16, Delta 4.0e-9 off after 310 s: as forecast (near 1e-8). Round 1 at the cut 1e-28 runs; round 2, at 1e-33 (harmonic 1.5 too), only if it ends by 20:00. Forecast for round 2: about 1e-10 or better, since the start is 6 times farther than D 140's.
+#### D 145: score (19:55)
+Round 1 (cut 1e-28): Delta - table 4.0e-9 to -2.8e-10 (forecast about 1e-9: better). Round 2 (cut 1e-33): -6.6e-11 (forecast 1e-10 or better: right). Outside the goal of 1e-12; not converged. Stopped by the clock.

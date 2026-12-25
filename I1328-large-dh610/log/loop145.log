@@ -1,0 +1,32 @@
+2026-12-25 19:40:33 rtshoot-q newton st/n_145_q.rts st/n_145_s0.rts --prec=q --chord=1e-20 --weak=80 --iter=5 --plan_tol=1e-42 --kt=50 --kc=90 --ks=90 --cut=1e-10,1e-14
+  cut 1e-10 step 0: 26 weak of sigma 1.1e-20 up, next 1.8e-10; |F| 5.0e-7, |dz| 5.2e-9; Delta 1.71417063284958730797697859; 158 s
+    scale 1, then the steps 2.7e-10 8.4e-13 3.7e-13 1.8e-14 5.1e-15 3.4e-16 6.8e-17 5.9e-18 8.9e-19 1.1e-19 1.1e-19
+stage 1e-10 done: D 145 M 32, 26 left out, |F| 1.24e-19; Delta 1.71417063681079618940697460; constraint 8.1e-17, top quarter of harmonics 3.8e-11, series ends: centre 1.2e-52, light cone 1.2e-48; constraint at x 0.2
+  cut 1e-14 step 0: 13 weak of sigma 1.1e-20 up, next 5.4e-14; |F| 1.2e-19, |dz| 2.3e-14; Delta 1.71417063681079618940697460; 163 s
+    scale 0.00006103515625, then the steps 
+  cut 1e-14 step 1: 32 weak of sigma 2.7e-32 up, next 2.2e-13; |F| 1.2e-19, |dz| 9.4e-14; Delta 1.71417063681079618940697460; 302 s
+    scale 1, then the steps 2.8e-26 8.1e-28 5.6e-40 1.5e-41 1.1e-53 5.9e-55 2.0e-54
+stage 1e-14 done: D 145 M 32, 32 left out, |F| 1.80e-54; Delta 1.71417063681079618940744163; constraint 1.4e-16, top quarter of harmonics 5.7e-11, series ends: centre 3.2e-73, light cone 1.9e-51; constraint at x 0.2
+SOLVED (32 directions left out, up to s 5.0e-22, Delta can move by 8.9e-44) D 145 Delta 1.71417063681079618940744163 M 32; constraint 1.4e-16, top quarter of harmonics 5.7e-11, series ends: centre 3.2e-73, light cone 1.9e-51; constraint at x 0.2
+310.16 s elapsed, 1140.95 s of CPU, peak 589164 KB
+rc 0 19:45:44
+st/n_145_b1_8.rts [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8] 2017
+2026-12-25 19:45:44 rtshoot-q newton st/n_145_b1_8.rts st/n_145_b1_leap.rts --prec=q --chord=1e-20 --inner=1e-20 --leap=1 --weak=80 --iter=1 --plan_tol=1e-42 --kt=50 --kc=90 --ks=220 --cut=1e-28 --stage=st/n_145_b1_leap.rts
+  cut 1e-28 step 0: 30 weak of sigma 2.3e-47 up, next 7.0e-28; |F| 3.8e-36, |dz| 3.5e-10; Delta 1.71417063681079618940744163; 107 s
+stage 1e-28 NOT done: D 145 M 32, 30 left out, |F| 1.46e-2; Delta 1.71417063257628383518272595; constraint 1.4e-16, top quarter of harmonics 5.5e-11, series ends: centre 8.0e-66, light cone 2.0e-21; constraint at x 0.2
+NOT SOLVED (30 directions left out, up to s 2.5e-31, Delta can move by 3.9e29) D 145 Delta 1.71417063257628383518272595 M 32; constraint 1.4e-16, top quarter of harmonics 5.5e-11, series ends: centre 8.0e-66, light cone 2.0e-21; constraint at x 0.2
+Command exited with non-zero status 1
+113.97 s elapsed, 410.09 s of CPU, peak 350532 KB
+rc 1 19:47:38
+  M 32, nodes [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+2026-12-25 19:47:38 rtshoot-q newton st/n_145_b1_9.rts st/n_145_b1_qd.rts --prec=q --chord=1e-20 --weak=80 --iter=5 --plan_tol=1e-42 --kt=50 --kc=90 --ks=90 --cut=1e-10,1e-14
+  cut 1e-10 step 0: 33 weak of sigma 8.3e-24 up, next 8.4e-10; |F| 8.1e-11, |dz| 8.1e-11; Delta 1.71417063257628383518272595; 137 s
+    scale 1, then the steps 3.1e-19 3.4e-25 3.4e-31 2.5e-37 1.0e-40 5.2e-46 2.3e-49 1.4e-54 3.2e-57 1.9e-57
+stage 1e-10 done: D 145 M 32, 33 left out, |F| 1.08e-30; Delta 1.71417063257309242774848586; constraint 1.4e-16, top quarter of harmonics 5.5e-11, series ends: centre 1.9e-61, light cone 3.2e-51; constraint at x 0.2
+  cut 1e-14 step 0: 23 weak of sigma 8.3e-24 up, next 1.2e-14; |F| 1.1e-30, |dz| 3.3e-18; Delta 1.71417063257309242774848586; 141 s
+    scale 1, then the steps 1.8e-21 9.0e-25 4.5e-28 2.3e-31 1.2e-34 5.8e-38 2.9e-41 1.5e-44 7.4e-48 3.7e-51 1.8e-52 2.8e-52
+stage 1e-14 done: D 145 M 32, 23 left out, |F| 1.23e-54; Delta 1.71417063257309242774848531; constraint 1.4e-16, top quarter of harmonics 5.5e-11, series ends: centre 3.0e-73, light cone 4.3e-52; constraint at x 0.2
+SOLVED (23 directions left out, up to s 2.9e-15, Delta can move by 1.2e-51) D 145 Delta 1.71417063257309242774848531 M 32; constraint 1.4e-16, top quarter of harmonics 5.5e-11, series ends: centre 3.0e-73, light cone 4.3e-52; constraint at x 0.2
+150.41 s elapsed, 537.85 s of CPU, peak 416140 KB
+rc 0 19:50:08
+2026-12-25 19:50:08 n_145_b1 SOLVED (23 directions left out, up to s 2.9e-15, Delta can move by 1.2e-51) D 145 Delta 1.71417063257309242774848531 M 32; constraint 1.4e-1
