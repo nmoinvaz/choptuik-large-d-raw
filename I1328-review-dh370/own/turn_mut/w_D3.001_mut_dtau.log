@@ -1,0 +1,24 @@
+turn/w_D3.001.rts: D 3.001 M 96 nodes [0.05, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.9] mu 1.1338324109675356386e-01 dps 40 mutate 'dtau'
+Delta = 2K from the paper's K: 1.917424356177448896140326107e+00  solver's 4 pi mu + 2 pi <d3>: 1.917424356177448896140326107e+00  diff 0.00e+00
+centre series at xi = 0.05 vs state, per field ['w', 's2', 'd2', 's3', 'd3', 's4', 'd4'] ['5.50e-01', '3.04e+00', '9.73e-01', '7.60e+00', '3.94e+00', '4.83e+00', '1.73e+00']
+max |d3(t,0) - d2(t,0)| = 2.38e-12
+last series terms: centre at 0.05 order 60 3.84e-07 ; cone at 0.9 order 80 3.10e-28
+cone series at xi = 0.9 vs state ['9.91e-13', '7.78e-15', '7.18e-15', '1.15e-15', '1.13e-15', '8.34e-19', '1.71e-17']
+cone series at xi = 0.7 vs state ['1.28e+11', '1.26e+10', '1.29e+10', '1.02e+08', '1.06e+08', '8.13e+08', '8.64e+08']
+segment 0.05 -> 0.2 in 14: last term 8.10e-51 ['2.50e-09', '5.86e-12', '2.05e-12', '4.43e-12', '1.39e-12', '1.26e-14', '1.28e-13'] E 2.51e-10
+segment 0.2 -> 0.3 in 11: last term 5.46e-53 ['6.57e-10', '5.26e-12', '2.36e-12', '3.56e-12', '1.52e-12', '5.28e-15', '9.89e-14'] E 9.93e-11
+segment 0.3 -> 0.4 in 12: last term 3.41e-50 ['5.69e-10', '2.93e-12', '2.01e-12', '3.14e-12', '1.69e-12', '1.53e-15', '3.29e-14'] E 1.14e-10
+segment 0.4 -> 0.5 in 15: last term 2.43e-52 ['8.10e-11', '2.20e-13', '2.05e-13', '2.85e-13', '1.97e-13', '9.50e-16', '1.54e-15'] E 2.03e-11
+segment 0.5 -> 0.6 in 18: last term 7.04e-53 ['2.59e-11', '1.05e-13', '7.12e-14', '1.00e-13', '6.42e-14', '3.42e-17', '4.54e-16'] E 7.79e-12
+segment 0.6 -> 0.7 in 24: last term 5.46e-54 ['8.41e-12', '2.84e-14', '2.14e-14', '2.27e-14', '1.67e-14', '3.39e-18', '8.31e-17'] E 2.95e-12
+segment 0.7 -> 0.9 in 142: last term 4.97e-54 ['4.50e-12', '3.34e-14', '3.05e-14', '4.63e-14', '4.18e-14', '1.53e-18', '7.44e-17'] E 2.04e-12
+node 0.05: |Om2#+| 6.79e-11  |Om2#-| 6.30e-11  |E tau-relation| 1.07e-11
+node 0.2: |Om2#+| 1.70e-10  |Om2#-| 8.94e-11  |E tau-relation| 9.59e-09
+node 0.3: |Om2#+| 2.36e-10  |Om2#-| 1.92e-10  |E tau-relation| 6.19e-08
+node 0.4: |Om2#+| 2.59e-10  |Om2#-| 1.88e-10  |E tau-relation| 1.01e-08
+node 0.5: |Om2#+| 4.65e-11  |Om2#-| 5.42e-11  |E tau-relation| 1.51e-08
+node 0.6: |Om2#+| 4.95e-12  |Om2#-| 1.76e-11  |E tau-relation| 1.07e-08
+node 0.7: |Om2#+| 3.54e-12  |Om2#-| 9.01e-12  |E tau-relation| 8.35e-09
+node 0.9: |Om2#+| 1.10e-12  |Om2#-| 2.43e-12  |E tau-relation| 5.52e-09
+cone data: |mean(m2 - m3)| 7.80e-21  max |sharp^- at eps^0| 1.58e-12  min E over nodes 1.27e-01
+top-half harmonic amplitude (k >= 3M/8), centre: {'d2(0)': '7.4e-09', 'd3(0)': '7.4e-09', 'd4(0)': '9.8e-09'}  nodes max: 1.2e-08

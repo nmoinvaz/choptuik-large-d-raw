@@ -1,0 +1,27 @@
+turn/w_D3.0000787_M128.rts: D 3.0000787169221024 M 128 nodes [0.05, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.9] mu 1.2115271552591212919e-01 dps 40 mutate ''
+Delta = 2K from the paper's K: 2.019185244551932341900957567e+00  solver's 4 pi mu + 2 pi <d3>: 2.019185244551932341900957567e+00  diff 0.00e+00
+Delta = 2K from the cone data omega_3^-(t, 1): 2.019185244551932341900957567e+00  minus the centre's: 1.00e-30
+planted Frobenius order 1, max |mine - closed form|: {'w': '1.71e-49', 'S3': '3.15e-45', 'S4': '4.83e-46', 'S2': '1.05e-45'}
+centre series at xi = 0.05 vs state, per field ['w', 's2', 'd2', 's3', 'd3', 's4', 'd4'] ['5.79e-10', '2.17e-14', '2.97e-15', '2.16e-14', '2.12e-15', '6.98e-17', '4.54e-16']
+max |d3(t,0) - d2(t,0)| = 1.03e-11
+last series terms: centre at 0.05 order 170 7.65e-34 ; cone at 0.9 order 80 4.09e-18
+cone series at xi = 0.9 vs state ['3.98e-12', '3.27e-14', '2.97e-14', '4.37e-15', '4.00e-15', '2.30e-18', '5.85e-17']
+cone series at xi = 0.7 vs state ['1.33e+21', '3.35e+18', '3.35e+18', '2.63e+17', '2.57e+17', '4.27e+17', '4.28e+17']
+planted truth (centre series, KP orders) vs my Taylor segments 0.1..0.5, max error: ['1.29e-48', '1.46e-49', '1.41e-49', '1.75e-49']
+segment 0.05 -> 0.2 in 17: last term 2.07e-54 ['6.11e-09', '1.71e-12', '6.90e-13', '1.26e-12', '4.46e-13', '3.27e-15', '3.45e-14'] E 6.12e-10
+segment 0.2 -> 0.3 in 13: last term 1.38e-52 ['1.55e-09', '2.36e-12', '1.06e-12', '1.50e-12', '6.51e-13', '3.27e-15', '3.76e-14'] E 2.33e-10
+segment 0.3 -> 0.4 in 15: last term 2.56e-49 ['1.30e-09', '2.26e-12', '1.29e-12', '2.17e-12', '1.09e-12', '1.15e-15', '2.60e-14'] E 2.60e-10
+segment 0.4 -> 0.5 in 18: last term 7.29e-51 ['3.48e-10', '7.15e-13', '4.00e-13', '1.04e-12', '5.39e-13', '6.16e-16', '3.77e-15'] E 8.71e-11
+segment 0.5 -> 0.6 in 23: last term 1.37e-53 ['2.71e-11', '7.19e-15', '1.05e-14', '4.83e-15', '5.79e-15', '1.57e-17', '1.73e-17'] E 8.14e-12
+segment 0.6 -> 0.7 in 30: last term 3.20e-54 ['1.95e-11', '1.03e-14', '8.82e-15', '8.83e-15', '7.00e-15', '2.14e-18', '2.56e-17'] E 6.83e-12
+segment 0.7 -> 0.9 in 177: last term 4.71e-54 ['9.64e-12', '1.65e-14', '1.51e-14', '2.42e-14', '2.19e-14', '5.21e-19', '2.98e-17'] E 4.35e-12
+node 0.05: |Om2#+| 1.12e-10  |Om2#-| 1.40e-10  |E tau-relation| 8.29e-11
+node 0.2: |Om2#+| 3.12e-10  |Om2#-| 1.97e-10  |E tau-relation| 6.25e-08
+node 0.3: |Om2#+| 5.44e-10  |Om2#-| 3.55e-10  |E tau-relation| 5.57e-07
+node 0.4: |Om2#+| 1.48e-09  |Om2#-| 6.34e-10  |E tau-relation| 1.81e-07
+node 0.5: |Om2#+| 9.91e-11  |Om2#-| 1.33e-10  |E tau-relation| 2.00e-07
+node 0.6: |Om2#+| 3.04e-11  |Om2#-| 3.76e-11  |E tau-relation| 7.60e-08
+node 0.7: |Om2#+| 1.46e-11  |Om2#-| 1.90e-11  |E tau-relation| 4.71e-08
+node 0.9: |Om2#+| 5.23e-12  |Om2#-| 5.35e-12  |E tau-relation| 3.30e-08
+cone data: |mean(m2 - m3)| 3.65e-20  max |sharp^- at eps^0| 3.85e-12  min E over nodes 1.38e-01
+top-half harmonic amplitude (k >= 3M/8), centre: {'d2(0)': '1.7e-08', 'd3(0)': '1.7e-08', 'd4(0)': '2.1e-08'}  nodes max: 4.7e-08
