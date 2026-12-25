@@ -1,0 +1,6 @@
+$ ladder_start.py index D:/choptuik-1326s6-out/run/down32b\index_guess.npz D:/choptuik-1326s6-out/run/down32b\D35.from.json --states=6:D:/choptuik-1326s6-out/run/down32b\D40k9.npz --n=6
+D 40, solution 6 from [6]: Delta 2.046036, A 7.9758, ratios 3: 0.2446 5: 0.3667 7: 0.4165 9: 0.4394 11: 0.4614 23: 0.5129
+$ ladder_reduce.py walk D:/choptuik-1326s6-out/run/down32b --states=D:/choptuik-1326s6-out/run/down32b\D40k9.npz,D:\choptuik-1326s6-out\run\down32\D45k9.npz,D:/choptuik-1326s6-out/run/down32b\D46k9.npz,D:\choptuik-1326s6-out\run\down32\D47k9.npz,D:\choptuik-1326s6-out\run\down32\D50k9.npz --deg=4 --kf=7 --tail=7 --quot=D:/choptuik-1326s6-out/run/down32b\D35.from.json --D=35 --M=32 --ks=500 --kc=330 --approach=held --threads=1 --show=1
+D 35, M 32, from D 40 45 46 47 50: Delta 2.1970945321
+    held it 0: |F| 5.73e-04, step 4e-02 times 1, the next 0.0018 of it, Delta 2.1905404068139, 13 s
+    held it 1: |F| 3.70e-06, step 5e-05 times 1, the next 1.2e-05 of it, Delta 2.1905768020584, 13 s
