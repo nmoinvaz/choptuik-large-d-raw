@@ -1,0 +1,20 @@
+J = 80, |nu| <= 60: |M| = 4442.5924 (24 s)
+multipliers outside the circle 0.9279: 5  (the claim is 5);  |nu| largest: 5.211, 5.211, 4.464, 2.113, 1, 0.4311, 0.4311
+lambda (mod 2 i om): 2.206976-1.1874i, 2.206976+1.1874i, 2.000000+0.0000i, 1.000000-0.0000i, -0.000000-0.0000i, -1.124976+3.9389i, -1.124976-3.9389i, -1.851205+2.3071i
+quotients: by the real multipliers outside (3: the three closed forms), by all outside (5); spectral radius of the rest, scaled to the line: 0.4646 (3), 0.4646 (5)
+  stability radius min_|z|=1 sigma_min(z - M itself): 7.847e-13 at angle 6.2768   (|Mq| = 4.788e+03; largest |Mq^k|, k <= 32: nan)
+  stability radius min_|z|=1 sigma_min(z - quotient by 3): 5.459e-11 at angle 0.0004   (|Mq| = 4.770e+03; largest |Mq^k|, k <= 32: nan)
+  stability radius min_|z|=1 sigma_min(z - quotient by 5): 1.864e-10 at angle 0.0001   (|Mq| = 4.076e+03; largest |Mq^k|, k <= 32: 7.93e+08)
+  float64 Lyapunov solve of the 5-quotient (nan: X is not positive definite in float64, as the transient growth |Mq^k| = 1e9 makes cond X about 1e19):
+    rho' 0.5181  a0 nan  kC nan  delta 0.000e+00
+    rho' 0.5984  a0 nan  kC nan  delta 0.000e+00
+    rho' 0.7323  a0 nan  kC nan  delta 0.000e+00
+    rho' 0.8661  a0 nan  kC nan  delta 0.000e+00
+    rho' 0.9465  a0 nan  kC nan  delta 0.000e+00
+    rho' 0.9839  a0 nan  kC nan  delta 0.000e+00
+  arb at 700 bits, the quotient by 5 as float64 numbers taken exactly:
+    rho' 0.8000  a0 0.800000000  kC=|C||C^-1| 1.022e+10  delta=(1-a0)/kC 1.956e-11  (|A^(2^k)| at the last doubling 1.4e-49)
+    rho' 0.9000  a0 0.900000000  kC=|C||C^-1| 4.375e+09  delta=(1-a0)/kC 2.286e-11  (|A^(2^k)| at the last doubling 1.1e-62)
+    rho' 0.9500  a0 0.950000000  kC=|C||C^-1| 3.024e+09  delta=(1-a0)/kC 1.653e-11  (|A^(2^k)| at the last doubling 1.1e-68)
+stability radius of the quotient by 5, 1.864e-10; the weighted norm gives 2.286e-11, 8 times less (the weighted norm cannot beat the radius)
+PASS margin

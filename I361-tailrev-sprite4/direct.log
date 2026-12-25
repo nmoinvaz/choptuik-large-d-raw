@@ -1,0 +1,10 @@
+reference J = 120, |nu| <= 90: |M| = 4442.592423  (76 s)
+steps 64 against 96: largest entry difference 1.25e-12 (the resolution of every block below)
+  J0   |E_hh|  bound    ratio |  |E_ht|  bound    ratio |  |E_th|  bound    ratio |  |E_tt|  bound    ratio
+   40  1.8e-05 1.1e+01 6e+05  |  3.2e-04 9.7e-02 3e+02  |  8.2e-05 3.2e-01 4e+03  |  1.1e-11 3.2e-01 3e+10* |
+   48  7.8e-07 8.3e-01 1e+06  |  7.0e-07 3.9e-03 6e+03  |  3.6e-06 3.0e-02 8e+03  |  1.6e-15 3.0e-02 2e+13* |
+   56  3.4e-08 6.7e-02 2e+06  |  9.8e-10 1.6e-04 2e+05  |  1.5e-07 2.8e-03 2e+04  |  1.9e-19 2.8e-03 1e+16* |
+   64  1.4e-09 5.6e-03 4e+06  |  9.7e-13 6.5e-06 7e+06* |  6.6e-09 2.5e-04 4e+04  |  1.9e-23 2.5e-04 1e+19* |
+   80  2.6e-12 4.0e-05 2e+07* |  4.2e-19 1.1e-08 3e+10* |  1.2e-11 2.1e-06 2e+05* |  1.1e-31 2.1e-06 2e+25* |
+(* = below ten times the resolution: unresolved)
+PASS direct
