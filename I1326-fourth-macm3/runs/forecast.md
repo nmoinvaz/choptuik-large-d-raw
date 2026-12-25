@@ -244,3 +244,9 @@ F34 score (16:00 UTC): the time held (1e-6 failed 14 min in). Cut 1e-4 stayed at
 From rt/D30_m_s.rts, cuts 1e-4,1e-6,1e-8,1e-10,1e-14,1e-18, no lowering unless |F| < 1e-20, 30 min cap. Cut 1e-4
 ends "done" with |F| between 1e-13 and 1e-11, not below 1e-20, so the run stops there (odds 85%): the residual is in
 the top harmonics of d4(0), which is M truncation. About 6 min.
+
+## F36, written 16:19 UTC, before one quad Jacobian at D 30, 64 points, nodes to 0.8, --ks=220
+rt/D30_64.rts (the 48-point state padded), --iter=0 --cut=1e-30, 5 threads. Step 0 prints after 9 to 14 min
+(5 min at 48 points, times (64/48)^2 to ^3), peak memory under 2 GB.
+
+F36 score (16:30 UTC): held. Step 0 at 609 s, peak memory 1.77 GB.

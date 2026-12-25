@@ -13,5 +13,7 @@ hp/fourth_solution_low.py).
   `D30_m.log` (1e-4 and 1e-6, main's rtshoot 7634b66b0), `D30_md_dirs.csv` (the left-out directions at 1e-4),
   `D30_n7.log` (nodes to 0.7, ks 220, failed), `D30_resid_ks.txt` (|F| against ks at nodes to 0.8, 0.7 and 0.6: the
   light-cone series of this state diverges inside x = 0.73).
+  `D30_k.log` (nodes to 0.8, ks 220, cut 1e-4: |F| 2.6e-12 again), `D30_64_jac.log` and `D30_64_kc.txt` (the state
+  padded to 64 points: one Jacobian 609 s; the centre series needs kc 160 there).
 - `runs/`: every other state, record, log and script of the session, including the earlier walk on stored states
   (walk32, stopped at D 42.75) and the failed full solves (pilot/).
