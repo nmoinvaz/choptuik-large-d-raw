@@ -1,2 +1,39 @@
 ### D:\choptuik-1326ser\solver\inner_conv\next_solution.py check D:\choptuik-1326ser-out\raw_in\I361-ladder-dh610 
 solution 1: |R| 1e-14  Delta 1.8580737952  A 2.7693457
+solution 2: |R| 1e-14  Delta 1.8528299078  A 3.6404664
+solution 3: |R| 2e-14  Delta 1.8611815687  A 4.2229820
+solution 4: |R| 3e-14  Delta 1.8787680751  A 4.6612129
+ok   from the sqrt-law blend of 1, 2, 3: |R| 3e-14  Delta 1.8787680751  A 4.6612129, solution 4 (wanted 4)
+PASS
+[wrap] wall 85 s, cpu 255 s, peak working set 0.33 GiB, peak commit 0.45 GiB
+exit 0 
+### D:\choptuik-1326ser\solver\inner_conv\next_solution.py check D:\choptuik-1326ser-out\raw_in\I361-ladder-dh610 --mutate=nodeflate 
+solution 1: |R| 1e-14  Delta 1.8580737952  A 2.7693457
+solution 2: |R| 1e-14  Delta 1.8528299078  A 3.6404664
+solution 3: |R| 2e-14  Delta 1.8611815687  A 4.2229820
+solution 4: |R| 3e-14  Delta 1.8787680751  A 4.6612129
+FAIL from the sqrt-law blend of 1, 2, 3: |R| 1e-14  Delta 1.8611815687  A 4.2229820, solution 3 (wanted 4)
+FAILED
+[wrap] wall 40 s, cpu 120 s, peak working set 0.35 GiB, peak commit 0.47 GiB
+exit 1 
+### D:\choptuik-1326ser\solver\inner_conv\conv_ladder.py check 
+ok   change_M 1.000e-06 (planted 1e-06)
+ok   change_J 3.000e-09 (planted 3e-09)
+ok   diff_full 1.000e-09 (planted 1e-09)
+PASS
+[wrap] wall 0 s, cpu 0 s, peak working set 0.02 GiB, peak commit 0.02 GiB
+exit 0 
+### D:\choptuik-1326ser\solver\inner_conv\conv_ladder.py check --mutate=swap 
+FAIL change_M 3.000e-09 (planted 1e-06)
+FAIL change_J 1.000e-06 (planted 3e-09)
+ok   diff_full 1.000e-09 (planted 1e-09)
+2 FAILED
+[wrap] wall 0 s, cpu 0 s, peak working set 0.02 GiB, peak commit 0.02 GiB
+exit 1 
+### D:\choptuik-1326ser\solver\inner_conv\conv_ladder.py check --mutate=full 
+ok   change_M 1.000e-06 (planted 1e-06)
+ok   change_J 3.000e-09 (planted 3e-09)
+FAIL diff_full -9.990e-07 (planted 1e-09)
+1 FAILED
+[wrap] wall 0 s, cpu 0 s, peak working set 0.02 GiB, peak commit 0.02 GiB
+exit 1 

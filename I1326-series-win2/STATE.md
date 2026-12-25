@@ -29,3 +29,5 @@ Then report, format-patch, REPORT.md, REPORT_1326ser.md (last commit), hc verdic
 - States: w8a_17_root, w8a_21 (a .025), ls8b_D74, ls8_21, w8_25 (a .030), bl76_3..7 (D 76).
 
 ## 13:15 t5: jstep is the measure. Added weak2.py jstep + uncommitted. 8 counts as solved when: J160/180 at a .025 ends within its own jstep of 1.6355, and a .033 or .035 agrees the same way; then row Delta at a .030 J150 M25, err = max(J step, M step, a step). diag stopped after 3 rows (6a030, 8a030, 8a025).
+
+## Task done 13:57: tip 14f5a7d3c (report commit on 8c1e65c6e), raw d5f7bbd22, REPORT.md written, t5 told. Nothing runs.
