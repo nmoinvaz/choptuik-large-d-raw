@@ -21,3 +21,9 @@ M 17 J 130 a 0.030, |R| 6.0e-14, Delta 1.63901629, A 6.34409, h3/A 0.1848. Singu
 ## F4, written 16:11: ladder of the candidate at D 74 (lad.sh), weak2.py with conv_fast.py
 - jstep at J 130 below 1e-4; J 130 -> 150 moves Delta by under 1e-4. M 17 -> 21 -> 25 by under 1e-3 each.
 - a 0.025 J 160 and a 0.033 J 150 come back within 1e-4: less than even for a 0.025. About 1 h; stop at 2 h.
+
+Scored F4 (in part) 16:20: jstep at J 130 is -4.3e-3 (forecast below 1e-4: missed). J 150: Delta 1.63485173, jstep +5.0e-6.
+
+## F5, written 16:20: lad2.sh, J 150
+- M 17 -> 21 moves Delta by under 1e-3, 21 -> 25 by under 5e-4. a 0.033 within 1e-4 of a 0.030. a 0.025 needs J 170 and comes within 1e-3.
+  J 170 at M 17 within 1e-5 of J 150. About 1 h.
