@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1326s5/hp/sixth_walk.py", line 230, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/nathan/Source/choptuik-1326s5/hp/sixth_walk.py", line 224, in main
+    guess_state(*a.guess, a.states, a.M, a.deg)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1326s5/hp/sixth_walk.py", line 66, in guess_state
+    states = list({p["D"]: p for p in map(sf.read, paths_of(globs))}.values())
+                                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1326s5/hp/second_full.py", line 44, in read
+    z, m = load_o(path)
+           ~~~~~~^^^^^^
+  File "/home/nathan/Source/choptuik-1326s5/hp/octo_corrector.py", line 115, in load_o
+    z = qparts(d["zh"], d["zl"], d["z2"] if "z2" in d else None, d["z3"] if "z3" in d else None)
+               ~^^^^^^
+  File "/home/nathan/Source/venv-1326s5/lib64/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 243, in __getitem__
+    raise KeyError(f"{key} is not a file in the archive") from None
+KeyError: 'zh is not a file in the archive'

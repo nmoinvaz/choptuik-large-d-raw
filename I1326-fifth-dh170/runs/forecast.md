@@ -88,3 +88,21 @@ threads, |F| under 1e-25 or the weak-direction floor. Walk: 8 points of 15 to 30
 
 t5's note (sixth_grid.py, 48 points from one Jacobian): not used, the walk has not lost its way (floor raised, no jump).
 Time per point reported to t5: 460 to 700 s on 32 points at 2 to 4 threads.
+
+## F7 2026-12-25 22:20 stage 2c: 48-point chain down from the stored D 46 state with sixth_grid.py (one Jacobian per D)
+sixth_grid.py test on the stored D 46 state (M 48, kf 5): Delta equals the stored value (change 3.8e-33, |F| 3e-47, 347 s at
+2 threads, exit 0); --mutate=ties exits 1 (the iteration fails). Passes. Lifts by ladder_reduce.py from the 32-point states
+took 5900+ s at 2 threads and were stopped (the lift at D 46 had Delta 1.9025152463 on its first outer step, the 32-point value:
+the held directions stay at the start's until t is iterated).
+Plan: grid 43, 41, 40, 39, 38, 37, 36, 35 (D 45, 44, 42, 47 belong to t4b; a failed step is halved in 1/(D-2), which may
+land on another D). Forecast: step 46 to 43 from one state (deg 0) fails or passes with miss 1e-4 or more; the rest pass with
+about 6 min each at 2 threads (8 solves + halvings: 1 to 2 h); Delta(40) on 48 points 2.00805 +- 0.002 (the 32-point
+1.9980678 at 40.5, 2.0184836 at 39.5: 40 is 2.00827 on 32 points, less the offset 3.5e-6).
+
+## F8 2026-12-25 23:55 stage 3: the 32-point walk from D 35 to D 30 (t5: stop at D 30 or the cap, floor under 1e-5, center check passes)
+Series check at 21 states D 35 to 49: all pass (horizon move at most 8e-42, center move 0.0 at kc 330 to 420, first node 0.15).
+Forecast: steps 0.5 to 1 (misses 1e-8 to 2e-7), 8 to 10 points at 1000 to 1600 s on 2 threads (3 to 4 h); Delta(30) on 32 points
+2.2938 +- 0.007 (the fit's degree 3 and 4 at D 30: 2.295 +- 0.015, tightened by the D 35 value 2.12583 on the curve; fit Delta(35)
+was 2.127 +- 0.005 and the walk gave 2.1258: below the fit by 1.4e-3, so the curve at D 30 is expected 2.29 +- 0.01). The center
+series radius at D 30 (the fourth's falls from 0.157 at D 22 against 0.15): the fifth's radius at D 35 is above 0.15 (center
+rows move 0.0 at x = 0.15); if the check moves above 1e-24 below D 33, the first node goes to 0.1 (fourth_low_node.py).
