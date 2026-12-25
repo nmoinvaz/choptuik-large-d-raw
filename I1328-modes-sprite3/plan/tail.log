@@ -1,0 +1,19 @@
+== ../plan/solved_M48.rts --scan=-0.045,0.045,4 12:24:03
+modes: D 3.003 M 48 mu 0.1134434126296819 Delta 1.94106498880946325931721925
+  scan -0.045 ln|det| -183.632464519 sign -
+  scan -0.015 ln|det| -97.170393195 sign -
+  scan 0.015 ln|det| -9.250219298 sign +
+  scan 0.04500000000000001 ln|det| 79.843159637 sign +
+  4 values, 191.1 s, ratio to a coarser plan within 5.5e-1 of 1: NOT SETTLED, take a smaller --plan_tol
+rc 1
+== ../d3003/solved_M64.rts --vectors=../d3003/r64.bin --refine=1 --out=../plan/r64_38.bin 12:27:14
+modes: D 3.003 M 64 mu 0.1134434126162093 Delta 1.94106498847475088024749143
+  vector 0: rate 1.6529196016075469 +0.0000000000000000i, lambda 10.700929867299770 +0.000000000000000i, 1/lambda 0.093449822809869, last step 5.8e-17, |M v| / |M| |v| 2.9e-17; 300 s
+    by segment: 1.6e-23 1.4e-22 3.4e-22 9.0e-22 6.2e-22 2.3e-22 2.8e-22 2.9e-17 7.5e-24
+rc 0
+== ../d3003/solved_M64.rts --vectors=../d3003/r64.bin --refine=1 --out=../plan/r64_30.bin --kt=40 --plan_tol=1e-30 12:32:15
+modes: D 3.003 M 64 mu 0.1134434126162093 Delta 1.94106498847475088024749143
+  vector 0: rate 1.6529196016075469 +0.0000000000000000i, lambda 10.700929867299770 +0.000000000000000i, 1/lambda 0.093449822809869, last step 5.8e-17, |M v| / |M| |v| 4.6e-17; 183 s
+    by segment: 2.1e-23 1.2e-22 2.4e-22 1.0e-21 5.8e-22 3.1e-22 2.9e-22 4.6e-17 1.8e-23
+rc 0
+tail done

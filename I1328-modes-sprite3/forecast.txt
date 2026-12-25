@@ -1,0 +1,91 @@
+# forecasts of helper C, 2026-12-25 05:41:21 UTC, before any M 48 result at D 12 was read
+F1. Second solution, D 12, zero at lambda 3.5119 (constraint 0.050 at M 32): it does NOT fall. At M 48 the constraint is 0.045 to 0.055.
+    Reason: the true modes there have 1e-9 at M 32, and D 8's zero 2.1108 kept 0.027 from M 16 to 32. If it falls below 0.025, F1 has failed.
+F2. The zero at 3.4482 (0.91): stays between 0.8 and 1.1.
+F3. The three modes 1.3643, 2.0489, 2.8109: constraints fall by at least 100, below 1e-10; rates move by less than 1e-9.
+F4. First solution, D 3.0000787 and 3.0000327, rates -0.06 to 0.42: real zeros at 0 and at mu only (the two gauge modes).
+    No other zero whose constraint falls from M 64 to 96. I have no measurement behind this one except D 3.003, where there was none.
+F5. If F4 fails: a real non-gauge zero with a falling constraint, nearer to 0 at 3.0000327 than at 3.0000787.
+
+# D 16, 2026-12-25 05:57:00 UTC, before the solve
+1/D      3 points: gap^2 -0.015, upper two 2.399 +- 0.062i, lowest 1.508
+1/D      4 points: gap^2 +0.494, upper two 2.024 and 2.727, lowest 1.564
+1/D      5 points: gap^2 +0.366, upper two 2.080 and 2.685, lowest 1.544
+1/(D-3)  3 points: gap^2 -0.164, upper two 2.384 +- 0.203i, lowest 1.534
+1/(D-3)  4 points: gap^2 +0.849, upper two 1.904 and 2.826, lowest 1.592
+1/(D-3)  5 points: gap^2 +0.142, upper two 2.205 and 2.581, lowest 1.517
+1/(D-2)  3 points: gap^2 -0.104, upper two 2.390 +- 0.161i, lowest 1.523
+1/(D-2)  4 points: gap^2 +0.692, upper two 1.952 and 2.784, lowest 1.582
+1/(D-2)  5 points: gap^2 +0.265, upper two 2.130 and 2.645, lowest 1.531
+log D    3 points: gap^2 +0.223, upper two 2.192 and 2.664, lowest 1.475
+log D    4 points: gap^2 +0.192, upper two 2.191 and 2.629, lowest 1.497
+log D    5 points: gap^2 +0.248, upper two 2.146 and 2.644, lowest 1.522
+range: gap^2 -0.164 to +0.849, middle 2.365 to 2.428, lowest 1.475 to 1.592
+
+# sign test near rate 0, 2026-12-25 06:43:10 UTC, before it runs
+F6. At rates -0.045, -0.015, 0.015, 0.045 (first solution, D 3.003 M 48, D 3.0000787 and 3.0000327 M 64 and 96) the determinant changes
+    sign once, between -0.015 and 0.015 (the gauge zero at 0), and the four signs are the same at all three D.
+    Signs that differ between two D mean an odd number of real zeros crossed that rate in between.
+Correction to F6, 07:06:29 UTC, after D 3.003's signs (- - + +) and before the other two: the overall sign depends on M and on the nodes' number, so only 3.0000787 against 3.0000327 at one M is a test of a crossing. D 3.003 tests the pattern (one change at 0) only.
+
+F7, D 3.003, first solution, states solved at M 48 and 64 (written 2026-12-25 08:39 UTC, before any solve or rate)
+Known: rate on cut states 1.65291961271 (M 32, misses by 8.2e-4) and 1.65291960161 (M 48, misses by 1.4e-5): they differ by 1.1e-8.
+The miss falls 60x from M 32 to 48. A cut state is the M 96 solution's samples, so its error is what M leaves out, the same kind as
+the mode matrix's own; the M 32 to 48 difference therefore does contain it.
+F7a Newton converges at both M; miss under 1e-12; constraint about 1e-5 (M 48) and 3e-7 (M 64);
+    |Delta - 1.94106498847471958634877316 (M 96)|: 1e-10 to 1e-8 at M 48, under 1e-10 at M 64.
+F7b rate on the solved M 48 state minus 1.652919602: under 2e-8, most likely 2e-10 to 5e-9.
+F7c rate at M 48 minus that at M 64, both solved: under 2e-8, most likely 2e-10 to 5e-9. M 64 minus the limit: under 1e-10.
+F7d products M v alone from the stored vector: off the refined rate by under 1e-7 (first order in the vector's error).
+Fails if: the solved M 48 rate is off by over 2e-8, or M 64 disagrees with both M 48 values by over 2e-8. Then gamma(3.003) has fewer
+than 8 digits and F1008 is wrong in the digits it quotes.
+
+F7 so far (08:55 UTC): solved M 48 1.6529196020620311, solved M 64 1.6529196016075469, cut M 48 1.6529196016128973.
+F7e (written 08:55 UTC, before the M 96 rate): solved M 96 minus solved M 64 under 1e-12. The cut M 48 rate, 5.4e-12 from
+    M 64's, stays nearer to the limit than the solved M 48 one, 4.5e-10 from it.
+F7f box 0.05..2.5 + (-0.02..0.52)i on the solved M 48 state: winding 5, no poles, sum 4.62221 + 0.04383i to 0.005.
+
+F8, D 3.05, first solution (written 2026-12-25 09:04 UTC, before its contour and boxes). Box 0.05..2.2 + (-0.02..0.52)i, no poles inside.
+    Winding 5 at M 24 and 32, as at D 3.003: the growing mode 1.2112169962 (known from M 64), the gauge mode at mu 0.1359532598, and
+    three zeros that break the constraint (over 0.5 and not falling): one pair with a small imaginary part or two real, and more real.
+    The growing mode is the only one whose constraint falls. The number of violators is a guess from D 3.003 and D 4 (one).
+
+F9, D 12, second solution, three boxes with Im from -0.05 to 0.55 (written 2026-12-25 09:05 UTC, before any box at D 12)
+  A 0.72..2.5:   zeros 0.7965 and 0.8112 (both break the constraint), poles 0.778, 0.904, 1.029 (+ i/2): winding -1 at M 32.
+                 At M 48 0.7965 did not converge from its M 32 vector: -1 if it moved inside, -2 if it is gone.
+  B 0.256..0.72: zeros 0.3151, 0.4733, 0.6493 and 0.2954 + 0.1149i (seen at M 32, |Mv| 1.6e-11), poles 0.363 and 0.489 (double) and
+                 0.275, 0.401, 0.527, 0.652 (+ i/2), 8 in all: winding -4.
+  C 0.04..0.256: the gauge zero at mu 0.1257, poles 0.112 and 0.237 (double) and 0.150 (+ i/2), 5 in all: winding -4;
+                 false zeros at M 32 are likely, as at D 8 and M 16, and then only M 48 counts.
+  If it holds: three growing modes at D 12 above 0.256, all real. A box that differs means zeros I have not found.
+
+F9 result, box A (0.72..2.5) at M 32: 9, NOT resolved, against -1. F9 failed there, and the box is no count. The real-axis scan at M 32 has
+even steps of ln|det| (88 per 0.05) to 2.3 and uneven ones above (87.0, 86.0, 83.1, 92.8): zeros off the axis near 2.4 to 2.5, at the edge.
+F10 (written 2026-12-25 10:43 UTC, before the M 48 scan and the shorter box): these zeros belong to M 32. At M 48 the steps are even to 2.5.
+    Box 0.72..1.6 at M 32: resolved, winding -1 (zeros 0.7965 and 0.8112, poles 0.778, 0.904, 1.029).
+
+F10 result, 11:01 UTC: failed for M 48. Its scan has no sign change from 0.85 to 2.5, but its steps go 130.1, 136.3, 140.4, 138.6 at 1.0 to 1.15 (even
+elsewhere): zeros off the axis near 1.02 at M 48, where M 32 has them near 2.4 to 2.5. They move with M, so they belong to no solution.
+F11 (before the runs): they come from the smallest singular values of the matrix, not from cut series: ks 160, kc 120 and kt 60 at plan_tol 1e-36
+leave ln|det| the same to 1e-6 at both M. If one of them moves it, that order is too low and the box needs it.
+
+F11 result, 11:34 UTC: failed, and it names the cause. ks and kc change nothing; the finer segment steps (kt 60, plan_tol 1e-36) move ln|det| by
+28 at M 48 and 12 at M 32, and its steps become even. rtshoot plans the steps for the state at 1e-30, and at D 12 the determinant needs 1e-38:
+from there 1e-42 changes it by 1e-7. Same at D 3.003 M 48 (82 at rate 1.0; 4e-5 from 1e-38 to 1e-42). The boxes in rt_boxes.csv are not
+touched: D 4 (M 16, 24), D 8 (M 16, 24) and D 3.003 at M 32 give the same nine decimals at 1e-30, 1e-34 and 1e-38. Nor are the signs at D 3.0000787, M 64.
+F12: with kt 60 and 1e-38 the boxes give what F7f and F9 say: D 3.003 M 48: 5; D 12: A -1 at M 32, B -4, C -4.
+
+F13 (2026-12-25 11:40 UTC, before any run of the fixed program): the box -0.06..0.42, Im -0.12..0.12 at D 3.0000787, M 64 has winding 2, sum 0.12115.
+F14: every sign at D 3.0000787 and 3.0000327 stays (ln|det| moved by 0 in nine decimals at M 64, D 3.0000787); M 96 moves by less than 0.1.
+F15: the old boxes keep their numbers with a ratio within 1e-6 of 1; the rate at D 3.003, M 64 moves by less than 1e-14.
+
+F12-F15 results, 13:41 UTC: F14 and F15 held (every sign and box kept its numbers, ratio 9.1e-13 at most; the rate moved by 0). F12's D 12 boxes were
+not run. F13's box needs too many points of --poly; the same question is asked on the ellipse about 0.18, half-axes 0.24 and 0.12.
+F16 (before both results): winding 2 on that ellipse at D 3.0000787, M 64. On the ellipse about 1.275, half-axes 1.225 and 0.25, at D 3.003, M 48
+solved: 6 zeros, no pole (mu, 0.977, 1.341, 1.653 and 0.537 +- 0.044i).
+F17 (13:51 UTC, before the runs): D 12, M 32, new plan: the circle about 0.79647 with radius 0.008 holds no zero (the row was a false zero of the
+old plan); the circle with radius 0.05 holds one, 0.8112. If the row is true the counts are 1 and 2.
+Correction to the F15 line above: 11 of the 12 boxes were in when it was written; D 3.003, M 32 was still running.
+F17 result, 13:59 UTC: failed. The new plan counts 1 and 2 (ratios 6.8e-3, 7.2e-3), so the zero 0.79647 at M 32 is there and the row stays.
+F16 results, 14:28 UTC: both held: 2 (ratio 0.0) and 6 (ratio 1.8e-5). F15 for D 3.003, M 32, 15:13 UTC: held, winding 5, ratio 0.0.
+F7f and F12 for D 3.003, M 48, 15:55 UTC: held, winding 5, sum 4.620481 + 0.041930i, ratio 3.3e-5.

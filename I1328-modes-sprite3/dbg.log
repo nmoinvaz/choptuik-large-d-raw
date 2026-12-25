@@ -1,0 +1,19 @@
+build rc 0
+== x86 before, RUST_MIN_STACK ''
+modes: D 4 M 32 mu 0.1683070789634500 Delta 3.44545240222782124653388040
+
+thread '<unknown>' (31181) has overflowed its stack
+fatal runtime error: stack overflow, aborting
+rc 134
+== x86 before, RUST_MIN_STACK '1048576'
+
+thread '<unknown>' (31187) has overflowed its stack
+fatal runtime error: stack overflow, aborting
+rc 134
+== x86 before, RUST_MIN_STACK '4194304'
+modes: D 4 M 32 mu 0.1683070789634500 Delta 3.44545240222782124653388040
+
+thread '<unknown>' (31192) has overflowed its stack
+fatal runtime error: stack overflow, aborting
+rc 134
+dbg finished 08:52:51
