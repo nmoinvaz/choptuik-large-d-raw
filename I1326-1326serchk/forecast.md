@@ -62,3 +62,4 @@ Time: 40 minutes. Result: 9 and 10 converge; 11 with even chance.
 ## 22:47: solution 6 at D = 1000 on M 25, 3 steps, then the metric equations
 Time: 6 minutes. Result: momentum and wave fall by 100 or more from M 17.
 Scored 22:58 (D = 1000 on M 25): met, momentum and wave fall from 4.8e-7 to 5.5e-11, a factor 8700; Delta moves by 9.6e-5.
+Scored 23:20 (staged run): met for 9 and 10; 11 also converges, finished 23:15, about 33 minutes.
