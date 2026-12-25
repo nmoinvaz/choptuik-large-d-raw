@@ -1,0 +1,44 @@
+M 1 K0 max_abs_A0_A0_minus_half 1.09e-71
+M 1 zero A 2.54214804761656085586565180065
+M 1 zero omega 2.96977670854890300448186938764
+M 1 K1 recurrence_vs_conv_mp_rel 8.064e-178
+M 1 K2 gamma0_harmonic1 (-2.731258348 + 2.49184992942j)
+M 1 K2 gamma1_harmonic-1 (-2.731258348 - 2.49184992942j)
+M 1 K2 L_00 (-291.064365312 + 795.186015806j)
+M 1 K2 L_01 (-613.455341797 - 978.29940642j)
+M 1 K2 L_10 (-291.064365312 - 795.186015806j)
+M 1 K2 L_11 (-613.455341797 + 978.29940642j)
+M 1 K2 fit_residual 1.346e-50
+M 1 K2 smallest_singular_value_equilibrated 0.6221
+M 1 K2 two_windows_rel 6.015e-18
+M 1 K2 other_harmonics_vs_eigenvector_rel 6.341e-19
+M 1 K3 central_difference_vs_L_rel 7.768e-38
+M 1 K4 shift_column_over_L 5.654e-101
+M 1 K5 xi1 0.2
+M 1 K5 difference_step 1e-05
+M 1 K5 dg0_dA -2.94621688157e-6
+M 1 K5 dg0_dwf -2.94621688157e-6
+M 1 K5 dg1_dA -3.88478138547e-7
+M 1 K5 dg1_dwf -3.88478138547e-7
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-360zrev/choptuik-large-d/solver/inner_conv/simple_zero_review_check.py", line 204, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/choptuik-360zrev/choptuik-large-d/solver/inner_conv/simple_zero_review_check.py", line 177, in main
+    rest = sys.argv[2:]; plant(sys.argv[1].split("=", 1)[1], rest[1:] if rest[:1] == ["--"] else rest)
+                         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-360zrev/choptuik-large-d/solver/inner_conv/simple_zero_review_check.py", line 172, in plant
+    sys.argv = [path] + (args or ["--M=1"]); ns["main"]()
+                                             ~~~~~~~~~~^^
+  File "/home/nathan/Source/choptuik-360zrev/choptuik-large-d/solver/inner_conv/simple_zero_check.py", line 380, in main
+    run(M, opt, rows, fails)
+    ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-360zrev/choptuik-large-d/solver/inner_conv/simple_zero_check.py", line 349, in run
+    x = float(max(abs(v) for v in mp.lu_solve(jj, g0)))
+                                  ~~~~~~~~~~~^^^^^^^^
+  File "/home/nathan/Source/venv-1294/lib/python3.14/site-packages/mpmath/matrices/linalg.py", line 224, in lu_solve
+    A, p = ctx.LU_decomp(A)
+           ~~~~~~~~~~~~~^^^
+  File "/home/nathan/Source/venv-1294/lib/python3.14/site-packages/mpmath/matrices/linalg.py", line 149, in LU_decomp
+    raise ZeroDivisionError('matrix is numerically singular')
+ZeroDivisionError: matrix is numerically singular
