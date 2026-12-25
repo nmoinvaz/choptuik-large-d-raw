@@ -237,8 +237,9 @@ Forecast written before the fit (forecast.md): residual stays near the offsets 8
    over tolerance is 49 and 59 (the offsets are 122 and 114). Fitted dH is 1e-15 to 2e-15. Controls: a planted dH comes
    back to all printed digits (both j); a random vector of the offsets' norm keeps 0.92 and 0.94 of its norm. By the
    scoring written first this is the in-between case (5% forecast), but read table by table (`logs/d2hfit_table.log`)
-   the fit absorbs only the two largest entries ((0,5) row 0 and (1,5) row 1); the other 22 equations per j stay at 5 to
-   60 tolerances. Not supported: dH is zero in the files, and the fit does not reach tolerance.
+   the fit absorbs only the two largest entries ((0,5) row 0 and (1,5) row 1); the other 14 equations of k = 4, 5 stay
+   at 5 to 60 tolerances (the 12 of k = 2, 3 are inside it from the start). Not supported: dH is zero in the files, and
+   the fit does not reach tolerance.
 3. **The offset is not specific to k = 4, 5** (`logs/d2hfit_pairs.log`, `d2hfit.py --pairs`). The relative offset
    |mid - FD| / |FD|, median over rows, is 5e-9 to 8e-9 for every mixed pair (j in {0, 1}, k in 2..5), k = 2, 3 included. Those
    pass only because their finite-difference error is 1e-7 of |FD| (3 Y err; 1e-10 at k = 4, 5). The inner-inner pairs
