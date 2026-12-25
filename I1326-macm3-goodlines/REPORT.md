@@ -13,6 +13,8 @@ Review note: `notes/GOOD_LINES_REVIEW.md` (150 lines). Second program: `hp/good_
 `hp/ingoing_ray.py`. Table, plot script and figure: `hp/data/ingoing_ray.csv`, `plot_ingoing_ray.py`,
 `ingoing_ray.svg`.
 
+Raw records: choptuik-large-d-raw `I1326-macm3-goodlines/` at c8121bea5.
+
 ## Results
 
 | solution | D range read | kappa at the lowest D | kappa at D 3, passing forms | least drop seen |
