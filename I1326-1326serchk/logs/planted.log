@@ -1,0 +1,9 @@
+planted --var=u
+planted var=u: defect of equation 1 at the point 1.107123e+01, evaluator minus quadrature 4.52e-29, Z 6.91e-32, equation 2 (solved, to power 39) 7.19e-90: PASS
+exit 0
+planted --var=v
+planted var=v: defect of equation 1 at the point 8.319559e+00, evaluator minus quadrature 1.20e-30, Z 2.14e-30, equation 2 (solved, to power 39) 1.30e-89: PASS
+exit 0
+planted --var=u --mutate=coef
+planted var=u: defect of equation 1 at the point 1.107123e+01, evaluator minus quadrature 2.20e-13, Z 6.91e-32, equation 2 (solved, to power 39) 7.19e-90: FAIL
+exit 1
