@@ -1,0 +1,12 @@
+Waiting for a line matching 'M 64 signs done' in jobs/10_sign.log
+jobs/10_sign.log has a line matching 'M 64 signs done', after 12m22s at 07:47 UTC
+  M 64 signs done
+next: 07:47:41
+    PID    PPID COMMAND
+1161979    1359 /bin/bash -c bash queue6.sh > queue6.log 2>&1
+1161981 1161979  \_ bash queue6.sh
+1166841 1161981      \_ bash jobs/done/10_sign.sh
+1198441 1166841          \_ ./rtshoot_ref modes near0/e8_M96.rts --scan=-0.045,0.045,4
+job shell 1166841
+1198441 ./rtshoot_ref modes near0/e8_M96.rts --scan=-0.045,0.045,4
+1198464 1198462 ./rtshoot_ref modes near0/e8_M96.rts --scan=-0.015,0.015,2
