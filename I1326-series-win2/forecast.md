@@ -200,3 +200,12 @@
 
 ## Scored 12:34: F31 M 25
 - |R| 4.0e-14, Delta 1.63541282 (within 1.63557 +- 3e-4: met), A 6.10238 (6.1025 to 6.1035: missed low by 0.0001).
+
+## F33, written 12:34: 8 at D 74 with a 0.025 (tail 4e-3 instead of 2e-2), M 17, 21, 25 J 130
+- M 17 -> 21 -> 25 steps below 5e-5, Delta within 2e-4 of 1.6355. Better than even that the steps are under a third of those at a 0.030.
+
+## F34, written 12:35: second start of 8, run further
+- lr8s (blend of 5,6,7) held at W 0.01, 0.001, then lmfree, then weak2: ends on Delta 1.63555820 within 1e-6: even chance. 25 min.
+
+## Scored 12:36: F34 / second start of 8
+- Not met: ws2 (weak2 from the held blend of 5,6,7) reached a different root, |R| 4.7e-14, Delta 1.65193, A 6.1626, h3/A 0.1809.

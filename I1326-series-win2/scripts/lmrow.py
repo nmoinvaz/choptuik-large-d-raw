@@ -16,6 +16,7 @@ def line(tag, x):
     h = s.report(x); Y = s.unpack(x)[0][0, s.o[s.p]]
     print(f"   {tag}: |R| {np.linalg.norm(s.res(x)):.1e}  Delta {h['Delta']:.8f}  A {abs(Y[0]):.5f}  h3 {abs(Y[1] / Y[0]):.4f}  tails {h['tail_j']:.0e} {h['tail_mu']:.0e}  nearest given {known(x):.1e}  {time.time() - t0:.0f} s", flush=True)
 line("blend", z); mu = 1e-3
+if "start" in kw: z = np.load(kw["start"])["x"]; line("start", z)
 for W, its in ((float(p), int(k)) for p, k in (c.split(":") for c in kw.get("W", "10:25,1:15").split(","))):
     R, Jm = s.res(z, True); F = np.linalg.norm(np.concatenate([R, W * (B @ z - d)]))
     mu = 1e-3; slow = 0
