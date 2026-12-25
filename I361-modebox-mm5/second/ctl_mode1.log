@@ -1,0 +1,12 @@
+[    0 s] code 6fe8b216c208, fields ca21604b3077: 0 1/2000 12 rho 41/1024 radius 5e-14; block 1952, 4464 columns, |mu| <= 71, box 78, 97; e 0.000e+00 to 5.000e-04; w 3.810124 to 3.822136; q 1.4e-02, Op 229.4; field errors c 7.5e-14 W 8.1e-13 G 2.1e-11 Y1 5.0e-13 Z1 2.6e-16 R1 7.7e-17
+Traceback (most recent call last):
+  File "/Users/nathan/Source/out-361/mb2/mode_box.py", line 466, in <module>
+    args = [v for v in sys.argv[1:] if not v.startswith("--")]; sys.path.insert(0, HERE); sys.exit(dict(fields=fields, check=check, run=run, sides=sides, join=join)[args[0]](args[1:]))
+                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/nathan/Source/out-361/mb2/mode_box.py", line 442, in run
+    h = min(r, (q - t) / 2, 0.29 + re); h = (q - t) / 2 if q - t - 2 * h < 1e-3 else h; h = float(np.float32(h)); l = complex(re, t + h * (1 - 1e-6)); ok, i = s.piece(l, h, goal, pool, say); line = ", ".join(f"{k} {v:.3g}" if isinstance(v, float) else f"{k} {v}" for k, v in i.items())
+                                                                                                                                                               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/out-361/mb2/mode_box.py", line 275, in piece
+    t0 = time.time(); mx, Kh, its = int(kw.get("mx", 6)), int(kw.get("Kh", 4)), int(kw.get("its", 3)); n, k, sg, ny = s.n, KB, l.real - r, s.Ny; assert sg > -0.3 and 0 <= l.imag <= s.wmax + 0.2; e = s.emax; fac = s.factors(l, r); assert fac is not None; Aup, Bup, _ = fac; beta = max(1.0, Bup.max()); Am = Aup.max(); o = s.ops(beta); nn = s.nn
+                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

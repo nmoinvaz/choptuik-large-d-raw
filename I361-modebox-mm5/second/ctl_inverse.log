@@ -1,0 +1,31 @@
+[    0 s] code 6fe8b216c208, fields ca21604b3077: 0 1/2000 12 rho 41/1024 radius 5e-14; block 1952, 4464 columns, |mu| <= 71, box 78, 97; e 0.000e+00 to 5.000e-04; w 3.810124 to 3.822136; q 1.4e-02, Op 229.4; field errors c 7.5e-14 W 8.1e-13 G 2.1e-11 Y1 5.0e-13 Z1 2.6e-16 R1 7.7e-17
+[  720 s]   heavy 720 s, left out 2.0e-09 (x, 40.0), 1.0e-03 (y, 36.2), 1.3e-03
+[  747 s]   refused at 1.50000+0.09000j, r 0.0900: nu 1.42, X 1.27e+06, Xh 18.2, lost 0.00234, near 9
+[ 1434 s]   heavy 686 s, left out 7.1e-10 (x, 40.0), 9.7e-04 (y, 36.2), 9.1e-04
+[ 1454 s]   refused at 1.50000+0.06300j, r 0.0630: nu 1.35, X 1.27e+06, Xh 18.2, lost 0.0019, near 9
+[ 2201 s]   heavy 746 s, left out 5.0e-10 (x, 40.0), 9.5e-04 (y, 36.2), 6.5e-04
+[ 2218 s]   refused at 1.50000+0.04410j, r 0.0441: nu 1.31, X 1.26e+06, Xh 18.2, lost 0.00162, near 9
+[ 2837 s]   heavy 618 s, left out 4.1e-10 (x, 40.0), 9.4e-04 (y, 36.2), 4.7e-04
+[ 2851 s]   refused at 1.50000+0.03087j, r 0.0309: nu 1.28, X 1.26e+06, Xh 18.2, lost 0.00143, near 9
+[ 3608 s]   heavy 757 s, left out 3.7e-10 (x, 40.0), 9.4e-04 (y, 36.2), 3.6e-04
+[ 3635 s]   refused at 1.50000+0.02161j, r 0.0216: nu 1.26, X 1.25e+06, Xh 18.2, lost 0.00131, near 9
+[ 4385 s]   heavy 750 s, left out 3.5e-10 (x, 40.0), 9.3e-04 (y, 36.2), 2.8e-04
+[ 4409 s]   refused at 1.50000+0.01513j, r 0.0151: nu 1.26, X 1.25e+06, Xh 18.2, lost 0.00122, near 9
+[ 5218 s]   heavy 809 s, left out 3.3e-10 (x, 40.0), 9.3e-04 (y, 36.2), 2.2e-04
+[ 5238 s]   refused at 1.50000+0.01059j, r 0.0106: nu 1.25, X 1.25e+06, Xh 18.2, lost 0.00116, near 9
+[ 6016 s]   heavy 778 s, left out 3.2e-10 (x, 40.0), 9.2e-04 (y, 36.2), 1.8e-04
+[ 6031 s]   refused at 1.50000+0.00741j, r 0.0074: nu 1.25, X 1.24e+06, Xh 18.2, lost 0.00112, near 9
+[ 6835 s]   heavy 804 s, left out 3.1e-10 (x, 40.0), 9.2e-04 (y, 36.2), 1.5e-04
+[ 6853 s]   refused at 1.50000+0.00519j, r 0.0052: nu 1.25, X 1.24e+06, Xh 18.1, lost 0.00109, near 9
+[ 7643 s]   heavy 790 s, left out 3.1e-10 (x, 40.0), 9.2e-04 (y, 36.2), 1.4e-04
+[ 7663 s]   refused at 1.50000+0.00363j, r 0.0036: nu 1.25, X 1.24e+06, Xh 18.1, lost 0.00107, near 9
+[ 8455 s]   heavy 792 s, left out 3.1e-10 (x, 40.0), 9.2e-04 (y, 36.2), 1.2e-04
+[ 8472 s]   refused at 1.50000+0.00254j, r 0.0025: nu 1.25, X 1.24e+06, Xh 18.1, lost 0.00105, near 9
+Traceback (most recent call last):
+  File "/Users/nathan/Source/out-361/mb2/mode_box.py", line 466, in <module>
+    args = [v for v in sys.argv[1:] if not v.startswith("--")]; sys.path.insert(0, HERE); sys.exit(dict(fields=fields, check=check, run=run, sides=sides, join=join)[args[0]](args[1:]))
+                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/nathan/Source/out-361/mb2/mode_box.py", line 443, in run
+    if ok is None: say(f"  refused at {l:.5f}, r {h:.4f}: {line}"); r = 0.7 * h; assert r > 2e-3; continue
+                                                                                        ^^^^^^^^
+AssertionError
