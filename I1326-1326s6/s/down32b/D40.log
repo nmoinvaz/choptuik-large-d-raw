@@ -1,0 +1,17 @@
+$ ladder_start.py index D:/choptuik-1326s6-out/run/down32b\index_guess.npz D:/choptuik-1326s6-out/run/down32b\D40.from.json --states=6:D:\choptuik-1326s6-out\run\down32\D40k9.npz --n=6
+D 40, solution 6 from [6]: Delta 2.046008, A 7.9758, ratios 3: 0.2446 5: 0.3667 7: 0.4165 9: 0.4394 11: 0.4614 23: 0.5129
+$ ladder_reduce.py walk D:/choptuik-1326s6-out/run/down32b --states=D:\choptuik-1326s6-out\run\down32\D40k9.npz,D:\choptuik-1326s6-out\run\down32\D45k9.npz,D:/choptuik-1326s6-out/run/down32b\D46k9.npz,D:\choptuik-1326s6-out\run\down32\D47k9.npz,D:\choptuik-1326s6-out\run\down32\D50k9.npz --deg=4 --kf=7 --tail=7 --quot=D:/choptuik-1326s6-out/run/down32b\D40.from.json --D=40 --M=32 --ks=500 --kc=330 --approach=held --threads=1 --show=1
+D 40, M 32, from D 40 45 46 47 50: Delta 2.0460082401
+harmonics to 7 free, 8 directions held, from Delta 2.0460082401, A 7.975850; gains 4e+22 4e+22 5e+20 5e+20 2e+19 2e+19 8e+17 3e+16 2e+02, 52 s
+      it 0: |F| 5.1e-07, |g| 0.0e+00, step 5.7e-06 times 1, the next 6.9e-07 of it
+      it 1: |F| 1.2e-13, |g| 0.0e+00, step 4.7e-12 times 1, the next 3.1e-14 of it
+      it 2: |F| 5.6e-27, |g| 0.0e+00, step 5.9e-26 times 1, the next 4.2e-23 of it
+  directions taken again at Delta 2.0460083147; gains 4e+22 4e+22 5e+20 5e+20 2e+19 2e+19 8e+17 3e+16 2e+02, 172 s
+      it 0: |F| 1.6e-21, |g| 0.0e+00, step 9.9e-28 times 1, the next 1.6e-17 of it
+  |t| 0.000000: |s| 8.2e-21, next step 3.6e-04, Delta 2.0460083146600, A 7.9758498, h3/h1 0.2446, |F| 2e-45 in 1, 226 s
+      it 0: |F| 6.1e-11, |g| 0.0e+00, step 4.9e-10 times 1, the next 9.3e-11 of it
+      it 1: |F| 2.3e-20, |g| 0.0e+00, step 6.0e-20 times 1, the next 4.7e-17 of it
+  |t| 0.000363: |s| 3.5e-24, next step 1.8e-05, Delta 2.0460367697938, A 7.9758273, h3/h1 0.2446, |F| 5e-37 in 2, 315 s
+      it 0: |F| 1.5e-12, |g| 0.0e+00, step 3.7e-11 times 1, the next 1.1e-12 of it
+      it 1: |F| 2.5e-24, |g| 0.0e+00, step 7.7e-23 times 1, the next 1.8e-22 of it
+  |t| 0.000363: |s| 1.4e-29, next step 1.3e-10, Delta 2.0460367171809, A 7.9758274, h3/h1 0.2446, |F| 1e-45 in 2, 419 s
