@@ -1,0 +1,115 @@
+--- a/notes/P2_remaining.md
++++ b/notes/P2_remaining.md
+@@ -253,8 +253,8 @@
+ - **Pass criteria.** Every disc certified (Λ < 1, the vanishing orders hold, b closes). The margins (Λ and max_j M_j)
+   are recorded and committed before the stored ones are read in full, then compared.
+ - **Controls, which must each fail.**
+-  - (K1) A too-large disc: disc (11, 0)'s stored input with radius 16. The branch point u* = 9.6746e^{−2.1198i}
+-    (A_certify.md §12.1) lies at distance about 15.7 from its centre, so it is inside.
++  - (K1) A too-large disc: disc (11, 0)'s stored input with radius 16. The branch point u* = 9.6746e^{−2.2044i}
++    (A_certify.md §12.1) lies at distance about 15.4 from its centre, so it is inside.
+   - (K2) The sign mutation: the defect computed with the fast term's sign flipped (V_u = +V/2 + …), while the Taylor
+     coefficients use the true equation, on the 12 ray discs. Every certificate must fail.
+ - **Planted checks, which must pass.** The equation against `SysU.rhs` (relative 10⁻⁴⁰ at 10 random points), and the
+--- a/proof/A_certify.md
++++ b/proof/A_certify.md
+@@ -1511,7 +1511,7 @@
+ script locates it, by bisection on which side arcs and inward rays pass it:
+ 
+ ```math
+-u^* = 9.6746\,e^{-2.1198\,i}, \qquad \xi^* = 0.3215\,e^{1.0599\,i} .
++u^* = 9.6746\,e^{-2.2044\,i}, \qquad \xi^* = 0.3215\,e^{1.1022\,i} .
+ ```
+ 
+ From the annulus it is at distance 15 or more. So the second-order treatment of d can be replaced by Taylor expansions
+@@ -1704,7 +1704,7 @@
+ | all | | 178 | 5621 | 0.439 | 1.8×10⁻⁵ | 15.5 | 2491 s |
+ 
+ The contraction stays below 0.2 except on the innermost row, where the disc of radius 10 around the start-ray centre
+-comes within 5.7 of u*. The total is 6073 Lohner steps, about 44 minutes of wall-clock time.
++comes within 5.4 of u*. The total is 6073 Lohner steps, about 44 minutes of wall-clock time.
+ 
+ **The check** (`lemma6b1_cover.py check`, 1 s) passes all of C1–C8. The meeting sets of the 178 tiles consist of 566
+ polar rectangles joined by 450 proven links. The result is saved in `lemma6b1_check_1e-9.json`.
+@@ -1724,11 +1724,11 @@
+ |---|---|---|---|
+ | `--mutate=sign` | lemma D's defect computed with the fast term of the wrong sign (V_u = +V/2 + …), on the 7 discs of row 11 | certify no disc | **caught**: 0 of 7 certified. On every disc the defect coefficients below order n no longer contain 0 (`lemma6b1_runs/mutate_sign.log`, 80 s) |
+ | `check --drop=5,6` | tile (5, 6) left out of the covering | print FAIL | **caught**: FAIL, three failures. Tile (5, 7) has no agreement point, the meeting set of tile (6, 5) is disconnected, and the centre direction of (5, 6) at \|u\| = 128.8 is not covered |
+-| `control` | discs at 14e^{−3iπ/4} of radius 2 to 8; the branch point u* (12.1) is at distance 5.12 | certify no radius above 5.12 | **consistent**: radii 2 and 3 certified (Λ = 0.09, 0.26); radii 4, 4.5, 5.5, 6 and 8 not (Λ = 1.11, 467, then far above 1). The ray run continued to \|u\| = 14 in 82 steps (`lemma6b1_runs/control.log`, 32 s) |
++| `control` | discs at 14e^{−3iπ/4} of radius 2 to 8; the branch point u* (12.1) is at distance 4.67 | certify no radius above 4.67 | **consistent**: radii 2 and 3 certified (Λ = 0.09, 0.26); radii 4, 4.5, 5.5, 6 and 8 not (Λ = 1.11, 467, then far above 1). The ray run continued to \|u\| = 14 in 82 steps (`lemma6b1_runs/control.log`, 32 s) |
+ 
+ The control is the meaningful one. Lemma D cannot pass on a disc that contains a singularity of the solution, and it
+ does not. It does pass on the smaller discs at the same centre, so the failure comes from the singularity, not from
+-the place. It stops before the singularity (radius 4 against distance 5.12) because y⁺ grows towards u*: on the disc
++the place. It stops before the singularity (radius 4 against distance 4.67) because y⁺ grows towards u*: on the disc
+ of radius 3 the bound is already sup |y − y(c)| ≤ 40.
+ 
+ What is not tested: a system that is wrong in the same way in the Taylor recursion and in the defect. Lemma D would
+--- a/proof/B3_scope.md
++++ b/proof/B3_scope.md
+@@ -764,7 +764,7 @@
+ 
+ **The branch point of Y_in.** `n0_branch.py` compares the value at (ρ, θ_t) reached by the ray at α and then the arc
+ with the one reached by the ray at θ_t: they differ by order 1 only if the sector between them holds a branch point. It
+-finds z* = 0.1034 e^{2.1198i} at M = 1 (the value 0.1034 e^{2.120i} of A_certify.md §12, within 0.1 %: the planted
++finds z* = 0.1034 e^{2.2044i} at M = 1 (the value 0.1034 e^{2.120i} of A_certify.md §12, within 0.1 %: the planted
+ check; the control `--mutate=thetaA` puts the ray past z*, finds nothing and exits 0), and **z*(3) = 0.0860
+ e^{2.1825i}**, **z*(5) = 0.0843 e^{2.2307i}** (to the 2⁻¹⁴ bisection of d ≷ 10⁻⁴). Y_in is bounded on the whole arc at
+ |z| = 0.04 and 0.07 at M = 3 (largest |P|, |Φ|, |C| over the arc, from 0.1 rad below its start: 3.7, 5.5, 1.11 at |z| = 0.04 and 4.3, 14.9, 1.16 at |z| = 0.07; `n0_branch_arc_M3_rho*.log`). So the profile's singularity is not what stops M = 3. Its
+--- a/solver/proof/lemma6b1_cover.py
++++ b/solver/proof/lemma6b1_cover.py
+@@ -28,8 +28,8 @@
+                                                           the wrong sign of the fast term in the defect; no
+                                                           certificate may pass
+     python3 lemma6b1_cover.py control                     negative control: discs at 14 e^{-3 i pi/4} of radius 2 ... 8;
+-                                                          y+ has a branch point at distance 5.12 (review R6), so the
+-                                                          radii above 5.12 must fail
++                                                          y+ has a branch point at distance 4.67 (review R6), so the
++                                                          radii above 4.67 must fail
+     python3 lemma6b1_cover.py check --drop=j,k            mutation test of the gluing check: tile (j, k) left out;
+                                                           the check must fail
+     Every command takes --tag=T. Its runs are then read from and written to lemma6b1_runs<T>/ and no other run
+@@ -427,9 +427,9 @@
+ 
+ def control(h="1e-9"):
+     """negative control: the Lohner run continued along the start ray from the last row to |u| = 14, and discs at
+-    14 e^{-3 i pi/4} of growing radius. y+ has a branch point near u* = 9.675 e^{-2.120 i} (xi* = 0.3215 e^{1.060 i};
+-    review R6; located in double precision, so not rigorous), at distance 5.12 from that centre, so no certificate may
+-    pass once the radius exceeds 5.12."""
++    14 e^{-3 i pi/4} of growing radius. y+ has a branch point near u* = 9.675 e^{-2.204 i} (xi* = 0.3215 e^{1.102 i};
++    review R6; located in double precision, so not rigorous), at distance 4.67 from that centre, so no certificate may
++    pass once the radius exceeds 4.67."""
+     rows = design()
+     with open(os.path.join(RUNS, "ray.json")) as fh:
+         ray = json.load(fh)
+--- a/solver/proof/lemma6b1_estimate_M.py
++++ b/solver/proof/lemma6b1_estimate_M.py
+@@ -6,7 +6,7 @@
+    largest |P|, |V|, |C_0 - 1| on each arc.
+ 2. The distance to the nearest singularity of y+ at points of the annulus, by the root test on Taylor coefficients
+    (|p_k|^(-1/k) at k = 40..60, computed by Picard iteration on power series at 64 bits): it sets the disc radii.
+-3. The same at M = 1, against the branch point located in proof/A_certify.md 12.1 (u* = 9.6746 e^{-2.1198 i}): a check
++3. The same at M = 1, against the branch point located in proof/A_certify.md 12.1 (u* = 9.6746 e^{-2.2044 i}): a check
+    that the root test sees it.
+ 
+     python3 lemma6b1_estimate_M.py [--M=3] [--rho0=262]
+--- a/solver/proof/m9_pilot.py
++++ b/solver/proof/m9_pilot.py
+@@ -14,7 +14,7 @@
+     python3 m9_pilot.py control [--mutate=sign]     M = 1: the branch point that the ratio method finds must be one:
+                                                     y must not come back after a loop around it (integrated with
+                                                     lemma6b1_estimate.py's own right-hand side). The loop around
+-                                                    proof/A_certify.md 12.1's u* = 9.6746 e^{-2.1198 i} is reported.
++                                                    proof/A_certify.md 12.1's u* = 9.6746 e^{-2.2044 i} is reported.
+                                                     --mutate=sign flips a sign in the Taylor recursion's equations
+                                                     and must fail (exit 1)
+     python3 m9_pilot.py chart --M=9 --rec=newton.json --out=centre.json [--p=...]
+@@ -43,7 +43,7 @@
+     return complex(mpmath.expj(float(t)))
+ 
+ 
+-U_NOTE = 9.6746 * cis(-2.1198)                 # the M = 1 branch point as proof/A_certify.md 12.1 gives it
++U_NOTE = 9.6746 * cis(-2.2044)                 # the M = 1 branch point as proof/A_certify.md 12.1 gives it
+ 
+ 
+ def opts_of(argv):
