@@ -125,3 +125,18 @@
 - (25,130) 1.698056 +- 2e-6. (33,130) 1.697968 +- 3e-5, so 29 to 33 is below 3e-5 and may miss 1e-5. 33 to 37 below 1e-5.
   (37,140) minus (37,130): +/- 1e-5 (J 140 not measured). Delta at M 37: 1.69796 to 1.69799.
 - Peak 11.5 GiB at (37,140). About 40 min in two processes of 4 threads.
+
+## Scored 10:11: F20 (in part)
+- (25,130) 1.698055880956 (met), (33,130) 1.697953736062 (met; 29 to 33 is -1.5e-5), (37,130) 1.697954074541 (33 to 37 +3.4e-7, met).
+
+## F21, written 10:11: blends at a 0.030
+- D 66 from 3 to 6 (second start of 7, J 130): lands on Delta 1.69771749 (the first start, M 17 J 130). Better than even. 30 min.
+- D 74 from 3 to 7 (8, J 110): in the series' own gauge A near 6.1, Delta 1.630 to 1.634. A root by some law: even chance. 45 min.
+
+## Scored 10:36: F20 (rest), F21 (in part)
+- (37,140) 1.697945249355: change by J -8.8e-6 (met the 1e-5 mark), Delta 1.5e-5 under the forecast range.
+- F21, D 66: plain Newton from the sqrt blend went to one of 3 to 6 (not met).
+
+## F22, written 10:36
+- lmrow.py for 7 at D 66 from the blend of 3 to 6 (no full-solve data): ends on 1.69771749 (M 17 J 130). Even chance.
+- walk of 6 from D 66 to infinity at a 0.030 (M 17 J 130): reaches D infinity; Delta between 1.17 and 1.19. 60 min.
