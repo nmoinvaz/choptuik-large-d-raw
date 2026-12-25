@@ -1,0 +1,22 @@
+== a100 M 32 0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,0.96 23:36:42
+== a61 M 32 0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,0.935 23:36:42
+hp/a61.npz: D 61.026449 M 32 Delta 1.8071984300028414; lam 0.8992305398413639 mu 0.1293203956562435; steps 15 fields, 35 w^-, 23 w^+; 7.4 s
+  matching of our nodes 1.5e-10; light-ray equations 1.5e-17 on the grid, 2.5e-12 between its angles; inversion 8.5e-17; Delta by RT's formula minus ours +1.5e-18; ok; 10.1 s
+  st/d61_M32.rts: M 32, harmonics to 8 kept, floor of the rest 1.6e-09
+rc 0
+hp/a100.npz: D 100.0 M 48 Delta 1.7450264844328232; lam 0.9340982831555693 mu 0.1297133669849847; steps 20 fields, 80 w^-, 46 w^+; 27.1 s
+  matching of our nodes 1.7e-04; light-ray equations 4.5e-17 on the grid, 2.1e-06 between its angles; inversion 7.2e-17; Delta by RT's formula minus ours -1.5e-06; ok; 31.8 s
+  st/d100_M32.rts: M 32, harmonics to 1 kept, floor of the rest 1.6e-03
+rc 0
+== a200 M 32 0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,0.98 23:37:16
+== a250 M 32 0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,0.984 23:37:16
+hp/a250.npz: D 250.0 M 32 Delta 1.6849552059415605; lam 0.9717477189720753 mu 0.1302962826890437; steps 36 fields, 92 w^-, 50 w^+; 10.4 s
+/home/nathan/Source/out-1328d/ref/solver/rt/rt_shoot_map.py:402: RuntimeWarning: invalid value encountered in log
+  self.tab = X, 2 * f64(self.th)[:, None] - np.log(W / 2) / float(self.mu), (P - Q) / W
+/home/nathan/Source/out-1328d/ref/solver/rt/rt_shoot_map.py:348: RuntimeWarning: invalid value encountered in cast
+  k = np.rint(f64(d) / np.pi).astype(int)
+hp/a200.npz: D 200.0 M 48 Delta 1.6950887524621956; lam 0.9651012172836727 mu 0.1301833495612331; steps 30 fields, 114 w^-, 51 w^+; 23.3 s
+/home/nathan/Source/out-1328d/ref/solver/rt/rt_shoot_map.py:402: RuntimeWarning: invalid value encountered in log
+  self.tab = X, 2 * f64(self.th)[:, None] - np.log(W / 2) / float(self.mu), (P - Q) / W
+/home/nathan/Source/out-1328d/ref/solver/rt/rt_shoot_map.py:348: RuntimeWarning: invalid value encountered in cast
+  k = np.rint(f64(d) / np.pi).astype(int)

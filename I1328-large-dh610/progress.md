@@ -1,0 +1,11 @@
+2026-12-24 23:15 start; worktree and build0 taken over from the earlier start
+2026-12-24 23:19 read the solver and the logs; working on the analysis page
+2026-12-24 23:21 (a) written (reading.md, notes/RT_LARGE_D.md)
+- 2026-12-24 23:36 map script rerun from a full tree; build of the sigma/Galerkin code waits on the first build
+- 2026-12-24 23:47 base build done (31 min); building a (few sizes); mapping D 100, 200 in 140 bits; forecast (b) in forecast.md
+- 2026-12-25 00:19 (b) nearly done: sigma levels off (M 32: 1.6e-22, 5.6e-25, 4.5e-27, 4.8e-25 at D 20, 30, 40, 100); forecast (c) written, pilot next
+- 2026-12-25 00:34 cure 1 (harmonics up to H only) failed its forecast at D 30; cause found (truncation residual / sigma = 1e6 to 3e8); forecast of cure 2 (no weak directions) written, coding it
+- 2026-12-25 00:37 cure 2 coded (strong.rs, --cut), building; cap now 19:15 UTC
+- 2026-12-25 01:01 staged cut works at D 10 (all digits back from 1e-9 changes); D 30 pilot queued
+- 2026-12-25 01:14 D 30.07 solved by cure 2 in dd, |F| 8e-29, Delta 2.3e-13 off; qd stage running
+- 2026-12-25 01:36 natural test in: one Jacobian per stage at D 10; control (mu left out) misses by 1e-8 from 1e-9 changes; D 30 qd running
