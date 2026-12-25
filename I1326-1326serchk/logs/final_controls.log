@@ -1,0 +1,43 @@
+e505f1bdf
+$ series_state_check.py planted --var=u
+planted var=u: defect of equation 1 at the point 1.107123e+01, evaluator minus quadrature 4.52e-29, Z 6.91e-32, equation 2 (solved, to power 39) 7.19e-90: PASS
+exit 0
+$ series_state_check.py planted --var=v
+planted var=v: defect of equation 1 at the point 8.319559e+00, evaluator minus quadrature 1.20e-30, Z 2.14e-30, equation 2 (solved, to power 39) 1.30e-89: PASS
+exit 0
+$ series_state_check.py planted --var=u --mutate=coef
+planted var=u: defect of equation 1 at the point 1.107123e+01, evaluator minus quadrature 2.20e-13, Z 6.91e-32, equation 2 (solved, to power 39) 7.19e-90: FAIL
+exit 1
+$ series_state_check.py newton --var=v --state=/Users/nathan/Source/out-1326serchk/lad/n1_M17.txt --M 17 --J 50 --steps=3 --bits 900
+{"steps": [3.153762283612199e-13, 1.2708678212067538e-20, 1.9908779046373153e-40], "first_step_small": true, "quadratic": true}
+exit 0
+$ series_state_check.py newton --var=v --state=/Users/nathan/Source/out-1326serchk/lad/n1_M17.txt --M 17 --J 50 --steps=3 --bits 900 --mutate=jacobian
+{"steps": [3.1516029640669214e-13, 2.191720017200994e-16, 7.261166719774858e-19], "first_step_small": true, "quadratic": false}
+exit 1
+$ series_state_check.py newton --var=v --state=/Users/nathan/Source/out-1326serchk/lad/n1_M17.txt --M 25 --J 70 --steps=2 --bits 900
+{"residual_before": 1.3338446795907757e-20, "lambda": 1.0, "step_Y": 5.022646132338367e-16, "domega": 5.590722022569837e-16, "Delta_before": "1.64389374512535775419006291513", "Delta_after": "1.64389374512535751373411911378", "dDelta": -2.4045594380134987e-16, "abs_Y01_before": 2.719205332635349, "step": 2, "M": 25, "J": 70, "D": "inf", "bits": 900, "seconds": 24.7}
+exit 0
+$ series_state_check.py newton --var=v --state=/Users/nathan/Source/out-1326serchk/lad/n2_M17.txt --M 25 --bits 900 --steps=2
+{"residual_before": 7.601477531401999e-16, "lambda": 1.0, "step_Y": 9.089675655858489e-12, "domega": -7.276380973312143e-12, "Delta_before": "1.49602278100513807094800860072", "Delta_after": "1.49602278100772993354822110040", "dDelta": 2.5918626002124995e-12, "abs_Y01_before": 3.6685112730576854, "step": 2, "M": 25, "J": 90, "D": "inf", "bits": 900, "seconds": 32.4}
+exit 0
+$ series_state_check.py residual --state=/Users/nathan/Source/out-1326serchk/lad/n6_M33.txt --tol 1e-18
+{"eq1_kept": 2.716167515363255e-12, "eq1_harm": 1.235833133586073e-09, "eq1_power": 1.7345760135186834e-56, "eq1_last5": 6.361590057485205e-91, "eq2_kept": 1.860872461009246e-11, "eq2_harm": 2.2923001743148906e-09, "eq2_power": 1.1011040942555475e-56, "eq2_last5": 2.3806316180200803e-91, "norm_Y": 16.745173979876455, "M": 33, "J": 90, "rho": 0.25, "var": "v", "Delta": "1.169417645043687979943525", "as_cut": 2.458259039558238e-26}
+exit 0
+$ series_state_check.py residual --state=/Users/nathan/Source/out-1326serchk/lad/n6_M33.txt --tol 1e-18 --mutate=coef
+{"eq1_kept": 3.915200461513698e-11, "eq1_harm": 1.2358331335878394e-09, "eq1_power": 1.734576013679022e-56, "eq1_last5": 6.361590052907253e-91, "eq2_kept": 8.648222514802766e-11, "eq2_harm": 2.2923001743188797e-09, "eq2_power": 1.1011040942977794e-56, "eq2_last5": 2.380631618009646e-91, "norm_Y": 16.74517397984562, "M": 33, "J": 90, "rho": 0.25, "var": "v", "Delta": "1.169417645043687979943525", "as_cut": 5.718274003245781e-08}
+exit 1
+$ series_state_check.py fields --state=/Users/nathan/Source/out-1326serchk/lad/n1_M17.txt --tol 1e-5
+{"radius": 1.1017138227541756, "u_0.25": 0.024793131549871478, "eq_y_0.25": 6.737371665322212e-11, "eq_sigma_0.25": 2.4749427142262077e-10, "eq_c_0.25": 5.139605129302905e-26, "u_0.5": 0.07437939464961443, "eq_y_0.5": 7.76113811504812e-10, "eq_sigma_0.5": 6.472413881040816e-10, "eq_c_0.5": 3.0467910857605865e-24, "u_0.75": 0.2231381839488433, "eq_y_0.75": 3.0662604824415947e-10, "eq_sigma_0.75": 6.821277101372726e-10, "eq_c_0.75": 3.394302135173588e-16, "eq_y": 6.737371665322212e-11, "eq_sigma": 2.4749427142262077e-10, "eq_c": 5.139605129302905e-26, "failed": []}
+exit 0
+$ series_state_check.py fields --state=/Users/nathan/Source/out-1326serchk/lad/n1_M17.txt --tol 1e-5 --mutate=product
+{"radius": 1.1017138227541756, "u_0.25": 0.024793131549871478, "eq_y_0.25": 0.11918066954065473, "eq_sigma_0.25": 0.04545096183585565, "eq_c_0.25": 0.5, "u_0.5": 0.07437939464961443, "eq_y_0.5": 0.2257528261138896, "eq_sigma_0.5": 0.2700690080511263, "eq_c_0.5": 0.5, "u_0.75": 0.2231381839488433, "eq_y_0.75": 0.3074886835838296, "eq_sigma_0.75": 0.4475734121573036, "eq_c_0.75": 0.5000000000000001, "eq_y": 0.11918066954065473, "eq_sigma": 0.04545096183585565, "eq_c": 0.5, "failed": ["eq_y_0.25", "eq_sigma_0.25", "eq_c_0.25", "eq_y_0.5", "eq_sigma_0.5", "eq_c_0.5", "eq_y_0.75", "eq_sigma_0.75", "eq_c_0.75", "eq_y", "eq_sigma", "eq_c"]}
+exit 1
+$ series_state_check.py fields --state=/Users/nathan/Source/out-1326serchk/lad/n6_M33.txt --tol 1e-2 --mutate=product
+{"radius": 1.0451795370588626, "u_0.25": 0.006995117753590573, "eq_y_0.25": 0.14721929070585119, "eq_sigma_0.25": 0.020696982191487436, "eq_c_0.25": 0.5, "u_0.5": 0.02098535326077172, "eq_y_0.5": 0.301513840177428, "eq_sigma_0.5": 0.15079298049808756, "eq_c_0.5": 0.5, "u_0.75": 0.06295605978231515, "eq_y_0.75": 0.46958056331361037, "eq_sigma_0.75": 0.6698893472427128, "eq_c_0.75": 0.5000000000000004, "eq_y": 0.14721929070585119, "eq_sigma": 0.020696982191487436, "eq_c": 0.5, "failed": ["eq_y_0.25", "eq_sigma_0.25", "eq_c_0.25", "eq_y_0.5", "eq_sigma_0.5", "eq_c_0.5", "eq_y_0.75", "eq_sigma_0.75", "eq_c_0.75", "eq_y", "eq_sigma", "eq_c"]}
+exit 1
+$ series_state_check.py fields --D 1000 --tol 1e-3 --state=/Users/nathan/Source/out-1326serchk/nk/n6_D1000.json
+{"hamiltonian": 1.930922314773394e-18, "slicing": 1.1987564944878007e-15, "momentum": 4.769014661988913e-07, "wave": 4.774670599290909e-07, "dphi": 4.337100017643121e-50, "radius": 0.019673434350187168, "x_cone_min": 1.0162256717698621, "x_cone_max": 1.0188591820807877, "u_cone_max": 0.0010401543415935188, "u_cone_over_radius": 0.052871009864305825, "min_1_minus_2m_over_r": 0.9999413164406168, "min_c": 1.0000000019392903, "cone_closes": 3.0193625377705757e-12, "failed": []}
+exit 0
+$ series_state_check.py fields --D 1000 --tol 1e-3 --state=/Users/nathan/Source/out-1326serchk/nk/n6_D1000.json --mutate=product
+{"hamiltonian": 5.425336391792518e-18, "slicing": 0.4997723900726324, "momentum": 1.1590870893238838, "wave": 1.1602155498668139, "dphi": 1.3536216786551315e-49, "radius": 0.019673434350187168, "x_cone_min": 1.0340613221038044, "x_cone_max": 1.0396177311156312, "u_cone_max": 0.0010829709687875879, "u_cone_over_radius": 0.05504737757072317, "min_1_minus_2m_over_r": 0.9999392514470099, "min_c": 1.0000000040140706, "cone_closes": 1.4268586312482512e-11, "failed": ["slicing", "momentum", "wave"]}
+exit 1
