@@ -1,0 +1,49 @@
+$ ladder_start.py index D:/choptuik-1326s6-out/run/walk32\index_guess.npz D:/choptuik-1326s6-out/run/walk32\D170.from.json --states=6:D:/choptuik-1326s6-out/run/walk32\D140k9.npz --n=6
+D 140, solution 6 from [6]: Delta 1.414708, A 6.5250, ratios 3: 0.1560 5: 0.2107 7: 0.2361 9: 0.2504 11: 0.2595 23: 0.2802
+$ ladder_reduce.py walk D:/choptuik-1326s6-out/run/walk32 --states=D:/choptuik-1326s6-out/run/walk32\D140k9.npz,D:/choptuik-1326s6-out/run/walk32\D120k9.npz,D:/choptuik-1326s6-out/run/walk32\D105k9.npz,D:/choptuik-1326s6-out/run/walk32\D92k9.npz,D:/choptuik-1326s6-out/run/walk32\D82k9.npz --deg=4 --kf=7 --tail=7 --quot=D:/choptuik-1326s6-out/run/walk32\D170.from.json --D=170 --M=32 --ks=500 --kc=260 --approach=held --threads=2 --show=1
+D 170, M 32, from D 140 120 105 92 82: Delta 1.3714111935
+    held it 0: |F| 8.88e-06, step 4e-04 times 1, the next 4e-05 of it, Delta 1.3713986304940, 12 s
+harmonics to 7 free, 8 directions held, from Delta 1.3713986305, A 6.416898; gains 2e+16 3e+15 3e+15 2e+15 1e+15 9e+14 6e+14 1e+12 8e+02, 294 s
+      it 0: |F| 1.4e-10, |g| 0.0e+00, step 2.8e-08 times 1, the next 1.8e-09 of it
+      it 1: |F| 6.4e-19, |g| 0.0e+00, step 1.7e-17 times 1, the next 1.1e-17 of it
+  directions taken again at Delta 1.3713986333; gains 9e+25 2e+25 1e+25 4e+24 5e+24 2e+24 1e+24 3e+23 8e+02, 487 s
+      it 0: |F| 7.5e-30, |g| 0.0e+00, step 1.7e-34 times 1, the next 4.0e-21 of it
+  directions taken again at Delta 1.3713986333; gains 9e+25 2e+25 1e+25 4e+24 5e+24 2e+24 1e+24 3e+23 8e+02, 515 s
+      it 0: |F| 7.5e-30, |g| 0.0e+00, step 1.0e-43 times 1, the next 3.9e-15 of it
+  |t| 0.000000: |s| 3.4e-29, next step 3.4e-03, Delta 1.3713986332892, A 6.4168983, h3/h1 0.1481, |F| 8e-60 in 1, 546 s
+      it 0: |F| 3.0e-11, |g| 0.0e+00, step 4.5e-09 times 1, the next 5.1e-10 of it
+      it 1: |F| 1.1e-19, |g| 0.0e+00, step 9.5e-19 times 1, the next 7.4e-19 of it
+      it 2: |F| 2.2e-37, |g| 0.0e+00, step 9.0e-37 times 1, the next 1.5e-22 of it
+  |t| 0.003426: |s| 4.3e-32, next step 1.1e-03, Delta 1.3713921978011, A 6.4169740, h3/h1 0.1481, |F| 8e-60 in 3, 597 s
+      it 0: |F| 1.9e-11, |g| 0.0e+00, step 3.5e-09 times 1, the next 2.3e-10 of it
+      it 1: |F| 3.2e-20, |g| 0.0e+00, step 3.6e-19 times 1, the next 1.2e-19 of it
+      it 2: |F| 1.1e-38, |g| 0.0e+00, step 4.9e-38 times 1, the next 1.4e-22 of it
+  |t| 0.002826: |s| 2.1e-34, next step 9.1e-05, Delta 1.3713914715027, A 6.4169745, h3/h1 0.1481, |F| 7e-61 in 3, 646 s
+      it 0: |F| 1.3e-12, |g| 0.0e+00, step 2.1e-10 times 1, the next 8.3e-12 of it
+      it 1: |F| 6.6e-23, |g| 0.0e+00, step 8.3e-22 times 1, the next 2.1e-22 of it
+  |t| 0.002811: |s| 8.8e-37, next step 7.2e-08, Delta 1.3713914244626, A 6.4169747, h3/h1 0.1481, |F| 3e-44 in 2, 689 s
+      it 0: |F| 1.3e-15, |g| 0.0e+00, step 1.9e-13 times 1, the next 9.3e-15 of it
+      it 1: |F| 7.9e-29, |g| 0.0e+00, step 1.0e-27 times 1, the next 1.0e-22 of it
+  |t| 0.002811: |s| 9.5e-43, next step 1.2e-10, Delta 1.3713914244354, A 6.4169747, h3/h1 0.1481, |F| 1e-50 in 2, 730 s
+      it 0: |F| 1.8e-18, |g| 0.0e+00, step 2.5e-16 times 1, the next 1.1e-17 of it
+      it 1: |F| 1.2e-34, |g| 0.0e+00, step 1.5e-33 times 1, the next 1.3e-22 of it
+  |t| 0.002811: |s| 1.7e-47, next step 5.3e-14, Delta 1.3713914244354, A 6.4169747, h3/h1 0.1481, |F| 2e-56 in 2, 773 s
+  SOLVED D 170: Delta 1.371391424435406562884356067598987782785, A 6.4169747, h3/h1 0.1481, h13/h1 8.8e-05, |F| 1.7e-47, Delta's error by the gain 3.3e-22
+$ ladder_start.py index D:/choptuik-1326s6-out/run/walk32\index_guess.npz D:/choptuik-1326s6-out/run/walk32\D170.own.json --states=6:D:/choptuik-1326s6-out/run/walk32\D170.npz --n=6
+D 170, solution 6 from [6]: Delta 1.371391, A 6.4170, ratios 3: 0.1481 5: 0.1963 7: 0.2190 9: 0.2323 11: 0.2407 23: 0.2599
+$ ladder_reduce.py D:/choptuik-1326s6-out/run/walk32\D170.npz D:/choptuik-1326s6-out/run/walk32\D170own.npz --kf=7 --tail=7 --quot=D:/choptuik-1326s6-out/run/walk32\D170.own.json --D=170 --M=32 --ks=500 --kc=260 --approach=held --threads=2 --show=1
+D 170, M 32, from D170.npz: Delta 1.3713914244
+harmonics to 7 free, 8 directions held, from Delta 1.3713914244, A 6.416975; gains 7e+25 4e+25 1e+25 8e+24 3e+24 2e+24 1e+24 5e+23 8e+02, 15 s
+      it 0: |F| 1.6e-15, |g| 0.0e+00, step 2.0e-14 times 1, the next 2.2e-16 of it
+      it 1: |F| 3.0e-32, |g| 0.0e+00, step 4.9e-30 times 1, the next 2.9e-23 of it
+  directions taken again at Delta 1.3713914244; gains 7e+25 3e+25 8e+24 8e+24 3e+24 3e+24 2e+24 3e+23 8e+02, 115 s
+  |t| 0.000000: |s| 0.0e+00, next step 0.0e+00, Delta 1.3713914244354, A 6.4169747, h3/h1 0.1481, |F| 4e-41 in 0, 306 s
+  SOLVED D 170: Delta 1.371391424435406367107026006917699129189, A 6.4169747, h3/h1 0.1481, h13/h1 8.8e-05, |F| 3.6e-41, Delta's error by the gain 3.2e-16
+$ ladder_reduce.py D:/choptuik-1326s6-out/run/walk32\D170own.npz D:/choptuik-1326s6-out/run/walk32\D170k9.npz --kf=9 --tail=7 --quot=D:/choptuik-1326s6-out/run/walk32\D170.own.json --D=170 --M=32 --ks=500 --kc=260 --approach=held --threads=2 --show=1
+D 170, M 32, from D170own.npz: Delta 1.3713914244
+harmonics to 9 free, 10 directions held, from Delta 1.3713914244, A 6.416975; gains 2e+26 8e+25 3e+25 2e+25 9e+24 4e+24 2e+24 2e+24 1e+24 2e+23 8e+02, 9 s
+      it 0: |F| 1.7e-15, |g| 0.0e+00, step 2.0e-14 times 1, the next 1.6e-16 of it
+      it 1: |F| 3.1e-32, |g| 0.0e+00, step 4.7e-30 times 1, the next 2.2e-23 of it
+  directions taken again at Delta 1.3713914244; gains 7e+26 2e+26 3e+25 1e+25 9e+24 6e+24 4e+24 2e+24 1e+24 3e+23 8e+02, 46 s
+  |t| 0.000000: |s| 0.0e+00, next step 0.0e+00, Delta 1.3713914244354, A 6.4169747, h3/h1 0.1481, |F| 3e-41 in 0, 200 s
+  SOLVED D 170: Delta 1.37139142443540640680570228763195852609, A 6.4169747, h3/h1 0.1481, h13/h1 8.8e-05, |F| 2.8e-41, Delta's error by the gain 1.2e-15

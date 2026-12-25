@@ -17,3 +17,9 @@ Points needed: M 48 (or 64) below D 100, M 32 above with a 48-point check.
 
 Pilot (two points): P1 = D 82 on M 32 from D 63, 68, 74. P2 = D 74 on M 48 from the M 32 state; its value is known to
 7e-8 from the march (1.6359223). Forecast P1: 1.5897 +- 1e-4, 10 min. P2: 1.6359223 +- 1e-6, 40 min.
+
+## Added 2026-12-25 18:33 UTC
+
+- walk down at 32 points, D 68 63 58 54 50 47 45 40 35, 1 thread: about 35 min a point, so D 45 by 23:30. Delta at 32 points within
+  2e-3 of the 48-point values (1.6779, 1.7193 at D 68, 63; about 1.869 at D 50; 1.933 at D 46).
+- 48 points at D 74 from the 32-point state: Delta 1.6359223 +- 1e-6 (the march's extrapolation).
