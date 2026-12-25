@@ -77,3 +77,18 @@ Center center/s4.json passes check --direct. Forecast: 9 eigenvalues with Re >= 
 float64 (60,31) now (2 min, 0.8 GB); double-double (60,31) 15 min and (60,45) 45 min after lane A ends.
 
 Scored 02:21 UTC: (40,21) has no 0, 1, 2 for solution 4 and none for solution 3 either (errors 2.6, 1.6, 0.57, winding 12): the block is too small for both; the float64 lists at (60,31) stay wrong for 4 (errors 1.4) and right for 3 (3e-4) at every tj tried.
+
+Scored 03:26 UTC: --mutate=f64 as written (entries only) exits 0: errors 4.3e-7, 7.7e-8, 9.4e-9 on solution 3 at (60,31). Entries in float64 are enough there; it is the residual and solve that must be double-double. Changed to round the residual too; forecast errors above 1e-4 and exit 1.
+Solution 4 at (60,31): 16 refined eigenvalues against a winding of 4: the walk is wrong. Hypothesis: the argument turns 4 pi across a segment unseen (both halves then read 0). Forecast: a dense walk gives 16 (75%).
+
+Scored 03:34 UTC: the dense walk of solution 4 at (60,31) gives 16.0000, the refined count: the hypothesis held (forecast 75%). mode_dd.py walk plants the case (16 of 16; 0 with --mutate=coarse).
+
+## Reruns with the fixed walk, written 03:36 UTC
+Forecast: solution 3 gives winding 7 at all three blocks again (85%; the refined list and the float64 list both had 7 and neither uses the walk). Lane A ends about 06:20.
+
+## Solution 4 at (60,45), float64 probe, written 04:20 UTC
+Forecast: 0, 1, 2 still more than 1e-2 away (55%).
+
+Scored 06:14 UTC: solution 3 gives winding 7 at all three blocks on the fixed walk (forecast 85%). (80,45) took 92 min.
+
+Scored 06:35 UTC: solution 4 at (60,45) in float64 still misses 0, 1, 2 (0.5 to 0.7; forecast held). Solution 4 at (60,31) on the fixed walk: 16 from 413 points, as refined. Entries alone in float64 (--entries=f64): 4.3e-7, exit 0.

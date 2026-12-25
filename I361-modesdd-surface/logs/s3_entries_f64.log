@@ -1,0 +1,41 @@
+# 2026-12-25 06:14:41 UTC: mode_second.py center/s3.json spectrum --prec=dd --tj=0.7 --tj_count=0.85 --J=60 --M=31 --claim=7 --entries=f64 --from=float64/s3_J60_M31/spectrum_J60_M31.json --out=res/s3_entries
+fields in 192-bit fixed point to power 62 in 24 s
+block entries in 43 s
+block assembled in 2 s: N = 1952, complex order 3904
+float64 list: 12 eigenvalues with Re >= -1.5, |Im| <= 4.535618, 7 of them with Re >= -0.1
+  +2.757804-2.280365i -> +2.757804230679498-2.280364952730567i  moved 1.4e-07  step 2.2e-19  residual 1.1e-30  condition 7.3e+08  4 LU, 18 s
+  +2.757804+2.280365i -> +2.757804230679498+2.280364952730567i  moved 7.2e-07  step 1.5e-18  residual 1.2e-30  condition 7.3e+08  2 LU, 11 s
+  +2.167020-1.149527i -> +2.167013295920129-1.149526918533230i  moved 6.8e-06  step 1.8e-25  residual 1.1e-30  condition 1.1e+10  2 LU, 14 s
+  +2.167014+1.149542i -> +2.167013295920129+1.149526918533230i  moved 1.5e-05  step 5.2e-18  residual 2.0e-30  condition 1.1e+10  2 LU, 11 s
+  +2.000024+0.000027i -> +1.999999990645648+0.000000000000000i  moved 3.6e-05  step 5.7e-24  residual 1.1e-30  condition 2.7e+10  2 LU, 15 s
+  +1.000006-0.000094i -> +0.999999923012940+0.000000000000000i  moved 9.4e-05  step 8.7e-19  residual 1.2e-30  condition 1.2e+11  2 LU, 14 s
+  -0.000235-0.000234i -> +0.000000426321002-0.000000000000000i  moved 3.3e-04  step 4.2e-23  residual 1.1e-30  condition 3.5e+11  3 LU, 20 s
+  -0.640159-4.483549i -> -1.114482502242521-4.943008462903856i  moved 6.6e-01  step 9.0e-16  residual 7.4e-29  condition 8.0e+13  26 LU, 116 s
+  -0.815380+3.826395i -> -1.118367661942648+4.132730868466257i  moved 4.3e-01  step 5.6e-19  residual 1.2e-30  condition 4.5e+13  6 LU, 60 s
+  -0.971383-3.561662i -> -1.118367661942497-4.132730868466263i  moved 5.9e-01  step 5.3e-14  residual 2.4e-27  condition 8.7e+13  16 LU, 196 s
+  -1.461243-2.008255i -> -1.524129725388109-2.000243808715482i  moved 6.3e-02  step 4.4e-21  residual 1.2e-30  condition 4.1e+13  5 LU, 163 s
+  -1.490796+2.070308i -> -1.524129725388109+2.000243808715482i  moved 7.8e-02  step 8.7e-19  residual 1.2e-30  condition 2.8e+13  3 LU, 48 s
+refined: 9 in the strip with Re >= -1.5, 7 with Re >= -0.1; closest two 8.1e-01 apart; 0 starts reached an eigenvalue already found, 0 did not converge
+errors of the modes 0, 1, 2: 4.26e-07, 7.70e-08, 9.35e-09
+winding count along Re -0.1 and 6806 (the largest row sum of moduli plus 1), |Im| <= 4.535618, at the radial scaling 0.85, checked against 0.80
+    point 1: z = 6806.13+1.1339i  (1.7 s a point)
+    point 21: z = 2245.7+4.53562i  (1.6 s a point)
+    point 41: z = 421.825+4.53562i  (1.7 s a point)
+    point 61: z = 229.709+4.53562i  (2.0 s a point)
+    point 81: z = 159.278+4.53562i  (1.5 s a point)
+    point 101: z = 107.554+4.53562i  (2.2 s a point)
+    point 121: z = 81.1628+4.53562i  (2.0 s a point)
+    point 141: z = 47.7856+4.53562i  (1.6 s a point)
+    point 161: z = 25.9818+4.53562i  (1.6 s a point)
+    point 181: z = 6.21894+4.53562i  (2.1 s a point)
+    point 201: z = 0.733841+4.53562i  (1.6 s a point)
+    point 221: z = -0.1+4.01591i  (1.3 s a point)
+    point 241: z = -0.1+3.07099i  (1.3 s a point)
+    point 261: z = -0.1+2.12607i  (1.3 s a point)
+    point 281: z = -0.1+1.18115i  (1.3 s a point)
+    point 301: z = -0.1+0.23623i  (1.3 s a point)
+winding 7.0000 from 309 points in 511 s: 7 eigenvalues with Re >= -0.1; largest |M^-1| on the contour 7.6e+13 at (-0.1+4.535617976711651j); the two scalings differ by 1.0e-02 in log f at the eight worst points
+total 1268 s
+PASS spectrum_J60_M31_dd_entries_f64
+# peak_gb 1.05
+# exit 0

@@ -1,0 +1,26 @@
+# 2026-12-25 00:14:24 UTC: mode_second.py center/s1.json spectrum --prec=dd --tj=0.7 --tj_count=0.85 --J=60 --M=31 --claim=3 --compare --from=float64/s1_J60_M31/spectrum_J60_M31.json --out=res/s1_J60_M31
+fields in 192-bit fixed point to power 62 in 20 s
+block entries in 38 s
+block assembled in 2 s: N = 1952, complex order 3904
+assembly: the double-double block against the float64 block, largest difference in a row over the row's largest entry 3.7e-16 (6 s)
+float64 list: 6 eigenvalues with Re >= -1.5, |Im| <= 3.822136, 3 of them with Re >= -0.1
+  +2.000000+0.000000i -> +2.000000000000000+0.000000000000000i  moved 1.2e-12  step 2.6e-30  residual 1.9e-31  condition 2.7e+02  1 LU, 8 s
+  +1.000000-0.000000i -> +1.000000000000000-0.000000000000000i  moved 3.5e-12  step 6.7e-31  residual 1.9e-31  condition 1.9e+03  3 LU, 13 s
+  +0.000000+0.000000i -> -0.000000000000000-0.000000000000000i  moved 2.1e-11  step 2.2e-16  residual 3.6e-30  condition 4.9e+03  2 LU, 10 s
+  -1.270058+3.415809i -> -1.270057991068716+3.415808977459076i  moved 3.9e-08  step 6.9e-18  residual 2.2e-31  condition 1.4e+07  2 LU, 11 s
+  -1.270058-3.415809i -> -1.270057991068716-3.415808977459076i  moved 4.2e-08  step 1.8e-26  residual 1.9e-31  condition 1.4e+07  2 LU, 11 s
+  -1.381666+3.822136i -> -1.381665447252322+3.822135904958050i  moved 9.6e-08  step 6.5e-18  residual 2.2e-31  condition 3.5e+07  2 LU, 14 s
+refined: 6 in the strip with Re >= -1.5, 3 with Re >= -0.1; closest two 4.2e-01 apart; 0 starts reached an eigenvalue already found, 0 did not converge
+errors of the modes 0, 1, 2: 3.04e-24, 2.53e-25, 2.20e-26
+winding count along Re -0.1 and 288 (the largest row sum of moduli plus 1), |Im| <= 3.822136, at the radial scaling 0.85, checked against 0.80
+    point 1: z = 287.535+0.955534i  (1.8 s a point)
+    point 21: z = 169.204+3.82214i  (1.5 s a point)
+    point 41: z = 85.5143+3.82214i  (1.9 s a point)
+    point 61: z = 31.215+3.82214i  (1.7 s a point)
+    point 81: z = 1.13933+3.82214i  (1.5 s a point)
+    point 101: z = -0.1+1.19442i  (1.5 s a point)
+winding 3.0000 from 119 points in 201 s: 3 eigenvalues with Re >= -0.1; largest |M^-1| on the contour 8.0e+05 at (-0.1+3.8221359087801865j); the two scalings differ by 8.4e-11 in log f at the eight worst points
+total 335 s
+PASS spectrum_J60_M31_dd
+# peak_gb 1.52
+# exit 0

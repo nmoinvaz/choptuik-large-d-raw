@@ -1,39 +1,40 @@
-# 2026-12-25 00:49:19 UTC: mode_second.py center/s3.json spectrum --prec=dd --tj=0.7 --tj_count=0.85 --J=60 --M=45 --claim=7 --compare --from=float64/s3_J60_M45/spectrum_J60_M45.json --out=res/s3_J60_M45
+# 2026-12-25 03:57:36 UTC: mode_second.py center/s3.json spectrum --prec=dd --tj=0.7 --tj_count=0.85 --J=60 --M=45 --claim=7 --compare --from=float64/s3_J60_M45/spectrum_J60_M45.json --out=res/s3_J60_M45
 fields in 192-bit fixed point to power 62 in 23 s
-block entries in 43 s
+block entries in 45 s
 block assembled in 3 s: N = 2806, complex order 5612
-assembly: the double-double block against the float64 block, largest difference in a row over the row's largest entry 4.4e-16 (8 s)
+assembly: the double-double block against the float64 block, largest difference in a row over the row's largest entry 4.4e-16 (7 s)
 float64 list: 12 eigenvalues with Re >= -1.5, |Im| <= 4.535618, 7 of them with Re >= -0.1
   +2.757806-2.280365i -> +2.757804230399827-2.280364952867305i  moved 1.4e-06  step 2.2e-25  residual 2.3e-30  condition 1.4e+09  1 LU, 25 s
-  +2.757803+2.280364i -> +2.757804230399827+2.280364952867305i  moved 1.2e-06  step 1.2e-25  residual 1.7e-30  condition 1.4e+09  1 LU, 27 s
-  +2.167020-1.149497i -> +2.167013298176224-1.149526923824553i  moved 3.1e-05  step 2.4e-18  residual 1.7e-30  condition 2.0e+10  2 LU, 33 s
-  +2.166986+1.149549i -> +2.167013298176224+1.149526923824553i  moved 3.5e-05  step 2.2e-16  residual 7.3e-29  condition 2.0e+10  2 LU, 28 s
-  +1.999945+0.000100i -> +1.999999999729102+0.000000000000000i  moved 1.1e-04  step 1.7e-18  residual 1.5e-30  condition 5.2e+10  3 LU, 39 s
-  +1.000384-0.000167i -> +1.000000028388926-0.000000000000000i  moved 4.2e-04  step 4.8e-18  residual 2.0e-30  condition 2.4e+11  2 LU, 35 s
-  -0.000178-0.001643i -> -0.000000027699733-0.000000000000000i  moved 1.7e-03  step 9.8e-19  residual 1.5e-30  condition 7.5e+11  2 LU, 38 s
-  -0.365969-4.489502i -> -1.123449046051512-4.124923155689903i  moved 8.4e-01  step 1.4e-15  residual 6.8e-29  condition 1.4e+14  14 LU, 420 s
-  -0.485257+3.729346i -> -1.123449046051511+4.124923155689904i  moved 7.5e-01  step 3.3e-18  residual 1.6e-30  condition 1.7e+15  4 LU, 189 s
-  -0.706117-3.427438i -> -1.123449046051511-4.124923155689904i  moved 8.1e-01  step 1.5e-18  residual 1.6e-30  condition 3.8e+14  20 LU, 437 s
-  -1.125845+2.230723i -> -1.524294112407971+2.000197532755864i  moved 4.6e-01  step 4.1e-18  residual 2.2e-30  condition 9.2e+13  2 LU, 141 s
-  -1.366692-2.048991i -> -1.524294112407971-2.000197532755864i  moved 1.6e-01  step 2.4e-18  residual 1.7e-30  condition 2.2e+14  3 LU, 106 s
+  +2.757803+2.280364i -> +2.757804230399827+2.280364952867305i  moved 1.2e-06  step 1.2e-25  residual 1.7e-30  condition 1.4e+09  1 LU, 25 s
+  +2.167020-1.149497i -> +2.167013298176224-1.149526923824553i  moved 3.1e-05  step 2.4e-18  residual 1.7e-30  condition 2.0e+10  2 LU, 34 s
+  +2.166986+1.149549i -> +2.167013298176224+1.149526923824553i  moved 3.5e-05  step 2.2e-16  residual 7.3e-29  condition 2.0e+10  2 LU, 31 s
+  +1.999945+0.000100i -> +1.999999999729102+0.000000000000000i  moved 1.1e-04  step 1.7e-18  residual 1.5e-30  condition 5.2e+10  3 LU, 38 s
+  +1.000384-0.000167i -> +1.000000028388926-0.000000000000000i  moved 4.2e-04  step 4.8e-18  residual 2.0e-30  condition 2.4e+11  2 LU, 37 s
+  -0.000178-0.001643i -> -0.000000027699733-0.000000000000000i  moved 1.7e-03  step 9.8e-19  residual 1.5e-30  condition 7.5e+11  2 LU, 42 s
+  -0.365969-4.489502i -> -1.123449046051512-4.124923155689903i  moved 8.4e-01  step 1.4e-15  residual 6.8e-29  condition 1.4e+14  14 LU, 444 s
+  -0.485257+3.729346i -> -1.123449046051511+4.124923155689904i  moved 7.5e-01  step 3.3e-18  residual 1.6e-30  condition 1.7e+15  4 LU, 210 s
+  -0.706117-3.427438i -> -1.123449046051511-4.124923155689904i  moved 8.1e-01  step 1.5e-18  residual 1.6e-30  condition 3.8e+14  20 LU, 469 s
+  -1.125845+2.230723i -> -1.524294112407971+2.000197532755864i  moved 4.6e-01  step 4.1e-18  residual 2.2e-30  condition 9.2e+13  2 LU, 134 s
+  -1.366692-2.048991i -> -1.524294112407971-2.000197532755864i  moved 1.6e-01  step 2.4e-18  residual 1.7e-30  condition 2.2e+14  3 LU, 93 s
 refined: 9 in the strip with Re >= -1.5, 7 with Re >= -0.1; closest two 1.0e+00 apart; 1 starts reached an eigenvalue already found, 0 did not converge
 errors of the modes 0, 1, 2: 2.77e-08, 2.84e-08, 2.71e-10
 winding count along Re -0.1 and 10438 (the largest row sum of moduli plus 1), |Im| <= 4.535618, at the radial scaling 0.85, checked against 0.80
-    point 1: z = 10437.9+1.1339i  (4.0 s a point)
-    point 21: z = 756.216+4.53562i  (3.8 s a point)
-    point 41: z = 370.515+4.53562i  (3.9 s a point)
-    point 61: z = 243.828+4.53562i  (3.9 s a point)
-    point 81: z = 134.3+4.53562i  (4.0 s a point)
-    point 101: z = 111.326+4.53562i  (3.9 s a point)
-    point 121: z = 54.3133+4.53562i  (3.9 s a point)
-    point 141: z = 21.9298+4.53562i  (3.9 s a point)
-    point 161: z = 0.583749+4.53562i  (3.9 s a point)
-    point 181: z = -0.1+3.47258i  (3.9 s a point)
-    point 201: z = -0.1+2.12607i  (3.9 s a point)
-    point 221: z = -0.1+0.921297i  (3.9 s a point)
-    point 241: z = -0.1+0.248042i  (5.3 s a point)
-winding 7.0000 from 249 points in 1040 s: 7 eigenvalues with Re >= -0.1; largest |M^-1| on the contour 7.6e+13 at (-0.1+4.535617976711651j); the two scalings differ by 1.4e-02 in log f at the eight worst points
-total 2636 s
+    point 1: z = 10437.9+1.1339i  (3.7 s a point)
+    point 21: z = 3277.47+4.53562i  (3.7 s a point)
+    point 41: z = 571.085+4.53562i  (3.7 s a point)
+    point 61: z = 302.629+4.53562i  (3.7 s a point)
+    point 81: z = 169.275+4.53562i  (3.7 s a point)
+    point 101: z = 104.979+4.53562i  (3.8 s a point)
+    point 121: z = 58.6912+4.53562i  (3.7 s a point)
+    point 141: z = 13.2648+4.53562i  (3.8 s a point)
+    point 161: z = 1.51023+4.53562i  (3.7 s a point)
+    point 181: z = -0.1+4.29939i  (3.7 s a point)
+    point 201: z = -0.1+3.35447i  (3.7 s a point)
+    point 221: z = -0.1+2.40955i  (3.7 s a point)
+    point 241: z = -0.1+1.46463i  (3.7 s a point)
+    point 261: z = -0.1+0.519706i  (3.7 s a point)
+winding 7.0000 from 277 points in 1061 s: 7 eigenvalues with Re >= -0.1; largest |M^-1| on the contour 7.6e+13 at (-0.1+4.488371956120905j); the two scalings differ by 1.3e-02 in log f at the eight worst points
+total 2721 s
 PASS spectrum_J60_M45_dd
 # peak_gb 2.89
 # exit 0
