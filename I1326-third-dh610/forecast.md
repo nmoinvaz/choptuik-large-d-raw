@@ -160,3 +160,26 @@ extrapolations is a spread over fit choices, not an error bar.
 D 15: Delta 2.9324 (range 2.9313-2.9330). D 14.2032: 3.0325 (3.0306-3.0337), against form S M 48 kf 13 ks 704 at 3.0325694. D 12: 3.395 (3.387-3.402).
 The RT walk must get to D 15 with the constraint below 1e-5 on 48 points; I expect the constraint to pass 1e-5 near D 16-17 and M 64 to be needed from there
 (constraint grows 5-fold per 0.4 in D at D 19). RT M 48 at D 14.2032, if it solves, differs from form S M 48 by under 1e-7 (the form S M 32 value is 9.4e-7 below it).
+
+### Scores (2026-12-25 15:20 UTC)
+
+RT Delta at D 15 and D 14.2032 (forecast of 12:05): D 15, quartic through the nine RT M 64 and M 96 rows (cubic to quintic, 5 and 7 rows) gives
+2.93245 at every degree, forecast 2.9324 (2.9313-2.9330): held. D 14.2032: RT M 64 3.0325627 (M 48 not solved, 3.0325609), forecast 3.0325 (3.0306-3.0337): held;
+form S M 48 ks 704 is 3.0325694, so RT M 64 differs from it by 6.7e-6, not under 1e-7: wrong, and the scatter of RT below D 15.2 (4e-7 to 1.1e-5 from the form S M 32 curve)
+is the reason. D 12: not reached (form S M 32 reaches D 13.5; RT M 64 stops at D 14.2). The same quartic through the M 64 rows gives 3.397 at D 12, unscored.
+M 64 needed from D 16-17: held (M 48 constraint 1.2e-5 at D 17.64, 2.8e-5 at D 16.52, M 64 3.0e-6). Constraint grows 5-fold per 0.4 in D at D 19 (forecast): M 64
+constraint goes 5.2e-7 (D 19.14), 3.0e-6 (16.52), 8.8e-6 (15.14), 2.1e-5 (14.20): a factor 4 over 5 in D, slower than forecast. Constraint not falling with M (M 96 9.5e-6 against M 64 8.8e-6 at D 15.14): not forecast.
+
+## Forecast, form S M 48 with every harmonic free at D 17.6407 and 16.5157 (written 2026-12-25 15:33 UTC, before the runs)
+
+`lift64.sh` (regrid the M 32 state to 48, kfreeze 0, ks 704, kc 400, 3 threads each, two jobs at once). The D 19.6407 lift took 20 min on 5 threads (5 Newton
+steps, two of them 230-470 s). Predicted at 3 threads: 30-45 min each, done by 16:15 UTC. Delta moves from the M 32 value by +1.6e-7 at D 19.64 and
++9.4e-7 at D 14.20; predicted +4e-7 at D 17.64 and +6e-7 at D 16.52 (range 1e-7 to 2e-6). Start |F| of the regridded state 1e-5 to 1e-4. Risk: the lift fails as at
+D 22.14 (|F| 0.35, lam 0); I put 20% on a failure at either D.
+
+### Scores (2026-12-25 15:55 UTC)
+
+Form S M 48 with every harmonic free at D 17.6407 and 16.5157: wrong on both, the failure risk I gave (20%) came true at both. Start |F| 7.6e-6 and 1.6e-5; the
+first step has lam 0 (|dz| 2.8e2 and 3.6e3, Delta's gain 6.7e12 and 8.3e11), the run ends NOT converged with the top harmonic of theta at 1.3e-5 relative.
+22 min on 3 threads each (it 0 alone 1310 s and 696 s). Same failure as D 22.1407. The retry is the kfreeze 13 lift at M 48, ks 704 (as the ks704 lift at D 14.2032 converged).
+Forecast for it (written 15:55): done by 16:20 UTC; Delta moves from the M 32 kf 13 value by +3e-7 at D 17.64 and +5e-7 at D 16.52 (range 1e-7 to 2e-6).
