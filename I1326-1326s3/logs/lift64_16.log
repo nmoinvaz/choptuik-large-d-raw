@@ -1,0 +1,17 @@
+start 2026-12-25 18:09:17 lift64_16
+Traceback (most recent call last):
+  File "D:\choptuik-1326s3-out\scripts\lift.py", line 25, in <module>
+    z, nF, ok = lr.approach(c, z, None, k, float(o.get("near", 1e-10)), False, int(o.get("it", 30)))
+                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\choptuik-1326s3\hp\ladder_reduce.py", line 237, in approach
+    r = Reduced(c, z, h, k, "none", qd)
+  File "D:\choptuik-1326s3\hp\ladder_reduce.py", line 89, in __init__
+    J = c.J(z)
+  File "D:\choptuik-1326s3/hp\ladder_solve.py", line 115, in J
+    self.j_key, self.j_last = key, self.jacobian(z)
+                                   ~~~~~~~~~~~~~^^^
+  File "D:\choptuik-1326s3\hp\third_s3.py", line 48, in jacobian
+    if self.hq == 2:
+       ^^^^^^^
+AttributeError: 'System' object has no attribute 'hq'
+exit 1 2026-12-25 18:09:39
