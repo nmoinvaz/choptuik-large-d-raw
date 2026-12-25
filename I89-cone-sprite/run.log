@@ -1,0 +1,39 @@
+box 1: e in [0, 1/2000], 32 intervals (covering the box: True), r = 8.343e-15 (1.01 times the join log's), N 100, L 64
+  largest m = 1.53756712116; largest e m^2 = 0.0011788631 on [0.000484375, 0.0005]; least rho/(e m^2) = 33.9641; least |Y(0,1)| = 2.719205333; largest a = 4.222Yes: for every real D ≥ 200 and every solution in the certified balls, the cone condition holds with room and Y(0, ·) is not zero. The program is `solver/inner_conv/cone_range.py` (branch `wip/i89-cone-range`, five commits, patches in `~/out89cone/patches/`). It has had no independent review, and I started no subagents.
+
+| box | e | D | ball radius | largest m | largest e m² | least ρ/(e m²) | least \|Y(0,1)\| |
+|---|---|---|---|---|---|---|---|
+| 1 | [0, 1/2000] | 2002 to ∞ | 8.26e-15 | 1.53757 | 1.1789e-3 | 33.96 | 2.7192 |
+| 2 | [1/2000, 13/10000] | 771.2 to 2002 | 1.31e-14 | 1.53590 | 3.0537e-3 | 13.11 | 2.7205 |
+| 3 | [13/10000, 21/6250] | 299.6 to 771.2 | 2.71e-13 | 1.53450 | 7.8296e-3 | 5.114 | 2.7224 |
+| 4 | [21/6250, 1/198] | 200 to 299.6 | 7.11e-13 | 1.52558 | 1.16603e-2 | 3.434 | 2.7274 |
+
+- **D = 200:** the bound is e m² ≤ 0.01166 against ρ = 0.040039. Your estimate of 0.012 was right, and it is now a bound.
+- **Theorem:** the theorem of `A_all_spacetime.md` section 5 applies to the whole family D ≥ 200, conditional on (H) and (H₂) there, as before.
+- **Which ball:** boxes 1 to 3 are the later runs (`box1p`, `box2p`, `box3p`, radii from their join logs). Box 4 is main's `nk_box4.json`.
+- **Not covered:** main's older records of boxes 1 to 3. Their polynomials were not in the inputs, so I did not check that the older and later runs hold the same solution.
+- **Status:** the numbers are *certified*. Every bound is a python-flint ball, and the program does not read the samples' norms for its result. Trusted code: `cone_range.py`, python-flint 0.9.0 / FLINT 3.6.0, and the four rows of `A_finite_D_review.md` section 3 that I import from `c_change_89.py`.
+- **Checks:**
+  - At all 190 nodes my ‖c‖ is below the samples' n[1] by 5e-5 to 1.2e-3. Their n is raised for the node's neighborhood.
+  - At D = 10⁵, 10⁴, 1000 and 300 it matches the printed rows of `A_finite_D.md` section 2 to 5e-7.
+  - The float64 FFT solver agrees on ‖c‖ to 1.9e-10 at D = 200.
+- **Finding 2:** the change of c inside the ball no longer uses continuity along a segment. E is a free point of the ball, the four rows give a self-map, and the Lipschitz constant on the ball is 0.205 at most, so Banach gives the fixed point. That fixed point is the solution's E, because the coefficient recursion fixes E uniquely.
+- **e → 0:** e m² ≤ 2.365 e, so the margin grows like 1/e. Nothing is claimed at e = 0. For non-integer D, "spacetime" means a solution of the reduced equations of spherical symmetry with n = D − 2 real, as `A_all_spacetime.md` says for symbolic n.
+- **How low (numerical evidence):** extrapolating ‖c‖ from the nodes, e‖c‖² = ρ at D ≈ 56.4 to 56.8 (degrees 2 to 4). At e = 0 it is n = D − 2 = 58.98, i.e. D = 60.98, so the "59" in `A_all_spacetime.md` section 4 is n, not D.
+- **Controls:** each exits 1: `--mutate=cone`, `dropsub`, `wrongbox`, `planted --mutate=nochange` (at radius ×1 and ×10⁶), `nodes --mutate=cone`.
+- **Lints:** `wrap_prose.py`, `proof_status_lint.py`, `check_links.py`, `make_doc_index.py check`, `check_csv_makers.py` and `check_la_sites.py` all exit 0.
+- **Not done:** the older/later join for boxes 1 to 3, and a review. I also did not trace the unit of the join log's radius through `nk_point.py`. The test holds up to r = 0.058 to 0.6, so a different weight on ω changes nothing.
+
+**Edits and files:**
+- **A_finite_D.md:** section 6 is added at 60 lines.
+- **Data:** the two CSVs are `data/cone_range.csv` and `data/cone_range_nodes.csv`. The second was not on your list; the fit needs it.
+- **SOFTWARE.md:** it changed by one number, from `make_doc_index.py write`, as asked.
+- **Not edited:** `A_all.md`, `A_finite_D.md` "In short" and `PROOF_QUEUE.md` P10/P12. `REPORT.md` has the proposed changes as diffs.
+- **Raw output:** I have no credentials, so nothing is in the raw-data repository. The logs are in `~/out89cone/`; please copy them into a folder `I89-cone-sprite/`.
+
+`REPORT.md` also has the full derivation, the command table with exit codes, the proposed findings row (398 characters) and the issue comment. The forecast and its score are in `forecast.md`.
+
+Files are in `~/out89cone/`:
+- REPORT.md
+- forecast.md
+exit 0

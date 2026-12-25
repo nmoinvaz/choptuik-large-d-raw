@@ -1,0 +1,12 @@
+e = 0.005, r' = 7.181e-07: float |c| 1.516985482590 (selection residual 9.0e-10); my |c| of the center <= 1.51698548278, m <= 1.51698548278, a <= 0.000e+00
+Traceback (most recent call last):
+  File "/home/sprite/w89cone/solver/inner_conv/cone_range.py", line 627, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/sprite/w89cone/solver/inner_conv/cone_range.py", line 621, in main
+    if cfg.mode == "planted": return planted(cfg)
+                                     ~~~~~~~^^^^^
+  File "/home/sprite/w89cone/solver/inner_conv/cone_range.py", line 567, in planted
+    ra = da / float(R["a"]); rm = mm / float(R["m"]); worst = max(worst, ra, rm)
+         ~~~^~~~~~~~~~~~~~~
+ZeroDivisionError: division by zero
