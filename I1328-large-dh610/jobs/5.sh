@@ -1,1 +1,1 @@
-./cut.sh f d30_c0 /home/nathan/Source/out-rtC/hs2/d30n_M32.rts st/c0.rts --prec=d --weak=8 --iter=12 --cut=1e-40; ./cut.sh f d30p_c0 /home/nathan/Source/out-rtC/hs2/d30n_M32.rts st/c0.rts --prec=q --weak=8 --iter=6 --cut=1e-40 --perturb=1e-6
+./jump.sh g w36 36 st/g20.rts st/d30_f.rts

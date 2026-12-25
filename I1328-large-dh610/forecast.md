@@ -102,3 +102,22 @@ The cut went below the smallest singular value (1.3e-30 at the solution, 5.6e-25
 constraint 8.0e-19, top quarter of the harmonics 7.7e-14 (mapped start 3.6e-10), Delta 1.96426787625966762771795987.
 Forecast for the smallest singular value at the solution: D 40.02: 1e-33 (between 1e-35 and 1e-31); D 100.12: 1e-29 (1e-32 to 1e-26), M 32.
 Control, asked by t5: the same Newton with nothing left out (--cut=1e-40) from the same starts must fail.
+
+### Planted D 20.04 from changes of 1e-7: score of the double-double half (01:47 UTC, log/cut_p20.log)
+
+All stages done, 260 s. 14 directions below 1e-16 keep the changes put on them, and Delta is 1.3e-10 low, constraint 1.2e-9 (true: 3.9e-16).
+So the values of the weak directions matter at first order times about 1e-3, and the constraint shows it. Forecast for the quad-double half down to
+1e-25 (nothing left out): Delta 2.11114029261447952597607533 of the unchanged state to 24 digits or more.
+
+### D 40.02 from the mapped start: score, double-double half (02:01 UTC, log/cut_d40_dd.log)
+
+Solved in 84 s, one Jacobian a stage: Delta 1.888451664490615, delta_all.csv 1.888451664490614 (its err 2e-15), constraint 7.0e-16 (mapped 1.5e-15).
+Quad-double stages 1e-15 to 1e-29 move Delta by less than 1.1e-15. The smallest singular value reads 3.6e-38 (my forecast 1e-33 was too high).
+
+### Walking without a mapped start: forecast
+
+A start at another D from solved states: Lagrange's polynomial in 1/D for sqrt(D) x fields and mu. On states in hand (scratch/pred.py) D 20.04
+and 30.07 predict D 40.02 to 1.7e-3 and D 20, 30, 40 predict D 100 to 2.3e-3, against 0.04 and 0.6 in D.
+Pilot: D 36 from D 20.04 and 30.07, double-double. The first stages must damp (a start 1e-3 off); Delta within 1e-8 of the interpolated
+value of delta_all.csv after double-double, since the weak directions keep the start's errors (1e-3 x 1e-3 and less); constraint about 1e-7.
+Then quad-double stages determine them. Fails if stage 1e-2 or 1e-3 does not end.

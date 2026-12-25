@@ -9,3 +9,5 @@
 - 2026-12-25 01:01 staged cut works at D 10 (all digits back from 1e-9 changes); D 30 pilot queued
 - 2026-12-25 01:14 D 30.07 solved by cure 2 in dd, |F| 8e-29, Delta 2.3e-13 off; qd stage running
 - 2026-12-25 01:36 natural test in: one Jacobian per stage at D 10; control (mu left out) misses by 1e-8 from 1e-9 changes; D 30 qd running
+- 2026-12-25 01:44 planted D 10 from 1e-7: 27 digits. queue.sh running D 20 planted, then D 40, 100; an rtshoot-b job of mine ran beside from 01:26 to 01:45 (5 threads), ended
+- 2026-12-25 02:13 D 40.02 solved in 84 s (dd); qd down to 1e-31 stable, 1e-33 breaks. Predictor in 1/D. D 100 and D 36 queued
