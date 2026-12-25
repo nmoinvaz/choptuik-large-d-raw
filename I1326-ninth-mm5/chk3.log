@@ -1,0 +1,63 @@
+Fri Dec 25 19:21:08 UTC 2026
+8 steps; it 7  |R| 3.81e-25  step 1.30e-26  d omega -2.28e-31  grow 1.0e+89  A 2.739336177647119  omega 3.635027155771551   66 s, exit 0
+7 steps; it 6  |R| 1.09e-15  step 2.56e-17  d omega 1.24e-22  grow 2.8e+98  A 2.729040632292838  omega 3.728992488954859   57 s, exit 0
+3 steps; it 2  |R| 9.59e-17  step 2.23e-18  d omega -1.91e-30  grow 7.0e+60  A 2.729040631139102  omega 3.728992488663114   7 s, exit 0
+one_D250_13_60.npz           D 250.0 M 13 J 60  Delta 1.684955206073  largest residual by conv_v.py 1.4e-13   (Y off by 1e-6: 2.5e-04)
+Fri Dec 25 19:23:19 UTC 2026
+3 steps; it 2  |R| 4.04e-49  step 1.12e-50  d omega 1.03e-63  grow 8.3e+67  A 2.729040632292838  omega 3.728992488954859   13 s, exit 0
+one_D250_17_60.npz           D 250.0 M 17 J 60  Delta 1.684955205941  largest residual by conv_v.py 3.3e-13   (Y off by 1e-6: 5.8e-04)
+Fri Dec 25 19:23:32 UTC 2026
+9 steps; it 8  |R| 1.17e-26  step 2.38e-28  d omega -3.38e-42  grow 7.1e+84  A 2.729040632292748  omega 3.728992488953744   75 s, exit 0
+one_D250_21_70.npz           D 250.0 M 21 J 70  Delta 1.684955205942  largest residual by conv_v.py 1.0e-12   (Y off by 1e-6: 1.3e-03)
+Fri Dec 25 19:24:47 UTC 2026
+15 steps; it 14  |R| 3.35e-21  step 6.29e-23  d omega -6.28e-37  grow 1.5e+91  A 2.729040632292747  omega 3.728992488953744   170 s, exit 0
+one_D250_25_70.npz           D 250.0 M 25 J 70  Delta 1.684955205942  largest residual by conv_v.py 1.7e-12   (Y off by 1e-6: 2.9e-03)
+Fri Dec 25 19:27:37 UTC 2026
+homogeneous part 2.7e+108 too near the 384 integer bits   18 s, exit 3
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_n.py", line 64, in <module>
+    s, x, r = residual(p); bad += not r < 1e-10; y = x.copy(); y[:s.n // 2] *= 1 + 1e-6; h = s.report(x)
+              ~~~~~~~~^^^
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_n.py", line 53, in residual
+    z = np.load(path); s = ConvV(int(z["M"]), int(z["J"]), float(z["a"]), float(z["e"])); return s, z["x"], np.abs(s.res(z["x"])).max()
+  File "/Users/nathan/Source/venv-1128m/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nathan/Source/out-1326n9/raw/I1326-ninth-mm5/newton/c/one_D250_29_80.npz'
+Fri Dec 25 19:27:55 UTC 2026
+homogeneous part 2.1e+113 too near the 384 integer bits   29 s, exit 3
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_n.py", line 64, in <module>
+    s, x, r = residual(p); bad += not r < 1e-10; y = x.copy(); y[:s.n // 2] *= 1 + 1e-6; h = s.report(x)
+              ~~~~~~~~^^^
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_n.py", line 53, in residual
+    z = np.load(path); s = ConvV(int(z["M"]), int(z["J"]), float(z["a"]), float(z["e"])); return s, z["x"], np.abs(s.res(z["x"])).max()
+  File "/Users/nathan/Source/venv-1128m/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nathan/Source/out-1326n9/raw/I1326-ninth-mm5/newton/c/one_D250_33_90.npz'
+Fri Dec 25 19:28:24 UTC 2026
+9 steps; it 8  |R| 3.16e-25  step 6.47e-27  d omega -3.38e-42  grow 1.1e+106  A 2.729040632292748  omega 3.728992488953744   96 s, exit 0
+one_D250_21_90.npz           D 250.0 M 21 J 90  Delta 1.684955205942  largest residual by conv_v.py 9.2e-13   (Y off by 1e-6: 1.3e-03)
+Fri Dec 25 19:30:01 UTC 2026
+== control
+it 13  |R| 1.72e+02  step 2.83e+01  d omega -3.83e-02  grow 3.9e+84  A 2.675851514603626  omega 3.716881394068837
+it 14  |R| 1.67e+02  step 2.77e+01  d omega -3.91e-02  grow 3.8e+84  A 2.672207519203834  omega 3.715474030006114
+it 15  |R| 1.61e+02  step 2.72e+01  d omega -3.96e-02  grow 3.7e+84  A 2.668629680111088  omega 3.714013949311320
+it 16  |R| 1.56e+02  step 2.82e+01  d omega -4.01e-02  grow 3.6e+84  A 2.665316750348495  omega 3.712589732172381
+it 17  |R| 1.52e+02  step 2.84e+01  d omega -4.04e-02  grow 3.6e+84  A 2.662161178521708  omega 3.711168561466737
+it 18  |R| 1.47e+02  step 2.82e+01  d omega -4.06e-02  grow 3.5e+84  A 2.659092717381004  omega 3.709725972142831
+it 19  |R| 1.43e+02  step 2.74e+01  d omega -4.07e-02  grow 3.4e+84  A 2.656057373769670  omega 3.708239816440555
+no convergence   164 s, exit 1
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_n.py", line 68, in <module>
+    s, x, r = residual(p); bad += not r < 1e-10; y = x.copy(); y[:s.n // 2] *= 1 + 1e-6; h = s.report(x)
+              ~~~~~~~~^^^
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_n.py", line 57, in residual
+    z = np.load(path); s = ConvV(int(z["M"]), int(z["J"]), float(z["a"]), float(z["e"])); return s, z["x"], np.abs(s.res(z["x"])).max()
+  File "/Users/nathan/Source/venv-1128m/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nathan/Source/out-1326n9/raw/I1326-ninth-mm5/newton/c/mut_one.npz'
+rc=1
+DONE

@@ -76,3 +76,26 @@ Scored F11 18:09: met. M 17: a 0.028 J 170 1.6348565072, a 0.030 J 170 1.6348567
 
 ## F15, written 19:11: a second route to infinity, M 17 J 150, other steps in D, from the M 17 states of 8
 - Ends at infinity within 1e-3 of the M 21 J 130 walk (M 17 to 21 moved 8 by 2e-4 at D 130). 1 to 1.5 h, 3 GiB.
+
+F14, F15 stopped 19:17 (t5: the exact Newton solver replaces the weak2 walk of 8).
+
+## F16, written 19:17: ladder_newton_n.cpp (ladder_newton.cpp with the 1/n terms), checks
+- At n = 0 the output file is byte for byte ladder_newton's: yes. Solved states pass conv_v.py's residual below 1e-12 at all seven.
+- 7 and 8 at D 74 at their stored M, J: Delta within 1e-6 of weak2's rows (the old solves are good to their jstep, 2e-8).
+- Cost at M 17 J 130: 1 to 3 min a solve on the loaded machine. 20 min for the seven.
+
+## F17, written 19:27: J and M convergence at D 74 for solutions 7, 8, 9
+- (c) passed: solution 1 at D 250, M 21 J 70, Delta 1.684955205942 against the direct solve's 1.684955205942.
+- J at M 17 (150, 180, 220, 260): weak2 saw 2e-5 from J 130 to 150 for 8 and 4e-3 from 130 to 150 for 9. Delta moves below 1e-9 by J 220. 1 to 3 min a solve, 10 min.
+- M (25, 33, 41, 49): the M steps of weak2 fall about 10x per 4 in M (9: 5.5e-3, -5.6e-4), so below 1e-9 near M 45. Cost as M^2 J^2: M 41 J 200 about 8 min a solve.
+
+## F18, written 19:39: M climb at D 74, J 200 (M 17 25 33 41 49), solutions 7, 8, 9
+- Controls done: the wrong-sign mutant did not converge at D 74 or 250 (residual 1.8e1, 1.2e2, Delta 1.694 at D 250); at D 1e5 it converges with residual 1.6e-2 (newton/controls.log).
+- J: Delta at M 17 is the same to 1e-10 from J 180 to 220 for 8 and 9, 160 to 200 for 7. Forecast F17 held.
+- Delta of 7, 8, 9 stops moving (1e-9) at M 41. Solves 2, 6, 12, 20 min at M 25 to 49: done by 20:25.
+
+## F19, written 19:44: walks of 9 at J 200, M 25 and 33, and solution 6 at D 74
+- At D 74 the M 17 to 25 steps are 1.5e-4 (7, 8) and 5.0e-3 (9): F18's "stops at M 41" looks too early; 49 to 57 more likely. M 25 J 200 took 5 min.
+- 9 upward: M 25 to 33 step below 1e-4 at D 82, smaller as D grows. 10 to 15 min a D. Stop at the first D that does not solve.
+- 9 downward: the step grows; J 200 stops being enough near D 50. 10 to 15 min a D.
+- Stop all at 22:45 UTC.

@@ -1,0 +1,3 @@
+# J test at D 74: bash jt.sh STATE TAG M J...
+source ~/Source/out-1326n9/nenv.sh; src=$1; tag=$2; M=$3; shift 3; mkdir -p $N/s/jt; prev=$src
+for J in "$@"; do $PY ladder_n.py from $prev $N/s/jt/$tag.txt --M=$M --J=$J; $PY ladder_n.py solve $N/s/jt/$tag.txt $N/s/jt/${tag}_M${M}_J$J.npz 74 --exe=$B/ladder_newton_n8 || break; prev=$N/s/jt/${tag}_M${M}_J$J.npz; $PY ladder_n.py residual $prev; date -u; done; echo DONE

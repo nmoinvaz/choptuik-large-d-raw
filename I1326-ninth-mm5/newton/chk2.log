@@ -1,0 +1,27 @@
+Fri Dec 25 19:21:08 UTC 2026
+it 0  |R| 7.45e-14  step 6.71e-15  d omega 3.02e-15  grow 7.1e+116  A 5.886956539608515  omega 5.372421733540606
+it 1  |R| 8.56e-28  step 2.01e-28  d omega 9.06e-29  grow 7.1e+116  A 5.886956539608515  omega 5.372421733540606
+it 0  |R| 7.45e-14  step 6.71e-15  d omega 3.02e-15  grow 7.1e+116  A 5.886956539608515  omega 5.372421733540606
+it 1  |R| 8.56e-28  step 2.01e-28  d omega 9.06e-29  grow 7.1e+116  A 5.886956539608515  omega 5.372421733540606
+SAME digits at n = infinity
+Fri Dec 25 19:21:59 UTC 2026
+== control
+it 13  |R| 3.22e-01  step 6.82e+02  d omega 3.68e+00  grow 4.8e+75  A 5.717623685762488  omega 4.167477892721348
+it 14  |R| 3.34e-01  step 7.30e+02  d omega 3.69e+00  grow 5.5e+75  A 5.715508336381115  omega 4.172532450336607
+it 15  |R| 3.44e-01  step 7.73e+02  d omega 3.67e+00  grow 6.4e+75  A 5.713487449023968  omega 4.177283989871150
+it 16  |R| 3.54e-01  step 8.09e+02  d omega 3.63e+00  grow 7.2e+75  A 5.711544781410212  omega 4.181768565694217
+it 17  |R| 3.64e-01  step 8.36e+02  d omega 3.55e+00  grow 8.1e+75  A 5.709666414292807  omega 4.186015824126677
+it 18  |R| 3.73e-01  step 8.53e+02  d omega 3.44e+00  grow 9.1e+75  A 5.707840118235768  omega 4.190050467007945
+it 19  |R| 3.82e-01  step 8.58e+02  d omega 3.30e+00  grow 1.0e+76  A 5.706054870929449  omega 4.193893314184880
+no convergence   604 s, exit 1
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_n.py", line 68, in <module>
+    s, x, r = residual(p); bad += not r < 1e-10; y = x.copy(); y[:s.n // 2] *= 1 + 1e-6; h = s.report(x)
+              ~~~~~~~~^^^
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_n.py", line 57, in residual
+    z = np.load(path); s = ConvV(int(z["M"]), int(z["J"]), float(z["a"]), float(z["e"])); return s, z["x"], np.abs(s.res(z["x"])).max()
+  File "/Users/nathan/Source/venv-1128m/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nathan/Source/out-1326n9/raw/I1326-ninth-mm5/newton/c/mut_s7_D74.npz'
+rc=1
