@@ -1,0 +1,24 @@
+S at the centre (the jump at a*): max |J| = 2.033e-49, |J| = 2.092e-49
+column norms |dJ/d datum|: A:1.61e-06 w:3.70e-06 B3:3.43e-05 C3:3.42e-05 B5:8.29e-04 C5:8.29e-04 B7:3.42e-02 C7:3.42e-02 B9:6.84e-01 C9:6.84e-01
+singular values of the 31 x 10 Jacobian, columns scaled to 1: 2.449e+00 2.000e+00 4.642e-05 4.528e-05 8.930e-10 8.255e-10 1.322e-14 8.723e-16 8.973e-17 5.041e-18
+smallest / largest 2.058e-18
+singular values of the P rows (J_D of Theorem A) alone (columns scaled as above): 1.648e-02 1.346e-02 3.282e-07 3.201e-07 6.610e-12 6.110e-12 1.010e-16 6.442e-18 3.256e-20 1.421e-20
+singular values of the V rows alone (columns scaled as above): 2.449e+00 2.000e+00 4.642e-05 4.527e-05 8.930e-10 8.255e-10 1.322e-14 8.658e-16 5.015e-18 2.292e-18
+singular values of the C rows alone (columns scaled as above): 3.161e-06 2.581e-06 5.716e-11 5.575e-11 1.132e-15 1.048e-15 1.914e-20 2.175e-21 1.124e-21 1.807e-22
+smallest singular value of DS in coordinates a_k / |a_k|: 2.245e-23
+kick0      |d| = 1.00e-06 (relative 2.12e-02): |S| = 3.425e-07, |S|/|S(a*)| = 1.6e+42, |S - DS d|/|S| = 8.43e-06, |d - Newton step|/|d| = 5.17e+12, radius from this move 3.50e-15
+kick1      |d| = 1.00e-06 (relative 1.29e-02): |S| = 1.042e-07, |S|/|S(a*)| = 5.0e+41, |S - DS d|/|S| = 9.87e-06, |d - Newton step|/|d| = 1.68e+12, radius from this move 3.66e-15
+kick2      |d| = 1.00e-06 (relative 1.44e-02): |S| = 2.035e-07, |S|/|S(a*)| = 9.7e+41, |S - DS d|/|S| = 8.51e-06, |d - Newton step|/|d| = 1.99e+12, radius from this move 2.68e-15
+A+kick     |d| = 1.00e-06 (relative 3.68e-07): |S| = 1.614e-12, |S|/|S(a*)| = 7.7e+36, |S - DS d|/|S| = 5.37e-06, |d - Newton step|/|d| = 2.25e+05, radius from this move 3.50e-19
+w+kick     |d| = 1.00e-06 (relative 2.62e-07): |S| = 3.696e-12, |S|/|S(a*)| = 1.8e+37, |S - DS d|/|S| = 2.12e-05, |d - Newton step|/|d| = 4.37e+06, radius from this move 1.96e-20
+B3+kick    |d| = 1.00e-06 (relative 6.71e-06): |S| = 3.431e-11, |S|/|S(a*)| = 1.6e+38, |S - DS d|/|S| = 5.25e-06, |d - Newton step|/|d| = 5.14e+06, radius from this move 5.62e-18
+rel0.0001  |d| = 1.23e-04 (relative 1.54e-04): |S| = 1.186e-09, |S|/|S(a*)| = 5.7e+39, |S - DS d|/|S| = 1.95e-03, |d - Newton step|/|d| = 5.57e+08, radius from this move 2.29e-19
+rel0.01    |d| = 1.55e-02 (relative 1.38e-02): |S| = 6.767e-08, |S|/|S(a*)| = 3.2e+41, |S - DS d|/|S| = 3.56e-01, |d - Newton step|/|d| = 5.98e+10, radius from this move 1.78e-19
+ok   S(a*) below 1e-6 of every moved |S|
+FAIL smallest scaled singular value above 1e-4
+ok   kick0: S linear in the move to 10%
+ok   kick1: S linear in the move to 10%
+ok   kick2: S linear in the move to 10%
+ok   A+kick: S linear in the move to 10%
+ok   w+kick: S linear in the move to 10%
+ok   B3+kick: S linear in the move to 10%
