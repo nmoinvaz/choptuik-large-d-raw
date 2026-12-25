@@ -30,10 +30,10 @@ for run, globs in STATES.items():
     if os.path.exists(walk):
         copy(walk, "s", run, "walk.jsonl")
 for root, dirs, files in os.walk(SRC):
-    dirs[:] = [d for d in dirs if d not in ("in", "raw", "raw_try", "rtbuild", "__pycache__")]
+    dirs[:] = [d for d in dirs if d not in ("in", "raw", "raw_try", "rtbuild", "rtmain", "__pycache__") and not d.startswith("pushed_")]
     for f in files:
         p = os.path.join(root, f)
-        stage = f == "rtshoot-n" or f.endswith(".npz") and ("_h" in f or "_lag" in f or "index_guess" in f)
+        stage = f.startswith("rtshoot-") or f.endswith(".npz") and ("_h" in f or "_lag" in f or "index_guess" in f)
         if os.path.realpath(p) not in done and not stage:
             copy(p, "runs", os.path.relpath(p, SRC))
 print(sum(len(f) for _, _, f in os.walk(dest)), "files")

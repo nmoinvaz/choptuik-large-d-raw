@@ -224,3 +224,23 @@ F30 scored: D 28 did not converge, so no test. F29 so far: no D with fewer left 
 Cuts 1e-4 down to 1e-40 by 1e4, from rt/D30_s.rts. A step takes about 6 min (double-double: 45 s on 3 threads).
 Delta starts at 2.2019596316 (the 23-harmonic seed) and, if the low directions are fixed by the equations, moves toward the
 33-harmonic value 2.2019596329 (+1.3e-9) as the cut falls (odds 40%).
+F32 scored 15:27 UTC: a step is 196 s (forecast 6 min). Cut 1e-4 converged (81 left out, Delta 2.201959631565557);
+cut 1e-8 diverged (|F| 9e-4, Delta down 2.3e-7 at step 11), so Delta did not move to the 33-harmonic value: WRONG so far.
+
+## F33, written 15:27 UTC, before cuts 1e-5, 1e-6, 1e-7 from rt/D30_q_1e-4.rts (quad, 48 points)
+1e-5 and 1e-6 converge with Delta within 1e-10 of 2.2019596315656 (odds 60%). 1e-7 drifts as 1e-8 did (odds 50%).
+
+## F34, written 15:33 UTC, before t5's deeper cut table with main's rtshoot (7634b66b0) at D 30, 48 points
+From rt/D30_q_1e-4.rts, cuts 1e-4,1e-6,1e-8,1e-10,1e-14,1e-18, quad, plan_tol 1e-42, 5 threads. A step takes about
+3 min; through 1e-10 (or failed) in 60 min. Cut 1e-4 stays at |F| near 1e-12, not below 1e-20, because the left-out
+directions keep the seed's residual. 1e-6 converges (odds 60%); 1e-8 or 1e-10 fails (odds 60%).
+
+F33 score (15:34 UTC): not scored. The run was stopped before any result, when t5 gave the method of F34.
+
+F34 score (16:00 UTC): the time held (1e-6 failed 14 min in). Cut 1e-4 stayed at |F| 2.6e-12, as forecast.
+1e-6 did not converge (forecast: it would, 60%). So the failure came one cut earlier than I expected.
+
+## F35, written 16:01 UTC, before t5's solve at D 30, 48 points, nodes to 0.8, --ks=220, quad
+From rt/D30_m_s.rts, cuts 1e-4,1e-6,1e-8,1e-10,1e-14,1e-18, no lowering unless |F| < 1e-20, 30 min cap. Cut 1e-4
+ends "done" with |F| between 1e-13 and 1e-11, not below 1e-20, so the run stops there (odds 85%): the residual is in
+the top harmonics of d4(0), which is M truncation. About 6 min.
