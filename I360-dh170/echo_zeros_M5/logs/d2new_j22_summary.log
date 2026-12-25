@@ -1,0 +1,8 @@
+rc 1 none: D2 check M = 5 (no mutation): Y l W(X) contains Y D^2 gt(0) from the finite differences: True; its midpoint is within 3 err + 1e-10 |FD| of them: False; worst |dev| / tolerance 1.25e-06, worst midpoint ratio 1.22e+02, worst relative deviation 3.31e+04
+rc 1 --mutate=fd: D2 check M = 5 (no mutation, FD scaled): Y l W(X) contains Y D^2 gt(0) from the finite differences: False; its midpoint is within 3 err + 1e-10 |FD| of them: False; worst |dev| / tolerance 1.30e+00, worst midpoint ratio 9.84e+03, worst relative deviation 3.31e+04
+ratio i j k  FD  mid  rad  yerr  dev   dev/|FD| yerr/|FD|  rad/|FD|
+1.22e+02 0 0 5 +5.981808e+15 +5.981809e+15 2.6e+20 3.8e+05 2.1e+08  3.5e-08 6.4e-11 4.3e+04
+1.14e+02 0 1 5 -2.197361e+16 -2.197361e+16 3.2e+20 1.1e+06 6.1e+08  2.8e-08 4.8e-11 1.5e+04
+9.09e+01 1 1 5 -3.179939e+14 -3.179940e+14 1.4e+20 6.1e+05 1.7e+08  5.3e-07 1.9e-09 4.5e+05
+5.49e+01 1 1 4 +2.158077e+16 +2.158077e+16 1.4e+20 5.3e+05 2.1e+08  9.6e-09 2.5e-11 6.6e+03
+entries 126 ratio>1: 24  scale: max|FD| 3.230646382732903e+31

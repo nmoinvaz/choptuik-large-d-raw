@@ -286,6 +286,63 @@ Forecast first (forecast.md): start cleared 60%, start gap near 5e-9 25%; end ou
    1e-10 to 1e-7). The next test needs an integration: one box leg with the mixed source term replaced by the finite
    differences' own, or a finite-difference point at a smaller delta with a higher N.
 
+#### Order 22 result and the stations along the path (t5's 06:15 UTC bisection; written 06:58 UTC 25 Dec)
+
+**Order 22 run** (unit `i360s5-boxj22b`, ended about 06:51 UTC; `.orders` [28, 22], steps 2336 / 999 / 117). `d2new.sh`
+(`logs/d2new_j22_summary.log`): unchanged from order 16. Ratios 122, 114, 91, 55 at (0,0,5), (0,1,5), (1,1,5), (1,1,4);
+dev/|FD| 3.5e-8, 2.8e-8, 5.3e-7, 9.6e-9; `d2check` exits 1 and `--mutate=fd` exits 1. The containment form (Y⊗W(X)
+contains Y D²gt(0) from the differences) is True; only the midpoint form fails. My forecast (no change, 5% for a drop)
+was right. The order of the remainder is not the cause.
+
+**Readings that cost nothing.**
+- (a) Box and finite differences share no step sequence: 2336 / 999 / 117 Lohner steps on the 2^-30 grid against 217 /
+  104 / 36 Taylor steps (N = 30, tol 1e-32) on the 2^-40 grid, over the same legs. A bug in the transport common to both
+  is not possible.
+- (b) `logs/d2hfit_copies.log`: in 34 of the 48 entries (j in 0, 1; k in 2..5) the offset is at least 10 x the
+  disagreement of the finite differences' (j,k) and (k,j) copies (forecast: at least 38 of 48, missed). All 16 entries
+  with j = 0 qualify, 18 of 32 with j = 1. Median offset/|FD| of those entries 5.6e-9.
+- Radius (`logs/rad_vs_off_all.log`): the enclosure radius of the mixed pairs is 500 to 1000 x |FD| (median over the six
+  rows), and the offset over the radius is at most about 1.5e-11, the same at h 1e-16, 1e-18 and 1e-20. The inner-inner
+  radius is about 2e-6 of |FD|. The certificate's enclosure is not affected: it contains every difference, and the
+  offset is at most 1.5e-11 of the radius in the mixed pairs. Only the midpoint form of `d2check` fires.
+
+**Stations** (`station_cmp.py`; the box is stopped at a step and the finite differences of direction 5 (s = +-1, +-2,
+delta 1e-22, Richardson (8(f1 - f-1) - (f2 - f-2)) / 12 delta of V_0) are stopped at the same t of the same leg). Gap =
+largest |box W_05 midpoint - differences| over max |W_05|. The control, a factor 1 + 5e-9 on one side, reads 5.00e-9 at
+every station.
+
+| Station | Where | max abs W_05 | Gap in W_05 | Gap in V_0 |
+|---|---|---|---|---|
+| E | ray, t 0.00352 | | 8.1e-25 | 2e-34 |
+| A | arc, t 0.3356 | | 2.9e-20 | |
+| B | arc, t 0.6926 | | 1.2e-18 | |
+| C | arc end | 2e13 | 2.8e-15 | 9.4e-31 |
+| R10 | real leg, t 0.0333, step 10 | 4e13 | 1.6e-15 | 1.8e-30 |
+| R30 | real leg, t 0.1736, step 30 | 6e14 | 5.3e-14 | 2.2e-29 |
+| D | real leg, t 0.6268, step 83 | 3e17 | 1.7e-11 | 9.3e-27 |
+| F16 | real leg end, order 16 box | 1.2e19 | 6.7e-10 | 2.9e-16 |
+| F22 | real leg end, order 22 box | 1.2e19 | 6.7e-10 | 5.1e-22 |
+
+- The gap is not early: ray, arc and the start of the real leg are at 1e-15 or below (E, A, B, C, R10). It grows
+  smoothly through the real leg, about as max|W_05| does, with no jump at a station or at a leg boundary. R10 (1.6e-15)
+  is below C (2.8e-15), so the arc-to-real change of leg adds nothing.
+- Order 16 against 22 changes V_0 at the end by 6 orders (2.9e-16 to 5.1e-22) and W_05 by none. So the remainder in
+  the radius is not the source, as the unchanged `d2check` says.
+- The finite differences are not the noise: ±1 against ±2 central quotients agree to 5.4e-13 at the end, 3.9e-16 at D
+  and 1.6e-24 at C (`logs/station_fdnoise.log`), far below the gap.
+- A simple displacement along x_5 does not explain it: (box - FD)/(d²V_0/dx_5²) per row at the end is not one number
+  (spread 22 x the median; `station_shift.py`, no planted control, not relied on).
+- Forecasts for A, B, C and R10 hit; R30 (60% for 1e-13 to 1e-11) missed at 5.3e-14 (`forecast.md`).
+
+**Where this leaves the cause.** The 5e-9 relative offset of the mixed outer × inner second variations is made inside
+the real leg, where |W| grows from 1e13 to 1e19, not at the start, not in the ray or arc, not in the chart term, H,
+the order of the remainder, delta or the box width. The relative gap grows with |W|, as a bias that the transport
+amplifies. The box midpoint of a set whose radius is 500 to 1000 x |W| is meaningful only to a small fraction of the
+radius (the offset is 1e-11 of it), and the finite differences' quotient is exact to 1e-13 here; so either the box
+midpoint of W_jk carries a rounding or averaging bias of the mixed source term (D2F[V_j, V_k] assembled with radii), or
+the differences do. Not tested: the box with the mixed source term replaced by the finite differences' own over the
+real leg (117 steps, 840 s), which needs t5's word. The certificate does not rest on the midpoint.
+
 ## Proposed findings row
 
 *certified*: Theorem A(5) at the second echoing zero (3.661910241, 1.102974183), box (10⁻¹⁶, 10⁻²⁴, 10⁻²⁵), H0–H3, sets

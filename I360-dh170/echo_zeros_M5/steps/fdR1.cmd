@@ -1,0 +1,1 @@
+/home/nathan/Source/venv-m937/bin/python /home/nathan/Source/out-360s5/fd_resume.py 1 /home/nathan/Source/out-360s5/station/fd_R_s1.json /home/nathan/Source/out-360s5/station/fd_C_s1.json 2:0.6268229773268104 2:1.0

@@ -1,0 +1,9 @@
+stations: box leg 2 t 0.6268229773268104 steps_leg 83 | FD [(2, 0.6268229773268104, 25), (2, 0.6268229773268104, 25), (2, 0.6268229773268104, 25), (2, 0.6268229773268104, 25)]
+y      gap/max|y|    8.50e-31
+V_0    gap/max|V_0|  9.27e-27
+V_5    gap/max|V_5|  3.38e-32
+W_05   (box) vs d V_0 / dx_5 (FD): gap/max|W_05|  1.71e-11
+W_50   (box W_05) vs d V_5 / dx_5 ... is W_55, not compared
+control: FD W_05 scaled 1 + 5e-9: gap 5.01e-09  (box W_05 vs FD scaled, if FD = box then 5e-9)
+control: box W_05 scaled 1 + 5e-9 vs FD: gap 4.99e-09
+largest |W_05| rows: row, |W_05|, relative gap: [(6, '3.14e+17', '1.71e-11'), (7, '1.21e+17', '1.45e-11'), (0, '4.67e+16', '1.33e-11'), (8, '2.19e+16', '1.85e-11'), (1, '1.78e+16', '1.13e-11'), (2, '3.20e+15', '1.65e-11')]

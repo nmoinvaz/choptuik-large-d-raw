@@ -77,3 +77,18 @@ if "--scale" in opt:
     for j in (0, 1):
         for k in range(2, m):
             print(f" ({j},{k}) " + " ".join("%+.2e" % (MID[i, j, k] / YD[i, j, k] - 1) for i in range(m)))
+
+if "--copies" in opt:
+    print("entries with |mid - FD(j,k)| >= 10 |FD(j,k) - FD(k,j)| (Y D2c, as d2check); i row, ratio = offset / copy disagreement")
+    n = 0; tot = 0; bad = []
+    for j in (0, 1):
+        for k in range(2, m):
+            a = la.matmul(Yn, D2c[:, j, k]); bb = la.matmul(Yn, D2c[:, k, j]); p = pairs.index((j, k))
+            for i in range(m):
+                off = abs(float(A["G2"][i][p].mid()) - a[i]); dis = abs(a[i] - bb[i]); tot += 1
+                ratio = off / dis if dis > 0 else float("inf")
+                if ratio >= 10: n += 1
+                else: bad.append((j, k, i, ratio, off / abs(a[i]), dis / abs(a[i])))
+    print(f"{n} of {tot} entries qualify")
+    for b in bad: print("  not: (%d,%d) row %d  offset/disagreement %.2f  offset/|FD| %.2e  disagreement/|FD| %.2e" % b)
+    print("offset/|FD| of the qualifying entries: median %.2e" % np.median([abs(float(A["G2"][i][pairs.index((j, k))].mid()) - la.matmul(Yn, D2c[:, j, k])[i]) / abs(la.matmul(Yn, D2c[:, j, k])[i]) for j in (0, 1) for k in range(2, m) for i in range(m)]))

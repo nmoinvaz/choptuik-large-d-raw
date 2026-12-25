@@ -183,3 +183,38 @@ must show 5e-9; the plain mean (no Richardson) must show 7.7e-10 (it did).
 Scored 06:14 UTC 25 Dec: start cleared (forecast 60%): all eight (j, k) pairs agree to <= 1.6e-24 of max|W0| (worst entry relative 1.1e-22); planted 5e-9 shows as 5.00e-9 in all.
 Step 2 (forecast 85% agree to 1e-12): LV0 columns agree with the Richardson D0 to 2.6e-16 (column 0), 7.0e-16 (column 1), 2.7e-26 (inner); planted 5e-9 fires.
 So neither the start nor the end value of the first variation carries the 5e-9; it is in the transport of the mixed second variation, or in the FD points' own second derivative.
+
+## Bisection test of t5's 06:15 UTC message (written 06:18 UTC 25 Dec by the clock, before any result)
+Reading (b), no cost: entries (i, j, k), j in 0, 1, k in 2..5, 48 in all, where |mid - FD| >= 10 |FD_(j,k) - FD_(k,j)| (Y-transformed, as d2check).
+Forecast: the 4e-12 to 6e-9 disagreement is the max over rows; per entry most of the 48 qualify (the offsets are 5e-9 typically): 38 or more of 48; the
+j = 1 pairs (disagreement 3e-9 to 6e-9, offsets 9e-9 to 5e-7) lose several. Reading (a): the FD points follow another path (217, 104, 35 steps of its own legs,
+plain Taylor integration) than the box (999 arc steps, Lohner), so a bias in the box's transport is not shared with the FD.
+
+Result of reading (b), 06:2x UTC: 34 of 48 entries qualify (offset >= 10 x copy disagreement): all 16 j = 0 entries; 18 of 32 j = 1 entries (14 do not, all j = 1:
+rows 0, 1, 2, 3, 4, 5 of (1,2)..(1,5) with disagreement 5e-10 to 7e-9). Forecast "38 or more of 48": MISSED (34). Median offset/|FD| of the 34: 5.6e-9.
+Reading (a): same path (CS.legs_for(CM.path_for(5)): ray, arc, real, leg parameter t 0 to 1). Box: Lohner steps on the 2^-30 grid, 2336 / 999 / 117 steps at order 16.
+FD points: Taylor integration (certify_M_lohner.numerics_run, N 30, tol 1e-32), steps on the 2^-40 grid, 217 / 104 / 35 steps. So the two programs do not share steps, and a transport bias of the
+box is not shared with the FD points; the FD's V agrees at the end (d1rich), so its difference quotient is expected to agree too, and the FD's two copies (j,k), (k,j) agree to 4e-12..7e-9.
+
+Bisection (t5 06:15): stations are the arc-leg checkpoints of the RUNNING order 22 box (h 1e-16, same box; order 22 vs 16 differs by a remainder estimated at 1e-21): A = arc t 0.335583 (step 374 of 999),
+B = arc t 0.692637 (step 803), both on the box's 2^-30 grid, so also on the FD's 2^-40 grid; no new box integration. FD: the stored points of direction 5 (s = +-1, +-2, delta 1e-22, the stored 60-digit p strings),
+run to A and B in one pass (clamped steps), W_05 = Richardson d/dx_5 of the chart column V_0 (Wm T), compared with the box's W midpoint (cW + Q qW) entry by entry in y, with V_0, V_5 and the centre beside it.
+Forecast: gap in W_05 / max|W_05|: at A <= 1e-12 50%, about 5e-9 30%, between 20%; at B <= 1e-12 35%, about 5e-9 35%, between 30%. Scoring: <= 1e-12 clean; 2e-9 to 1.2e-8 is the full bias.
+Controls: the FD side times 1 + 5e-9 shows 5e-9; V_5 and the centre y must agree at 1e-14 or better (else the stations differ and the comparison means nothing).
+
+Scored 06:38 UTC (stations E, A, B; logs/station_E.log, station_AB0.log, station_AB1.log). Stations: E = ray t 0.00352 (box 25 steps, order 16; FD 3 steps), A = arc t 0.335583 (box step 374, FD 38), B = arc t 0.692637 (box 803, FD 75).
+Gap in W_05 / max|W_05| (box midpoint vs Richardson d V_0 / dx_5 of the FD points, delta 1e-22): E 8.1e-25, A 2.9e-20, B 1.2e-18. V_0, V_5, y agree to 1e-34 or better at all three. Controls fire: scaling by 1 + 5e-9 shows 5.00e-9 at all three.
+Forecast (A <= 1e-12 50%, B <= 1e-12 35%): both hit the <= 1e-12 band, so the bias is NOT early. The gap grows with the steps (x3.6e4 from E to A, x40 from A to B) like W itself, not a jump.
+Next station C = the arc end (order 22 checkpoint, the end-of-leg save), written before its result: <= 1e-12 45%, about 5e-9 35%, between 20%.
+
+Scored 06:53 UTC: station C (arc end, order 22, 999 arc steps): gap 2.8e-15 (forecast <= 1e-12 45%: hit). Real leg: D (t 0.6268, box step 83) 1.7e-11, end (t 1.0) 6.7e-10 at order 16 AND order 22 (the order does not move it).
+So the 5e-9 grows inside the real leg (relative gap, max over rows): 2.8e-15 -> 1.7e-11 -> 6.7e-10; arc end is clean. FD self-consistency at the end (central +-1 vs +-2) 5e-13, far below it.
+Next, written before the result: real-leg stations R10 (box step 10, t 0.03325) and R30 (step 30, t 0.17359) restarted from the arc-end checkpoint at order 22; the FD restarted from its own arc-end state.
+Forecast: gap at R10 <= 1e-13 70%; at R30 between 1e-13 and 1e-11 60%.
+
+## R10 and R30 scored (2026-12-25 06:57 UTC)
+Forecast (written before the FD finished): gap at R10 <= 1e-13 (70%); gap at R30 between 1e-13 and 1e-11 (60%).
+Result (logs/station_R.log): R10 1.62e-15 (hit). R30 5.30e-14 (MISS: below 1e-13). Controls 5.00e-9 fire at both.
+Gap in W_05 along the real leg: arc end 2.8e-15, R10 (t 0.033) 1.6e-15, R30 (t 0.174) 5.3e-14, D (t 0.627) 1.7e-11, end 6.7e-10.
+Growth is smooth, no jump at a station, and it follows max|W_05| (4e13, 6e14, ..., 1e19). The gap is not early and not at the leg boundary.
+Displacement test (station_shift.py, end of the leg): the per-row x = (box - FD) / (d2 V_0/dx_5^2) is not one value across rows (spread 22 x the median), so the gap is not one shift along x_5. The script has no planted control and its +-2 vs +-1 line (6e-88) is not trusted: not quoted.
