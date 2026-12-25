@@ -1,0 +1,30 @@
+== new5/shoot/target/quick/rtshoot newton states/low/false_D3.43.rts out/f64.rts --jac=f64 02:20:33 load: 14.61, 13.81, 13.49
+  Newton |F| 7.3e-29; Tol; 0 f64 Jacobians, 0 updates; 4033 unknowns, 0.0 s
+  a false root: the constraint is above 1.0e-3 or 1000 times the top quarter of harmonics
+NOT SOLVED D 3.431250000000008 Delta 8.93357641932850141350090983 M 64; constraint 2.3e-1, top quarter of harmonics 7.5e-7, series ends: centre 1.8e-29, light cone 8.4e-31
+Command exited with non-zero status 1
+0.43 s wall, 0.54 s user, 29704 kB
+rc 1
+== new5/shoot/target/quick/rtshoot regrid states/low/false_D3.43.rts out/fr96.rts --M=96 02:20:33 load: 14.61, 13.81, 13.49
+  M 96, nodes [0.07456042101095635, 0.18546309772054648, 0.2963657744301366, 0.40726845113972676, 0.5181711278493168, 0.629073804558907, 0.7399764812684971, 0.8508791579780872]
+0.14 s wall, 0.23 s user, 24032 kB
+rc 0
+== new5/shoot/target/quick/rtshoot newton out/fr96.rts out/fs96.rts --jac=f64 02:20:33 load: 14.61, 13.81, 13.49
+  Newton |F| 6.2e-7 8.8e-14 8.4e-19 1.5e-23 2.9e-27 1.3e-29; Tol; 1 f64 Jacobians, 3 updates; 6049 unknowns, 19.1 s
+  a false root: the constraint is above 1.0e-3 or 1000 times the top quarter of harmonics
+NOT SOLVED D 3.431250000000008 Delta 8.93357641932873273466882556 M 96; constraint 2.3e-1, top quarter of harmonics 1.2e-9, series ends: centre 1.5e-39, light cone 7.2e-41
+Command exited with non-zero status 1
+19.87 s wall, 72.96 s user, 176856 kB
+rc 1
+== new5/shoot/target/quick/rtshoot regrid states/low/false_D3.43.rts out/fr128.rts --M=128 02:20:53 load: 14.49, 13.84, 13.51
+  M 128, nodes [0.055920315758217265, 0.17481160900469558, 0.29370290225117385, 0.41259419549765225, 0.5314854887441305, 0.6503767819906088, 0.7692680752370871, 0.8881593684835656]
+0.13 s wall, 0.21 s user, 24232 kB
+rc 0
+== new5/shoot/target/quick/rtshoot newton out/fr128.rts out/fs128.rts --jac=f64 02:20:53 load: 14.49, 13.84, 13.51
+  Newton |F| 5.4e-7 5.4e-14 2.9e-18 6.8e-23 5.1e-27 2.3e-29; Tol; 1 f64 Jacobians, 3 updates; 8065 unknowns, 42.3 s
+  a false root: the constraint is above 1.0e-3 or 1000 times the top quarter of harmonics
+NOT SOLVED D 3.431250000000008 Delta 8.93357641932873273467081159 M 128; constraint 2.3e-1, top quarter of harmonics 2.1e-12, series ends: centre 2.1e-49, light cone 9.9e-51
+Command exited with non-zero status 1
+43.54 s wall, 163.03 s user, 304056 kB
+rc 1
+done

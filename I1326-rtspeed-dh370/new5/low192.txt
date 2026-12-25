@@ -1,0 +1,27 @@
+== new5/shoot/target/quick/rtshoot resid states/low/M128_D3.002.rts 02:14:35 load: 11.36, 12.49, 13.17
+D 3.002 M 128 nodes [0.0265, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.947] steps [4, 5, 6, 9, 8, 8, 11, 15, 49]
+  block 0: 4.7e-31 1.5e-31 4.9e-31 1.0e-30 1.3e-30 1.1e-30 1.3e-30
+  block 1: 2.3e-30 8.6e-31 7.0e-31 2.6e-30 2.9e-30 1.9e-30 2.3e-30
+  block 2: 6.9e-30 9.1e-31 6.1e-31 5.0e-30 3.9e-30 2.3e-30 3.1e-30
+  block 3: 2.2e-29 5.8e-31 8.7e-31 4.3e-30 2.9e-30 2.2e-30 2.7e-30
+  block 4: 1.3e-29 1.1e-30 9.4e-31 3.7e-30 3.1e-30 9.9e-31 1.7e-30
+  block 5: 5.9e-30 1.0e-30 1.1e-30 1.1e-30 7.9e-31 6.0e-31 6.2e-31
+  block 6: 1.8e-30 1.7e-30 1.7e-30 6.3e-31 5.6e-31 4.1e-31 4.7e-31
+  block 7: 1.1e-30 1.4e-30 1.3e-30 4.2e-31 4.8e-31 3.5e-31 3.4e-31
+  block 8: 9.9e-31 2.0e-30 1.9e-30 5.2e-31 4.4e-31 8.1e-31 8.0e-31
+  block 9: 9.9e-31 2.1e-30 2.1e-30 5.6e-30 5.6e-30 4.6e-30 4.6e-30
+  block 10: 7.8e-28 4.0e-31 4.3e-31 4.7e-31 5.2e-31 3.5e-32 3.2e-32
+  phase 2.7e-31; max|F| 7.80e-28; Delta 1.92457099349374774249319164
+  constraint 2.9e-12, top quarter of harmonics 2.5e-13, series ends: centre 6.1e-50, light cone 1.4e-53
+1.33 s wall, 2.13 s user, 85188 kB
+rc 0
+== new5/shoot/target/quick/rtshoot regrid states/low/M128_D3.002.rts out/j192.rts --M=192 02:14:36 load: 11.36, 12.49, 13.17
+  M 192, nodes [0.017661825846767867, 0.15294961476958163, 0.28823740369239537, 0.4235251926152092, 0.558812981538023, 0.6941007704608367, 0.8293885593836506, 0.9646763483064643]
+0.77 s wall, 1.50 s user, 55832 kB
+rc 0
+== new5/shoot/target/quick/rtshoot newton out/j192.rts out/j192s.rts --jac=f64 02:14:37 load: 11.36, 12.49, 13.17
+  Newton |F| 2.3e-12 5.4e-25 1.4e-27 1.4e-27; Tol; 1 f64 Jacobians, 1 updates; 12097 unknowns, 350.4 s
+SOLVED D 3.002 Delta 1.92457099349374774249319164 M 192; constraint 2.7e-20, top quarter of harmonics 2.6e-19, series ends: centre 5.4e-53, light cone 9.1e-54
+355.27 s wall, 1353.29 s user, 651176 kB
+rc 0
+done
