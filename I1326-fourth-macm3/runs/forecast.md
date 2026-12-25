@@ -1,0 +1,190 @@
+# Forecasts, I1326-fourth-macm3 (times UTC)
+
+## F1 2026-12-25 04:13 stage 0, hp build (LTO off, 16 codegen units, 3 jobs, nice 15, beside other jobs)
+Forecast: 15 to 30 min, cargo target under 2.5 GB, peak memory under 9 GB. The stored state at D 46 gives Delta 1.8784994391 to 1e-10.
+
+## F2 2026-12-25 04:15 the fourth's curve and grid (before any solve of mine)
+Inputs: Delta 1.8916690978 (D 45), 1.8784994391 (46), 1.86591142646 (47) from the task; harmonic ratios from
+I1326-ladder/fourth_walk2/*.jsonl; the second's slope in 1/(D - 2) falls from 14.6 at D 40 to 12.9 near D 12.
+| D | Delta of the fourth | p1's tail ratio r(k+2)/r(k) | points M needed |
+|---|---|---|---|
+| 40 | 1.967 +- 0.003 | 0.38 | 48 |
+| 30 | 2.19 +- 0.02 | 0.43 | 64 |
+| 20 | 2.65 +- 0.06 | 0.52 | 80 to 96 |
+| 12 | 3.6 +- 0.2 | 0.66 | 96 to 128 |
+The +- are my guesses of the forecast's error, not bounds. Against the curves: the fourth is above the second and the
+third below D 45 and climbs about 1.7 times as fast (slope 24.9 at D 45, the second's 14.6 near D 40). No fold above D 12.
+
+## F1 scored 2026-12-25 04:51
+Build 36.9 min (forecast 15-30: missed). Target 465 MB (under 2.5 GB). Largest process 13.0 GiB resident (forecast under
+9 GB: missed, and above the task's 8 GB load limit for that step). The module imports. Target deleted, 7 GB free.
+
+## F3 2026-12-25 04:51 D 46 at M 32, kf 13, kc 330, ks 504, qq/od, 5 threads
+From the stored kc 220 state: Delta 1.8784994391 to 1e-10, |F| below 1e-40, at most 4 Newton steps, under 15 min, memory
+under 2 GB.
+
+## F3 scored 2026-12-25 05:01
+Converged in 281 s (4 steps), |F| 4.2e-43, 1.1 GB. Delta 1.878499749493584, not 1.8784994391: missed by 3.1e-7. The
+stored state differs from it by 9e-9 (kc 220). The task's value is the own-tail one (ECHO_LADDER.md section 3); this
+solve holds the harmonics above 13 at zero.
+
+## F4 2026-12-25 05:01 D 46 at M 48, kf 23, kc 330, ks 504, qq/od, 5 threads, start: F3 resampled, tail by rho
+Delta 1.87849944 +- 2e-8 (within 2e-8 of the task's 1.8784994391 and of ladder_solutions.csv's kf 21 row
+1.8784994413). 3 to 5 Newton steps, 15 to 40 min, under 4 GB, gain 1e29 to 1e32.
+
+## F5 (written before the run): D 46, 48 points, 6 nodes (0.2 ... 0.7), kf 23, double-double Jacobian
+Time 6 to 20 min, under 4 GB. Newton converges (|F| below 1e-30) in 4 to 8 steps; Delta 1.87849944 +- 2e-8 (guess). If the
+double-double Jacobian is too coarse for the gain, steps will stop cutting |F| and the run goes to qq.
+
+F4 score (05:0x UTC): no result. The 48-point start on nodes 0.3..0.7 gave |F| 1.3e6 and LU panics: the centre series
+diverges at x = 0.3 on 48 points (block 0 residual 2e2 at kc 250, 3e5 at kc 420; res_harm.py). Fixed by a node at 0.2
+(form_s.py regrid --x 0.2: PASS at 4.1e-25).
+F5 first run: void, its start was built from the 5-node file by mistake (pilot/T46n6dd_wrongstart.log). Forecast F5 stands
+for the rerun.
+F5 score: missed. Double-double J step |dz| 17, every halving refused, exit 1 after 222 s (pilot/T46n6dd.log).
+
+## F6 (written before the run): the F5 solve with --jac qq --res qd, stop at gain|F| <= 1e-12
+One Jacobian 4 to 8 min; 15 to 40 min in all; under 5 GB; Delta 1.87849944 +- 2e-8; gain 1e29 to 1e32.
+
+## F7 (t5's test, written while the F6 solve runs, before reading it): D 46, M 48, kf 23
+If the 3.1e-7 miss is truncation, the F6 solve gives 1.8784994391 within 1e-9. A miss means stop and report to t5.
+F6 score (05:38 UTC): missed. Not converged in 1450 s: |dz| 24, all 8 halvings refused, J 130 s, gain 2.4e15
+(pilot/T46n6qq.log). F7 is still open: no new Delta came out.
+
+## F8 (before the run): D 46, M 48, harmonics freed one at a time (stages.sh): kf 13, 15, ..., 23
+Each stage converges, 4 to 10 min; 30 to 60 min in all. kf 13 gives 1.87849975 (+-2e-8 of the M 32 value); the
+change per stage falls about 4x (3e-7 at kf 15); kf 23 meets F7.
+
+## F9 (before the run, 2026-12-25 06:19 UTC): D 46, M 32, nodes 0.2..0.7, kc 330, ks 504, kf 13, 15, ..., 23 (stages.sh)
+F8 failed at its first stage (kf 13 on M 48 did not converge). This tests t5's truncation hypothesis on M 32.
+Forecast: each stage converges, 2-6 min; kf 13 repeats 1.878499749493584 to 1e-12; the changes per stage fall about
+3x (about -2e-7 at kf 15) and kf 23 is 1.8784994391 within 1e-9. Miss if kf 23 is farther than 1e-9 from it.
+
+## F8, F9 scored 06:26 UTC
+F8 (M 48 staged release): wrong. kf 13 did not converge (|F| 6.8e-9 -> 1.5e-4, step 0.55 in p1 h13).
+F9 (M 32 staged release with plain Newton): not scored; stopped in its first stage on t5's instruction.
+
+## F10, written 06:26 UTC: ladder_reduce.py at M 32, D 46, kf 13..23, ks 500, tail tied by the state's quotients
+Delta goes from 1.878499749 to 1.878499439 (t5's 1.87849943911 within 1e-8 by kf 15, within 1e-9 by kf 23).
+Time: 20 min for the six stages (guess, no timing of this tool here yet).
+
+## F10 scored 07:01 UTC
+Delta by last free harmonic (13..23) minus t5's 1.87849943911: -1.57e-07 +1.07e-08 -1.12e-09 +5.98e-10 -1.38e-09 -3.96e-08.
+Partly right: 17, 19, 21 are within 1.4e-9; 15 is 1.1e-8; 23 is -4.0e-8 (not as forecast). Time 34 min, not 20.
+
+## F11, written 07:01 UTC: the same at M 48 (one stage per call, 60 min cap each), from the M 32 state with 21 free, same quotients
+Delta at each of 13..19 is within 1e-9 of M 32's at the same stage; 23 stays within 1e-9 of 21. Time: 15 to 40 min per stage.
+Controls at M 32, kf 17: --shift=0.01 comes back within 1e-9 (exit 0); --mutate=left fails (exit 1).
+
+## F12, written 08:09 UTC: one stage at M 64, kf 17, kc 330, first node 0.2, ks 500, D 46
+Same tie as M 48 kf 17 (from m48_h15.npz, --tail=15). Delta within 2e-9 of 1.878499468742. Time 40 min (cap 60).
+
+## F13, written 08:09 UTC: at M 48 kf 21 and 23 stay within 1e-9 of kf 19 (the M 32 drop of -3.8e-8 at 23 is gone)
+
+## F12 not run
+t5 cancelled the M 64 stage before it started (dh610's M 48 solve gives 1.878499468592963 at D 46, 1.5e-10 from M 48 kf 17).
+
+## F14, written 08:23 UTC: walk from D 46 to 40 at M 48, kf 17, kc 330, first node 0.2, ks 500, 4 threads
+Every D solves; Delta(40) = 1.9635 +- 0.004 (guess from slopes of -0.0129 to -0.0150 per unit D). Time: 20 min per point,
+step growing from 0.25 to 2 gives 7 to 9 points, so 3 h.
+
+## F15, written 08:30 UTC: the shift control's miss (1.73e-9) comes from the tie, not the shift
+The control rebuilds the tie from the M 32 kf 17 state, the reference's from the kf 15 state. The same command with
+--shift=0 gives the shifted run's 1.8784994397227 within 1e-12. If it gives 1.8784994379895 the shift does not return.
+
+## F13, F15 scored 08:39 UTC
+F13 right: kf 19, 21, 23 at M 48 are within 2.7e-11.
+F15 right: the unshifted run gives the shifted run's Delta within 0e+00. The 1.73e-9 was the tie.
+F14's first try failed: plain Newton from the D 46 state at D 45.75 diverged. Restarted with --approach=held.
+
+## Corrections, 08:41 UTC
+F15: the 1e-5 shift run and the unshifted run differ by 3.2e-18 in Delta (not 0e+00).
+The 0.01 shift: STOP after 3740 s at Delta 1.8768, no other solution found and no return (pilot/lr46/ctl.log). So the
+restart is tested to 1e-5 only.
+Delta(46) = 1.8784994688; spread 2.8e-10 over M 48 kf 15..23 and t5's kf 5 value, 2.0e-10 from kf 17 up.
+
+## F14 scored
+Wrong: the walk stopped at its first point. D 45.75 (h 0.25) and D 45.875 (h 0.125) failed at held iteration 0.
+
+## F16, written 08:42 UTC: M 32, kf 13, held, D 45.75 from the D 46 state (kc 330, node 0.2, ks 500, own quotients)
+Stored 32-point rows interpolated in 1/(D-2): 1.8817357581 (D 45, 46, 47, 50), 1.8817357766 (D 45, 46, 47).
+Forecast: solved in under 10 held and Newton steps, under 10 min, Delta within 1e-6 of 1.881735758.
+
+## Why the M 48 kf 17 walk failed (diag/lin.py, D 45.875)
+Along the held step d the residual is not linear at any length: |F(z + 1e-5 d)| = 7.8e4 against |F(z)| = 4.4e-4, in the
+horizon block's rows. The horizon series of 500 terms blows up under a small change along d.
+
+## F16 scored 08:55 UTC
+Wrong: D 45.75 and D 45.875 both failed at M 32, kf 13 (kc 330, node 0.2, ks 500). The held approach worked (2 steps);
+the zero of s was not found. Leftover (diag/where.log, D 45.75): one direction (gain 1e13), s = 4.5e-15, unmoved by t;
+|F| 8.0e-16 in p and 7.9e-16 in m at the 0.6 to 0.7 and 0.7 to horizon blocks, 1e-19 and less inward.
+
+## F17, written 08:56 UTC: leave D 46 out (third_low_walk's point solver, M 32, kf 13, kc 330, ks 500, node 0.15)
+Guess from D 45, 47, 50 in 1/(D-2): Delta 1.878499723865. The stored D 46 state has 1.8784994391072, so
+the guess's miss should be -2.8e-7. Forecast: the solve gives 1.8784994391 within 1e-9, in under 10 Newton
+steps and under 10 min on 4 threads.
+
+F17 scored 09:09 UTC: WRONG. Not converged in 14 steps (729 s on 4 threads); Delta 1.878500973432542 at |F| 1.4e-7, miss 1.25e-6.
+
+## F18, written 09:10 UTC: F17 again with one change, --kfreeze 23
+Cause of F17: jump's kfreeze 13 zeroes p1's harmonics above 13 (diag/root.log: the stored D 46 state is a root to 1e-32 at
+kfreeze 23 and none; at 13 its horizon p residual at harmonics 15..23 is its own p1 harmonics). From the stored state at
+kf 13 the first step goes to Delta 1.878499749906 (pilot/self46). Forecast at kf 23: converges, Delta 1.8784994391 within
+2e-8 (the held harmonics 25..31 are zero in the states; kf 23 on 32 points is less than 1e-7 from the 48-point value
+1.878499468742), under 15 Newton steps and 20 min.
+Added 09:11 UTC, on t5's order (pass within 1e-8, also kf none): the offset. The stored D 46 state has p1's
+harmonics above 23 at exactly zero and is a root to 1e-32 at kf 23, so kf 23 should return its own Delta
+1.878499439107150790, offset below 1e-12 (kc 330 against its 260 included). kf none frees 25..31, which the stored state
+also satisfies (|F| 1e-32): the same Delta within 1e-9 of kf 23, with more steps or no convergence (weaker directions).
+
+F18 scored 09:23 UTC: WRONG. kf 23 not converged in 14 steps (730 s on 4 threads); Delta 1.878499362079293, 7.7e-8 low, |F| 4.4e-7.
+
+## F19, written 09:23 UTC: the same with --kfreeze none
+Forecast: no convergence in 14 steps either (more weak directions than kf 23), about 15 min.
+
+## F20, written 09:23 UTC: ladder_reduce at D 46 from the fitted guess (t5's fallback, run beside F19)
+States D 45, 47, 50, deg 2, M 32, kf 9 then 13, tail 5, quotients of D 47 (ladder_start.py index), kc 260, ks 500, node
+0.15, held approach, 1 thread. Forecast: both stages solve (s at its floor), Delta 1.8784994391 within 1e-8, under 20 min.
+
+F19 scored 09:45 UTC: RIGHT (no convergence). kf none stopped by me after step 9 of 14: |F| 0.47 (37.8 at
+step 5), Delta 1.878498639819, 8e-7 low (pilot/leave46_none).
+F20 scored: RIGHT, but over time. Both stages solved (21 min on 1 thread, forecast under 20): kf 9 gives 1.878499439453,
+kf 13 gives 1.878499438414, -6.9e-10 from the stored 1.878499439107 (pass within 1e-8).
+
+## F21, written 09:45 UTC: the walk D 44.5 to 40 (fourth_low_walk.py, M 32, kf 9,13, kc 330, node 0.15, ks 500)
+From the states D 45, 46 (stored), 47, 50. Forecast: every point solves; miss under 2e-8 at D 44.5 and under 5e-9 after;
+about 6 min a point on 4 threads; D 40 reached with 5 to 7 points in under 50 min. Delta(40) = 1.962 +- 0.003.
+F21 note 09:46 UTC: the walk's miss stop is shown to fire by --mutate=miss on the first point (expected: exit 2
+there); the restart without it goes on from that point's state.
+F21 control 09:49 UTC: --mutate=miss at D 44.5 gave exit 2 (walk32.log). Real miss -7.3e-9, 223 s, on 4 threads.
+F22, written 10:05 UTC: D 42.75 on 48 points (kf 13, from the M32 own state, then its own quotients). Forecast: Delta within 1e-8 of 1.92365059934 + 3.0e-8 (the D46 M48-M32 difference was +3.0e-8), so 1.9236506294 +- 2e-8; about 25 min on 4 threads.
+
+## F23, written 10:05 UTC: D 45 and 46 solved again as the walk's points are (own quotients, kf 13, kc 330), then 42.75
+from 46, 45, 44.5, 43.75 (weights -1.5, +10.7, -14.7, +6.5). With my D 46 (-6.9e-10 from stored) the miss is
+-2.0e-8 + 10.7 s, s = how far D 45 falls below the stored value; |miss| < 3e-9 needs s of 1.6 to 2.2e-9.
+Forecast: s is near the D 46 figure, 7e-10, so the miss is about -1.3e-8 and the test FAILS.
+F23 scored 10:24 UTC: RIGHT on the verdict at degree 3. D 45 fell 9.0e-10 (forecast 7e-10), D 46 7.1e-10; miss -1.07e-8.
+
+## F24, written 10:24 UTC: degree 4, with D 47 solved the same way
+Degree 2 misses by +3.9e-7 and degree 3 by -1.1e-8, so degree 3's own truncation error is about 1e-8 and degree 4's about
+3e-10. Forecast: the miss at 42.75 from own 47, 46, 45, 44.5, 43.75 is under 1.5e-9 in size (D 47 taken 7 to 9e-10
+under its stored value). About 10 min on 1 thread.
+F24 scored 10:32 UTC: RIGHT. Degree 4 from own points misses by -1.28e-10 (D 47 fell 5.0e-10).
+
+## F25, written 10:32 UTC: the walk again from own points only, degree 4, D 41.75, 40.75, 40
+Forecast: every point solves, miss under 1e-9 each; the control --mutate=miss on the first exits 2.
+Delta(40) = 1.96791 +- 0.0001.
+F22 first pass 10:33 UTC: 1.92365063513 on 48 points, +3.58e-8 over 32: inside the forecast 1.9236506294 +- 2e-8.
+F22 scored 10:40 UTC: RIGHT on the value (1.92365063513, +3.58e-8); the time was 34 min, forecast 25.
+
+## F26, written 10:40 UTC: D 42.75 on 48 points with --top=33 (harmonics 25 to 33 tied too)
+Zeroing all above 13 moved Delta by +3.1e-7 at D 46, where h15/h1 is 2.6e-4. Here h25/h1 is about 2.8e-6. Forecast:
+Delta falls by 3e-9 (between 3e-10 and 1e-8), so below 3.6e-8 and the grid stays the larger term. About 30 min on 3 threads.
+
+## F27, written 10:47 UTC: new-rule driver (degree 4, stop over 3e-9) from D 41.75 to 40
+D 41.75 (old driver, same degree-4 guess): miss +9.9e-10, passes the new rule. Forecast: D 40.75 and 40 miss under 3e-9 each,
+the --mutate=miss first run exits 2, about 8 min a point on 2 threads.
+F27 control 10:57 UTC: D 40.75 miss +4.0e-10 (passes), --mutate=miss exit 2; 574 s on 2 threads beside the 3-thread solve.
+F25, F27 scored 11:06 UTC: RIGHT. D 41.75, 40.75, 40 missed by +9.9e-10, +4.0e-10, +7.5e-10; Delta(40) 1.96786061707 (forecast 1.96791 +- 1e-4); both --mutate=miss runs exit 2; 570 s a point on 2 threads.
+F26 scored 11:10 UTC: WRONG in size. Delta(42.75) fell by 7.8e-11, under the forecast's range 3e-10 to 1e-8;
+sign right; 30 min, as forecast.
