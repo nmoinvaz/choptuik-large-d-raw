@@ -1,0 +1,48 @@
+8de9b916a7a66f6823817724e146f890b8da3705  src/main.rs
+31b13a1669cead9e47fbb9d23f8969ba6fbab0fc  src/stair.rs
+Fri Dec 25 12:28:33 AM UTC 2026
+    Finished `quick` profile [optimized] target(s) in 4m 27s
+Fri Dec 25 12:33:01 AM UTC 2026
+== got/d4_M16.rts --scan=0.1,1.0,6 --lu=dense 00:33:01
+modes: D 4 M 16 mu 0.1683070789634500 Delta 3.44545240281481751316247611
+  scan 0.100000 ln|det| 11.765386158 sign +
+  scan 0.280000 ln|det| 98.534856376 sign -
+  scan 0.460000 ln|det| 185.505808621 sign -
+  scan 0.640000 ln|det| 271.545519496 sign -
+  scan 0.820000 ln|det| 358.584733832 sign +
+  scan 1.000000 ln|det| 446.886836413 sign +
+  6 values, 17.4 s
+rc 0
+== got/d4_M16.rts --scan=0.1,1.0,6 --time=1 00:33:18
+modes: D 4 M 16 mu 0.1683070789634500 Delta 3.44545240281481751316247611
+    matrix 8.21 s, elimination 0.22 s, side by side
+    matrix 8.33 s, elimination 0.18 s, side by side
+    matrix 8.57 s, elimination 0.10 s, side by side
+    matrix 7.45 s, elimination 0.12 s, side by side
+    matrix 7.39 s, elimination 0.10 s, side by side
+    matrix 8.57 s, elimination 0.11 s, side by side
+  scan 0.100000 ln|det| 11.765386158 sign +
+  scan 0.280000 ln|det| 98.534856376 sign -
+  scan 0.460000 ln|det| 185.505808621 sign -
+  scan 0.640000 ln|det| 271.545519496 sign -
+  scan 0.820000 ln|det| 358.584733832 sign +
+  scan 1.000000 ln|det| 446.886836413 sign +
+  6 values, 17.1 s
+rc 0
+== got/d4_M16.rts --scan=0.1,1.0,6 --time=1 --poly=16 --span=0.05,1.25 00:33:35
+modes: D 4 M 16 mu 0.1683070789634500 Delta 3.44545240281481751316247611
+  16 matrices on 0.05..1.25: ln det within 5.0e-1 at three other rates; 34 s
+rtshoot: --poly=16: 5.0e-1 is over 1e-6, so take more points
+rc 2
+== got/d4_M16.rts --poly=6 --span=0.05,1.25 00:34:09
+modes: D 4 M 16 mu 0.1683070789634500 Delta 3.44545240281481751316247611
+  6 matrices on 0.05..1.25: ln det within 3.0e0 at three other rates; 19 s
+rtshoot: --poly=6: 3.0e0 is over 1e-6, so take more points
+rc 2
+== got/d4_M16.rts --poly=20 --span=0.05,1.45 --box=0.2,0.7,-0.05,0.55 00:34:28
+modes: D 4 M 16 mu 0.1683070789634500 Delta 3.44545240281481751316247611
+  20 matrices on 0.05..1.45: ln det within 1.4e-1 at three other rates; 41 s
+rtshoot: --poly=20: 1.4e-1 is over 1e-6, so take more points
+rc 2
+== got/d4_M24.rts --poly=20 --span=0.05,1.45 --box=0.05,1.4,-0.05,0.55 --rates=0.73,0.17 00:35:09
+modes: D 4 M 24 mu 0.1683070789634500 Delta 3.44545240222692188397017739

@@ -1,0 +1,23 @@
+4a9eeb7a537a76e83f33000d2cc5751b7bb18238  src/main.rs
+    Finished `quick` profile [optimized] target(s) in 9m 51s
+Fri Dec 25 04:54:18 AM UTC 2026
+== s2/s2_d12_M32.rts --beyn=0.52,0.25,0.32,0.5,64,24 --out=bey/a_s2_d12_M32.bin 04:54:18
+modes: D 12 M 32 mu 0.1256506717438205 Delta 2.90255922803253403565447180
+  ellipse about 0.52 +0.25i, half-axes 0.32, 0.5: 64 points, 24 columns; 772 s
+rc 0
+s2_d12_M32.rts: D 12 M 32 mu 0.125650671744 Delta 2.902559228033; 64 points, singular values fall by 1e+01 after the 9 kept of 24
+   rate                               lambda                      shift
+   0.322613506824 -0.000382193413i   1.39672633 -0.00165467i   1.0e-02
+   0.295427213508 +0.114937754696i   1.27902570 +0.49761273i   1.1e-03
+== s2/s2_d12_M32.rts --vectors=bey/v_s2_d12_M32.bin --refine=2 --out=bey/r_s2_d12_M32.bin 05:07:10
+modes: D 12 M 32 mu 0.1256506717438205 Delta 2.90255922803253403565447180
+  vector 0: rate 0.3005898674841498 +0.0046013121191085i, lambda 1.301376950811561 +0.019920969344096i, 1/lambda 0.768416867515890, last step 2.3e-2, |M v| / |M| |v| 8.1e-4; 58 s
+    by segment: 3.3e-5 2.8e-5 2.8e-5 2.9e-5 2.9e-5 3.0e-5 3.4e-5 4.4e-5 8.4e-5 8.1e-4
+  vector 1: rate 0.2954272194583782 +0.1149377376917954i, lambda 1.279025727857427 +0.497612656948309i, 1/lambda 0.781845101486082, last step 1.7e-8, |M v| / |M| |v| 1.6e-11; 56 s
+    by segment: 1.6e-11 1.7e-12 1.7e-12 2.2e-12 2.4e-12 2.0e-12 3.2e-12 3.8e-12 1.4e-11 8.5e-12
+rc 0
+s2_d12_M32.rts: D 12 M 32 mu 0.125650671743821
+  +0.300589867484 +0.004601312119i  |Mv| 8.1e-4: not converged, left out
+  +0.295427219458 +0.114937737692i  lambda +1.2790257279 +0.4976126569i  |Mv| 1.6e-11  constraint 1.2e+00  angle 1.0e+00  violates
+d12.csv: 1 rows
+bey/l_s2_d12_M48.bin: 2 of 2 vectors, M 32 to 48
