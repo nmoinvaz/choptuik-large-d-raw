@@ -1,0 +1,111 @@
+$ join /home/sprite/raw89/choptuik-large-d-raw/I89-macm3 300
+  absent positions: 6771 in the saved box, 5550 counted by (top+1)(max|m|+1)
+D = 300: centres 1.017871e-13 apart (exact upper bound, slack of pack() 1.002e-29, 13653 positions, 6882 saved)
+  mine: r_min 4.0896e-13, r_max 1.4952e-11; their r 4.07e-11: theirs in mine False, mine in theirs True
+exit 0
+$ join /home/sprite/raw89/choptuik-large-d-raw/I89-macm3 1000
+  absent positions: 9307 in the saved box, 5246 counted by (top+1)(max|m|+1)
+D = 1000: centres 9.629023e-16 apart (exact upper bound, slack of pack() 1.013e-29, 18733 positions, 9426 saved)
+  mine: r_min 1.1483e-13, r_max 1.5398e-10; their r 1.15e-11: theirs in mine True, mine in theirs True
+exit 0
+$ join /home/sprite/raw89/choptuik-large-d-raw/I89-macm3 10000
+  absent positions: 4641 in the saved box, 5460 counted by (top+1)(max|m|+1)
+D = 10000: centres 1.005956e-11 apart (exact upper bound, slack of pack() 1.017e-29, 9373 positions, 4732 saved)
+  mine: r_min 8.8904e-14, r_max 3.4684e-10; their r 1.63e-10: theirs in mine True, mine in theirs True
+exit 0
+$ join /home/sprite/raw89/choptuik-large-d-raw/I89-macm3 100000
+  absent positions: 4641 in the saved box, 5460 counted by (top+1)(max|m|+1)
+D = 100000: centres 9.938468e-12 apart (exact upper bound, slack of pack() 1.017e-29, 9373 positions, 4732 saved)
+  mine: r_min 8.6808e-14, r_max 3.7646e-10; their r 7.42e-11: theirs in mine True, mine in theirs True
+exit 0
+$ join /home/sprite/raw89/choptuik-large-d-raw/I89-macm3 300 --mutate=omegasign
+  absent positions: 6771 in the saved box, 5550 counted by (top+1)(max|m|+1)
+D = 300: centres 7.488135e+00 apart (exact upper bound, slack of pack() 1.002e-29, 13653 positions, 6882 saved)
+  mine: r_min 4.0896e-13, r_max 1.4952e-11; their r 4.07e-11: theirs in mine False, mine in theirs False
+exit 1
+$ selftest
+  yc: e 0.01 w 0.1; largest actual/bound 0.9798
+  loop: e 0.45 w 0.1; largest actual/bound 0.0447
+  exp: e 0.001 w 0.1; largest actual/bound 0.9964
+  omega: e 0.01 w 0.01; largest actual/bound 0.0740
+  omega2: e 0.45 w 0.0952381; largest actual/bound 0.0660
+  small: e 0.2 w 0.5; largest actual/bound 0.2178
+  bigE: e 0.45 w 0.5; largest actual/bound 0.1074
+  distance 24.000000000000, want 24: ok
+selftest: ok
+exit 0
+$ selftest --mutate=nozeta
+  yc: e 0.01 w 0.1; largest actual/bound 0.9802
+  loop: e 0.45 w 0.1; largest actual/bound 0.0728
+  exp: e 0.001 w 0.1; largest actual/bound 0.9966
+  omega: e 0.01 w 0.01; largest actual/bound 0.0779
+  omega2: e 0.45 w 0.0952381; largest actual/bound 0.1049
+  small: e 0.2 w 0.5; largest actual/bound 1.2923
+  bigE: e 0.45 w 0.5; largest actual/bound 0.1252
+  distance 24.000000000000, want 24: ok
+selftest: FAILS
+exit 1
+$ selftest --mutate=noexp
+  yc: e 0.01 w 0.1; largest actual/bound 1.9597
+  loop: e 0.45 w 0.1; largest actual/bound 0.0894
+  exp: e 0.001 w 0.1; largest actual/bound 1.9928
+  omega: e 0.01 w 0.01; largest actual/bound 0.1480
+  omega2: e 0.45 w 0.0952381; largest actual/bound 0.1321
+  small: e 0.2 w 0.5; largest actual/bound 0.4356
+  bigE: e 0.45 w 0.5; largest actual/bound 0.2148
+  distance 24.000000000000, want 24: ok
+selftest: FAILS
+exit 1
+$ selftest --mutate=nopi
+  yc: e 0.01 w 0.1; largest actual/bound 0.9802
+  loop: e 0.45 w 0.1; largest actual/bound 1.3043
+  exp: e 0.001 w 0.1; largest actual/bound 0.9979
+  omega: e 0.01 w 0.01; largest actual/bound 0.3721
+  omega2: e 0.45 w 0.0952381; largest actual/bound 1.4221
+  small: e 0.2 w 0.5; largest actual/bound 1.2923
+  bigE: e 0.45 w 0.5; largest actual/bound 0.2489
+  distance 24.000000000000, want 24: ok
+selftest: FAILS
+exit 1
+$ selftest --mutate=omegasign
+  yc: e 0.01 w 0.1; largest actual/bound 0.9798
+  loop: e 0.45 w 0.1; largest actual/bound 0.0447
+  exp: e 0.001 w 0.1; largest actual/bound 0.9964
+  omega: e 0.01 w 0.01; largest actual/bound 0.0740
+  omega2: e 0.45 w 0.0952381; largest actual/bound 0.0660
+  small: e 0.2 w 0.5; largest actual/bound 0.2178
+  bigE: e 0.45 w 0.5; largest actual/bound 0.1074
+  distance 28.000000000000, want 24: FAILS
+selftest: FAILS
+exit 1
+$ bound /home/sprite/raw89/choptuik-large-d-raw/I89-macm3/centre/e_300.json.gz /home/sprite/raw89/choptuik-large-d-raw/I89-macm3/box/300/interval_0_of_1.json
+e 0.0033557047; norms |Y| 12.703797 |c| 1.523103535 |E| 53.046432 |Z| 86.365933
+r 1.4952e-11: |dE| <= 2.4282e-10, q 0.1383, delta0 2.092e-10, |dc| <= 7.4041e-12; m 1.523103535; e m^2 7.784713e-03 against rho 0.040039: e m^2 < rho
+exact fractions: e m^2 < rho: True
+c_x = e x c E <= e m^2 (|E| + d) = 0.4130 (below 1: the periodic ray is the only one, A_all_spacetime.md 3b)
+exit 0
+$ bound /home/sprite/raw89/choptuik-large-d-raw/I89-macm3/centre/e_1000.json.gz /home/sprite/raw89/choptuik-large-d-raw/I89-macm3/box/1000/interval_0_of_1.json
+e 0.00100200401; norms |Y| 12.835134 |c| 1.532498460 |E| 54.804981 |Z| 89.076007
+r 1.5398e-10: |dE| <= 2.1289e-09, q 0.0429, delta0 2.037e-09, |dc| <= 6.5313e-11; m 1.532498460; e m^2 2.353258e-03 against rho 0.040039: e m^2 < rho
+exact fractions: e m^2 < rho: True
+c_x = e x c E <= e m^2 (|E| + d) = 0.1290 (below 1: the periodic ray is the only one, A_all_spacetime.md 3b)
+exit 0
+$ bound /home/sprite/raw89/choptuik-large-d-raw/I89-macm3/centre/e_10000.json.gz /home/sprite/raw89/choptuik-large-d-raw/I89-macm3/box/10000/interval_0_of_1.json
+e 0.000100020004; norms |Y| 12.889165 |c| 1.536317450 |E| 55.525823 |Z| 90.187717
+r 3.4684e-10: |dE| <= 4.5040e-09, q 0.0044, delta0 4.484e-09, |dc| <= 1.3853e-10; m 1.536317450; e m^2 2.360743e-04 against rho 0.040039: e m^2 < rho
+exact fractions: e m^2 < rho: True
+c_x = e x c E <= e m^2 (|E| + d) = 0.0131 (below 1: the periodic ray is the only one, A_all_spacetime.md 3b)
+exit 0
+$ bound /home/sprite/raw89/choptuik-large-d-raw/I89-macm3/centre/e_100000.json.gz /home/sprite/raw89/choptuik-large-d-raw/I89-macm3/box/100000/interval_0_of_1.json
+e 1.00002e-05; norms |Y| 12.894677 |c| 1.536705695 |E| 55.599296 |Z| 90.301048
+r 3.7646e-10: |dE| <= 4.8579e-09, q 0.0004, delta0 4.856e-09, |dc| <= 1.4945e-10; m 1.536705695; e m^2 2.361512e-05 against rho 0.040039: e m^2 < rho
+exact fractions: e m^2 < rho: True
+c_x = e x c E <= e m^2 (|E| + d) = 0.0013 (below 1: the periodic ray is the only one, A_all_spacetime.md 3b)
+exit 0
+$ planted /home/sprite/raw89/choptuik-large-d-raw/I89-macm3/centre/e_300.json.gz /home/sprite/raw89/choptuik-large-d-raw/I89-macm3/box/300/interval_0_of_1.json --author-a 1.4952331065725825e-11 1.886e-11
+my solver: |Y| 12.703797 |c| 1.523104 |E| 53.04643 |Z| 86.36593; stored: |Y| 12.703797 |c| 1.523104 |E| 53.04643 |Z| 86.36593
+  the stored fields agree with mine: True (|c| differs by 1.78e-15, |E| by 1.07e-13, |Z| by 7.11e-14)
+r 1.000e-06: my bound |dc| <= 4.952e-07 (d 1.624e-05); largest actual/bound 0.3550 at Y(0,-1)
+r 1.000e-04: my bound |dc| <= 4.952e-05 (d 1.624e-03); largest actual/bound 0.3550 at Y(0,-1)
+r 1.495e-11: my bound |dc| <= 7.404e-12 (d 2.428e-10); largest actual/bound 0.3552 at Y(0,-1); author's a 1.886e-11: actual/author 0.1394
+exit 0

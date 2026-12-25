@@ -1,0 +1,18 @@
+planted yc: e 0.01 rho 0.04 w 0.1; |Y| 0.06000 |c| 1.00004 |E| 0.00176 |Z| 0.00005; |mu c| 3.529e-05 against its column bound 7.200e-05
+  r 1e-04 p1     actual/bound: c 0.4804  Z 0.9696  P 1.0000  E 0.9611
+  r 1e-03 p1     actual/bound: c 0.4791  Z 0.9696  P 0.9999  E 0.9609
+planted yc: largest actual/bound 1.0000 (must be <= 1): ok
+planted loop: e 0.45 rho 0.04 w 0.1; |Y| 0.30000 |c| 1.00124 |E| 0.12619 |Z| 7.49990; |mu c| 2.476e-03 against its column bound 2.328e-02
+  r 1e-04 p1     actual/bound: c 0.0932  Z 0.8485  P 0.8591  E 0.1909
+  r 1e-03 p1     actual/bound: c 0.0932  Z 0.8484  P 0.8588  E 0.1907
+planted loop: largest actual/bound 0.8591 (must be <= 1): ok
+planted exp: e 0.001 rho 0.04 w 0.1; |Y| 1.00000 |c| 1.01003 |E| 0.49900 |Z| 0.24798; |mu c| 2.016e-02 against its column bound 2.021e-02
+  r 1e-04 p0     actual/bound: c 0.9975  Z 0.0193  P 0.9996  E 0.9975
+  r 1e-03 p0     actual/bound: c 0.9975  Z 0.0193  P 0.9996  E 0.9975
+planted exp: largest actual/bound 0.9996 (must be <= 1): ok
+planted w: e 0.01 rho 0.04 w 0.01; |Y| 0.30000 |c| 1.00000 |E| 0.00000 |Z| 7.45900; |mu c| 1.213e-17 against its column bound 4.722e-02
+  r 1e-04 omega  actual/bound: c 0.0000  Z 0.7487  P 0.0000  E 0.0000
+  r 1e-03 omega  actual/bound: c 0.0000  Z 0.7480  P 0.0000  E 0.0000
+planted w: largest actual/bound 0.7487 (must be <= 1): ok
+selftest: ok
+exit 0
