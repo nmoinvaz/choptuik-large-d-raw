@@ -99,3 +99,18 @@ F14, F15 stopped 19:17 (t5: the exact Newton solver replaces the weak2 walk of 8
 - 9 upward: M 25 to 33 step below 1e-4 at D 82, smaller as D grows. 10 to 15 min a D. Stop at the first D that does not solve.
 - 9 downward: the step grows; J 200 stops being enough near D 50. 10 to 15 min a D.
 - Stop all at 22:45 UTC.
+
+## F20, written 20:00: walk up first, cheaply (9 at M 17 J 130 to D 250), then M there; M 21 and 29 at D 74 for the extrapolation
+- D 250 reached by 20:30, a solve under 1 min. At D 250 the M 17 to 25 step is below 1e-6 (solution 1 needed M 13).
+- Solution 1 at D 74 against 1.7794409975: M step below 1e-9 by M 21.
+
+## F21, written 20:21, before the M 41 solve of 9 at D 74 was read: extrapolation in M (ladder_accel.py)
+- Solution 9, M 17..33 step 4, J 200: order 4 gives 1.6399993, order 2 (25, 29, 33) 1.6399896. The M steps are irregular
+  (+5.5e-3, -5.6e-4, +1.8e-4, -9e-7), so the prediction for M 41 is 1.639990, give or take 1e-5 (order 4 minus order 2).
+  It passes if M 41 is inside that.
+- Planted: two geometric terms, order 4 exact; an algebraic n^-3 tail, order 4 misses by 1.4e-4 with spread 8e-5.
+- Solution 5 (J 160, M 17..29), order 2: 1.643144168 against the grid's 1.643144089 (stated 9e-8): 8e-8. Passes at the grid's
+  error; raw M 29 is 1.6e-7 off. M 33 is running.
+- Solution 1: M 17 is already the grid value to 1e-12, so it tests nothing about the extrapolation.
+- Harmonics (harm.py): at fixed v <= 0.9 they fall by about 0.22 a harmonic; the power-series coefficients do not (ratios 0.1
+  to 9 at j >= 40). No one factor per harmonic in the coefficients, so no tie.

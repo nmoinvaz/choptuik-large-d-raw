@@ -1,0 +1,3 @@
+# bash r25.sh SOLUTION MS DIR_WITH_M17_STATES D...
+source ~/Source/out-1326n9/nenv.sh; s=$1; ms=$2; from=$3; shift 3
+for d in "$@"; do [ -f $from/s${s}_D${d}_M17_J130.npz ] || { echo "no state D $d"; continue; }; $PY ladder_series.py high $N/s/r$s $s 130 $d --states=$from --Ms=$ms; done; echo DONE

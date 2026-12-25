@@ -1,0 +1,3 @@
+# Delta against M at one D: bash jm.sh STATE TAG D J M...
+source ~/Source/out-1326n9/nenv.sh; prev=$1; tag=$2; D=$3; J=$4; shift 4; mkdir -p $N/s/acc; O2=~/Source/out-1326n9
+for M in "$@"; do $PY ladder_n.py from $prev $N/s/acc/${tag}_M${M}.in --M=$M --J=$J; $PY ladder_n.py solve $N/s/acc/${tag}_M${M}.in $N/s/acc/${tag}_D${D}_M${M}_J$J.npz $D || break; prev=$N/s/acc/${tag}_D${D}_M${M}_J$J.npz; $PY ladder_n.py residual $prev; date -u; done; echo DONE

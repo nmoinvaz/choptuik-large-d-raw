@@ -1,0 +1,1 @@
+cd ~/Source/out-1326n9; for f in w9up w9dn jt25; do echo "== $f"; grep -E "npz|exit|Error|Trace|stopped" $f.log | tail -4|cut -c1-210; done; cd ~/Source/choptuik-1326n9/solver/inner_conv; for f in cl7 cl8 cl9; do echo "== $f"; grep -E "npz|step [+-]|exit|homog" $f.log | tail -3|cut -c1-210; done; date -u
