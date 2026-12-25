@@ -259,3 +259,5 @@ Forecast: like the march from 59, 2 to 2.5 h; passes D 74 with ties within 1e-3 
 
 2026-12-25 00:12 UTC note: the two w774 entries of 23:43 and 23:57 did not start (start74.py failed, then the name was taken). The walk runs as w774b since 00:06.
 Score, direct starts for 7: index first step 0.227, padded took no step. As forecast.
+
+2026-12-25 01:34 UTC scores. Own-tied march to D 74 by 00:40: missed; it stood at D 71.84 at 01:20 and was stopped at 01:27. Walk of 7 at D 74 not at zero by 01:30: as forecast (stopped 01:00). Solution 7 at D 74, Delta 1.6328 +- 6e-4: not scored, not solved.

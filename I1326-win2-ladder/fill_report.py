@@ -13,7 +13,7 @@ for want in (63, 64, 66, 68, 70, 72, 74):
     if abs(float(r["D"]) - want) < 0.3 and r not in picked:
         picked.append(r)
 table = "Solution 6 on M 48, kf 5, tied to its own ratios:\n\n| D | Δ | A | h3/h1 | \\|F\\| |\n|---|---|---|---|---|\n"
-table += "".join(f"| {float(r['D']):.5f} | {r['Delta'][:17]} | {r['A']} | {r['h3_h1']} | {r['F']} |\n" for r in picked)
+table += "".join(f"| {float(r['D']):.5f} | {r['Delta'][:17]} | {r['A']} | {r['h3/h1']} | {r['|F|']} |\n" for r in picked)
 table += f"\n{len(own)} of the {len(rows)} rows are own-tied.\n"
 log = subprocess.run(["git", "-C", "D:/choptuik-ladder8", "log", "--reverse", "--format=- `%h` %s", "origin/wip/i1326-curve..HEAD"],
                      capture_output=True, text=True, encoding="utf-8", check=True).stdout
