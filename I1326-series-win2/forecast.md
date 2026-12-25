@@ -209,3 +209,29 @@
 
 ## Scored 12:36: F34 / second start of 8
 - Not met: ws2 (weak2 from the held blend of 5,6,7) reached a different root, |R| 4.7e-14, Delta 1.65193, A 6.1626, h3/A 0.1809.
+
+## F35, written 12:37: what X (the second root) will be called
+(rb, X at M 21, was started at 12:36 and had printed no result when this was written.)
+- "artifact of the cut": Delta moves by 1e-3 or more from M 17 to 21 or from J 130 to 150, or no root at the floor is found there.
+- "a root of the series system that stays with size, not on the ladder": it moves by under 5e-4 at both (8 moved 1.4e-5 and 2.0e-5) and its h5/h3, h7/h5 fall like those of 6, 7, 8.
+- "not decided": it stays but its tail falls clearly slower (h5/h3 or h7/h5 above 1.3 times the others).
+- If the independent start of 8 (step 3) lands on X, then X is the eighth on the law and A is the other root.
+- Forecast: X moves by 1e-3 or more or vanishes at M 21: even chance. J 150: stays within 1e-3 of 1.65193: better than even.
+
+## F36, written 12:37: 8 from states 3..7 solved at D 76 (M 17 J 110), law 1/(n+1), held LM, minimizer, weak2; then D 74, then J 130
+- At D 76: Delta 1.621 to 1.623, A 6.11 to 6.12, h3/A 0.177. Moved to D 74 and J 130: 1.63555820 within 1e-6: even chance. 45 min.
+
+## Scored 12:51: F35
+- X is an artifact of the M 17 J 130 cut: lifted to M 21 it converges to Delta 1.6355722002, A 6.1027851 (8 at M 21: 1.63557220, 6.10279); at J 150 it ran off (Delta 1.6595 and rising, stopped).
+- So the second start (held blend of 5,6,7, no 8 state) reaches 8 at M 21.
+
+## F37, written 12:56: 6 and 7 at D 74, M 17 J 130, a 0.025 (control for the 1.0e-2 move of 8)
+- 6 moves by under 1e-4. 7 moves by under 2e-3. So the move of 8 is larger than either.
+
+## F38, written 13:02: is the a-dependence of 8 a second root or a short J?
+- The a 0.025 M 21 root taken back to a 0.030: returns to 1.63557220 (less than even), or another root.
+- a 0.025 M 17 at J 160: moves by 2e-3 or more towards 1.636 (if J is short): less than even.
+
+## F39, written 13:03: (c) and (d)
+- (c) a .035 at M17 J130: within 1e-3 of 1.6356: better than even; within 1e-4: less than even.
+- (d) |R at J+20|/sigma_2: 6 under 1e-3, 7 under 1e-2, 8 at a .025 above 1e-2 (J short explains it): even chance. The linear Delta step at J+20 for 8 at a .025 is above 2e-3 in size: less than even.

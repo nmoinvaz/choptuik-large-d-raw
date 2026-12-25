@@ -1,1 +1,25 @@
 ### D:\choptuik-1326ser\solver\inner_conv\weak2.py solve D:\choptuik-1326ser-out\states\rootB_17.npz --lift=21:130 --delta=0.5 --out=D:\choptuik-1326ser-out\states\rootB_21.npz 
+|R| 1.07e+01  two smallest singular values 8.00e-11 9.23e-10, the next 6.76e-06
+start: |g| 3.214e-09, miss of the regular system 3.3e-14; |R| 3.21e-09  Delta 1.6306551167  A 6.1328337  h3/A 0.1774  omega 3.853166278
+it 0: |g| 3.054e-09, step 5.00e-01; |R| 3.05e-09  Delta 1.6309604194  A 6.1310154  h3/A 0.1774  omega 3.852444996
+it 1: |g| 2.720e-09, step 1.00e+00; |R| 2.72e-09  Delta 1.6315810038  A 6.1273579  h3/A 0.1774  omega 3.850979689
+it 2: |g| 1.992e-09, step 2.00e+00; |R| 1.99e-09  Delta 1.6328617792  A 6.1199554  h3/A 0.1773  omega 3.847959078
+it 3: |g| 2.940e-10, step 4.00e+00; |R| 2.94e-10  Delta 1.6355639744  A 6.1047594  h3/A 0.1772  omega 3.841601677
+it 4: |g| 4.601e-12, step 4.57e-01; |R| 4.60e-12  Delta 1.6355781915  A 6.1027490  h3/A 0.1771  omega 3.841568284
+it 5: |g| 8.830e-16, step 9.20e-03; |R| 4.44e-14  Delta 1.6355722002  A 6.1027851  h3/A 0.1771  omega 3.841582357
+end; |R| 4.44e-14  Delta 1.6355722002  A 6.1027851  h3/A 0.1771  omega 3.841582357
+[wrap] wall 854 s, cpu 1571 s, peak working set 3.60 GiB, peak commit 3.90 GiB
+exit 0 
+### D:\choptuik-1326ser-out\scripts\prof.py B=D:\choptuik-1326ser-out\states\rootB_17.npz eight=D:\choptuik-1326ser-out\states\ls8b_D74.npz seven=D:\choptuik-1326ser-out\states\walk7\D74.npz six=D:\choptuik-1326ser-out\states\i6_D74_17_130.npz 
+B: M 17 J 110 D 74 |R| 4.74e-14 ulp floor 1.29e-13 (0.37 of it)  arg Y01 / pi -0.500000  Delta 1.65193312  omega 3.803535
+eight: M 17 J 130 D 74 |R| 9.81e-14 ulp floor 1.21e-13 (0.81 of it)  arg Y01 / pi -0.500000  Delta 1.63555820  omega 3.841615
+seven: M 17 J 130 D 74 |R| 5.33e-14 ulp floor 9.31e-14 (0.57 of it)  arg Y01 / pi -0.500000  Delta 1.63366174  omega 3.846075
+six: M 17 J 130 D 74 |R| 4.05e-14 ulp floor 7.78e-14 (0.52 of it)  arg Y01 / pi -0.500000  Delta 1.63629035  omega 3.839896
+distance B - eight: center profile 1.16e-02, fields to v = 0.5 1.15e-02
+distance B - seven: center profile 6.03e-02, fields to v = 0.5 5.63e-02
+distance B - six: center profile 1.21e-01, fields to v = 0.5 1.15e-01
+distance eight - seven: center profile 4.83e-02, fields to v = 0.5 4.73e-02
+distance eight - six: center profile 1.08e-01, fields to v = 0.5 1.06e-01
+distance seven - six: center profile 5.74e-02, fields to v = 0.5 5.70e-02
+[wrap] wall 167 s, cpu 312 s, peak working set 2.26 GiB, peak commit 2.32 GiB
+exit 0 
