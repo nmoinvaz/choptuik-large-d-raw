@@ -1,0 +1,36 @@
+17:01  up 26 days,  7:56, 1 user, load averages: 32.02 36.98 42.14
+  dd: DF formed (23 s, peak 3.32 GB)
+  dd: float64 inverse (25 s, peak 3.32 GB)
+  dd: largest column of I - A DF before the refinement 7.760e-01 (33 s, peak 3.32 GB)
+  dd: after step 1 the largest column is 1.701e-01 (45 s, peak 3.32 GB)
+  dd: after step 2 the largest column is 1.053e-09 (58 s, peak 3.32 GB)
+  dd: column norms of I - A DF and their bounds (58 s, peak 3.32 GB)
+block j<=60 |mu|<=31 |nu|<=30 (n = 3844), kappa (5.0, 4.0, 16.0), rho 1/48, Jw 130, Mw 1000, mutate None
+  dd check, representative 923 (complex index 1828): |R - R_exact| 5.748e-16, bound 3.243e-07, |R| 3.635e-16
+  dd check, representative 999 (complex index 1991): |R - R_exact| 2.900e-12, bound 6.774e-08, |R| 3.131e-13
+  dd check, representative 1442 (complex index 2864): |R - R_exact| 5.602e-12, bound 7.795e-07, |R| 1.827e-10
+  dd check, representative 1474 (complex index 2926): |R - R_exact| 3.912e-12, bound 7.774e-07, |R| 9.758e-11
+  dd: |I - A DF| with the float64 inverse 7.760e-01, with A as used 1.053e-09; bound of what it misses 7.795e-07
+  dd: rounding part (largest column) 7.797e-07, max v 7.531e+13, peak 3.32 GB
+  dd check passes (largest difference/bound 4.280e-05)
+  leave 0.644886  block class without the omega column 0.644886
+  block passes (rounding part 7.797e-07 against 0.01)  135 s
+      136.72 real       120.67 user         5.58 sys
+          3320512512  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1152591  page reclaims
+                1686  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1202  voluntary context switches
+              137003  involuntary context switches
+        669483590174  instructions retired
+        456773844960  cycles elapsed
+          4257337424  peak memory footprint
+17:04  up 26 days,  7:59, 1 user, load averages: 39.72 39.55 42.48

@@ -1,0 +1,42 @@
+stage assemble: before 0.83, highest 1.78, after 1.09 GB; 0.00 / 8.01 / 2.22 n^2
+  dd: DF formed (37 s, peak 1.74 GB)
+stage inv: before 1.09, highest 1.45, after 1.21 GB; 2.22 / 5.22 / 3.22 n^2
+  dd: float64 inverse (39 s, peak 1.74 GB)
+stage residual_all: before 1.21, highest 1.51, after 1.33 GB; 3.22 / 5.77 / 4.22 n^2
+  dd: largest column of I - A DF before the refinement 7.760e-01 (50 s, peak 1.74 GB)
+stage solve: before 1.33, highest 1.68, after 1.45 GB; 4.22 / 7.22 / 5.22 n^2
+stage residual_all: before 1.21, highest 1.51, after 1.33 GB; 3.22 / 5.77 / 4.22 n^2
+  dd: after step 1 the largest column is 1.701e-01 (62 s, peak 1.74 GB)
+stage residual_all: before 1.33, highest 1.63, after 1.45 GB; 4.22 / 6.78 / 5.23 n^2
+  dd: after step 2 the largest column is 1.053e-09 (75 s, peak 1.74 GB)
+stage final: before 1.45, highest 1.57, after 1.45 GB; 5.23 / 6.23 / 5.23 n^2
+  dd: column norms of I - A DF and their bounds (76 s, peak 1.74 GB)
+block j<=60 |mu|<=31 |nu|<=30 (n = 3844), kappa (5.0, 4.0, 16.0), rho 1/48, Jw 130, Mw 1000, mutate None
+  dd check, representative 923 (complex index 1828): |R - R_exact| 5.748e-16, bound 3.243e-07, |R| 3.635e-16
+  dd check, representative 999 (complex index 1991): |R - R_exact| 2.900e-12, bound 6.774e-08, |R| 3.131e-13
+  dd check, representative 1442 (complex index 2864): |R - R_exact| 5.602e-12, bound 7.795e-07, |R| 1.827e-10
+  dd check, representative 1474 (complex index 2926): |R - R_exact| 3.912e-12, bound 7.774e-07, |R| 9.758e-11
+stage check: before 1.33, highest 1.57, after 1.33 GB; 4.22 / 6.26 / 4.25 n^2
+  dd: |I - A DF| with the float64 inverse 7.760e-01, with A as used 1.053e-09; bound of what it misses 7.795e-07
+  dd: rounding part (largest column) 7.797e-07, max v 7.531e+13, peak 1.74 GB
+  dd check passes (largest difference/bound 4.280e-05)
+  leave 0.644886  block class without the omega column 0.644886
+  block passes (rounding part 7.797e-07 against 0.01)  244 s
+      245.30 real       148.22 user        68.25 sys
+          1744617472  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            11974257  page reclaims
+                  89  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 708  voluntary context switches
+              162077  involuntary context switches
+        945429467600  instructions retired
+        746329799015  cycles elapsed
+          1775274120  peak memory footprint

@@ -1,0 +1,24 @@
+stage assemble: before 0.88, highest 3.32, after 1.79 GB; 0.00 / 20.64 / 7.65 n^2
+  dd: DF formed (21 s, peak 3.13 GB)
+stage inv: before 1.79, highest 2.03, after 1.74 GB; 7.65 / 9.66 / 7.21 n^2
+  dd: float64 inverse (23 s, peak 3.13 GB)
+stage residual_all: before 1.74, highest 2.05, after 2.05 GB; 7.21 / 9.89 / 9.89 n^2
+  dd: largest column of I - A DF before the refinement 7.760e-01 (32 s, peak 3.13 GB)
+stage solve: before 2.05, highest 2.17, after 2.17 GB; 9.89 / 10.90 / 10.90 n^2
+stage residual_all: before 2.17, highest 2.18, after 2.18 GB; 10.90 / 10.98 / 10.98 n^2
+  dd: after step 1 the largest column is 1.701e-01 (44 s, peak 3.13 GB)
+stage residual_all: before 1.80, highest 1.94, after 1.94 GB; 7.73 / 8.91 / 8.91 n^2
+  dd: after step 2 the largest column is 1.053e-09 (56 s, peak 3.13 GB)
+stage final: before 2.06, highest 2.06, after 2.06 GB; 9.91 / 9.91 / 9.91 n^2
+  dd: column norms of I - A DF and their bounds (56 s, peak 3.13 GB)
+block j<=60 |mu|<=31 |nu|<=30 (n = 3844), kappa (5.0, 4.0, 16.0), rho 1/48, Jw 130, Mw 1000, mutate None
+  dd check, representative 923 (complex index 1828): |R - R_exact| 5.748e-16, bound 3.243e-07, |R| 3.635e-16
+  dd check, representative 999 (complex index 1991): |R - R_exact| 2.900e-12, bound 6.774e-08, |R| 3.131e-13
+  dd check, representative 1442 (complex index 2864): |R - R_exact| 5.602e-12, bound 7.795e-07, |R| 1.827e-10
+  dd check, representative 1474 (complex index 2926): |R - R_exact| 3.912e-12, bound 7.774e-07, |R| 9.758e-11
+stage check: before 2.06, highest 2.10, after 2.10 GB; 9.91 / 10.27 / 10.27 n^2
+  dd: |I - A DF| with the float64 inverse 7.760e-01, with A as used 1.053e-09; bound of what it misses 7.795e-07
+  dd: rounding part (largest column) 7.797e-07, max v 7.531e+13, peak 3.13 GB
+  dd check passes (largest difference/bound 4.280e-05)
+  leave 0.644886  block class without the omega column 0.644886
+  block passes (rounding part 7.797e-07 against 0.01)  126 s

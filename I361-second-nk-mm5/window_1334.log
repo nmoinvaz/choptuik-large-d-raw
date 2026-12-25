@@ -1,0 +1,42 @@
+  dd: DF formed (6 s, peak 1.41 GB)
+  dd: float64 inverse (6 s, peak 1.41 GB)
+  dd: largest column of I - A DF before the refinement 1.204e+00 (6 s, peak 1.41 GB)
+  dd: after step 1 the largest column is 2.192e-01 (7 s, peak 1.41 GB)
+  dd: after step 2 the largest column is 6.133e-10 (8 s, peak 1.41 GB)
+  dd: column norms of I - A DF and their bounds (8 s, peak 1.41 GB)
+python-flint 0.9.0, FLINT 3.6.0, block j<=30 |mu|<=21 |nu|<=20 (n = 1334), kappa (5.0, 4.0, 16.0), Jw 130, Mw 1000, mutate None
+  block   1.215819
+  win_Y   80775497984158.546875
+  win_c   37955956913631.734375
+  farj_Y  0.386707
+  farj_c  0.265613
+  farm_Y  0.450606
+  farm_c  0.542959
+  Z       80775497984158.546875
+  Y0 1.5041e-15  |A|op 1.1865e+14
+  the radii polynomial FAILS: Z >= 1 or no radius
+  dd check, representative 322 (complex index 645): |R - R_exact| 1.106e-13, bound 4.977e-08, |R| 6.969e-12
+  dd check, representative 349 (complex index 684): |R - R_exact| 9.629e-13, bound 5.810e-09, |R| 8.870e-14
+  dd check, representative 515 (complex index 998): |R - R_exact| 1.079e-12, bound 5.234e-08, |R| 2.605e-13
+  dd check, representative 552 (complex index 1089): |R - R_exact| 1.792e-12, bound 1.078e-07, |R| 6.600e-12
+  dd: |I - A DF| with the float64 inverse 1.204e+00, with A as used 6.133e-10; bound of what it misses 1.078e-07
+  dd: rounding part (largest column) 1.078e-07, max v 1.187e+14, peak 1.41 GB
+  dd check passes (largest difference/bound 1.657e-04)
+      330.44 real       134.23 user       103.38 sys
+          1405222912  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            11070506  page reclaims
+                1688  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 752  voluntary context switches
+              215535  involuntary context switches
+       1313768989440  instructions retired
+        814392649408  cycles elapsed
+          1306707528  peak memory footprint

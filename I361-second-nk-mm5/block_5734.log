@@ -1,0 +1,36 @@
+17:04  up 26 days,  7:59, 1 user, load averages: 39.72 39.55 42.48
+  dd: DF formed (65 s, peak 4.56 GB)
+  dd: float64 inverse (70 s, peak 4.56 GB)
+  dd: largest column of I - A DF before the refinement 7.028e-01 (93 s, peak 4.56 GB)
+  dd: after step 1 the largest column is 1.812e-01 (123 s, peak 4.56 GB)
+  dd: after step 2 the largest column is 1.247e-09 (158 s, peak 4.56 GB)
+  dd: column norms of I - A DF and their bounds (159 s, peak 4.56 GB)
+block j<=90 |mu|<=31 |nu|<=30 (n = 5734), kappa (5.0, 4.0, 16.0), rho 1/48, Jw 130, Mw 1000, mutate None
+  dd check, representative 1377 (complex index 2766): |R - R_exact| 4.480e-21, bound 4.794e-07, |R| 4.705e-21
+  dd check, representative 1490 (complex index 2987): |R - R_exact| 4.214e-12, bound 4.122e-07, |R| 3.750e-13
+  dd check, representative 1922 (complex index 3824): |R - R_exact| 5.426e-12, bound 1.163e-06, |R| 2.251e-10
+  dd check, representative 2199 (complex index 4346): |R - R_exact| 2.463e-12, bound 1.072e-06, |R| 2.661e-13
+  dd: |I - A DF| with the float64 inverse 7.028e-01, with A as used 1.247e-09; bound of what it misses 1.163e-06
+  dd: rounding part (largest column) 1.163e-06, max v 7.531e+13, peak 4.56 GB
+  dd check passes (largest difference/bound 1.022e-05)
+  leave 0.437732  block class without the omega column 0.437732
+  block passes (rounding part 1.163e-06 against 0.01)  235 s
+      235.98 real       257.91 user        13.31 sys
+          4558405632  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             3080592  page reclaims
+                  51  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1058  voluntary context switches
+              257570  involuntary context switches
+        938861426925  instructions retired
+        966063468418  cycles elapsed
+          6169777744  peak memory footprint
+17:08  up 26 days,  8:02, 1 user, load averages: 49.87 42.29 42.67

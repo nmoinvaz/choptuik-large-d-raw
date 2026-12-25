@@ -1,0 +1,6 @@
+block 30,21,20, n = 1334
+dgemm, one float64 product: 0.06 s
+split into float64 products (with its two splits of A): 0.41 s, largest column of R 1.498e+00
+multidouble dd_matmul: 33.14 s, largest column of R 1.498e+00, split's largest difference 8.813e-12
+arb_mat at 106 bits: 0.62 s for 64 columns, 13 s scaled to n (conversion of A 0.2 s); largest difference from dd_matmul 2.910e-26
+threads: VECLIB_MAXIMUM_THREADS, multidouble and flint as the environment sets them
