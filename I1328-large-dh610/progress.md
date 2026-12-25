@@ -11,3 +11,4 @@
 - 2026-12-25 01:36 natural test in: one Jacobian per stage at D 10; control (mu left out) misses by 1e-8 from 1e-9 changes; D 30 qd running
 - 2026-12-25 01:44 planted D 10 from 1e-7: 27 digits. queue.sh running D 20 planted, then D 40, 100; an rtshoot-b job of mine ran beside from 01:26 to 01:45 (5 threads), ended
 - 2026-12-25 02:13 D 40.02 solved in 84 s (dd); qd down to 1e-31 stable, 1e-33 breaks. Predictor in 1/D. D 100 and D 36 queued
+- 2026-12-25 02:25 D 36 from D 20+30 failed at stage 1e-9 (start 6e-3 off). Queue: t5's three checks at D 40 (jobs 7-10), D 100 (11), walk from D 4, 6, 10 (12)

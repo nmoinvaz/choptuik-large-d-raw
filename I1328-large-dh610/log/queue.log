@@ -3,3 +3,13 @@
 2026-12-25 01:49:34 start 2: ./two.sh f d40 /home/nathan/Source/out-rtC/hs2/d40n_M32.rts
 2026-12-25 02:10:33 rc 0 of 2
 2026-12-25 02:10:33 start 3: ./build.sh g; ./cut.sh f dirs30 st/d30_q.rts st/d30_f.rts --prec=q --weak=66 --iter=2 --cut=1e-31 --dirs=log/dirs_d30.csv
+2026-12-25 02:15:32 rc 0 of 3
+2026-12-25 02:15:32 start 4: S=1e-2,1e-3,1e-5,1e-7,1e-8,1e-9,1e-14 ./cut.sh f d100_dd st/d100_M32.rts st/d100_dd.rts --prec=d --weak=110 --iter=12 --cut=1e-2,1e-3,1e-5,1e-7,1e-8,1e-9,1e-11,1e-14 --dirs=log/dirs_d100_dd.csv
+2026-12-25 02:15:59 rc 0 of 4
+2026-12-25 02:15:59 start 5: ./jump.sh g w36 36 st/g20.rts st/d30_f.rts
+2026-12-25 02:24:06 rc 0 of 5
+2026-12-25 02:24:06 start 6: ./build.sh h
+2026-12-25 02:27:11 rc 0 of 6
+2026-12-25 02:27:11 start 7: ./cut.sh h dirs40 st/d40_31.rts st/d40_31f.rts --prec=q --weak=66 --iter=2 --cut=1e-31 --dirs=log/dirs_d40.csv
+2026-12-25 02:29:47 rc 0 of 7
+2026-12-25 02:29:47 start 8: ./cut.sh h d40_coef /home/nathan/Source/out-rtC/hs2/d40n_M32.rts st/d40_coef.rts --prec=d --weak=110 --iter=12 --cut=1e-2,1e-3,1e-7,1e-8,1e-9,1e-14 --mutate=coef --dirs=log/dirs_d40_coef.csv; ./cut.sh h d40_coef_qd st/d40_coef.rts st/d40_coef_qd.rts --prec=q --weak=66 --iter=8 --cut=1e-19,1e-25,1e-31 --mutate=coef --dirs=log/dirs_d40_coef_qd.csv

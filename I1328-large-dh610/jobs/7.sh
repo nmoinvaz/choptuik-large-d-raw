@@ -1,1 +1,1 @@
-./two.sh f d30p /home/nathan/Source/out-rtC/hs2/d30n_M32.rts --perturb=1e-6
+./cut.sh h dirs40 st/d40_31.rts st/d40_31f.rts --prec=q --weak=66 --iter=2 --cut=1e-31 --dirs=log/dirs_d40.csv

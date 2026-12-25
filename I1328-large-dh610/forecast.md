@@ -121,3 +121,25 @@ and 30.07 predict D 40.02 to 1.7e-3 and D 20, 30, 40 predict D 100 to 2.3e-3, ag
 Pilot: D 36 from D 20.04 and 30.07, double-double. The first stages must damp (a start 1e-3 off); Delta within 1e-8 of the interpolated
 value of delta_all.csv after double-double, since the weak directions keep the start's errors (1e-3 x 1e-3 and less); constraint about 1e-7.
 Then quad-double stages determine them. Fails if stage 1e-2 or 1e-3 does not end.
+
+### t5's three checks at D 40.02 (forecast, 02:18 UTC)
+
+1. Residual on the left-out directions (dirs_d40.csv, columns residual, missing_step, missing_Delta; cut 1e-31): the residual is the aliasing
+   left at M 32, 1e-33 to 1e-37; the step it asks for, residual / sigma, up to 1; times dDelta (1e-13 to 1e-15 for these harmonics): below 1e-13.
+2. --mutate=coef (T_3's coefficient off by 1e-3) at the same cuts: Delta off by 1e-4 to 1e-2 and constraint 1e-4 to 1e-2. If the constraint
+   stays below 1e-12 the cut hides an error.
+3. M 48 from its mapped start: sigma_min falls (harmonics to 24, more focusing), and MORE directions lie below 1e-31, not fewer; what falls is the
+   residual along them. Delta within 1e-15 of M 32's, constraint below 1e-17. About 3.4 times the time per Jacobian (80 s dd, 200 s qd).
+
+### D 36 from D 20.04 and 30.07: score (02:24 UTC, log/cut_w36_dd.log): failed at stage 1e-9
+
+Stages 1e-2 to 1e-8 ended, Delta 1.8947 (off by 4e-4), constraint 1.4e-5; at 1e-9 the damping took over. Cause (reading): the start is 6e-3
+off, a direction left out keeps an error e, and its products (e^2) stand in |F|; a direction of singular value s can take that up only while
+e^2 < s. With e 1e-3 to 1e-4 that ends near 1e-7 to 1e-8, as seen. So the start must be better than about 1e-5, which asks for more and
+closer states, not another cut.
+
+### The walk with RT's own states only (job 12, forecast 02:32 UTC)
+
+From D 4, 6, 10 (RT's own, no mapped state) to 12, 14, 16.78, 20.04, 23.83, 28.06, 33.09, 40.02: cubic in 1/D from the last four, each solved down to
+1e-29. Expected start errors: 1e-2 at D 12 (the risk), 1e-3 at 14, then falling below 1e-4. 8 min a point, 1.1 h. Delta within 1e-13 of delta_all.csv,
+constraint below 1e-14. It fails if a stage does not end; then closer points.

@@ -1,1 +1,1 @@
-./cut.sh f p20_qd st/p20.rts st/p20_qd.rts --prec=q --weak=40 --iter=8 --cut=1e-17,1e-19,1e-21,1e-23,1e-25 --dirs=log/dirs_p20.csv
+./cut.sh h d40_coef /home/nathan/Source/out-rtC/hs2/d40n_M32.rts st/d40_coef.rts --prec=d --weak=110 --iter=12 --cut=1e-2,1e-3,1e-7,1e-8,1e-9,1e-14 --mutate=coef --dirs=log/dirs_d40_coef.csv; ./cut.sh h d40_coef_qd st/d40_coef.rts st/d40_coef_qd.rts --prec=q --weak=66 --iter=8 --cut=1e-19,1e-25,1e-31 --mutate=coef --dirs=log/dirs_d40_coef_qd.csv

@@ -1,1 +1,1 @@
-./cut.sh f dirs40 st/d40_31.rts st/d40_31.rts --prec=q --weak=66 --iter=2 --cut=1e-31 --dirs=log/dirs_d40.csv
+./cut.sh h d40M48_qd st/d40M48_dd.rts st/d40M48_qd.rts --prec=q --weak=66 --iter=8 --cut=1e-19,1e-25,1e-31 --dirs=log/dirs_d40M48.csv
