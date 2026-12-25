@@ -71,3 +71,20 @@ solve by far more); up and down to 1e-8 and 1e-7 so that the step is not cut for
 States: again2 D 45 to 49 and walk5b D 44, 43.5. Forecast: all steps pass, steps of 1 (misses 1e-8 to 5e-8), 8 to 10
 points, 400 to 700 s each at 4 threads: 1.2 to 2 h. Delta(40) on 32 points 2.0084 +- 0.002 (the fit's degree 3 and 4 give
 2.00819 and 2.00836, plus the 32-point offset of +3e-6).
+
+## F5 scored 2026-12-25 19:15
+Walk with floor 1e-7: D 42.5, 41.5, 40.5 pass with misses +4.5e-8, -2.0e-8, +1.4e-7 (forecast 1e-8 to 5e-8: the last missed);
+STOP at D 40.5 (miss over the floor 1e-7). Time 460 to 680 s per point (forecast 400 to 700: met), 3 points in 29 min.
+Delta (32 points): D 42.5 1.9602878251, D 41.5 1.9786949274, D 40.5 1.9980677999. Forecast Delta(40) 2.0084: from the
+fit, 40.5 gives 1.998 with 0.5 to go, consistent. The scatter the walk predicts for this miss is 7.3e-7 (1e-8 times the
+weights' sum of sizes, 72), so the miss of 1.4e-7 is inside what the seeds' scatter explains. Not a jump: the misses
+alternate in sign (+4.5e-8, -2.0e-8, +1.4e-7) and the one-degree-less misses are all about -1.3e-7 to -2.2e-7.
+Change: floor 5e-7 (below the 3e-6 grid offset and the jumps a branch change makes).
+
+## F6 2026-12-25 19:20 stage 2b: the walk on (to D 35, 2 threads, floor 5e-7) beside 48-point lifts (2 threads)
+Lifts (M 48, kf 13, tail 5, kc 330, ks 500, own quotients, from the 32-point state): D 46 first, then D 40 when the walk
+has it. D 46: Delta within 3e-7 of the stored 48-point 1.9025119659 (so the 32 to 48 shift is -3.3e-6), 20 to 40 min at 2
+threads, |F| under 1e-25 or the weak-direction floor. Walk: 8 points of 15 to 30 min (2 threads): 2 to 3 h.
+
+t5's note (sixth_grid.py, 48 points from one Jacobian): not used, the walk has not lost its way (floor raised, no jump).
+Time per point reported to t5: 460 to 700 s on 32 points at 2 to 4 threads.
