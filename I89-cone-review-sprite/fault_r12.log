@@ -1,0 +1,14 @@
+[program] run box 4: exit 0: PASS (rho = 41/1024, every interval needs e m^2 < rho, |Y(0,1)| > 0, E's contraction on the ball, the selection defect small, and the intervals to cover the box)
+[program] run box 1: exit 0: PASS (rho = 41/1024, every interval needs e m^2 < rho, |Y(0,1)| > 0, E's contraction on the ball, the selection defect small, and the intervals to cover the box)
+[program] planted rscale=1: exit 0: planted: largest actual/bound 1.0000 (must be <= 1): ok
+[program] planted rscale=1e6: exit 1: planted: largest actual/bound 1413.0509 (must be <= 1): FAILS
+[program] single box 3 (D=300): exit 0: D = 300: my |c| of the center 1.523103535 (+ change a 3.45e-25 in my ball, r 2.74e-25), their m <= 1.523104 (printed to 6 digits; mine must agree to 6e-7); e m^2 <= 7.78471e-03; ok | PASS
+[program] single box 2 (D=1000): exit 0: D = 1000: my |c| of the center 1.532498460 (+ change a 8.21e-27 in my ball, r 1.32e-26), their m <= 1.532498 (printed to 6 digits; mine must agree to 6e-7); e m^2 <= 2.35326e-03; ok | PASS
+[mine] D1 box 1: the copy reads r = 8.3426e-27, my reading is 8.3426e-15
+[mine] D2 tails: copy's c beyond N 5.480e-15 against float 2.457e-24; Z 4.545e-12 against 4.774e-21: ok
+[mine] D3 box 4 interval 0/32: copy's m 1.525581435 against float |c| at its ends 1.523087097: ok
+[mine] D3 box 4 interval 31/32: copy's m 1.519452522 against float |c| at its ends 1.516993887: ok
+[mine] D4 Lipschitz constant at the same norms: copy 2.013727e-01, my formula 2.013727e-01: agree
+[mine] D5 |c| of the centre at e = 1/200: copy 1.516985483, my float 1.516985483: ok
+fault r12: checks that fire: program:planted rscale=1e6, D1:box1
+exit 1
