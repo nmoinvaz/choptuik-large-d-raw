@@ -24,5 +24,10 @@ Scripts here hold this machine's paths (env.sh).
 | probe_direct.py, probe_direct_*.log | the probe by direct sums on the full block, and its three controls |
 | centre_36_m131.json | nk_point's centre after the step to harmonic 131 at 160 bits, sha256 5981245316894f4e... |
 | join_run.*, join_a_centre, join_b_closing, join_c_control, join_e_*.log | nk_point at 160 bits, its control, the join and its controls (join_d_*: the join before the radius control was widened) |
+| join_f_*.log | the join and its controls on full.json, the passing record |
+| keep_full_classes.json, keep_full_block.npz | the full run's kept classes and block data (its inverse, 6.5 GB, is not stored) |
+| run_final.*, polish_doc.log, centre48_doc.json, doc_1334_*.log | rechecks on the final code: the one-command polish and the probe's controls on it |
+| compare_centres.py, compare_point.py and their logs | the two polished centres, and nk_point's old and new ones |
+| REPORT.md | the report |
 | ag_probe*, d_probe.py, self_*.log, standin_*, run36c.log | the probes behind the join's forecast and the wrapper's self-test |
 | forecast.md | forecasts, written before each run |

@@ -1,0 +1,53 @@
+  dd: DF formed (4 s, peak 1.31 GB, 06:31:49 UTC)
+  dd: float64 inverse (4 s, peak 1.31 GB, 06:31:50 UTC)
+  dd: largest column of I - A DF before the refinement 1.143e+00 (5 s, peak 1.31 GB, 06:31:50 UTC)
+  dd: first refinement step solved (5 s, peak 1.31 GB, 06:31:50 UTC)
+  dd: after step 1 the largest column is 2.240e-01 (5 s, peak 1.31 GB, 06:31:51 UTC)
+  dd: refinement step 2 applied (5 s, peak 1.31 GB, 06:31:51 UTC)
+  dd: after step 2 the largest column is 3.381e-10 (6 s, peak 1.31 GB, 06:31:52 UTC)
+  dd: column norms of I - A DF and their bounds (6 s, peak 1.31 GB, 06:31:52 UTC)
+  dd: block bounded: rounding part 1.077596e-07 (6 s, peak 1.31 GB, 06:31:52 UTC)
+  dd: block 1.215819 (39 s, peak 1.31 GB, 06:32:24 UTC)
+  dd: win_Y 80775497984158.406250  win_c 37955956913631.664062 (67 s, peak 1.31 GB, 06:32:53 UTC)
+  dd: farj_Y 0.386707  farj_c 0.265613  farm_Y 0.809637  farm_c 1.553770  Z 80775497984158.406250 (67 s, peak 1.31 GB, 06:32:53 UTC)
+python-flint 0.9.0, FLINT 3.6.0, block j<=30 |mu|<=21 |nu|<=20 (n = 1334), kappa (5.0, 4.0, 16.0), Jw 130, Mw 300, mutate prow
+  block   1.215819
+  win_Y   80775497984158.406250
+  win_c   37955956913631.664062
+  farj_Y  0.386707
+  farj_c  0.265613
+  farm_Y  0.809637
+  farm_c  1.553770
+  Z       80775497984158.406250
+  Y0 1.8845e-23  |A|op 1.1865e+14
+  the radii polynomial FAILS: Z >= 1 or no radius
+  probe: 19 block columns not measured in float64 (the dd check covers the block)
+  PROBE FAIL Y j0=32 mu0=39 window: measured 0.3652 > bound 0.2692
+  PROBE FAIL Y j0=124 mu0=-151 window: measured 0.1826 > bound 0.06969
+  PROBE FAIL Y j0=32 mu0=-15 window: measured 0.8702 > bound 0.8348
+  PROBE FAIL Y j0=52 mu0=243 window: measured 0.1692 > bound 0.05158
+  PROBE FAIL Y j0=147 mu0=1 far j: measured 0.4255 > bound 0.3867
+  PROBE FAIL c j0=125 mu0=-246 window: measured 0.02573 > bound 0.02569
+  PROBE FAIL Y j0=35 mu0=-25 window: measured 0.5606 > bound 0.4892
+  PROBE FAIL Y j0=37 mu0=9 window: measured 1.094 > bound 1.084
+  PROBE FAIL Y j0=66 mu0=103 window: measured 0.2076 > bound 0.09594
+  PROBE FAIL Y j0=38 mu0=-23 window: measured 0.6101 > bound 0.545
+  PROBE FAIL Y j0=61 mu0=71 window: measured 0.2561 > bound 0.15
+  PROBE FAIL Y j0=38 mu0=35 window: measured 0.4158 > bound 0.3271
+  PROBE FAIL Y j0=55 mu0=45 window: measured 0.357 > bound 0.2629
+  PROBE FAIL Y j0=21 mu0=-213 window: measured 0.1481 > bound 0.03006
+  PROBE FAIL Y j0=36 mu0=-41 window: measured 0.3576 > bound 0.2614
+  PROBE FAIL Y j0=56 mu0=229 window: measured 0.168 > bound 0.05067
+  PROBE FAIL c j0=130 mu0=-254 window: measured 0.02516 > bound 0.02492
+  probe window: 48 columns, measured/bound in [0.001, 4.928]
+  probe far j: 16 columns, measured/bound in [0.112, 1.100]
+  probe far mu: 16 columns, measured/bound in [0.020, 0.666]
+  probe omega column: 1 columns, measured/bound in [1.000, 1.000]
+  probe FAILS (largest measured/bound 4.9276)
+  dd check, representative 322 (complex index 645): |R - R_exact| 6.787e-14, bound 4.977e-08, |R| 2.517e-12
+  dd check, representative 349 (complex index 684): |R - R_exact| 9.144e-13, bound 5.810e-09, |R| 1.106e-13
+  dd check, representative 515 (complex index 998): |R - R_exact| 1.177e-12, bound 5.234e-08, |R| 2.363e-13
+  dd check, representative 552 (complex index 1089): |R - R_exact| 1.639e-12, bound 1.078e-07, |R| 4.450e-12
+  dd: |I - A DF| with the float64 inverse 1.143e+00, with A as used 3.381e-10; bound of what it misses 1.078e-07
+  dd: rounding part (largest column) 1.078e-07, max v 1.187e+14, peak 1.73 GB
+  dd check passes (largest difference/bound 1.574e-04)

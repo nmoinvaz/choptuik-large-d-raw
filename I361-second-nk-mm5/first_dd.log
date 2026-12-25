@@ -1,8 +1,13 @@
-  dd: DF formed (31 s, peak 5.25 GB)
-  dd: float64 inverse (39 s, peak 5.25 GB)
-  dd: largest column of I - A DF before the refinement 3.882e-08 (65 s, peak 5.25 GB)
-  dd: after step 1 the largest column is 1.549e-10 (101 s, peak 5.25 GB)
-  dd: column norms of I - A DF and their bounds (102 s, peak 5.25 GB)
+  dd: DF formed (69 s, peak 2.38 GB, 06:34:48 UTC)
+  dd: float64 inverse (78 s, peak 2.38 GB, 06:34:57 UTC)
+  dd: largest column of I - A DF before the refinement 3.882e-08 (124 s, peak 2.91 GB, 06:35:42 UTC)
+  dd: first refinement step solved (133 s, peak 2.91 GB, 06:35:51 UTC)
+  dd: after step 1 the largest column is 1.549e-10 (181 s, peak 2.91 GB, 06:36:40 UTC)
+  dd: column norms of I - A DF and their bounds (182 s, peak 2.91 GB, 06:36:41 UTC)
+  dd: block bounded: rounding part 1.549318e-10 (182 s, peak 2.91 GB, 06:36:41 UTC)
+  dd: block 0.598720 (214 s, peak 2.91 GB, 06:37:13 UTC)
+  dd: win_Y 0.657009  win_c 0.724332 (246 s, peak 2.91 GB, 06:37:45 UTC)
+  dd: farj_Y 0.275502  farj_c 0.156443  farm_Y 0.676985  farm_c 0.638214  Z 0.724332 (246 s, peak 2.91 GB, 06:37:45 UTC)
 python-flint 0.9.0, FLINT 3.6.0, block j<=60 |mu|<=51 |nu|<=50 (n = 6284), kappa (4.0, 4.0, 16.0), Jw 120, Mw 600, mutate None
   block   0.598720
   win_Y   0.657009
@@ -27,23 +32,23 @@ python-flint 0.9.0, FLINT 3.6.0, block j<=60 |mu|<=51 |nu|<=50 (n = 6284), kappa
   dd check, representative 1976 (complex index 3962): |R - R_exact| 2.039e-19, bound 1.488e-14, |R| 1.549e-10
   dd check, representative 2396 (complex index 4774): |R - R_exact| 4.847e-20, bound 2.254e-14, |R| 6.107e-16
   dd: |I - A DF| with the float64 inverse 3.882e-08, with A as used 1.549e-10; bound of what it misses 2.477e-14
-  dd: rounding part (largest column) 1.549e-10, max v 3.119e+06, peak 5.25 GB
+  dd: rounding part (largest column) 1.549e-10, max v 3.119e+06, peak 2.91 GB
   dd check passes (largest difference/bound 3.575e-05)
-      324.09 real       303.33 user         5.30 sys
-          5252923392  maximum resident set size
+      356.59 real       381.65 user        66.63 sys
+          2911338496  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-             1226915  page reclaims
-                  92  page faults
+            25252924  page reclaims
+                  53  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
                    0  messages sent
                    0  messages received
                    0  signals received
-                 707  voluntary context switches
-              104408  involuntary context switches
-       1107239061268  instructions retired
-       1086526854242  cycles elapsed
-          5095805464  peak memory footprint
+                 711  voluntary context switches
+               34592  involuntary context switches
+       1539484392588  instructions retired
+       1860881394841  cycles elapsed
+          3280309320  peak memory footprint

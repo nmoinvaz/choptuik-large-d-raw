@@ -99,3 +99,17 @@ F8 (full_run2.log): the same classes (right); rmax 3.98e-18 (1.5e-18..2.5e-18); 
 The probe failed, which no forecast allowed for.
 F9: the run of 05:11 (direct-sum probe, A read back): classes and Y0 as full_run2, probe worst 0.998, exit 0, ends
 06:25..06:45, peak 15.4 GB.
+
+## F9 scored, 06:20 UTC
+full.log, full.json: the classes and Y0 of full_run2, probe worst 0.9979 (0.998), exit 0, ended 06:18:28 (06:25..06:45),
+peak 15.34 GB (15.4).
+
+## F10, rechecks on the final code (run_final.sh), written 06:22 UTC
+25 min (20..40), under 6 GB.  The documented polish (26 steps from centre48_ns.json) ends at block |F| below 1e-30 and its
+small block gives Y0 1.8e-23..2e-23 with probe passing; pbound and prow fail the probe there; the first solution on --dd
+exits 0 with Z 0.724332; the float64 path is byte for byte the base commit's.
+
+## F10 scored, 06:45 UTC
+run_final.log: 20 min (25, 20..40).  Polish to block |F| 1.3e-32 (below 1e-30); small block Y0 1.8845e-23 (1.8e-23..2e-23),
+probe 1.0000 passes; pbound 1.0101 and prow 4.93 fail it; first solution --dd exit 0, Z 0.724332; float64 path cmp 0.
+All as forecast.
