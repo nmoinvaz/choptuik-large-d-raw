@@ -1,0 +1,113 @@
+## /home/nathan/Source/venv-1326m/bin/python shift_guard_89.py
+a centre of degree 1 with no width refused: a centre of degree above 0 needs a width
+exit 0
+## /home/nathan/Source/venv-1326m/bin/python shift_guard_89.py --mutate=noguard
+a centre of degree 1 with no width was returned: FAILS
+exit 1
+## /home/nathan/Source/venv-1326m/bin/python c_change_89.py --selftest
+  r 1e-03 omega  actual/bound: c 0.0000  Z 0.7480  P 0.0000  E 0.0000
+planted w: largest actual/bound 0.7487 (must be <= 1): ok
+selftest: ok
+exit 0
+## /home/nathan/Source/venv-1326m/bin/python c_change_89.py --selftest --mutate=noyc
+  r 1e-03 omega  actual/bound: c 0.0000  Z 0.9847  P 0.0000  E 0.0000
+planted w: largest actual/bound 0.9858 (must be <= 1): ok
+selftest: FAILS
+exit 1
+## /home/nathan/Source/venv-1326m/bin/python c_change_89.py --selftest --mutate=noloop
+  r 1e-03 omega  actual/bound: c 0.0000  Z 0.7483  P 0.0000  E 0.0000
+planted w: largest actual/bound 0.7491 (must be <= 1): ok
+selftest: FAILS
+exit 1
+## /home/nathan/Source/venv-1326m/bin/python c_change_89.py --selftest --mutate=noexp
+  r 1e-03 omega  actual/bound: c 0.0000  Z 0.7483  P 0.0000  E 0.0000
+planted w: largest actual/bound 0.7491 (must be <= 1): ok
+selftest: FAILS
+exit 1
+## /home/nathan/Source/venv-1326m/bin/python c_change_89.py --selftest --mutate=now
+  r 1e-03 omega  actual/bound: c 0.0000  Z 3.1051  P 0.0000  E 0.0000
+planted w: largest actual/bound 3.1083 (must be <= 1): FAILS
+selftest: FAILS
+exit 1
+## /home/nathan/Source/venv-1326m/bin/python c_change_89.py --selftest --mutate=small
+  r 1e-03 omega  actual/bound: c 0.0000  Z 24.9320  P 0.0000  E 0.0000
+planted w: largest actual/bound 24.9579 (must be <= 1): FAILS
+selftest: FAILS
+exit 1
+## /home/nathan/Source/venv-1326m/bin/python nk_box_second_point.py --selftest
+  cone: e 1, m 3/2, rho 1: False, expected False: ok
+  cone: e 1, m 1/2, rho 1: True, expected True: ok
+selftest: PASS
+exit 0
+## /home/nathan/Source/venv-1326m/bin/python nk_box_second_point.py --selftest --mutate=nod
+  cone: e 1, m 3/2, rho 1: False, expected False: ok
+  cone: e 1, m 1/2, rho 1: True, expected True: ok
+selftest: FAIL
+exit 1
+## /home/nathan/Source/venv-1326m/bin/python nk_box_second_point.py --selftest --mutate=r09
+  cone: e 1, m 3/2, rho 1: False, expected False: ok
+  cone: e 1, m 1/2, rho 1: True, expected True: ok
+selftest: FAIL
+exit 1
+## /home/nathan/Source/venv-1326m/bin/python nk_box_second_point.py --selftest --mutate=c05
+  cone: e 1, m 3/2, rho 1: True, expected False: FAILS
+  cone: e 1, m 1/2, rho 1: True, expected True: ok
+selftest: FAIL
+exit 1
+## /home/nathan/Source/venv-1326m/bin/python nk_box_second_point.py --selftest --mutate=nodb
+  cone: e 1, m 3/2, rho 1: False, expected False: ok
+  cone: e 1, m 1/2, rho 1: True, expected True: ok
+selftest: FAIL
+exit 1
+## /home/nathan/Source/venv-1326m/bin/python nk_box_second_point.py --selftest --mutate=rmin
+  cone: e 1, m 3/2, rho 1: False, expected False: ok
+  cone: e 1, m 1/2, rho 1: True, expected True: ok
+selftest: FAIL
+exit 1
+## /home/nathan/Source/venv-1326m/bin/python nk_box_second_point.py --selftest --mutate=now
+  cone: e 1, m 3/2, rho 1: False, expected False: ok
+  cone: e 1, m 1/2, rho 1: True, expected True: ok
+selftest: FAIL
+exit 1
+## /home/nathan/Source/venv-1326m/bin/python c_change_89.py /home/nathan/Source/out-89fin/raw/I89-macm3/centre/e_300.json.gz /home/nathan/Source/out-89fin/raw/I89-macm3/box/300/interval_0_of_1.json /home/nathan/Source/out-89fin/raw/I89-macm3/nkp/c_300.json
+|mu c| <= 9.6201 (column bound along the theta shift); the mu-weighted part of dZ is 2.87e-08
+m <= |c| <= 1.523103535; e m^2 <= 7.784713e-03 against rho 0.040039: e m^2 < rho (slack factor 5.14)
+the rows keep the cone condition up to r = 1.015e-01 (6.8e+09 times the record's r_max, which is the only radius used)
+exit 0
+## /home/nathan/Source/venv-1326m/bin/python c_change_89.py /home/nathan/Source/out-89fin/raw/I89-macm3/centre/e_300.json.gz /home/nathan/Source/out-89fin/raw/I89-macm3/box/300/interval_0_of_1.json /home/nathan/Source/out-89fin/raw/I89-macm3/nkp/c_300.json --mutate=r10
+the loop does not close at this r
+exit 1
+## /home/nathan/Source/venv-1326m/bin/python c_change_89.py /home/nathan/Source/out-89fin/raw/I89-macm3/centre/e_300.json.gz /home/nathan/Source/out-89fin/raw/I89-macm3/box/300/interval_0_of_1.json /home/nathan/Source/out-89fin/raw/I89-macm3/nkp/c_300.json --mutate=cone
+|mu c| <= 41.7571 (column bound along the theta shift); the mu-weighted part of dZ is 1.17e-07
+m <= |c| <= 4.569310605; e m^2 <= 7.006241e-02 against rho 0.040039: FAILS (slack factor 0.57)
+the rows keep the cone condition up to r = 1.495e-11 (1.0e+00 times the record's r_max, which is the only radius used)
+exit 1
+## /home/nathan/Source/venv-1326m/bin/python nk_box_second_point.py --run=/home/nathan/Source/out-89fin/raw/I89-macm3 --box=/home/nathan/Source/out-89fin/raw/I361-box-second-macm3/centre.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r0:4,/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/centre_r1.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r1:7,/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/centre_r2b.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r2b:17,/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/centre_r3b.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r3b:4 --check
+  stored - Delta = 1.256e-22, 6.853e-10 radii: inside
+  nk_point: centres 1.018e-13 apart, its r 4.07e-11; theirs in mine no, mine in theirs yes; Delta balls overlap
+  box [2753/850000, 21/6250]: centres 3.156e-24 apart, r_max 2.642e-12; same solution
+  |Y(0, 1)| = 2.7274; e m^2 <= 7.785e-03 against rho = 0.0400, m = 1.523104 bounds |c| within r_max of the centre
+/home/nathan/Source/choptuik-89fin/solver/inner_conv/data/nk_box_second_point.csv: the records give it
+PASS
+exit 0
+## /home/nathan/Source/venv-1326m/bin/python nk_box_second_point.py --run=/home/nathan/Source/out-89fin/raw/I89-macm3 --box=/home/nathan/Source/out-89fin/raw/I361-box-second-macm3/centre.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r0:4,/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/centre_r1.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r1:7,/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/centre_r2b.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r2b:17,/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/centre_r3b.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r3b:4 --check --mutate=stored
+  |Y(0, 1)| = 2.7274; e m^2 <= 7.785e-03 against rho = 0.0400, m = 1.523104 bounds |c| within r_max of the centre
+/home/nathan/Source/choptuik-89fin/solver/inner_conv/data/nk_box_second_point.csv: DIFFERS from the records
+FAIL
+exit 1
+## /home/nathan/Source/venv-1326m/bin/python nk_box_second_point.py --run=/home/nathan/Source/out-89fin/raw/I89-macm3 --box=/home/nathan/Source/out-89fin/raw/I361-box-second-macm3/centre.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r0:4,/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/centre_r1.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r1:7,/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/centre_r2b.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r2b:17,/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/centre_r3b.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r3b:4 --check --mutate=e
+  |Y(0, 1)| = 2.7274; e m^2 <= 7.785e-03 against rho = 0.0400, m = 1.523104 bounds |c| within r_max of the centre
+/home/nathan/Source/choptuik-89fin/solver/inner_conv/data/nk_box_second_point.csv: DIFFERS from the records
+FAIL
+exit 1
+## /home/nathan/Source/venv-1326m/bin/python nk_box_second_point.py --run=/home/nathan/Source/out-89fin/raw/I89-macm3 --box=/home/nathan/Source/out-89fin/raw/I361-box-second-macm3/centre.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r0:4,/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/centre_r1.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r1:7,/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/centre_r2b.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r2b:17,/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/centre_r3b.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r3b:4 --check --mutate=overlap
+  |Y(0, 1)| = 2.7274; e m^2 <= 7.785e-03 against rho = 0.0400, m = 1.523104 bounds |c| within r_max of the centre
+/home/nathan/Source/choptuik-89fin/solver/inner_conv/data/nk_box_second_point.csv: DIFFERS from the records
+FAIL
+exit 1
+## /home/nathan/Source/venv-1326m/bin/python nk_box_second_point.py --run=/home/nathan/Source/out-89fin/raw/I89-macm3 --box=/home/nathan/Source/out-89fin/raw/I361-box-second-macm3/centre.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r0:4,/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/centre_r1.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r1:7,/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/centre_r2b.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r2b:17,/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/centre_r3b.json.gz:/home/nathan/Source/out-89fin/raw/I361-box-lower-macm3/box_r3b:4 --check --mutate=cone
+  |Y(0, 1)| = 2.7274; e m^2 <= 7.006e-02 against rho = 0.0400, m = 4.569311 bounds |c| within r_max of the centre
+/home/nathan/Source/choptuik-89fin/solver/inner_conv/data/nk_box_second_point.csv: DIFFERS from the records
+FAIL
+exit 1
+done
