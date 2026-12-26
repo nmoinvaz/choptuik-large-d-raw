@@ -67,3 +67,6 @@ Score F14 (09:49): M step 7e-8 and J step below 2e-9 as forecast; done 09:46; he
 ## F16: solution 11 at D 96.5449, M 65 J 250 (2026-12-26 09:49)
 Forecast: it moves Delta by about 4e-10 from the M 57 node; 5 min.
 Score F16 (09:58): wrong size: M 57 to 65 at D 96.5449 is -1.4e-9, not 4e-10. Still below 1e-8.
+
+## End (2026-12-26 10:04)
+Solutions 10 and 11 done and checked. Chosen: 10 at M 57, J 250 (D >= 67) or 300; 11 at M 57, J 250 (D >= 78) or M 65, J 350. No work left in this task below D 56.
