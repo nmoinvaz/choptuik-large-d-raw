@@ -1,4 +1,4 @@
-# REPORT: solution 8 at every D (#1326), stopped 05:2x UTC 26 Dec on dh170
+# REPORT: solution 8 at every D (#1326), stopped 05:19 UTC 26 Dec on dh170
 
 Stopped on t5's order (dh170 at load 20 to 25 is 8 times slower than the Mac mini). Nodes move to the Mac mini; RESUME_1326s8.md says how to go on. No polynomial, no held-out check, no `nodes_eight.csv` yet.
 
@@ -18,6 +18,7 @@ Stopped on t5's order (dh170 at load 20 to 25 is 8 times slower than the Mac min
 | 2668.2 | 1.091075841327 | 1833 |
 | 682.33 | 1.135691845580 | 3797 |
 | 314.917 | 1.205538857748 | 4699 |
+| 67.2623 (J 210) | 1.693462368310 | 3941 |
 
 ## Findings
 
@@ -30,4 +31,4 @@ Stopped on t5's order (dh170 at load 20 to 25 is 8 times slower than the Mac min
 
 ## Not done
 
-Nodes D 186.746 (running at stop), 127.92, 96.5449, 78.3027, 67.2623 (M 41 running at stop), 60.6557, 57.1163, 56; held-out 300, 74, 63; M step near D 100 and at inf (done at inf); J step at the lowest D; M 41 to 49 step; the polynomial and its checks; notes section; lints.
+Nodes D 186.746 (killed at 87 min), 127.92, 96.5449, 78.3027, 60.6557, 57.1163, 56; the M 41 to 49 step at D 67.2623 (M 49 killed unfinished); held-out 300, 74, 63; M step near D 100 (done at inf); J step at the lowest D; M 41 to 49 step; the polynomial and its checks; notes section; lints.
