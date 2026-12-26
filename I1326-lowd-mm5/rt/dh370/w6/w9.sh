@@ -1,0 +1,3 @@
+# w9.sh: solution 4 at D 9: the map on 192 points with five close points about each node, 24 harmonics
+cd ~/Source/out-rt3start/w6; export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; PY=~/Source/venv-1326k/bin/python
+nice -n 5 $PY ../repo/solver/rt/rt_shoot_map.py D9_top0.99_g192.A.npz m192_45.rts --M=96 --cut=24 --nodes=0.050,0.060,0.070,0.080,0.090,0.180,0.190,0.200,0.210,0.220,0.280,0.290,0.300,0.310,0.320,0.380,0.390,0.400,0.410,0.420,0.480,0.490,0.500,0.510,0.520,0.580,0.590,0.600,0.610,0.620,0.680,0.690,0.700,0.710,0.720,0.780,0.790,0.800,0.810,0.820,0.880,0.890,0.900,0.910,0.920 > m192_45.log 2>&1; echo "END rc $?" >> m192_45.log

@@ -1,0 +1,52 @@
+D 8.5 from 9.rts 10.rts 11.rts 12.rts 13.rts: |F|, Delta (0.000218, 5.447624496760355)
+D 8.5 from 9.rts 10.rts 11.rts 12.rts 13.rts 14.rts: |F|, Delta (8.28e-05, 5.447662012230211)
+mix q5_8.5.rts 5.447624497, q6_8.5.rts 5.447662012: weight -0.237 on the second, |change| 1.2e-05
+start: (0.000264, 5.4476156)
+  start Delta 5.44761560000000000000000000
+  jacobian 0: strong 1e-4 2e-7 2e-9 3e-11 3e-13 3e-15 3e-17 3e-19 3e-21 3e-23 3e-25 3e-27; Delta 5.44759137843328875909077300; 23 s, the factors at 9 s
+  jacobian 1: factors 9.4 s, subspaces 6.8 s, the small matrix 19.3 s
+  jacobian 1: 94 weak of sigma 1.0e-14 up, next 9.2e-3, f64 factors; Delta 5.44759137843328875909077300; 59 s, the factors at 33 s
+    noise 1e-12: strong 5e-5 9e-8 5e-8; C 6.5e-6; weak step 2.0e-4, Delta 5.44762753184245694775844004 +3.2e-7 +- 1.7e-6; 60 s
+    noise 1e-12: strong 7e-8 5e-8; C 2.2e-8; weak step 1.4e-5, Delta 5.44762785468602965242161452 -1.7e-6 +- 1.7e-6; 60 s
+    noise 1e-12: strong 5e-8 3e-8; C 2.6e-8; weak step 3.6e-6, Delta 5.44762610898087336888353559 -6.1e-7 +- 1.7e-6; 61 s
+    noise 1e-12: strong 3e-8 2e-8; C 2.9e-8; weak step 1.8e-6, Delta 5.44762549420018839961389549 -2.7e-7 +- 1.7e-6; 62 s
+  jacobian 2: factors 8.9 s, subspaces 3.4 s, the small matrix 21.8 s
+  jacobian 2: 94 weak of sigma 4.4e-14 up, next 9.2e-3, f64 factors; Delta 5.44762522105126125982580719; 96 s, the factors at 71 s
+    noise 1e-12: strong 1e-7 2e-8 1e-8; C 2.6e-8; weak step 8.1e-6, Delta 5.44762522109198769634541206 +1.7e-6 +- 1.9e-6; 97 s
+    noise 1e-12: strong 1e-8 1e-8; C 5.8e-9; weak step 1.7e-6, Delta 5.44762688045894682051711617 -3.4e-9 +- 1.9e-6; 98 s
+    noise 1e-19: strong 1e-8 8e-9; C 4.0e-9; weak step 9.1e-4, Delta 5.44762687701630514251983079 -2.0e-6 +- 5.0e-9; 98 s
+  jacobian 3: factors 8.4 s, subspaces 2.9 s, the small matrix 24.1 s
+  jacobian 3: 94 weak of sigma 2.8e-16 up, next 8.7e-3, f64 factors; Delta 5.44762687701630514251983079; 134 s, the factors at 107 s
+    noise 1e-19: strong 3e-8 7e-9 4e-9; C 2.2e-9; weak step 4.6e-6, Delta 5.44762687704693282969841805 -8.0e-8 +- 5.1e-8; 135 s
+SOLVED (Delta's error by the rows 5.1e-8; the equations alone -1.1e-7 +- 8.2e-8, the constraint alone -2.9e-9 +- 1.9e-6) D 8.5 Delta 5.44762679701694075039143873 M 48; constraint 3.0e-9, top quarter of harmonics 1.5e-7, series end
+D 8 from 8.5.rts 9.rts 10.rts 11.rts 12.rts: |F|, Delta (0.000626, 5.843283050551817)
+D 8 from 8.5.rts 9.rts 10.rts 11.rts 12.rts 13.rts: |F|, Delta (0.000621, 5.8432851164995805)
+mix q5_8.rts 5.843283051, q6_8.rts 5.843285116: weight +6.268 on the second, |change| 2.5e-04
+start: (0.00173, 5.843296000000002)
+  start Delta 5.84329600000000210766922818
+  jacobian 0: strong 4e-4 9e-6 7e-5; Delta 5.84336562608743402220149145; 18 s, the factors at 9 s
+  jacobian 1: factors 9.1 s, subspaces 5.5 s, the small matrix 10.2 s
+  jacobian 1: 93 weak of sigma 3.2e-11 up, next 1.0e-3, f64 factors; Delta 5.84336562608743402220149145; 44 s, the factors at 28 s
+    noise 1e-12: strong 2e-4 4e-6 9e-7 6e-7; C 2.7e-5; weak step 1.9e-3, Delta 5.84322359213424583878582986 -4.0e-5 +- 5.3e-7; 45 s
+    noise 1e-12: strong 2e-6 5e-7 3e-7; C 5.5e-7; weak step 3.0e-4, Delta 5.84318311431502066108511912 +2.0e-7 +- 5.3e-7; 46 s
+    noise 1e-12: strong 3e-7 4e-7; C 2.7e-7; weak step 1.3e-4, Delta 5.84318332446332678197109133 +1.5e-6 +- 5.3e-7; 47 s
+  jacobian 2: factors 8.7 s, subspaces 3.5 s, the small matrix 13.6 s
+  jacobian 2: 94 weak of sigma 4.9e-11 up, next 9.3e-3, f64 factors; Delta 5.84318484344925930960330435; 73 s, the factors at 55 s
+    noise 1e-12: strong 1e-6 3e-7 2e-7; C 1.8e-7; weak step 9.8e-4, Delta 5.84318484153130044882530980 +2.6e-5 +- 1.5e-6; 74 s
+    noise 1e-12: strong 2e-7 1e-7; C 1.3e-7; weak step 1.4e-4, Delta 5.84321091902541190729044542 +4.2e-6 +- 1.5e-6; 75 s
+    noise 1e-12: strong 1e-7 9e-8; C 9.5e-8; weak step 4.5e-5, Delta 5.84321515999242971953490850 +2.8e-6 +- 1.5e-6; 75 s
+    noise 1e-19: strong 9e-8 7e-8; C 7.6e-8; weak step 4.5e-3, Delta 5.84321800571930198254233613 +9.8e-6 +- 2.1e-10; 76 s
+    noise 1e-19: strong 2e-7 4e-8 3e-8; C 4.7e-6; weak step 3.1e-3, Delta 5.84322784926394531824855490 +4.0e-6 +- 2.1e-10; 76 s
+  jacobian 3: factors 9.1 s, subspaces 3.4 s, the small matrix 21.0 s
+  jacobian 3: 94 weak of sigma 3.3e-14 up, next 9.3e-3, f64 factors; Delta 5.84322784926394531824855490; 110 s, the factors at 86 s
+    noise 1e-19: strong 2e-7 2e-8 8e-9 3e-9 1e-9 5e-10 2e-10 7e-11 3e-11 1e-11 4e-12 2e-12; C 4.7e-6; weak step 2.4e-2, Delta 5.84322784925012277020097928 +1.1e-4 +- 4.4e-9; 114 s
+    noise 1e-19: strong 4e-6 1e-8 2e-9 1e-10 2e-11 2e-12 2e-13 3e-14 3e-15 3e-16 3e-17 4e-18; C 1.3e-5; weak step 1.2e-1, Delta 5.84333449374718186547442728 -3.6e-4 +- 4.4e-9; 118 s
+  jacobian 4: factors 7.9 s, subspaces 1.9 s, the small matrix 29.9 s
+  jacobian 4: 94 weak of sigma 5.9e-19 up, next 9.3e-3, f64 factors; Delta 5.84333449374718186547442728; 158 s, the factors at 126 s
+    noise 1e-19: strong 3e-12 7e-20 2e-26 2e-30; C 1.3e-5; weak step 1.8e-2, Delta 5.84333449374718213434158015 +6.9e-4 +- 1.7e-6; 160 s
+    noise 1e-19: strong 3e-6 5e-8 3e-8; C 4.4e-6; weak step 8.2e1, Delta 5.84402164906741141846527799 -1.2e1 +- 1.7e-6; 161 s
+NOT SOLVED D 8 Delta 5.84402164906741141846527799 M 48; constraint 4.4e-6, top quarter of harmonics 3.3e-5, series ends: centre 6.6e-26, light cone 2.3e-101; constraint at x 0.07
+D 7.5 from 8.rts 8.5.rts 9.rts 10.rts 11.rts: |F|, Delta (0.00152, 6.325651152996225)
+D 7.5 from 8.rts 8.5.rts 9.rts 10.rts 11.rts 12.rts: |F|, Delta (0.0019, 6.326511589209941)
+mix q5_7.5.rts 6.325651153, q6_7.5.rts 6.326511589: weight -5.057 on the second, |change| 2.5e-02
+start: (0.00168, 6.321300000000001)

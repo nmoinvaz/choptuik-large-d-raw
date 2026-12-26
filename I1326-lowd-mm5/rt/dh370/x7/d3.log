@@ -1,0 +1,36 @@
+D 7.5 from 8.rts 8.5.rts 9.rts 10.rts 11.rts: |F|, Delta (0.000493, 6.321322369409681)
+D 7.5 from 8.rts 8.5.rts 9.rts 10.rts 11.rts 12.rts: |F|, Delta (0.000448, 6.321317048906089)
+weight too large: the second state itself
+mix q5_7.5.rts 6.321322369, q6_7.5.rts 6.321317049: weight +1.000 on the second, |change| 6.4e-05
+start: (0.000448, 6.321317048906089)
+  start Delta 6.32131704890608827693628278
+  jacobian 0: strong 5e-5 5e-7 9e-8 2e-8 7e-9 2e-9 6e-10 2e-10 5e-11 1e-11 4e-12 1e-12; Delta 6.32132521227272120347263142; 19 s, the factors at 8 s
+  jacobian 1: factors 8.1 s, subspaces 4.4 s, the small matrix 17.8 s
+  jacobian 1: 94 weak of sigma 4.8e-14 up, next 9.5e-3, f64 factors; Delta 6.32132521227272120347263142; 50 s, the factors at 27 s
+    noise 1e-12: strong 3e-5 2e-7 1e-7; C 3.7e-6; weak step 6.3e-5, Delta 6.32130616659452324647288718 -1.1e-7 +- 1.7e-6; 51 s
+    noise 1e-15: strong 8e-8 5e-8; C 4.0e-8; weak step 5.0e-6, Delta 6.32130605524272263213265813 -1.1e-7 +- 3.7e-7; 51 s
+SOLVED (Delta's error by the rows 3.7e-7; the equations alone -1.6e-6 +- 9.0e-7, the constraint alone +2.1e-7 +- 1.8e-6) D 7.5 Delta 6.32130594249263890608944483 M 48; constraint 5.3e-8, top quarter of harmonics 2.3e-6, series end
+D 7 from 7.5.rts 8.rts 8.5.rts 9.rts 10.rts: |F|, Delta (0.00124, 6.908768998144922)
+D 7 from 7.5.rts 8.rts 8.5.rts 9.rts 10.rts 11.rts: |F|, Delta (0.000914, 6.908745529103398)
+weight too large: the second state itself
+mix q5_7.rts 6.908768998, q6_7.rts 6.908745529: weight +1.000 on the second, |change| 1.5e-04
+start: (0.000914, 6.908745529103398)
+  start Delta 6.90874552910339826954225274
+  jacobian 0: strong 1e-4 2e-6 1e-7 2e-8 3e-9 3e-10 3e-11 4e-12 4e-13 5e-14 5e-15 5e-16; Delta 6.90875715485913948136836937; 19 s, the factors at 8 s
+  jacobian 1: factors 7.8 s, subspaces 4.9 s, the small matrix 17.6 s
+  jacobian 1: 94 weak of sigma 5.7e-15 up, next 9.8e-3, f64 factors; Delta 6.90875715485913948136836937; 49 s, the factors at 27 s
+    noise 1e-12: strong 4e-5 2e-7 8e-8 4e-8 2e-8 1e-8; C 7.4e-6; weak step 9.6e-5, Delta 6.90873156915443089401997856 -2.2e-6 +- 1.7e-6; 51 s
+  jacobian 2: 94 weak of sigma 4.9e-12 up, next 9.7e-3, exact factors; Delta 6.90872932124133114636670124; 118 s, the factors at 96 s
+    noise 1e-15: strong 3e-7 4e-8 1e-8 4e-9 2e-9 6e-10 2e-10 7e-11 3e-11 1e-11 4e-12 1e-12; C 3.7e-7; weak step 2.9e-4, Delta 6.90872932178153234873221653 +2.0e-7 +- 1.7e-7; 120 s
+    noise 1e-15: strong 2e-8 2e-8; C 4.4e-7; weak step 2.5e-4, Delta 6.90872951828305780220603078 -4.3e-7 +- 1.7e-7; 120 s
+  jacobian 3: factors 6.9 s, subspaces 1.3 s, the small matrix 22.6 s
+  jacobian 3: 94 weak of sigma 8.4e-16 up, next 6.0e-3, f64 factors; Delta 6.90872951828305780220603078; 151 s, the factors at 127 s
+    noise 1e-15: strong 1e-7 4e-8 4e-8; C 4.4e-7; weak step 1.7e-4, Delta 6.90872951819897960570185349 +2.9e-6 +- 1.7e-6; 152 s
+    noise 1e-15: strong 4e-8 4e-9 3e-10 2e-11 9e-13 5e-14 3e-15 2e-16 9e-18 5e-19 3e-20 2e-21; C 3.6e-7; weak step 3.1e-5, Delta 6.90873239057194423166376233 -1.2e-6 +- 1.7e-6; 157 s
+    noise 1e-15: strong 8e-8 1e-8 2e-9 3e-10 5e-11 8e-12 1e-12 2e-13 3e-14 6e-15 9e-16 1e-16; C 5.9e-7; weak step 1.3e-4, Delta 6.90873118342546286312961408 -1.9e-6 +- 1.7e-6; 160 s
+  jacobian 4: 94 weak of sigma 1.4e-18 up, next 6.6e-3, exact factors; Delta 6.90873118342546286312961408; 230 s, the factors at 205 s
+    noise 1e-15: strong 6e-11 1e-14 4e-18 1e-21 5e-25 2e-28; C 5.9e-7; weak step 1.2e-4, Delta 6.90873118342512038387509004 +6.5e-7 +- 1.7e-6; 232 s
+    noise 1e-15: strong 5e-8 2e-10 3e-11 5e-12 8e-13 1e-13 2e-14 3e-15 5e-16 8e-17 1e-17 2e-18; C 2.9e-7; weak step 1.3e-5, Delta 6.90873182922903296525944016 +3.5e-9 +- 1.7e-6; 234 s
+    noise 1e-15: strong 2e-8 8e-11 4e-12 2e-13 1e-14 7e-16 4e-17 2e-18 1e-19 6e-21 3e-22 2e-23; C 2.7e-7; weak step 3.7e-6, Delta 6.90873183275528014065724447 +4.6e-9 +- 1.7e-6; 237 s
+SOLVED (Delta's error by the rows 1.7e-6; the equations alone +6.9e-9 +- 2.1e-6, the constraint alone +7.2e-8 +- 1.7e-6) D 7 Delta 6.90873183733106915126204429 M 48; constraint 2.6e-7, top quarter of harmonics 1.2e-5, series ends:
+END rc 0

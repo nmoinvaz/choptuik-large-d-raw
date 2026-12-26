@@ -1,0 +1,36 @@
+D 8.5 from 9.rts 10.rts 11.rts 12.rts 13.rts: |F|, Delta (0.000154, 5.447624231112125)
+D 8.5 from 9.rts 10.rts 11.rts 12.rts 13.rts 14.rts: |F|, Delta (6.81e-05, 5.447661616557537)
+mix q5_8.5.rts 5.447624231, q6_8.5.rts 5.447661617: weight +0.230 on the second, |change| 1.2e-05
+start: (0.000118, 5.447632835)
+  start Delta 5.44763283500000000000000000
+  jacobian 0: 127 weak of sigma 1.1e-13 up, next 8.6e-3, exact factors; Delta 5.44763283500000000000000000; 109 s, the factors at 65 s
+    noise 1e-12: strong 9e-5 3e-8 9e-13 1e-16 4e-21 8e-25 1e-28; C 4.4e-6; weak step 2.8e-4, Delta 5.44764500636192159131102496 +1.8e-5 +- 1.1e-7; 111 s
+    noise 1e-12: strong 2e-9 2e-13 3e-17 1e-21 3e-25 1e-27; C 3.2e-8; weak step 1.6e-4, Delta 5.44766305373145945419452732 +3.7e-7 +- 1.1e-7; 112 s
+  jacobian 1: 127 weak of sigma 2.8e-23 up, next 8.6e-3, exact factors; Delta 5.44766305373145945419452732; 206 s, the factors at 174 s
+    noise 1e-12: strong 8e-15 1e-24 4e-30; C 3.2e-8; weak step 2.6e-4, Delta 5.44766305373145944667718401 -1.9e-5 +- 1.6e-6; 207 s
+    noise 1e-12: strong 1e-9 7e-15 1e-19 3e-24 6e-29; C 3.9e-10; weak step 5.2e-10, Delta 5.44764407839768999593837833 -5.9e-12 +- 1.6e-6; 208 s
+    noise 1e-16: strong 2e-15 3e-18 5e-22 2e-26 3e-30; C 3.8e-10; weak step 1.1e-8, Delta 5.44764407839180883362810015 -1.2e-10 +- 1.6e-6; 210 s
+SOLVED (Delta's error by the rows 1.6e-6; the equations alone -3.2e-6 +- 1.8e-6, the constraint alone +1.6e-12 +- 1.6e-6) D 8.5 Delta 5.44764407827576447484498704 M 64; constraint 4.0e-10, top quarter of harmonics 1.9e-9, series e
+D 8 from 8.5.rts 9.rts 10.rts 11.rts 12.rts: |F|, Delta (0.00014, 5.843366709831124)
+D 8 from 8.5.rts 9.rts 10.rts 11.rts 12.rts 13.rts: |F|, Delta (5.72e-05, 5.843384030227879)
+weight too large: the second state itself
+mix q5_8.rts 5.843366710, q6_8.rts 5.843384030: weight +1.000 on the second, |change| 4.0e-05
+start: (5.72e-05, 5.843384030227879)
+  start Delta 5.84338403022787954179610411
+  jacobian 0: 127 weak of sigma 3.4e-14 up, next 8.7e-3, exact factors; Delta 5.84338403022787954179610411; 112 s, the factors at 69 s
+    noise 1e-12: strong 5e-5 2e-9 3e-13 1e-16 4e-19 2e-22 7e-25 3e-28; C 2.6e-6; weak step 1.3e-4, Delta 5.84337981998045692048472078 -1.4e-5 +- 1.9e-7; 114 s
+    noise 1e-12: strong 8e-9 2e-11 8e-14 3e-16 9e-19 3e-21 9e-24 3e-26 1e-28; C 9.5e-9; weak step 1.9e-4, Delta 5.84336535363139674452321913 -3.1e-6 +- 1.9e-7; 116 s
+  jacobian 1: 126 weak of sigma 8.6e-17 up, next 8.7e-3, exact factors; Delta 5.84336535363139674452321913; 216 s, the factors at 185 s
+    noise 1e-12: strong 8e-8 2e-8 1e-8; C 5.8e-9; weak step 1.0e-4, Delta 5.84336535224323289002228163 +1.4e-5 +- 1.5e-6; 216 s
+    noise 1e-12: strong 1e-8 8e-9; C 2.0e-9; weak step 2.3e-7, Delta 5.84337961244900505736839103 -2.6e-11 +- 1.5e-6; 217 s
+    noise 1e-16: strong 8e-9 6e-9; C 1.7e-9; weak step 4.5e-6, Delta 5.84337961242301191405746733 -2.4e-7 +- 8.3e-7; 217 s
+    noise 1e-16: strong 6e-9 4e-9; C 1.8e-9; weak step 1.8e-6, Delta 5.84337937480343833223651156 -9.8e-8 +- 8.3e-7; 218 s
+  jacobian 2: 126 weak of sigma 2.3e-15 up, next 5.6e-3, exact factors; Delta 5.84337927655389155937960578; 312 s, the factors at 283 s
+    noise 1e-16: strong 2e-8 5e-9 3e-9; C 1.4e-9; weak step 1.0e-5, Delta 5.84337927655929908011684963 +2.0e-7 +- 1.3e-6; 312 s
+    noise 1e-16: strong 3e-9 2e-9; C 7.0e-10; weak step 9.1e-7, Delta 5.84337947429537481172814898 +8.8e-8 +- 1.3e-6; 313 s
+SOLVED (Delta's error by the rows 1.3e-6; the equations alone +1.1e-6 +- 1.6e-6, the constraint alone +1.4e-7 +- 1.5e-6) D 8 Delta 5.84337956266123965967598930 M 64; constraint 6.6e-10, top quarter of harmonics 1.4e-8, series ends
+D 7.5 from 8.rts 8.5.rts 9.rts 10.rts 11.rts: |F|, Delta (0.000195, 6.3217017618654765)
+D 7.5 from 8.rts 8.5.rts 9.rts 10.rts 11.rts 12.rts: |F|, Delta (8.69e-05, 6.321717034757302)
+weight too large: the second state itself
+mix q5_7.5.rts 6.321701762, q6_7.5.rts 6.321717035: weight +1.000 on the second, |change| 6.9e-05
+start: (8.69e-05, 6.321717034757302)

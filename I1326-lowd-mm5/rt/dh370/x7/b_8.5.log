@@ -1,0 +1,22 @@
+newton start_8.5.rts b_8.5.rts --kc=160 --ks=320 --weak=130 --fast=1 --tau_c=1e-8 --pass=1e-4 --tol=1e-5 --noise=1e-12,1e-19 --iter=6
+  start Delta 5.44761560000000000000000000
+  jacobian 0: strong 1e-4 2e-7 2e-9 3e-11 3e-13 3e-15 3e-17 3e-19 3e-21 3e-23 3e-25 3e-27; Delta 5.44759137843328875909077300; 23 s, the factors at 9 s
+  jacobian 1: factors 9.4 s, subspaces 6.8 s, the small matrix 19.3 s
+  jacobian 1: 94 weak of sigma 1.0e-14 up, next 9.2e-3, f64 factors; Delta 5.44759137843328875909077300; 59 s, the factors at 33 s
+    the lowest: 1.023e-14 1.027e-12 2.672e-12 8.047e-12 2.161e-11 7.123e-11 2.597e-10 8.513e-10 2.465e-9 4.173e-9 4.964e-9 6.074e-9 7.641e-9 1.052e-8 1.792e-8 1.895e-7
+    noise 1e-12: strong 5e-5 9e-8 5e-8; C 6.5e-6; weak step 2.0e-4, Delta 5.44762753184245694775844004 +3.2e-7 +- 1.7e-6; 60 s
+    noise 1e-12: strong 7e-8 5e-8; C 2.2e-8; weak step 1.4e-5, Delta 5.44762785468602965242161452 -1.7e-6 +- 1.7e-6; 60 s
+    noise 1e-12: strong 5e-8 3e-8; C 2.6e-8; weak step 3.6e-6, Delta 5.44762610898087336888353559 -6.1e-7 +- 1.7e-6; 61 s
+    noise 1e-12: strong 3e-8 2e-8; C 2.9e-8; weak step 1.8e-6, Delta 5.44762549420018839961389549 -2.7e-7 +- 1.7e-6; 62 s
+  jacobian 2: factors 8.9 s, subspaces 3.4 s, the small matrix 21.8 s
+  jacobian 2: 94 weak of sigma 4.4e-14 up, next 9.2e-3, f64 factors; Delta 5.44762522105126125982580719; 96 s, the factors at 71 s
+    the lowest: 4.434e-14 2.429e-13 3.663e-13 6.149e-13 1.391e-12 2.898e-12 7.484e-12 3.261e-11 1.709e-10 1.946e-10 2.224e-10 2.608e-10 3.382e-10 4.583e-10 6.594e-10 5.807e-8
+    noise 1e-12: strong 1e-7 2e-8 1e-8; C 2.6e-8; weak step 8.1e-6, Delta 5.44762522109198769634541206 +1.7e-6 +- 1.9e-6; 97 s
+    noise 1e-12: strong 1e-8 1e-8; C 5.8e-9; weak step 1.7e-6, Delta 5.44762688045894682051711617 -3.4e-9 +- 1.9e-6; 98 s
+    noise 1e-19: strong 1e-8 8e-9; C 4.0e-9; weak step 9.1e-4, Delta 5.44762687701630514251983079 -2.0e-6 +- 5.0e-9; 98 s
+  jacobian 3: factors 8.4 s, subspaces 2.9 s, the small matrix 24.1 s
+  jacobian 3: 94 weak of sigma 2.8e-16 up, next 8.7e-3, f64 factors; Delta 5.44762687701630514251983079; 134 s, the factors at 107 s
+    the lowest: 2.758e-16 8.769e-16 3.113e-15 6.730e-15 2.929e-14 6.516e-14 1.754e-13 6.372e-13 3.360e-12 4.668e-12 5.392e-12 6.581e-12 8.380e-12 1.125e-11 1.647e-11 1.382e-8
+    noise 1e-19: strong 3e-8 7e-9 4e-9; C 2.2e-9; weak step 4.6e-6, Delta 5.44762687704693282969841805 -8.0e-8 +- 5.1e-8; 135 s
+SOLVED (Delta's error by the rows 5.1e-8; the equations alone -1.1e-7 +- 8.2e-8, the constraint alone -2.9e-9 +- 1.9e-6) D 8.5 Delta 5.44762679701694075039143873 M 48; constraint 3.0e-9, top quarter of harmonics 1.5e-7, series ends: centre 8.7e-49, light cone 4.1e-125; constraint at x 0.07
+END rc 0
