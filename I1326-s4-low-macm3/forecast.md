@@ -30,3 +30,7 @@ F9 (07:31 UTC). D 11 at M 49 J 800 by 08:30, Delta 4.1915290(5). D 10 at J 1040 
 F10 (08:15, new double-double build ladder_newton_dd, ae7351cab): D 10 triple, M33 J1200, M41 J1200, M41 J1400, one thread each, from the
 old-build J920 state. 10 to 20 min. M41 J1400 Delta 4.5889316(1) (t5's J 1200 value is 4.588931600174), J step under 1e-7,
 M step 33 to 41 about 3e-6, so it needs M 49. F9's D 11 score: 4.191527425298 at M 49 (said 4.1915290(5), 1.6e-6 high of it).
+
+F12 (08:35): series D 9.5 (M33, M41 at J1600, M41 at J1800, 3 threads), then M 49. D 9 the same at J1900 and 2100.
+D 9.5: Delta 4.824 +- 0.01, J step under 1e-8, M step 41 to 49 about -3e-7, 15 min for the triple and 15 for M 49.
+D 9: J step under 1e-7, M step under 1e-6, 40 min.

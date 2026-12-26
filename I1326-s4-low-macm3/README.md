@@ -12,3 +12,5 @@ one more step on a finished state with the new stop rule.
 From D 11 down (2026-12-26) new solves use the double-double build of commit ae7351cab (-DDDNUM, ladder_dd.h) and that commit's
 series_low.py. dd/: check.py (one solve from a neighbor's state) and its logs: D 12 reproduces the stored Delta. old-mp/: walk.jsonl
 and the D 10 and D 11 states of the earlier build. walk.jsonl holds the redone D 11 point.
+
+rt/: RT starts made from the series states by solver/rt/series_to_rt.py of wip/i1326-lowd-speed (14c513d18). rt/start-top/ uses a copy with the lapse integrated to v = 0.98 (src.diff; 0.97 stops short of the light cone below D 10).

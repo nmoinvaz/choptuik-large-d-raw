@@ -1,0 +1,18 @@
+/Users/nathan/Source/out-1326s4low/states/s4_D9.5_M49_J1800.txt: D 9.5 Delta 4.8324072849363
+Traceback (most recent call last):
+  File "/Users/nathan/Source/out-1326s4rt/src/solver/rt/../inner_conv/series_to_grid.py", line 117, in <module>
+    if __name__ == "__main__": sys.exit(main())
+                                        ~~~~^^
+  File "/Users/nathan/Source/out-1326s4rt/src/solver/rt/../inner_conv/series_to_grid.py", line 104, in main
+    M = int(kw.get("M", M0)); z, info = convert(f, x, M, old[:M0], mutate)
+                                        ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/out-1326s4rt/src/solver/rt/../inner_conv/series_to_grid.py", line 73, in convert
+    X, wX, err = cone(f, 1.001 if mutate == "cone" else 1.0)
+                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/out-1326s4rt/src/solver/rt/../inner_conv/series_to_grid.py", line 65, in cone
+    h = 1e-6 * X; c = f.lapse_at(X * X / f.n, th); dc = (f.lapse_at((X + h) ** 2 / f.n, th) - f.lapse_at((X - h) ** 2 / f.n, th)) / (2 * h)
+                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/out-1326s4rt/src/solver/rt/../inner_conv/series_to_grid.py", line 55, in lapse_at
+    q = s.q; v = u / (u + q.a); assert v.max() <= s.v[-1], f"u {u.max():.3f} is past the range of the lapse"
+                                       ^^^^^^^^^^^^^^^^^^
+AssertionError: u 2.591 is past the range of the lapse
