@@ -1,6 +1,6 @@
 # Commands for the second solution's box [0, 1/10000] (every real D >= 10002)
 
-K = 9 nodes, N = 27 samples, block (90, 41). Nothing here has closed yet. The forecast is `logs/fc_k3.log`, `logs/fc_k2.log`.
+K = 9 nodes, N = 27 samples, block (90, 41). Nothing here has closed yet. The forecast is `logs/fc_k3.log`, `logs/plan.log`.
 
 ## Setup, on every machine
 
@@ -12,9 +12,12 @@ K = 9 nodes, N = 27 samples, block (90, 41). Nothing here has closed yet. The fo
   (sha256 `5981245316894f4e0f1d6ef59bf104021eced83925287a1d93ba2d321214f731`).
 
 ```bash
-OPT="--rho=1/36 --Jc=130 --Mc=121 --M2=161 --dN=80 --dL=130 --xsum=small --ell=3,5,8,12,16,20,25,30,35"
+OPT="--rho=1/36 --Jc=130 --Mc=121 --M2=161 --dN=80 --dL=130 --xsum=small --ell=3,5,8,12,16,20,25,30,35 --tol=1e-14"
 DIR=box10002; mkdir -p $DIR
 ```
+
+`--tol=1e-14` is needed by the samples, the join and the controls: at the default 2e-9 the columns of a sample are about 45
+and nothing closes (`logs/point_20002.log`, `logs/tol_test.log`). Inverses formed at the default are good.
 
 ## 1. Centres: 9 independent jobs, about 20 min each at one thread, 1.6 GB
 
@@ -28,8 +31,12 @@ Each exits 0 with a last `|F|` below 1e-26.
 ## 2. Inverses: 9 independent jobs, k = 0..8, each writes X<k>.npy of 234 MB
 
 ```bash
-python3 nk_box.py inverse 0 1/10000 9 $DIR 90 41 $k $OPT
+python3 nk_box.py inverse 0 1/10000 9 $DIR 90 41 $k $OPT --M2=55
 ```
+
+`--M2=55`, on these jobs only, leaves out columns the block's inverse does not use. The matrices still hold every power and
+harmonic up to the cuts, about 2.2 GB, and one job took 38 min at one thread on surface-laptop-4 (a laptop shared with
+other runs). With `M2 = 161` it would be about 6 GB.
 
 ## 3. Polynomial: one job, with all c<k>.json and X<k>.npy in $DIR; writes poly.json and X.npy (2.1 GB)
 
@@ -68,13 +75,10 @@ for m in center inverse0; do
 done
 ```
 
-## 7. Contraction constant on its ball
+## 7. Contraction constant on its ball: no separate run
 
-```bash
-python3 nk_box.py margin 0 1/10000 9 $DIR 90 41 27 $OPT --procs=4
-```
-
-Exit 0. It is one process per `--procs`, each enclosing one node's fields; its memory at these sizes is not measured.
+This nk_point.py bounds the constant on the whole ball of every enclosure of E and asserts it (`assert s.q1 * (1 + 1e-9) <= q`),
+so each sample that ends has passed it. `nk_box.py margin` is what the older ranges of A_all.md section 7 needed.
 
 ## Send back
 

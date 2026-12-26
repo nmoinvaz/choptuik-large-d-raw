@@ -16,3 +16,16 @@ and X'F at the endpoints is below 1e-13; a box of this size needs N from 9 to 25
 Box [0, 1/10000], K = 3, sample 12 of 25 (e = e_c, itself one of the three nodes, so the center and X' there are the solved ones), block (90, 41), settings of section 12, --xsum=small.
 Forecast: 90 to 160 min at one thread, peak under 9 GB, R 3e-17 to 1e-16, near columns about 0.65, high about 0.652, wide about 0.60, tau about 5e-3
 (the default allowance would be about 1.2), bounds B at ellipse 30 near 2e14 and 1e14.
+Restarted 06:42 with --M2inv=55: the inverses at M2 = 161 build the whole window (about 6 GB, over 14 min each, not the 3 to 5 min assumed).
+Revised forecast: inverses under 10 min each, the sample 60 to 130 min, peak under 9 GB.
+06:55: M2inv narrows only the columns; the rows keep every power and harmonic up to the cuts, and the first inverse is still building after 12 min.
+Revised again: about 20 min an inverse, the sample ends about 09:00.
+
+## point at D = 20002, 07:33
+nk_point.py's certificate at the middle of [0, 1/10000], full settings, one thread; replaces the pilot (inverse 0 alone took 2289 s).
+Forecast: 3 to 4 h, peak under 8 GB, Z 0.65 to 0.70, R 3e-17 to 1e-16, closes.
+Score of the pilot forecasts: wrong on time (38 min an inverse, not 10).
+
+## point at D = 20002 with --tol=1e-14, 09:47
+Score of the first point forecast: wrong (did not close, columns 45: --tol 2e-9 too loose for |X'A| 1.3e9).
+Forecast: 100 to 140 min, peak under 8 GB, block and next below 0.75, R about 4e-17, closes.

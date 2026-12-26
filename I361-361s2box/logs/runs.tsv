@@ -1,0 +1,23 @@
+centre_10002	2026-12-26 04:00:50	1636	1.54	0	nk_point.py in/centre_36_m131.json 10002 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=161 --dN=80 --dL=130 --centre=1 --goal=1e-28 --save=fc/c10002.json
+centre3_0	2026-12-26 04:28:24	1217	1.55	0	nk_point.py fc/p3_0.json 21478843739042/2003629521 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=161 --dN=80 --dL=130 --centre=1 --goal=1e-27 --save=fc/c3_0.json
+centre3_1	2026-12-26 04:28:24	1220	1.55	0	nk_point.py fc/p3_1.json 20002 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=161 --dN=80 --dL=130 --centre=1 --goal=1e-27 --save=fc/c3_1.json
+centre3_2	2026-12-26 04:48:40	827	1.55	0	nk_point.py fc/p3_2.json 21475124188254/143854127 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=161 --dN=80 --dL=130 --centre=1 --goal=1e-27 --save=fc/c3_2.json
+fc_k3	2026-12-26 05:02:49	2478	3.26	0	C:/Users/nathan/Source/choptuik-361s2box/solver/inner_conv/second_box_forecast_361.py fc/c_inf.json fc/c3_0.json fc/c3_1.json fc/c3_2.json fc/c10002.json 90 41 --sets=1,2,3 --test=inf,10002 --exact=1 --Jc=130 --Mc=121 --rho=1/36 --M2=61 --dN=80 --dL=130 --e0=1/10000 --ell=3,5,8,12,20,30,45,60,80 --ownR=1e-16
+fc_k2	2026-12-26 05:02:49	4817	3.19	0	C:/Users/nathan/Source/choptuik-361s2box/solver/inner_conv/second_box_forecast_361.py fc/c_inf.json fc/c3_0.json fc/c3_1.json fc/c3_2.json fc/c10002.json 90 41 --sets=0,4/0,2,4 --test=40002,40006/3 --Jc=130 --Mc=121 --rho=1/36 --M2=61 --dN=80 --dL=130 --e0=1/10000 --ell=3,5,8,12,20,30,45,60,80 --ownR=1e-16
+pred_n2	2026-12-26 06:43:40	2	0.05	0	C:/Users/nathan/Source/out-361s2box/predictn.py fc/c_inf.json fc/c10002.json 4295255004254/143854127 fr/p_n2.json
+solve_n2	2026-12-26 06:43:42	452	1.55	0	nk_point.py fr/p_n2.json 4295255004254/143854127 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=43 --dN=80 --dL=130 --centre=1 --goal=1e-10 --save=fr/n2.json
+pred_n1	2026-12-26 06:51:14	2	0.05	0	C:/Users/nathan/Source/out-361s2box/predictn.py fc/c_inf.json fc/c10002.json 4002 fr/p_n1.json
+solve_n1	2026-12-26 06:51:16	520	1.55	0	nk_point.py fr/p_n1.json 4002 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=43 --dN=80 --dL=130 --centre=1 --goal=1e-10 --save=fr/n1.json
+pred_n0	2026-12-26 06:59:56	2	0.07	0	C:/Users/nathan/Source/out-361s2box/predictn.py fc/c_inf.json fc/c10002.json fr/n1.json 4298974555042/2003629521 fr/p_n0.json
+solve_n0	2026-12-26 06:59:57	575	1.55	0	nk_point.py fr/p_n0.json 4298974555042/2003629521 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=43 --dN=80 --dL=130 --centre=1 --goal=1e-10 --save=fr/n0.json
+pred_e1m3	2026-12-26 07:09:32	2	0.07	0	C:/Users/nathan/Source/out-361s2box/predictn.py fc/c_inf.json fr/n1.json fr/n0.json 1002 fr/p_e1m3.json
+solve_e1m3	2026-12-26 07:09:34	657	1.55	0	nk_point.py fr/p_e1m3.json 1002 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=43 --dN=80 --dL=130 --centre=1 --goal=1e-10 --save=fr/e1m3.json
+pred_e2m3	2026-12-26 07:20:31	2	0.08	0	C:/Users/nathan/Source/out-361s2box/predictn.py fr/n1.json fr/n0.json fr/e1m3.json 502 fr/p_e2m3.json
+solve_e2m3	2026-12-26 07:20:33	722	1.55	0	nk_point.py fr/p_e2m3.json 502 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=43 --dN=80 --dL=130 --centre=1 --goal=1e-10 --save=fr/e2m3.json
+reach_small	2026-12-26 07:32:35	38	0.15	0	second_box_reach_361.py bits/c0.json bits/c1.json bits/c2.json 20 11 --nodes=0,1,2 --e0=1/20000 --ell=3,5 --Jc=30 --Mc=23 --rho=41/1024 --M2=31 --dN=30 --dL=24
+reach	2026-12-26 07:33:14	2359	2.53	1	second_box_reach_361.py in/centre_36_m131.json fr/n2.json fr/n1.json fr/n0.json fr/e1m3.json fr/e2m3.json 90 41 --nodes=3,2,1 --e0=1/2000 --high0=0.6519 --Jc=130 --Mc=121 --rho=1/36 --M2=41 --dN=80 --dL=130
+reach	2026-12-26 08:13:23	2213	1.86	0	second_box_reach_361.py in/centre_36_m131.json fr/n2.json fr/n1.json fr/n0.json fr/e1m3.json fr/e2m3.json 90 41 --high0=0.6519 --Jc=130 --Mc=121 --rho=1/36 --M2=41 --dN=80 --dL=130
+reach_noback	2026-12-26 08:50:16	175	1.59	1	second_box_reach_361.py in/centre_36_m131.json 90 41 --high0=0.6519 --mutate=noback --Jc=130 --Mc=121 --rho=1/36 --M2=41 --dN=80 --dL=130
+point_20002	2026-12-26 07:33:27	5832	5.75	1	nk_point.py fc/c3_1.json 20002 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=161 --dN=80 --dL=130
+reach	2026-12-26 08:53:43	3107	1.86	0	second_box_reach_361.py in/centre_36_m131.json fr/n2.json fr/n1.json fr/n0.json fr/e1m3.json fr/e2m3.json 90 41 --high0=0.6519 --Jc=130 --Mc=121 --rho=1/36 --M2=41 --dN=80 --dL=130
+tol_test	2026-12-26 09:46:27	933	1.85	0	C:/Users/nathan/Source/out-361s2box/prog/tol_test.py fc/c3_1.json 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=41 --dN=80 --dL=130
