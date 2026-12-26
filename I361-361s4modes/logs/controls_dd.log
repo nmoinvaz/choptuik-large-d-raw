@@ -1,0 +1,6 @@
+CXX=g++ mode_hlu.py check 	0	PASS: largest difference over its limit 3.2e-02
+CXX=g++ mode_hlu.py check --mutate=fill	1	FAIL: largest difference over its limit 1.8e+23 (mutation fill)
+CXX=g++ mode_hlu.py check --mutate=pivot	1	FAIL: largest difference over its limit 3.7e+11 (mutation pivot)
+CXX=clang++ mode_hlu.py check 	0	PASS: largest difference over its limit 3.2e-02
+CXX=clang++ mode_hlu.py check --mutate=fill	1	FAIL: largest difference over its limit 1.8e+23 (mutation fill)
+CXX=clang++ mode_hlu.py check --mutate=pivot	1	FAIL: largest difference over its limit 3.7e+11 (mutation pivot)

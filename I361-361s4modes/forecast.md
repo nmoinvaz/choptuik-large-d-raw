@@ -148,3 +148,95 @@ Walk right of Re 1.2 at (60, 31): 5 (mode 2 and two pairs).  Refine and walk: 7,
 
 Scored 02:34 UTC: walk right of 1.2 on solution 3: 5.0000 (right).  Refine and walk: 7, winding 7.0000, the same errors (right).  7 min and
 1.38 GB at most (forecast 13 min, 1.6 GB).
+
+# Second task (double-double factorization), started 2026-12-26 02:43 UTC, cap 8 hours
+
+Counts: solution 4, the rectangle -0.1 <= Re < 1.2 holds 2 (modes 0, 1): 90%.  Solution 5: 11 eigenvalues right of -0.1 (9 growing), if (116, 31) holds
+0, 1, 2 to 1e-9 (50%; it may need more powers).  Kernel (C++, complex double-double): one factorization 3-6 s at (96, 31) and (116, 31) on one thread.
+
+## Walk in double-double, control, written 2026-12-26 02:46 UTC, before the run
+
+Solution 3 (60, 31), -0.1 <= Re < 1.2: winding 2.0000; scalings agree within 1e-6.  Under 5 min on 4 processes.
+
+Scored 03:02 UTC: control walk 2.000000, scalings within 1.1e-10 (right); 856 s on 4 processes with 7 busy processes on the machine (forecast
+under 5 min: wrong).
+
+## Walks in double-double, written 2026-12-26 03:02 UTC, before any walk of solution 4 or 5
+
+One factorization on a free thread (dd/bench_sizes.log): 7.6-8.3 s at (96, 31), 10.8-11.9 s at (116, 31).  Each point takes two.  With 4 threads, 8 s and
+12 s a factorization:
+
+| walk | points | walk time | build |
+|---|---|---|---|
+| solution 4 (96, 31), -0.1 <= Re <= 1.2 | 250 | 17 min | 5 min |
+| solution 4 (96, 31), all right of -0.1 | 460 | 31 min | 5 min |
+| solution 5 (116, 31), all right of -0.1 | 460 | 46 min | 8 min |
+
+All below 6 h, so full walks are made.  Solution 4: the rectangle gives 2 (90%), the full walk 9 (90%).
+
+Scored 03:09 UTC: the dd factorization gives the dense run's seven eigenvalues of solution 3 (60, 31) within 2e-19 (right).
+
+## Solution 5 at (116, 31) with --factor=dd, written 2026-12-26 03:09 UTC, before the run
+
+0, 1, 2 converge (90%) but their errors exceed 1e-9 (60%): (116, 31) is probably too small.  The pairs near 2.69+2.19i, 3.25+3.29i, 3.81+4.39i as before;
+the one near 2.12+1.11i converges now (75%).  Build 8 min, then 1 min an eigenvalue; peak 4.5 GB.
+
+Scored 03:25 UTC, solution 5 (116, 31) with --factor=dd: 0, 1, 2 converge (right) with errors 5.3e-9, 2.7e-9, 5.6e-10 (above 1e-9: right);
+the pair near 2.12+1.11i converges (right).  11 eigenvalues right of -0.1.  963 s, 4.64 GB.
+
+## Solution 5 at (120, 35), written 2026-12-26 03:25 UTC, before the run
+
+0, 1, 2 within 1e-9 (85%); the four pairs within 1e-8 of (116, 31) (90%).  25 min; peak 5.5 GB.
+
+Scored 03:35 UTC: the rectangle -0.1 <= Re <= 1.2 of solution 4 (96, 31) gives 2.000000, scalings within 2.3e-10 (right); 1976 s on 3
+processes (forecast 22 min: 1.5x over).
+
+## Solution 4 (96, 31), all right of -0.1, written 2026-12-26 03:35 UTC, before the run
+
+winding 9.000000 (90%).  About 350 new points on 3 processes: 40 min.
+
+Scored 03:54 UTC, solution 5 (120, 35): 0, 1, 2 within 6.3e-11 (right); see the log for the pairs, which agree with (116, 31) within 1e-8.
+
+## Solution 5 at (124, 31), written 2026-12-26 03:54 UTC, before the run
+
+0, 1, 2 within 1e-10 (80%).  20 min; peak 5 GB.
+
+Scored 04:20 UTC: solution 4 (96, 31), all right of -0.1: 9.000000, scalings within 2.3e-10 (right); 2719 s on 3 processes (forecast 40 min:
+45 min).  Solution 5 (124, 31): the errors of 0, 1, 2 are (116, 31)'s to every digit (forecast within 1e-10: wrong): J is converged there and M is the limit.
+
+## Solution 5 (116, 31), all right of -0.1, written 2026-12-26 04:20 UTC, before the run
+
+winding 11.000000 (90%); scalings within 0.01 (90%).  About 470 points on 3 to 4 processes: 70 min.
+
+## Solution 5 at (116, 39), written 2026-12-26 04:21 UTC, before the run
+
+0, 1, 2 within 2e-12 (70%), within 1e-9 (95%); the four pairs within 1e-8 of (120, 35) (90%).  35 min beside the walk; peak 6.5 GB.
+
+Scored 04:44 UTC, solution 5 (116, 39): 0, 1, 2 within 7.6e-13 (within 2e-12: right); pairs: see the note's script.  1377 s; peak
+6.70 GB (forecast 6.5: over).
+
+## Controls of mode_walk_dd.py, solution 3 at (30, 15), -0.1 <= Re <= 1.2, written 2026-12-26 04:44 UTC, before the runs
+
+Unmutated: a count (exit 0).  --mutate=scale: scalings differ by more than 0.01, exit 1 (95%).  --mutate=coarse with the unmutated count as --claim:
+exit 1 (60%; the walk halves its steps, so only aliasing can fail it).  A claim one too high, from the files: exit 1.  Under 10 min on 1 process.
+
+## Solution 4 (96, 31), all right of -0.1, --pieces=96, written 2026-12-26 04:50 UTC, before the run
+
+9.000000 again (95%).  About 300 new points on 1 process beside the fifth's walk: 100 min.
+
+Scored 05:58 UTC: solution 5 (116, 31), all right of -0.1: 11.000000, scalings within 3.0e-10 (right); 5823 s on 3 processes (forecast 70
+min: 97 min).
+
+## Solution 5 (116, 31), --pieces=96, written 2026-12-26 05:58 UTC, before the run
+
+11.000000 again (95%).  About 650 new points on 3 processes: 80 min.
+
+Scored 06:56 UTC: solution 4 with --pieces=96: 9.000000 (right); 7569 s on 1 process (forecast 100 min: 126 min).
+
+Scored 07:30 UTC: solution 5 with --pieces=96: 11.000000 (right); 5546 s on 3 processes (forecast 80 min: 92 min).
+
+## Solution 3 (60, 31), all right of -0.1, written 2026-12-26 07:47 UTC, before the run
+
+The control of the walk's whole-line path against a known count: 7.000000 (95%).  25 min on 4 processes.
+
+Scored 07:54 UTC: solution 3 (60, 31), all right of -0.1: 7.000000 (right); 374 s on 4 processes (forecast 25 min: over).

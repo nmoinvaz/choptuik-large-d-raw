@@ -1,0 +1,10 @@
+modes_all_csv.py exit 0 PASS
+modes_all_csv.py --check exit 0 PASS
+modes_all_csv.py --mutate=count exit 1 FAIL (mutation count)
+modes_all_csv.py --mutate=mode exit 1 FAIL (mutation mode)
+modes_all_csv.py --mutate=stable exit 1 FAIL (mutation stable)
+modes_all_csv.py --mutate=ddcount exit 1 FAIL (mutation ddcount)
+modes_all_csv.py --mutate=ddmode exit 1 FAIL (mutation ddmode)
+modes_all_csv.py --mutate=ddstable exit 1 FAIL (mutation ddstable)
+modes_all_csv.py --mutate=walk exit 1 FAIL (mutation walk)
+modes_all_csv.py --mutate=full exit 1 FAIL (mutation full)
