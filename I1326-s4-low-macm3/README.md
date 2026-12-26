@@ -1,0 +1,10 @@
+# I1326-s4-low-macm3: solution 4 from D 30 down by the center series
+
+macm3, https://github.com/nmoinvaz/choptuik-large-d/issues/1326
+
+Code: solver/inner_conv/series_low.py and ladder_newton_n.cpp on branch wip/i1326-s4-low of choptuik-large-d (build
+-DFL=4 -DIL=2, with the stop rule of e6704cab8; the first solves at D 22 used the older rule). states/: one gzipped
+state a solve, s4_D<D>_M<M>_J<J>.txt.gz ("M J a", omega, then for each power re and im of the odd harmonics of Y and
+Z). seed/: the start states, solved by the coordinator at a = 0.07. walk.jsonl: one record a point. solver.log: the
+solver's output. logs/: the walks. probe_a0.08/: D 22 at a = 0.08, where J 200 is off by 1.7e-3 in Delta. stoptest/:
+one more step on a finished state with the new stop rule.
