@@ -1,0 +1,18 @@
+# Forecasts (written before each run), I361 second solution box
+
+## 2026-12-26 04:00 first centre at D = 10002 (e = 1/10000), J 90 M 41, one thread
+Forecast: under 20 min, peak under 3 GB, converges to |F| below 1e-27 (the D = inf centre has 3e-30).
+
+## 2026-12-26 04:28 the three K = 3 node centres of [0, 1/10000], two lanes, goal 1e-27
+Scored first: centre_10002 took 1636 s (forecast under 20 min: wrong, 27 min), peak 1.54 GB (under 3 GB: right), floor |F| 7e-29 (right).
+Forecast: about 25 min each from a start linear in e, two at a time (about 50 min in all), peak 1.6 GB each.
+
+## 2026-12-26 05:02 the forecast runs (second_box_forecast_361.py, M2 = 61, two lanes)
+Scored first: the K = 3 centres took 1217, 1220 and 827 s (forecast 25 min: right), peak 1.55 GB (right).
+Forecast: under 25 min a lane, peak under 4 GB a lane. Result: with K = 3 on [0, 1/10000] the block column at the endpoints agrees with the true inverse to 1e-3,
+and X'F at the endpoints is below 1e-13; a box of this size needs N from 9 to 25 samples.
+
+## pilot, 2026-12-26 06:27 UTC
+Box [0, 1/10000], K = 3, sample 12 of 25 (e = e_c, itself one of the three nodes, so the center and X' there are the solved ones), block (90, 41), settings of section 12, --xsum=small.
+Forecast: 90 to 160 min at one thread, peak under 9 GB, R 3e-17 to 1e-16, near columns about 0.65, high about 0.652, wide about 0.60, tau about 5e-3
+(the default allowance would be about 1.2), bounds B at ellipse 30 near 2e14 and 1e14.
