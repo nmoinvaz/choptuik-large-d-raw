@@ -1,0 +1,19 @@
+D 74, solution 5 from [5]: Delta 1.643144, A 6.4011, ratios 3: 0.1781 5: 0.2516 7: 0.2840 9: 0.3013 11: 0.3097 23: 0.3286
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1326s5up/hp/ladder_reduce.py", line 436, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1326s5up/hp/ladder_reduce.py", line 345, in main
+    return walk(pos[1], o)
+  File "/home/nathan/Source/choptuik-1326s5up/hp/ladder_reduce.py", line 426, in walk
+    z8 = plain(use, D, int(use[0][1]["M"]), len(use[0][1]["nodes"]))
+  File "/home/nathan/Source/choptuik-1326s5up/hp/second_walk.py", line 53, in plain
+    zs = [mp.fsum(mp.mpf(float(p[i])) for p in z) for z, _ in sts]
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/venv-1326k/lib/python3.14/site-packages/mpmath/ctx_mp_python.py", line 851, in fsum
+    for term in terms:
+                ^^^^^
+  File "/home/nathan/Source/choptuik-1326s5up/hp/second_walk.py", line 53, in <genexpr>
+    zs = [mp.fsum(mp.mpf(float(p[i])) for p in z) for z, _ in sts]
+                               ~^^^
+IndexError: index 865 is out of bounds for axis 0 with size 865
