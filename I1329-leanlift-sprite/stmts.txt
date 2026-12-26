@@ -1,0 +1,304 @@
+## DSS.EchoFreeLiftAlg.bw_sub_one
+theorem bw_sub_one {n : ℝ} (hn : n ≠ 1) (a w ψ : ℝ) : (n - 1) * (bw n a w ψ - 1) = qw a w ψ
+## DSS.EchoFreeLiftAlg.lift_M
+theorem lift_M {n a x w ψ : ℝ} (hn : n ≠ 1) (hx : x ≠ 0) (h0 : w ≠ 0) (h2 : w + 2 ≠ 0) :
+    Mc n x (bw n a w ψ) (cw x w) (pw a w ψ) (mw a w ψ) = 0
+## DSS.EchoFreeLiftAlg.lift_eqs
+theorem lift_eqs {n a x w ψ : ℝ} (hn : n ≠ 1) (hx : x ≠ 0) (h0 : w ≠ 0) (h2 : w + 2 ≠ 0) :
+    Eqs n x (bw n a w ψ) (cw x w) (pw a w ψ) (mw a w ψ) (jb n a x w ψ) (jc a w ψ) (jp n a x w ψ) (jm n a x w ψ)
+## DSS.EchoFreeLiftAlg.hasDerivAt_qw
+theorem hasDerivAt_qw {a x : ℝ} {w ψ : ℝ → ℝ} {w' ψ' : ℝ} (hw : HasDerivAt w w' x) (hψ : HasDerivAt ψ ψ' x)
+    (h0 : w x ≠ 0) (h2 : w x + 2 ≠ 0) :
+    HasDerivAt (fun t => qw a (w t) (ψ t))
+      (2 * a ^ 2 * (((2 * w' * (1 - ψ x) - 2 * w x * ψ' - 2 * ψ x * ψ') * (w x * (w x + 2))) -
+        (2 * w x * (1 - ψ x) - ψ x ^ 2) * (w' * (w x + 2) + w x * w')) / (w x * (w x + 2)) ^ 2) x
+## DSS.EchoFreeLiftAlg.hasDerivAt_lift
+theorem hasDerivAt_lift {n a x : ℝ} {w ψ : ℝ → ℝ} {w' ψ' : ℝ} (hn : n ≠ 1) (hx : x ≠ 0)
+    (hw : HasDerivAt w w' x) (hψ : HasDerivAt ψ ψ' x) (h0 : w x ≠ 0) (h2 : w x + 2 ≠ 0)
+    (ew : w' = dwx a x (w x) (ψ x)) (eψ : ψ' = dpx n x (w x) (ψ x)) :
+    HasDerivAt (fun t => bw n a (w t) (ψ t)) (jb n a x (w x) (ψ x)) x ∧
+    HasDerivAt (fun t => cw t (w t)) (jc a (w x) (ψ x)) x ∧
+    HasDerivAt (fun t => pw a (w t) (ψ t)) (jp n a x (w x) (ψ x)) x ∧
+    HasDerivAt (fun t => mw a (w t) (ψ t)) (jm n a x (w x) (ψ x)) x
+## DSS.EchoFreeLiftX.qw_bounds
+theorem qw_bounds {a w ψ : ℝ} (ha : a ≠ 0) (hw : 0 < w) (hg : 0 < 2 * w * (1 - ψ) - ψ ^ 2) :
+    0 < qw a w ψ ∧ qw a w ψ ≤ 2 * a ^ 2
+## DSS.EchoFreeLiftX.hq_eq
+theorem hq_eq {a : ℝ} {χ : ℝ → ℝ} {y : ℝ} :
+    hq a χ y = 2 * a ^ 2 * gg y (χ y) / ((y - 1) * (y - 1 + 2))
+## DSS.EchoFreeLiftX.hq_bounds
+theorem hq_bounds {a y₁ : ℝ} {χ : ℝ → ℝ} (ha : 0 < a)
+    (hg : ∀ y ∈ Ioc 1 y₁, 0 < gg y (χ y)) {y : ℝ} (hy : y ∈ Ioc 1 y₁) :
+    0 < hq a χ y ∧ hq a χ y ≤ 2 * a ^ 2
+## DSS.EchoFreeLiftX.hint_pos
+theorem hint_pos {a y₁ : ℝ} {χ : ℝ → ℝ} (ha : 0 < a) (ha1 : 2 * a ^ 2 < 1)
+    (hg : ∀ y ∈ Ioc 1 y₁, 0 < gg y (χ y)) {y : ℝ} (hy : y ∈ Ioc 1 y₁) :
+    0 < hint a χ y ∧ hint a χ y ≤ 1 / ((1 - 2 * a ^ 2) * y)
+## DSS.EchoFreeLiftX.hint_continuousOn
+theorem hint_continuousOn {a y₁ : ℝ} {χ : ℝ → ℝ} (ha : 0 < a) (ha1 : 2 * a ^ 2 < 1)
+    (hχ : ContinuousOn χ (Ioc 1 y₁)) (hg : ∀ y ∈ Ioc 1 y₁, 0 < gg y (χ y)) :
+    ContinuousOn (hint a χ) (Ioc 1 y₁)
+## DSS.EchoFreeLiftX.Lint_hasDerivAt
+theorem Lint_hasDerivAt {a y₁ : ℝ} {χ : ℝ → ℝ} (ha : 0 < a) (ha1 : 2 * a ^ 2 < 1)
+    (hχ : ContinuousOn χ (Ioc 1 y₁)) (hg : ∀ y ∈ Ioc 1 y₁, 0 < gg y (χ y)) {y : ℝ} (hy : y ∈ Ioo 1 y₁) :
+    HasDerivAt (Lint a χ y₁) (-hint a χ y) y
+## DSS.EchoFreeLiftX.Lint_continuousOn
+theorem Lint_continuousOn {a y₁ : ℝ} {χ : ℝ → ℝ} (ha : 0 < a) (ha1 : 2 * a ^ 2 < 1)
+    (hχ : ContinuousOn χ (Ioc 1 y₁)) (hg : ∀ y ∈ Ioc 1 y₁, 0 < gg y (χ y)) :
+    ContinuousOn (Lint a χ y₁) (Ioc 1 y₁)
+## DSS.EchoFreeLiftX.x_along_curve
+theorem x_along_curve {a x₁ y₁ : ℝ} {χ : ℝ → ℝ} (ha : 0 < a) (ha1 : 2 * a ^ 2 < 1) (hy : 1 < y₁) (hx₁ : 0 < x₁)
+    (hχ : ContinuousOn χ (Ioc 1 y₁)) (hg : ∀ y ∈ Ioc 1 y₁, 0 < gg y (χ y)) :
+    ∃ xc : ℝ, Xf a χ x₁ y₁ y₁ = x₁ ∧ ContinuousOn (Xf a χ x₁ y₁) (Ioc 1 y₁) ∧
+      (∀ y ∈ Ioo 1 y₁, HasDerivAt (Xf a χ x₁ y₁) (Xf a χ x₁ y₁ y / (y * (hq a χ y - 1))) y) ∧
+      (∀ y ∈ Ioo 1 y₁, Xf a χ x₁ y₁ y / (y * (hq a χ y - 1)) < 0) ∧
+      StrictAntiOn (Xf a χ x₁ y₁) (Ioc 1 y₁) ∧
+      (∀ y ∈ Ioc 1 y₁, 0 < Xf a χ x₁ y₁ y ∧ Xf a χ x₁ y₁ y < xc) ∧
+      Tendsto (Xf a χ x₁ y₁) (𝓝[>] 1) (𝓝 xc)
+## DSS.EchoFreeLiftX.inv_anti
+theorem inv_anti {X X' : ℝ → ℝ} {y₁ xc : ℝ} (hy : 1 < y₁)
+    (hc : ContinuousOn X (Ioc 1 y₁)) (hd : ∀ y ∈ Ioo 1 y₁, HasDerivAt X (X' y) y)
+    (hanti : StrictAntiOn X (Ioc 1 y₁)) (hlt : ∀ y ∈ Ioc 1 y₁, X y < xc)
+    (hlim : Tendsto X (𝓝[>] 1) (𝓝 xc)) (hne : ∀ y ∈ Ioo 1 y₁, X' y ≠ 0) :
+    ∃ Y : ℝ → ℝ, (∀ x ∈ Ico (X y₁) xc, Y x ∈ Ioc 1 y₁ ∧ X (Y x) = x) ∧
+      (∀ x ∈ Ioo (X y₁) xc, Y x ∈ Ioo 1 y₁ ∧ HasDerivAt Y (X' (Y x))⁻¹ x) ∧
+      Tendsto Y (𝓝[≥] (X y₁)) (𝓝 y₁) ∧ Tendsto Y (𝓝[<] xc) (𝓝 1)
+## DSS.EchoFreeLiftGlue.solvesAt_congr
+theorem solvesAt_congr {n x : ℝ} {b c p m b₀ c₀ p₀ m₀ : ℝ → ℝ} (h : SolvesAt n b₀ c₀ p₀ m₀ x)
+    (hb : b =ᶠ[𝓝 x] b₀) (hc : c =ᶠ[𝓝 x] c₀) (hp : p =ᶠ[𝓝 x] p₀) (hm : m =ᶠ[𝓝 x] m₀) :
+    SolvesAt n b c p m x
+## DSS.EchoFreeLiftGlue.eqs_solve
+theorem eqs_solve {n x b c p m b' c' p' m' : ℝ} (h : Eqs n x b c p m b' c' p' m') (hx : x ≠ 0)
+    (h1 : x - c ≠ 0) (h2 : x + c ≠ 0) :
+    b' = Gb n x b p m ∧ c' = Gc n x b c ∧ p' = Gp n x b c p m ∧ m' = Gm n x b c p m
+## DSS.EchoFreeLiftGlue.eqs_of_G
+theorem eqs_of_G {n x b c p m : ℝ} (hx : x ≠ 0) (h1 : x - c ≠ 0) (h2 : x + c ≠ 0) :
+    Eqs n x b c p m (Gb n x b p m) (Gc n x b c) (Gp n x b c p m) (Gm n x b c p m)
+## DSS.EchoFreeLiftGlue.hasDerivAt_of_local
+theorem hasDerivAt_of_local {f g : ℝ → ℝ} {x δ : ℝ} (hδ : 0 < δ)
+    (hd : ∀ y ∈ Ioo (x - δ) (x + δ), y ≠ x → HasDerivAt f (g y) y) (hf : ContinuousAt f x)
+    (hg : ContinuousAt g x) : HasDerivAt f (g x) x
+## DSS.EchoFreeLiftGlue.glue_solves
+theorem glue_solves {n x₀ δ : ℝ} {b c p m : ℝ → ℝ} (hδ : 0 < δ)
+    (hb : ContinuousAt b x₀) (hc : ContinuousAt c x₀) (hp : ContinuousAt p x₀) (hm : ContinuousAt m x₀)
+    (hx : x₀ ≠ 0) (h1 : x₀ - c x₀ ≠ 0) (h2 : x₀ + c x₀ ≠ 0)
+    (hloc : ∀ y ∈ Ioo (x₀ - δ) (x₀ + δ), y ≠ x₀ → ∃ b' c' p' m' : ℝ, HasDerivAt b b' y ∧ HasDerivAt c c' y ∧
+      HasDerivAt p p' y ∧ HasDerivAt m m' y ∧ Eqs n y (b y) (c y) (p y) (m y) b' c' p' m') :
+    ∃ b' c' p' m' : ℝ, HasDerivAt b b' x₀ ∧ HasDerivAt c c' x₀ ∧ HasDerivAt p p' x₀ ∧ HasDerivAt m m' x₀ ∧
+      Eqs n x₀ (b x₀) (c x₀) (p x₀) (m x₀) b' c' p' m'
+## DSS.EchoFreeLiftSol.fld_dpx
+theorem fld_dpx {n a x y χ : ℝ} (hn : 1 < n) (ha : 0 < a) (ha1 : 2 * a ^ 2 < 1) (hy : 1 < y) (hx : x ≠ 0) :
+    -(fld (2 * a ^ 2 / (1 - 2 * a ^ 2)) (n / (2 * (1 - 2 * a ^ 2))) y χ) * dwx a x (y - 1) (1 - χ) =
+      dpx n x (y - 1) (1 - χ)
+## DSS.EchoFreeLiftSol.formula_solves
+theorem formula_solves {n a x₁ xc y₁ : ℝ} {χ Y : ℝ → ℝ} (hn : 1 < n) (ha : 0 < a) (ha1 : 2 * a ^ 2 < 1)
+    (hx₁ : 0 < x₁) (hYI : ∀ x ∈ Ioo x₁ xc, Y x ∈ Ioo 1 y₁)
+    (hYd : ∀ x ∈ Ioo x₁ xc, HasDerivAt Y (dwx a x (Y x - 1) (1 - χ (Y x))) x)
+    (hχ : ∀ y ∈ Ioo 1 y₁, HasDerivAt χ (fld (2 * a ^ 2 / (1 - 2 * a ^ 2)) (n / (2 * (1 - 2 * a ^ 2))) y (χ y)) y) :
+    Solves n (fun x => bw n a (Y x - 1) (1 - χ (Y x))) (fun x => cw x (Y x - 1))
+      (fun x => pw a (Y x - 1) (1 - χ (Y x))) (fun x => mw a (Y x - 1) (1 - χ (Y x))) (Ioo x₁ xc)
+## DSS.EchoFreeLiftSol.series_eq_formula
+theorem series_eq_formula {n a x : ℝ} (hn : 1 < n) (ha : 0 < a) (hx : |x| < rho0 n a) (hx0 : 0 < x)
+    (hxc : x < ev (cS n a) x) :
+    ev (bS n a) x = bw n a (yc n a x - 1) (1 - chic n a x) ∧ ev (cS n a) x = cw x (yc n a x - 1) ∧
+    ev (pS n a) x = pw a (yc n a x - 1) (1 - chic n a x) ∧ ev (mS n a) x = mw a (yc n a x - 1) (1 - chic n a x)
+## DSS.EchoFreeLift.formula_tendsto
+theorem formula_tendsto {n a w₁ ψ₁ : ℝ} {l : Filter ℝ} {W Ψ : ℝ → ℝ} (h0 : w₁ ≠ 0) (h2 : w₁ + 2 ≠ 0)
+    (hW : Tendsto W l (𝓝 w₁)) (hΨ : Tendsto Ψ l (𝓝 ψ₁)) :
+    Tendsto (fun x => bw n a (W x) (Ψ x)) l (𝓝 (bw n a w₁ ψ₁)) ∧
+    Tendsto (fun x => pw a (W x) (Ψ x)) l (𝓝 (pw a w₁ ψ₁)) ∧
+    Tendsto (fun x => mw a (W x) (Ψ x)) l (𝓝 (mw a w₁ ψ₁))
+## DSS.EchoFreeLift.continuousAt_glue
+theorem continuousAt_glue {f g F : ℝ → ℝ} {x₁ xc : ℝ} (hxc : x₁ < xc) (hg : ContinuousAt g x₁)
+    (hleft : ∀ y ≤ x₁, f y = g y) (hright : ∀ y ∈ Ioo x₁ xc, f y = F y)
+    (hlim : Tendsto F (𝓝[>] x₁) (𝓝 (f x₁))) : ContinuousAt f x₁
+## DSS.EchoFreeLift.lift_core
+theorem lift_core {n N a x₁ : ℝ} {χ : ℝ → ℝ} (hn : 1 < n) (hN : n / 2 < N)
+    (hv : ValidCenter n N a x₁ χ) (hg : ∀ y ∈ Ioc 1 (yc n a x₁), 0 < gg y (χ y)) :
+    ∃ xc : ℝ, ∃ Y : ℝ → ℝ, x₁ < xc ∧
+      Tendsto (Xf a χ x₁ (yc n a x₁)) (𝓝[>] 1) (𝓝 xc) ∧
+      (∀ x ∈ Ioo x₁ xc, Y x ∈ Ioo 1 (yc n a x₁) ∧ Xf a χ x₁ (yc n a x₁) (Y x) = x) ∧
+      Tendsto Y (𝓝[<] xc) (𝓝 1) ∧
+      ∃ b c p m : ℝ → ℝ,
+        (∀ x ∈ Ioc 0 x₁, b x = ev (bS n a) x ∧ c x = ev (cS n a) x ∧ p x = ev (pS n a) x ∧ m x = ev (mS n a) x) ∧
+        (∀ x ∈ Ioo x₁ xc, b x = bw n a (Y x - 1) (1 - χ (Y x)) ∧ c x = cw x (Y x - 1) ∧
+          p x = pw a (Y x - 1) (1 - χ (Y x)) ∧ m x = mw a (Y x - 1) (1 - χ (Y x))) ∧
+        Solves n b
+## DSS.EchoFreeLift.exists_solution_to_cone
+theorem exists_solution_to_cone {n N : ℝ} (hn : 1 < n) (hN : n / 2 < N) :
+    ∃ a x₁ xc : ℝ, ∃ b c p m : ℝ → ℝ, 0 < a ∧ 2 * a ^ 2 = 1 - n / (2 * N) ∧ 0 < x₁ ∧ x₁ < xc ∧
+      (∀ x ∈ Ioc 0 x₁, b x = ev (bS n a) x ∧ c x = ev (cS n a) x ∧ p x = ev (pS n a) x ∧ m x = ev (mS n a) x) ∧
+      Solves n b c p m (Ioo 0 xc) ∧ (∀ x ∈ Ioo 0 xc, x < c x) ∧ Tendsto (fun x => c x - x) (𝓝[<] xc) (𝓝 0)
+## DSS.EchoFreeLiftZero.valid_zero
+theorem valid_zero {n N a x₁ : ℝ} {χ : ℝ → ℝ} (hn : 1 < n) (hN : n / 2 < N) (hN1 : 1 < N)
+    (hint : ∀ k : ℕ, N ≠ k) (h : ValidCenter n N a x₁ χ) (hC : Cc n N = 0) :
+    ∃ c w₂ : ℝ, 0 < c ∧ (∀ j : ℕ, 2 ≤ j → c * j ≤ |N - j|) ∧ 0 < w₂ ∧ w₂ ≤ yc n a x₁ - 1 ∧
+      w₂ ≤ slowRho n N c / 2 ∧ w₂ ≤ 1 ∧ ∀ w ∈ Ioo 0 w₂, 1 - χ (1 + w) = ev (ser (echoA n N)) w
+## DSS.EchoFreeLiftSmooth.contDiffOn_ev_nat
+theorem contDiffOn_ev_nat {ρ : ℝ} : ∀ (k : ℕ) (f : ℝ⟦X⟧), Ok ρ f → ContDiffOn ℝ k (ev f) (Ioo (-ρ) ρ)
+  | 0, f, hf => by
+    simp only [Nat.cast_zero, contDiffOn_zero]
+    intro x hx
+    exact (hasDerivAt_ev hf (abs_lt.2 ⟨hx.1, hx.2⟩)).continuousAt.continuousWithinAt
+  | k + 1, f, hf => by
+    rw [Nat.cast_succ, contDiffOn_succ_iff_deriv_of_isOpen isOpen_Ioo]
+    refine ⟨fun x hx => (hasDerivAt_ev hf (abs_lt.2 ⟨hx.1, hx.2⟩)).differentiableAt.differentiableWithinAt,
+      fun h => absurd h (by simp), ?_⟩
+    refine (contDiffOn_ev_nat k (d⁄dX f) hf.deriv).congr fun x hx => ?_
+    exact (hasDerivAt_ev hf (abs_lt.2 ⟨hx.1, hx.2⟩)).deriv
+## DSS.EchoFreeLiftSmooth.contDiffOn_ev
+theorem contDiffOn_ev {ρ : ℝ} {f : ℝ⟦X⟧} (hf : Ok ρ f) : ContDiffOn ℝ ∞ (ev f) (Ioo (-ρ) ρ)
+## DSS.EchoFreeLiftSmooth.contDiffAt_ev
+theorem contDiffAt_ev {ρ : ℝ} {f : ℝ⟦X⟧} (hf : Ok ρ f) {x : ℝ} (hx : |x| < ρ) : ContDiffAt ℝ ∞ (ev f) x
+## DSS.EchoFreeLiftSmooth.solves_smooth
+theorem solves_smooth {n : ℝ} {b c p m : ℝ → ℝ} {U : Set ℝ} (hU : IsOpen U) (hs : Solves n b c p m U)
+    (hx : ∀ x ∈ U, x ≠ 0 ∧ x - c x ≠ 0 ∧ x + c x ≠ 0) :
+    ContDiffOn ℝ ∞ b U ∧ ContDiffOn ℝ ∞ c U ∧ ContDiffOn ℝ ∞ p U ∧ ContDiffOn ℝ ∞ m U
+## DSS.EchoFreeLiftCone.qs_eq
+theorem qs_eq {a w s : ℝ} (h0 : w ≠ 0) (h2 : w + 2 ≠ 0) : qs a w s = qw a w (w * s)
+## DSS.EchoFreeLiftCone.psi0_eq
+theorem psi0_eq {n N c w : ℝ} (hc : 0 < c) (hN1 : 1 < N) (hden : ∀ j : ℕ, 2 ≤ j → c * j ≤ |N - j|)
+    (hw : |w| < slowRho n N c) : ev (ser (echoA n N)) w = w * Sf n N w
+## DSS.EchoFreeLiftCone.Sf_contDiffOn
+theorem Sf_contDiffOn {n N c : ℝ} (hc : 0 < c) (hN1 : 1 < N) (hden : ∀ j : ℕ, 2 ≤ j → c * j ≤ |N - j|) :
+    ContDiffOn ℝ ∞ (Sf n N) (Ioo (-slowRho n N c) (slowRho n N c))
+## DSS.EchoFreeLiftCone.exists_r0
+theorem exists_r0 {n N c a : ℝ} (hc : 0 < c) (hN1 : 1 < N) (hden : ∀ j : ℕ, 2 ≤ j → c * j ≤ |N - j|)
+    (ha1 : 2 * a ^ 2 < 1) :
+    ∃ r₀ : ℝ, 0 < r₀ ∧ r₀ ≤ slowRho n N c ∧ r₀ ≤ 1 / 2 ∧ ∀ w ∈ Ioo (-r₀) r₀, qs a w (Sf n N w) < 1
+## DSS.EchoFreeLiftCone.Q_contDiffOn
+theorem Q_contDiffOn {r₀ : ℝ} (hc : 0 < c) (hN1 : 1 < N) (hden : ∀ j : ℕ, 2 ≤ j → c * j ≤ |N - j|)
+    (hr₀ρ : r₀ ≤ slowRho n N c) (hr₀ : r₀ ≤ 1 / 2) :
+    ContDiffOn ℝ ∞ (fun w => qs a w (Sf n N w)) (Ioo (-r₀) r₀)
+## DSS.EchoFreeLiftCone.Gf_contDiffOn
+theorem Gf_contDiffOn {r₀ : ℝ} (hc : 0 < c) (hN1 : 1 < N) (hden : ∀ j : ℕ, 2 ≤ j → c * j ≤ |N - j|)
+    (hr₀ρ : r₀ ≤ slowRho n N c) (hr₀ : r₀ ≤ 1 / 2) (hq : ∀ w ∈ Ioo (-r₀) r₀, qs a w (Sf n N w) < 1) :
+    ContDiffOn ℝ ∞ (Gf a n N) (Ioo (-r₀) r₀)
+## DSS.EchoFreeLiftCone.Gf_neg
+theorem Gf_neg {r₀ w : ℝ} (hr₀ : r₀ ≤ 1 / 2) (hw : w ∈ Ioo (-r₀) r₀) (hq : qs a w (Sf n N w) < 1) :
+    Gf a n N w < 0
+## DSS.EchoFreeLiftCone.Phi_hasDerivAt
+theorem Phi_hasDerivAt {r₀ : ℝ} (hc : 0 < c) (hN1 : 1 < N) (hden : ∀ j : ℕ, 2 ≤ j → c * j ≤ |N - j|)
+    (hr₀ρ : r₀ ≤ slowRho n N c) (hr₀ : r₀ ≤ 1 / 2) (hq : ∀ w ∈ Ioo (-r₀) r₀, qs a w (Sf n N w) < 1)
+    {w : ℝ} (hw : w ∈ Ioo (-r₀) r₀) : HasDerivAt (Phi a n N) (Gf a n N w) w
+## DSS.EchoFreeLiftCone.Phi_zero
+theorem Phi_zero : Phi a n N 0 = 0
+## DSS.EchoFreeLiftCone.Xt_contDiffOn
+theorem Xt_contDiffOn {r₀ xc : ℝ} (hc : 0 < c) (hN1 : 1 < N) (hden : ∀ j : ℕ, 2 ≤ j → c * j ≤ |N - j|)
+    (hr₀ρ : r₀ ≤ slowRho n N c) (hr₀ : r₀ ≤ 1 / 2) (hq : ∀ w ∈ Ioo (-r₀) r₀, qs a w (Sf n N w) < 1) :
+    ContDiffOn ℝ ∞ (Xt a n N xc) (Ioo (-r₀) r₀)
+## DSS.EchoFreeLiftCone.Xt_hasDerivAt
+theorem Xt_hasDerivAt {r₀ xc : ℝ} (hc : 0 < c) (hN1 : 1 < N) (hden : ∀ j : ℕ, 2 ≤ j → c * j ≤ |N - j|)
+    (hr₀ρ : r₀ ≤ slowRho n N c) (hr₀ : r₀ ≤ 1 / 2) (hq : ∀ w ∈ Ioo (-r₀) r₀, qs a w (Sf n N w) < 1)
+    {w : ℝ} (hw : w ∈ Ioo (-r₀) r₀) :
+    HasDerivAt (Xt a n N xc) (Xt a n N xc w * Gf a n N w) w
+## DSS.EchoFreeLiftCone.Xt_zero
+theorem Xt_zero {xc : ℝ} : Xt a n N xc 0 = xc
+## DSS.EchoFreeLiftCone.Xt_pos
+theorem Xt_pos {xc : ℝ} (hxc : 0 < xc) (w : ℝ) : 0 < Xt a n N xc w
+## DSS.EchoFreeLiftCone.Xt_strictAnti
+theorem Xt_strictAnti {r₀ xc : ℝ} (hc : 0 < c) (hN1 : 1 < N) (hden : ∀ j : ℕ, 2 ≤ j → c * j ≤ |N - j|)
+    (hr₀ρ : r₀ ≤ slowRho n N c) (hr₀ : r₀ ≤ 1 / 2) (hq : ∀ w ∈ Ioo (-r₀) r₀, qs a w (Sf n N w) < 1)
+    (hxc : 0 < xc) : StrictAntiOn (Xt a n N xc) (Ioo (-r₀) r₀)
+## DSS.EchoFreeLiftCone.X_eq_Xt
+theorem X_eq_Xt {r₀ xc w₃ y₁ : ℝ} {χ X : ℝ → ℝ} (hc : 0 < c) (hN1 : 1 < N)
+    (hden : ∀ j : ℕ, 2 ≤ j → c * j ≤ |N - j|) (hr₀ρ : r₀ ≤ slowRho n N c) (hr₀ : r₀ ≤ 1 / 2)
+    (hqlt : ∀ w ∈ Ioo (-r₀) r₀, qs a w (Sf n N w) < 1) (hxc : 0 < xc)
+    (hXd : ∀ y ∈ Ioo 1 y₁, HasDerivAt X (X y / (y * (hq a χ y - 1))) y)
+    (hXpos : ∀ y ∈ Ioo 1 y₁, 0 < X y) (hlim : Tendsto X (𝓝[>] 1) (𝓝 xc))
+    (hw₃ : 0 < w₃) (hw₃r : w₃ ≤ r₀) (hw₃y : w₃ ≤ y₁ - 1)
+    (hqeq : ∀ w ∈ Ioo 0 w₃, hq a χ (1 + w) = qs a w (Sf n N w)) :
+    ∀ w ∈ Ioo 0 w₃, X (1 + w) = Xt a n N xc w
+## DSS.EchoFreeLiftCone.inverse_near
+theorem inverse_near {r₀ xc r₂ : ℝ} (hc : 0 < c) (hN1 : 1 < N) (hden : ∀ j : ℕ, 2 ≤ j → c * j ≤ |N - j|)
+    (hr₀ρ : r₀ ≤ slowRho n N c) (hr₀ : r₀ ≤ 1 / 2) (hqlt : ∀ w ∈ Ioo (-r₀) r₀, qs a w (Sf n N w) < 1)
+    (hxc : 0 < xc) (hr₂ : 0 < r₂) (hr₂r : r₂ ≤ r₀) :
+    ∃ δ : ℝ, 0 < δ ∧ ∃ Wt : ℝ → ℝ, Wt xc = 0 ∧ ∀ x ∈ Ioo (xc - δ) (xc + δ),
+      |Wt x| < r₂ ∧ Xt a n N xc (Wt x) = x ∧ ContDiffAt ℝ ∞ Wt x ∧
+      HasDerivAt Wt (Xt a n N xc (Wt x) * Gf a n N (Wt x))⁻¹ x
+## DSS.EchoFreeLiftCone.psi0_dpx
+theorem psi0_dpx {n a x w ψ ψ' : ℝ} (ha1 : 2 * a ^ 2 < 1) (hx : x ≠ 0) (h0 : w ≠ 0) (h2 : w + 2 ≠ 0)
+    (hrel : (w * (w + 2) + (2 * a ^ 2 / (1 - 2 * a ^ 2)) * (w + ψ) ^ 2) * ψ' =
+      2 * (n / (2 * (1 - 2 * a ^ 2))) * ((1 + w) * ψ - w)) :
+    ψ' * dwx a x w ψ = dpx n x w ψ
+## DSS.EchoFreeLiftCone.solvesAt_limit
+theorem solvesAt_limit {n x₀ : ℝ} {b c p m : ℝ → ℝ} (hx0 : x₀ ≠ 0) (hb : ContDiffAt ℝ ∞ b x₀) (hc : ContDiffAt ℝ ∞ c x₀)
+    (hp : ContDiffAt ℝ ∞ p x₀) (hm : ContDiffAt ℝ ∞ m x₀) (hs : ∀ᶠ x in 𝓝[≠] x₀, SolvesAt n b c p m x) :
+    SolvesAt n b c p m x₀
+## DSS.EchoFreeLiftCone.kN_rel
+theorem kN_rel {n N a : ℝ} (hn : 0 < n) (hN0 : 0 < N) (h2a : 2 * a ^ 2 = 1 - n / (2 * N)) :
+    1 - 2 * a ^ 2 = n / (2 * N) ∧ n / (2 * (1 - 2 * a ^ 2)) = N ∧
+      2 * a ^ 2 / (1 - 2 * a ^ 2) = 2 * N / n - 1
+## DSS.EchoFreeLiftCone.fields_eq
+theorem fields_eq {n a w s : ℝ} (h0 : w ≠ 0) (h2 : w + 2 ≠ 0) :
+    bw n a w (w * s) = 1 + qs a w s / (n - 1) ∧ pw a w (w * s) = a * s ∧
+      mw a w (w * s) = -a * (2 - w * s) / (w + 2)
+## DSS.EchoFreeLiftCone.tilde_contDiffAt
+theorem tilde_contDiffAt {r₀ x : ℝ} {Wt : ℝ → ℝ} {c : ℝ} (hc : 0 < c) (hN1 : 1 < N)
+    (hden : ∀ j : ℕ, 2 ≤ j → c * j ≤ |N - j|) (hr₀ρ : r₀ ≤ slowRho n N c) (hr₀ : r₀ ≤ 1 / 2)
+    (hW : ContDiffAt ℝ ∞ Wt x) (hx : |Wt x| < r₀) :
+    ContDiffAt ℝ ∞ (bt n N a Wt) x ∧ ContDiffAt ℝ ∞ (ct Wt) x ∧ ContDiffAt ℝ ∞ (pt n N a Wt) x ∧
+      ContDiffAt ℝ ∞ (mt n N a Wt) x
+## DSS.EchoFreeLiftCone.tilde_solvesAt_ne
+theorem tilde_solvesAt_ne {r₀ x xc c : ℝ} {Wt : ℝ → ℝ} (hn : 1 < n) (hN1 : 1 < N) (hc : 0 < c)
+    (hden : ∀ j : ℕ, 2 ≤ j → c * j ≤ |N - j|) (ha1 : 2 * a ^ 2 < 1) (h2a : 2 * a ^ 2 = 1 - n / (2 * N))
+    (hr₀ρ : r₀ ≤ slowRho n N c) (hr₀ : r₀ ≤ 1 / 2) (hx : x ≠ 0)
+    (hW : ContDiffAt ℝ ∞ Wt x) (hWd : HasDerivAt Wt (Xt a n N xc (Wt x) * Gf a n N (Wt x))⁻¹ x)
+    (hXt : Xt a n N xc (Wt x) = x) (hr : |Wt x| < r₀) (hw0 : Wt x ≠ 0) :
+    SolvesAt n (bt n N a Wt) (ct Wt) (pt n N a Wt) (mt n N a Wt) x
+## DSS.EchoFreeLiftCone.solution_smooth_at_cone
+theorem solution_smooth_at_cone {n N : ℝ} (hn : 1 < n) (hN : n / 2 < N) (hN1 : 1 < N) (hint : ∀ k : ℕ, N ≠ k)
+    (hC : Cc n N = 0) :
+    ∃ a x₁ xc d : ℝ, ∃ b c p m : ℝ → ℝ, 0 < a ∧ 2 * a ^ 2 = 1 - n / (2 * N) ∧ 0 < x₁ ∧ x₁ < xc ∧ 0 < d ∧
+      (∀ x ∈ Ioc 0 x₁, b x = ev (bS n a) x ∧ c x = ev (cS n a) x ∧ p x = ev (pS n a) x ∧ m x = ev (mS n a) x) ∧
+      Solves n b c p m (Ioo 0 (xc + d)) ∧
+      ContDiffOn ℝ ∞ b (Ioo 0 (xc + d)) ∧ ContDiffOn ℝ ∞ c (Ioo 0 (xc + d)) ∧ ContDiffOn ℝ ∞ p (Ioo 0 (xc + d)) ∧
+      ContDiffOn ℝ ∞ m (Ioo 0 (xc + d)) ∧
+      c xc = xc ∧ (∀ x ∈ Ioo 0 xc, x < c x) ∧ (∀ x ∈ Ioo xc (xc + d), c x < x)
+## DSS.EchoFreeLiftFlat.taylor_lim
+theorem taylor_lim {z : ℝ → ℝ} {M i : ℕ} {ε : ℝ} (hε : 0 < ε) (hz : ContDiffOn ℝ M z (Ioo (-ε) ε)) (hi : i ≤ M)
+    (hlow : ∀ k < i, iteratedDerivWithin k z (Ioo (-ε) ε) 0 = 0) :
+    Tendsto (fun w => z w / w ^ i) (𝓝[>] 0) (𝓝 (iteratedDerivWithin i z (Ioo (-ε) ε) 0 / (i.factorial : ℝ)))
+## DSS.EchoFreeLiftFlat.rpow_split
+theorem rpow_split {w N : ℝ} (hw : 0 < w) (i : ℕ) : w ^ N = w ^ i * w ^ (N - i)
+## DSS.EchoFreeLiftFlat.tendsto_rpow_zero
+theorem tendsto_rpow_zero {e : ℝ} (he : 0 < e) : Tendsto (fun w : ℝ => w ^ e) (𝓝[>] 0) (𝓝 0)
+## DSS.EchoFreeLiftFlat.lim_lower
+theorem lim_lower {z : ℝ → ℝ} {N C : ℝ} {i : ℕ} (hi : (i : ℝ) < N)
+    (hlim : Tendsto (fun w => z w / w ^ N) (𝓝[>] 0) (𝓝 C)) : Tendsto (fun w => z w / w ^ i) (𝓝[>] 0) (𝓝 0)
+## DSS.EchoFreeLiftFlat.flat_zero
+theorem flat_zero {z : ℝ → ℝ} {N C : ℝ} {M : ℕ} (hN0 : 0 < N) (hnw : ∀ k : ℕ, N ≠ k) (hNM : N < M)
+    (hz : ContDiffAt ℝ M z 0) (hlim : Tendsto (fun w => z w / w ^ N) (𝓝[>] 0) (𝓝 C)) : C = 0
+## DSS.EchoFreeLiftConv.lift_isLift
+theorem lift_isLift {n N a x₁ : ℝ} {χ : ℝ → ℝ} (hn : 1 < n) (hN : n / 2 < N)
+    (hv : ValidCenter n N a x₁ χ) (hg : ∀ y ∈ Ioc 1 (yc n a x₁), 0 < gg y (χ y)) :
+    ∃ xc : ℝ, ∃ Y : ℝ → ℝ, ∃ b c p m : ℝ → ℝ, IsLift n a x₁ χ xc Y b c p m
+## DSS.EchoFreeLiftConv.converse_smooth
+theorem converse_smooth {n N a x₁ xc : ℝ} {χ Y : ℝ → ℝ} {b c p m : ℝ → ℝ} {K : ℕ}
+    (hn : 1 < n) (hN : n / 2 < N) (hN1 : 1 < N) (hint : ∀ k : ℕ, N ≠ k)
+    (hv : ValidCenter n N a x₁ χ) (hg : ∀ y ∈ Ioc 1 (yc n a x₁), 0 < gg y (χ y))
+    (hL : IsLift n a x₁ χ xc Y b c p m) (hK : N < K)
+    {ε : ℝ} (hε : 0 < ε) {pe ce : ℝ → ℝ} (hpe : ContDiffAt ℝ K pe xc) (hce : ContDiffAt ℝ K ce xc)
+    (hpx : ∀ x ∈ Ioo (xc - ε) xc, pe x = p x) (hcx : ∀ x ∈ Ioo (xc - ε) xc, ce x = c x) :
+    Cc n N = 0
+## DSS.EchoFreeLiftConv.smooth_extension_of_Cc_zero
+theorem smooth_extension_of_Cc_zero {n N a x₁ xc : ℝ} {χ Y : ℝ → ℝ} {b c p m : ℝ → ℝ}
+    (hn : 1 < n) (hN : n / 2 < N) (hN1 : 1 < N) (hint : ∀ k : ℕ, N ≠ k)
+    (hv : ValidCenter n N a x₁ χ) (hg : ∀ y ∈ Ioc 1 (yc n a x₁), 0 < gg y (χ y))
+    (hL : IsLift n a x₁ χ xc Y b c p m) (hC : Cc n N = 0) :
+    ∃ ε : ℝ, 0 < ε ∧ ∃ pe ce : ℝ → ℝ, ContDiffAt ℝ ∞ pe xc ∧ ContDiffAt ℝ ∞ ce xc ∧
+      ∀ x ∈ Ioo (xc - ε) xc, pe x = p x ∧ ce x = c x
+## DSS.EchoFreeLiftConv.smooth_iff_Cc_zero
+theorem smooth_iff_Cc_zero {n N a x₁ xc : ℝ} {χ Y : ℝ → ℝ} {b c p m : ℝ → ℝ}
+    (hn : 1 < n) (hN : n / 2 < N) (hN1 : 1 < N) (hint : ∀ k : ℕ, N ≠ k)
+    (hv : ValidCenter n N a x₁ χ) (hg : ∀ y ∈ Ioc 1 (yc n a x₁), 0 < gg y (χ y))
+    (hL : IsLift n a x₁ χ xc Y b c p m) :
+    Cc n N = 0 ↔ ∃ K : ℕ, N < K ∧ ∃ ε : ℝ, 0 < ε ∧ ∃ pe ce : ℝ → ℝ, ContDiffAt ℝ K pe xc ∧ ContDiffAt ℝ K ce xc ∧
+      ∀ x ∈ Ioo (xc - ε) xc, pe x = p x ∧ ce x = c x
+## DSS.EchoFreeLiftThm.coneSolution_of_Cc_zero
+theorem coneSolution_of_Cc_zero {n N : ℝ} (hn : 1 < n) (hN : n / 2 < N) (hN1 : 1 < N) (hint : ∀ k : ℕ, N ≠ k)
+    (hC : Cc n N = 0) : ConeSolution n N
+## DSS.EchoFreeLiftThm.theorem1_in_x
+theorem theorem1_in_x {n : ℝ} {k₀ : ℕ} (h1 : 1 < n) (h4 : n < 4) (hk1 : 1 < k₀) (hk : 2 / (4 - n) < k₀) :
+    ∃ N : ℕ → ℝ, StrictMono N ∧ Tendsto N atTop atTop ∧
+      ∀ j : ℕ, ((k₀ + j : ℕ) : ℝ) < N j ∧ N j < ((k₀ + j : ℕ) : ℝ) + 1 ∧ ConeSolution n (N j)
