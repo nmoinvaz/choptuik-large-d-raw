@@ -21,3 +21,19 @@ reach_noback	2026-12-26 08:50:16	175	1.59	1	second_box_reach_361.py in/centre_36
 point_20002	2026-12-26 07:33:27	5832	5.75	1	nk_point.py fc/c3_1.json 20002 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=161 --dN=80 --dL=130
 reach	2026-12-26 08:53:43	3107	1.86	0	second_box_reach_361.py in/centre_36_m131.json fr/n2.json fr/n1.json fr/n0.json fr/e1m3.json fr/e2m3.json 90 41 --high0=0.6519 --Jc=130 --Mc=121 --rho=1/36 --M2=41 --dN=80 --dL=130
 tol_test	2026-12-26 09:46:27	933	1.85	0	C:/Users/nathan/Source/out-361s2box/prog/tol_test.py fc/c3_1.json 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=41 --dN=80 --dL=130
+tol_test_1e4	2026-12-26 10:02:27	1014	1.85	0	C:/Users/nathan/Source/out-361s2box/prog/tol_test.py fc/c10002.json 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=41 --dN=80 --dL=130
+tol_check	2026-12-26 10:19:22	29	0.16	0	nk_point_tol_check.py bits/c0.json 20 11 --Jc=30 --Mc=23 --M2=31 --dN=30 --dL=24
+tol_check_loose	2026-12-26 10:19:50	26	0.16	1	nk_point_tol_check.py bits/c0.json 20 11 --Jc=30 --Mc=23 --M2=31 --dN=30 --dL=24 --mutate=loose
+reach_tol	2026-12-26 10:20:16	3965	1.86	0	second_box_reach_361.py in/centre_36_m131.json fr/n2.json fr/n1.json fr/n0.json fr/e1m3.json fr/e2m3.json 90 41 --high0=0.6519 --Jc=130 --Mc=121 --rho=1/36 --M2=41 --dN=80 --dL=130 --tol=1e-14
+point_20002_tol	2026-12-26 09:47:05	8982	5.74	1	nk_point.py fc/c3_1.json 20002 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=161 --dN=80 --dL=130 --tol=1e-14
+errv_check	2026-12-26 12:18:19	72	0.15	0	nk_point_errv_check.py bits/c0.json 20 11 --Jc=30 --Mc=23 --M2=31 --dN=30 --dL=24
+errv_short	2026-12-26 12:19:31	52	0.15	1	nk_point_errv_check.py bits/c0.json 20 11 --Jc=30 --Mc=23 --M2=31 --dN=30 --dL=24 --mutate=short
+errv_small	2026-12-26 12:20:23	71	0.15	1	nk_point_errv_check.py bits/c0.json 20 11 --Jc=30 --Mc=23 --M2=31 --dN=30 --dL=24 --mutate=small
+errv20002	2026-12-26 12:22:01	5	0.06	1	nk_point_errv_check.py fc/c3_1.json 6 5 --Jc=20 --Mc=15 --M2=9 --dN=10 --dL=8 --rho=1/36
+errv20002_tight	2026-12-26 12:22:06	5	0.06	1	nk_point_errv_check.py fc/c3_1.json 6 5 --Jc=20 --Mc=15 --M2=9 --dN=10 --dL=8 --rho=1/36 --mutate=tight
+errv20002	2026-12-26 12:22:16	28	0.07	0	nk_point_errv_check.py fc/c3_1.json 6 5 --Jc=30 --Mc=23 --M2=9 --dN=40 --dL=30 --N1=12 --Lm=11 --rho=1/36
+errv20002_tight	2026-12-26 12:22:44	29	0.07	0	nk_point_errv_check.py fc/c3_1.json 6 5 --Jc=30 --Mc=23 --M2=9 --dN=40 --dL=30 --N1=12 --Lm=11 --rho=1/36 --mutate=tight
+errv20002	2026-12-26 12:22:54	30	0.07	0	nk_point_errv_check.py fc/c3_1.json 6 5 --Jc=30 --Mc=23 --M2=9 --dN=40 --dL=30 --N1=12 --Lm=11 --rho=1/36
+errv20002_tight	2026-12-26 12:23:23	27	0.07	1	nk_point_errv_check.py fc/c3_1.json 6 5 --Jc=30 --Mc=23 --M2=9 --dN=40 --dL=30 --N1=12 --Lm=11 --rho=1/36 --mutate=tight
+errv20002_short	2026-12-26 12:24:01	29	0.07	1	nk_point_errv_check.py fc/c3_1.json 6 5 --Jc=30 --Mc=23 --M2=9 --dN=40 --dL=30 --N1=12 --Lm=11 --rho=1/36 --mutate=short
+errv20002_small	2026-12-26 12:24:30	27	0.07	1	nk_point_errv_check.py fc/c3_1.json 6 5 --Jc=30 --Mc=23 --M2=9 --dN=40 --dL=30 --N1=12 --Lm=11 --rho=1/36 --mutate=small

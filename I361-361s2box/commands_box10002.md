@@ -12,12 +12,15 @@ K = 9 nodes, N = 27 samples, block (90, 41). Nothing here has closed yet. The fo
   (sha256 `5981245316894f4e0f1d6ef59bf104021eced83925287a1d93ba2d321214f731`).
 
 ```bash
-OPT="--rho=1/36 --Jc=130 --Mc=121 --M2=161 --dN=80 --dL=130 --xsum=small --ell=3,5,8,12,16,20,25,30,35 --tol=1e-14"
+OPT="--rho=1/36 --Jc=130 --Mc=121 --M2=161 --dN=80 --dL=130 --xsum=small --ell=3,5,8,12,16,20,25,30,35 --tol=1e-14 --errv=weighted"
 DIR=box10002; mkdir -p $DIR
 ```
 
 `--tol=1e-14` is needed by the samples, the join and the controls: at the default 2e-9 the columns of a sample are about 45
 and nothing closes (`logs/point_20002.log`, `logs/tol_test.log`). Inverses formed at the default are good.
+
+`--errv=weighted` (commit b58842676 or later) is needed too: without it a constant of 1.8 sits on every column
+(`logs/point_20002_tol.log`). The join takes the section 12 center and its radius, see the note.
 
 ## 1. Centres: 9 independent jobs, about 20 min each at one thread, 1.6 GB
 
