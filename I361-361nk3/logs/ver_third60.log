@@ -1,0 +1,34 @@
+# bn: start 2026-12-25 23:42:09 UTC, pid 8104: third_361_run.py verify center/third_56.json --blk=60,31,30 --kappa=5,6,16 --keep=keep/t60 --out=logs/ver_third60.json
+  dd: DF formed (157 s, peak 2.35 GB, 23:46:34 UTC)
+  dd: refined inverse read (157 s, peak 2.35 GB, 23:46:34 UTC)
+  dd: largest column of I - A DF with A as read 7.078e-07 (211 s, peak 2.52 GB, 23:47:28 UTC)
+  dd: column norms of I - A DF and their bounds (214 s, peak 2.52 GB, 23:47:31 UTC)
+  dd: block bounded: rounding part 8.867719e-03 (214 s, peak 2.52 GB, 23:47:31 UTC)
+  dd: block 1.353812 (1293 s, peak 2.52 GB, 00:05:30 UTC)
+  dd: win_Y 56314064948257.000000  win_c 31843855673060.289062 (1988 s, peak 2.52 GB, 00:17:05 UTC)
+  dd: farj_Y 0.529071  farj_c 0.456665  farm_Y 0.714737  farm_c 0.701304  Z 56314064948257.000000 (1988 s, peak 2.52 GB, 00:17:05 UTC)
+python-flint 0.9.0, FLINT 3.6.0, block j<=60 |mu|<=31 |nu|<=30 (n = 3844), kappa (5.0, 6.0, 16.0), Jw 130, Mw 1000, mutate None
+  block   1.353812
+  win_Y   56314064948257.000000
+  win_c   31843855673060.289062
+  farj_Y  0.529071
+  farj_c  0.456665
+  farm_Y  0.714737
+  farm_c  0.701304
+  Z       56314064948257.000000
+  Y0 8.5743e-23  |A|op 5.1705e+17
+  the radii polynomial FAILS: Z >= 1 or no radius
+  dd check, representative 0 (complex index 15): |R - R_exact| 3.971e-09, bound 4.189e-04, |R| 2.319e-09
+  dd check, representative 923 (complex index 1828): |R - R_exact| 7.074e-10, bound 2.866e-03, |R| 4.314e-10
+  dd check, representative 976 (complex index 1967): |R - R_exact| 1.429e-08, bound 1.064e-03, |R| 7.617e-09
+  dd check, representative 999 (complex index 1991): |R - R_exact| 7.427e-09, bound 7.602e-04, |R| 4.203e-09
+  dd check, representative 1474 (complex index 2926): |R - R_exact| 1.440e-08, bound 8.812e-03, |R| 6.661e-08
+  dd check, representative 1571 (complex index 3111): |R - R_exact| 1.975e-08, bound 8.868e-03, |R| 3.344e-08
+  dd check, representative 1952 (complex index 3843): |R - R_exact| 4.525e-09, bound 4.655e-05, |R| 2.476e-09
+  dd: |I - A DF| with the float64 inverse 7.078e-07, with A as used 7.078e-07; bound of what it misses 8.868e-03
+  dd: rounding part (largest column) 8.868e-03, max v 5.170e+17, peak 2.52 GB
+  dd check passes (largest difference/bound 9.722e-05)
+Delta: no enclosure, the radii polynomial did not close
+DOES NOT CLOSE
+# bn: exit 1
+# bn: end 2026-12-26 00:17:59 UTC, wall 2149 s, peak working set 2.52 GB, peak commit 2.58 GB

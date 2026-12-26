@@ -1,0 +1,16 @@
+# bn: start 2026-12-25 21:25:18 UTC, pid 6952: second_forecast_361.py center/ns64_trim_1e-20.json --blk=100,101,100 --kappa=5,4,16 --Jw=130 --Mw=300 --vfile=v/merged_64.npz --fill=2 --detail=1
+v from v/merged_64.npz: fill 2, max 2.69e+18
+  leaving block, worst Y column j 0 mu -101: Y->Y 0.0001756, Y->c 0.1873
+   by j: 0:0.187 1:0.102 5:0.038 20:0.015 45:0.013 60:0.014 80:0.016 85:0.016 88:0.016 90:0.017
+  leaving block, worst c column j 100 mu 0: c->Y by Z 0.08452, c->Y by Y 0.5082, c->c 0.0247
+   by j: 0:0.113 1:0.072 5:0.039 20:0.029 45:0.034 60:0.038 80:0.043 85:0.044 88:0.045 90:0.046
+  window, worst Y column j 101 mu 1: 78.91
+   its parts: Y->Y 78.89, Y->c 0.01928
+   by j (columns past the block's j): 101:78.9 102:0.662 103:0.656 104:0.649 105:0.643 ; by |mu| past the block (j <= JB): 102:0 103:1.01 104:0 105:0.808 106:0 107:0.78
+  window, worst c column j 101 mu 2: 31.98
+   its parts: c->Y by Z 0.04249, c->Y by Y 31.93, c->c 0.007644
+   by j (columns past the block's j): 101:32 102:0.534 103:0.529 104:0.523 105:0.519 ; by |mu| past the block (j <= JB): 101:0 102:28.6 103:0 104:18.3 105:0 106:15.3
+forecast block 100,101,100 kappa 5.0,4.0,16.0 Jw 130 Mw 300 v 2.69e+18 (139 s)
+  leave 0.6174  leave_Y 0.1875  leave_c 0.6174  win_Y 78.91  win_c 31.98  farj_Y 0.5205  farj_c 0.4213  farm_Y 0.5966  farm_Y_cc 0.3746  farm_c 1.214  farm_c_cc 0.4834
+# bn: exit 1
+# bn: end 2026-12-25 21:27:43 UTC, wall 144 s, peak working set 0.14 GB, peak commit 0.12 GB

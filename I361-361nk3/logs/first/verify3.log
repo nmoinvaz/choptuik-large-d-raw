@@ -1,0 +1,36 @@
+# bn: start 2026-12-25 22:54:02 UTC, pid 15168: third_361_run.py verify first/first_ns.json --blk=50,41,40 --kappa=4,4,16 --keep=first/keep --delta=1.6438937451253575
+  dd: DF formed (137 s, peak 1.58 GB, 22:57:04 UTC)
+  dd: refined inverse read (137 s, peak 1.58 GB, 22:57:05 UTC)
+  dd: largest column of I - A DF with A as read 2.577e-08 (207 s, peak 2.32 GB, 22:58:14 UTC)
+  dd: column norms of I - A DF and their bounds (210 s, peak 2.32 GB, 22:58:17 UTC)
+  dd: block bounded: rounding part 2.577319e-08 (210 s, peak 2.32 GB, 22:58:17 UTC)
+  dd: block 0.710176 (563 s, peak 2.32 GB, 23:04:11 UTC)
+  dd: win_Y 0.801164  win_c 0.763368 (903 s, peak 2.32 GB, 23:09:51 UTC)
+  dd: farj_Y 0.254419  farj_c 0.144475  farm_Y 0.659140  farm_c 0.594665  Z 0.801164 (903 s, peak 2.32 GB, 23:09:51 UTC)
+python-flint 0.9.0, FLINT 3.6.0, block j<=50 |mu|<=41 |nu|<=40 (n = 4234), kappa (4.0, 4.0, 16.0), Jw 130, Mw 1000, mutate None
+  block   0.710176
+  win_Y   0.801164
+  win_c   0.763368
+  farj_Y  0.254419
+  farj_c  0.144475
+  farm_Y  0.659140
+  farm_c  0.594665
+  Z       0.801164
+  Y0 7.2754e-15  |A|op 3.1191e+06
+  radii polynomial holds on [3.7584e-14, 8.9125e-11] (the zero is within 3.758e-14 of the center, unique within 8.913e-11)
+  original problem: unique within |Y - Ybar|_1 + |omega - wbar| <= 3.1332e-12
+  omega in 3.8221359049580501 +- 3.76e-14, Delta = 2 pi / omega in [1.6438937451254 +/- 5.87e-14]
+  dd check, representative 0 (complex index 20): |R - R_exact| 1.268e-19, bound 3.462e-15, |R| 8.645e-13
+  dd check, representative 1013 (complex index 2031): |R - R_exact| 1.906e-24, bound 2.039e-15, |R| 4.121e-16
+  dd check, representative 1071 (complex index 2162): |R - R_exact| 1.048e-19, bound 3.074e-15, |R| 1.528e-11
+  dd check, representative 1096 (complex index 2199): |R - R_exact| 6.538e-20, bound 3.222e-15, |R| 8.698e-12
+  dd check, representative 1407 (complex index 2818): |R - R_exact| 1.004e-19, bound 4.347e-15, |R| 2.577e-08
+  dd check, representative 1618 (complex index 3227): |R - R_exact| 4.205e-20, bound 5.126e-15, |R| 3.328e-10
+  dd check, representative 2142 (complex index 4233): |R - R_exact| 6.405e-20, bound 1.320e-15, |R| 2.789e-12
+  dd: |I - A DF| with the float64 inverse 2.577e-08, with A as used 2.577e-08; bound of what it misses 8.211e-15
+  dd: rounding part (largest column) 2.577e-08, max v 3.119e+06, peak 2.32 GB
+  dd check passes (largest difference/bound 4.854e-05)
+Delta = [1.6438937451254 +/- 5.87e-14]; distance from 1.6438937451253575 at most 1.616e-14 (limit 1e-7): ok
+CLOSES
+# bn: exit 0
+# bn: end 2026-12-25 23:10:26 UTC, wall 984 s, peak working set 2.32 GB, peak commit 2.35 GB
