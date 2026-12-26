@@ -1,0 +1,15 @@
+D 10 M 17 J 330 a 0.09: exit 1, 4 steps, 84 s
+Traceback (most recent call last):
+  File "/Users/nathan/Source/out-1326serlow/bin/probe_a.py", line 9, in <module>
+    g = S.load(start, M, J, a)
+  File "/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/series_low.py", line 47, in load
+    M0, J0, a0, w, Y, Z = L.read(path)
+                          ~~~~~~^^^^^^
+  File "/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/ladder_n.py", line 20, in read
+    t = open(p).read().split(); M, J, a = int(t[0]), int(t[1]), float(t[2]); K = (M + 1) // 2; x = np.array(t[4:], float).reshape(J + 1, 2, K, 2)
+        ~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'junk/probe_D10_M17_J330_a0.09.txt'
+D 10 M 17 J 330 a 0.07: exit 0, 4 steps, 40 s, Delta 3.911730160716
+D 10 M 17 J 410 a 0.07: exit 0, 4 steps, 61 s, Delta 3.910225556007
+D 10 M 17 J 330 a 0.08: exit 0, 4 steps, 42 s, Delta 3.910163715553
+D 10 M 17 J 410 a 0.08: exit 0, 4 steps, 63 s, Delta 3.910284377092

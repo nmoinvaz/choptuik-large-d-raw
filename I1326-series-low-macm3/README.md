@@ -8,3 +8,7 @@ each power re and im of the odd harmonics of Y and Z). walk.jsonl: one record a 
 logs/: the walks. junk/: probes at D 16 with a = 0.1 that
 went to a false branch. The M 17 start states that another agent made (guesses only, 58 MB) are not copied: any state
 here restarts the walk.
+
+Which states of solution 3 to use: a D counts when its walk.jsonl record has |M_step| and |J_step| below 1e-6. The
+accurate state is then the last of the record's "states" (M 41, largest J). A state of a D with no such record is not
+checked in J.
