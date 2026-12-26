@@ -11,3 +11,5 @@ surface-laptop-4. https://github.com/nmoinvaz/choptuik-large-d/issues/361
 - `planted/`: a planted box record for `nk_box_join_point.py`. `scripts/`: one-off probes and the job runner.
 
 Code: branch `wip/i361-second-box` of the main repository.
+- `box10002/`: samples 4, 5, 22 and 24 of 27 of the box [0, 1/10000], made here with `1b30b671c`, fingerprint
+  `b8665a82f5ca919a` (`logs/box_s*.log`, jobs `scripts/j_box*.txt`, fingerprint `scripts/tag.py`).
