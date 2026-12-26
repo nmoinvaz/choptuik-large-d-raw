@@ -14,3 +14,9 @@ series_low.py. dd/: check.py (one solve from a neighbor's state) and its logs: D
 and the D 10 and D 11 states of the earlier build. walk.jsonl holds the redone D 11 point.
 
 rt/: RT starts made from the series states by solver/rt/series_to_rt.py of wip/i1326-lowd-speed (14c513d18). rt/start-top/ uses a copy with the lapse integrated to v = 0.98 (src.diff; 0.97 stops short of the light cone below D 10).
+
+- `rt/floor/`: the converter's harmonic floor against the lapse top and the grid in time (`floor_table.csv`, `floor_table.sh TOP GRID`
+  runs, `floor_rows.py` per output row). The converter used there is `src` with `series_to_grid.py`'s `top=0.97` replaced by the
+  environment variable `LAPSE_TOP`. `D*_b106.log`: the last map in 106 bits.
+- `rt/start-dd/`: starts whose last map ran in 106 bits.
+- `dd/record.py` appends a `walk.jsonl` record from states solved by `dd/check.py`; `dd/atest.py` solves at another a.
