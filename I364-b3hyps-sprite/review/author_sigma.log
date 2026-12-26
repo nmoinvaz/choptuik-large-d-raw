@@ -1,0 +1,9 @@
+PASS P1 planted, 4 random matrices: brute force - true sigma <= 0.0e+00, the semi-axis sum below the true sigma by up to 1.5e-02 (it must not exceed it: 7.1e-10)
+PASS P2 sigma_min over t in [0, 1] in balls (200 intervals): 0.81309 >= 0.806 (review: 0.806 balls, 0.813 float64)
+PASS P3 sigma_t at t = 0, .25, .5, .75, 1: balls (semi-axis sum) / true norm / search: 1.00000/1.00000/1.00000, 0.93855/0.93881/0.93881, 0.88964/0.89008/0.89008, 0.84880/0.84936/0.84936, 0.81348/0.81412/0.81412
+   true sigma_min over a fine t grid (float64): 0.81412
+PASS P4 ||V|| = 1.399113933, ||V^-1|| = 1.660151922 (records 1.399113936, 1.660151935); ||V_+|| = 1.399114
+   slow-start term of the exact R~ (not in the flow's matrix): d_start = 1.344e-04, in the k frame 6.31e-04
+   mu = 0.23352, (1 - mu) sigma_min = 0.62322; ln n0 (degree) = 101.541 with ||V||, 101.541 with ||V_+||; the review's 101.55 / 101.65
+PASS P5 ln n0 with the tail and the exact constant: 101.541, inside (101.5, 102.5)
+   Q: ln n0 of b7_M3.py's test (row sum, flow only, rho_R = 0.7586): 102.488

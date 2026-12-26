@@ -1,0 +1,48 @@
+fe18ea5d5e9aa8aae4fd8bad665d3bfab6969e41f7ad2278526a6dd4f33488b4  /Users/nathan/Worktrees/choptuik-large-d/merge-b3-hyps/solver/proof/b3_hyps_review.py
+fe18ea5d5e9aa8aae4fd8bad665d3bfab6969e41f7ad2278526a6dd4f33488b4  /home/sprite/whypsrev/solver/proof/b3_hyps_review.py
+descent rc 0 traceback 0 | 
+intlemma rc 0 traceback 0 | 
+n0 rc 0 traceback 0 | 
+sym rc 0 traceback 0 | PASS Y4 control: at a complex z the commutation fails (1.3e+08), so the label needs the real axis (it lives there)
+intlemma_--mutate_qlow rc 1 traceback 0 | FAIL I1 int_0^z e^(-1/2t) t^q dt / (2 z^(q+2) e^(-1/2z)) <= 1 for q in -3..-2.5, z in 1e-4..5: largest ratio 11.000000
+sigma_--mutate_entry rc 1 traceback 0 | FAIL S1 stored M_f has M[-a,-b] = conj M[a,b]: 2.83e-01 (entry radii 1.5e-07 to 1.7e-06)
+sigma rc 0 traceback 0 | 
+sigma_--mutate_gap rc 1 traceback 0 | FAIL S4 the author's 200 t-balls arb(mid, rad) from doubles cover [0, 1] with no gap (gaps found: 1)
+descent_--mutate_scale rc 1 traceback 0 | FAIL D1 each stage: (S1) closes at its n1 and the three boundary bounds stay below half the ball over [e^100, e^n1]
+descent_--mutate_n1 rc 1 traceback 0 | FAIL D1 each stage: (S1) closes at its n1 and the three boundary bounds stay below half the ball over [e^100, e^n1]
+intlemma_--mutate_q rc 1 traceback 0 | FAIL I3 my A, psi_P, psi_C bounds equal the author's to 0.5 %: ratios 1.00000, 13679.42273, 1.00000
+n0_--mutate_sigma rc 1 traceback 0 | FAIL N2 the second reader's scan (sigma 0.8059) with the new L: 101.18, my continuous value with sigma 0.95000: 101.007 (the scan's sigma is lower, so
+n0_--mutate_tail rc 1 traceback 0 | FAIL N2 the second reader's scan (sigma 0.8059) with the new L: 101.18, my continuous value with sigma 0.81191: 100.898 (the scan's sigma is lower, so
+sigma_--mutate_planted rc 1 traceback 0 | FAIL S0 planted: 1/||R^-1|| (support function) against a brute-force minimum of |Rx|/|x| on 4 random maps: gap 4.5e-02
+sigma_--mutate_norm rc 1 traceback 0 | FAIL S3 sigma_min (own, balls) 0.81681 > 0.806 and below the true float64 minimum 0.81412
+sym_--mutate_noreflect rc 1 traceback 0 | FAIL Y1 f(sigma Y, zbar) = sigma f(Y, z) at 8 new complex states, f_0 and f_eps: 1.9e+04
+sym_--mutate_evensign rc 1 traceback 0 | FAIL Y1 f(sigma Y, zbar) = sigma f(Y, z) at 8 new complex states, f_0 and f_eps: 8.3e+02
+sym_--mutate_entry rc 1 traceback 0 | FAIL Y3 sigma G = G sigma (0.0e+00) and sigma commutes with z^-G for real z: 6.4e+02; for z = 0.003 e^(0.5i) it does not: 1.3e+08
+16:09
+== sigma
+PASS S4 the author's 200 t-balls arb(mid, rad) from doubles cover [0, 1] with no gap (gaps found: 0)
+   eps_L = 0.100534 (= exp(int_0^z_s g) - 1, int_g = 0.095796: 0.100534)
+PASS S5 eps_L = exp(int g) - 1 for the record's int g
+all checks passed
+== intlemma
+   nu = 1: l0 8.2989e-07 rest 2.3977e-07 (rest/l0 = 0.289); l~ flow 1.5493e-06, with tail 1.6809e-06
+   nu = 3: l0 2.2571e-06 rest 5.7080e-07 (rest/l0 = 0.253); l~ flow 4.1324e-06, with tail 4.4905e-06
+PASS I4 l~ = l0 (1 + ||R~||) + rest with ||R~|| = 0.5779 (flow), 0.7366 (tail): the author's rows reproduce
+all checks passed
+== n0
+PASS N2 the second reader's scan (sigma 0.8059) with the new L: 101.18, my continuous value with sigma 0.81191: 101.165 (the scan's sigma is lower, so it must not be below mine)
+PASS N3 the new constants lower ln n0: 101.543 -> 101.165
+PASS N4 ln n0 stays above 100 + 0.5: the chain's records are certified from ln n = 100 (H2's chain, region), so ln n0 = max(100, degree, Krawczyk) = 101.16
+all checks passed
+== descent
+PASS D3 R_1 inside R_2 inside R_3 (g_i(theta) increases with i on [0, alpha])
+   max g/D-edge of stage 3 over theta: 0.9993 (record `region`: 0.9879; the s1 tiling: 0.9993)
+PASS D4 stage 3 lies in lemma S's domain with ratio 0.9993 < 1 (the `region` record's cells stop at g(theta_2) and miss it: 0.9879)
+all checks passed
+== sym
+PASS Y2 the second symmetry (-P, -Phi, C, vt) is also a symmetry of f: 1.4e-37, so the equations alone do not fix sigma
+PASS Y3 sigma G = G sigma (0.0e+00) and sigma commutes with z^-G for real z: 4.2e-09; for z = 0.003 e^(0.5i) it does not: 1.3e+08
+PASS Y4 control: at a complex z the commutation fails (1.3e+08), so the label needs the real axis (it lives there)
+all checks passed
+
+[exited with code 0]

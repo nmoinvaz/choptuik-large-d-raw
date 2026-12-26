@@ -1,0 +1,15 @@
+b3_hyps_check.py sym -> exit 0
+b3_hyps_check.py sym --mutate=noreflect -> exit 1
+b3_hyps_check.py sym --mutate=sign -> exit 1
+b3_hyps_check.py sym --mutate=entry -> exit 1
+b3_hyps_check.py sigma --ell=/home/sprite/out364hyps/ell.json -> exit 0
+b3_hyps_check.py sigma --mutate=entry -> exit 1
+b3_hyps_check.py sigma --mutate=tail -> exit 1
+b3_hyps_check.py s1 --json=/home/sprite/out364hyps/s1.json -> exit 0
+b3_hyps_check.py s1 --nth=16 --nr=2 --mutate=stiff -> exit 1
+b3_hyps_check.py s1 --nth=16 --nr=2 --mutate=ball -> exit 1
+b3_hyps_check.py ell --json=/home/sprite/out364hyps/ell.json -> exit 0
+b3_hyps_check.py ell --mutate=rho -> exit 1
+b3_hyps_check.py delta -> exit 0
+b3_hyps_check.py delta --mutate=dphi -> exit 1
+b3_hyps_check.py delta --mutate=kphi -> exit 1
