@@ -1,0 +1,32 @@
+ok   [comb s2 Jp1 Jm1] product |fg|_w/(|f|_w |g|_w) = 1.3636 <= K 1.7453 (sharp 1.7453, proved 6.503)
+ok   [comb s2 Jp1 Jm1] |exp(a)|_* = 1.74555 <= K - 1 + e^|a|_* = 1.77796 (|a|_* 3.22e-02)
+FAIL [comb s2 Jp1 Jm1] |u h|_w = 4.00000 <= sg_0 |h|_w = 1.00000
+ok   [comb s2 Jp3 Jm2] product |fg|_w/(|f|_w |g|_w) = 1.8600 <= K 2.9237 (sharp 2.9237, proved 10.103)
+ok   [comb s2 Jp3 Jm2] |exp(a)|_* = 2.92377 <= K - 1 + e^|a|_* = 2.94423 (|a|_* 2.03e-02)
+FAIL [comb s2 Jp3 Jm2] |u h|_w = 1.77778 <= sg_0 |h|_w = 1.00000
+ok   [pe s2 Jp3 sigma0.3] product |fg|_w/(|f|_w |g|_w) = 3.3672 <= K 14.4404 (sharp 14.4404, proved 13.280)
+ok   [pe s2 Jp3 sigma0.3] |exp(a)|_* = 14.44056 <= K - 1 + e^|a|_* = 14.51708 (|a|_* 7.39e-02)
+FAIL [pe s2 Jp3 sigma0.3] |u h|_w = 1.77778 <= sg_0 |h|_w = 1.00000
+ok   [stored centre cut to 3 powers and 3 harmonics, J0 90] harmonic cut L 36 is exact: edge 3.9e-16
+ok   [stored centre cut to 3 powers and 3 harmonics, J0 90] Lemma 1: |(1 - L)^-1|_w = 1.1464 <= exp(r sg0 (M_s(E; 0) + K |E' - E|_w)/2) = 2.4265
+ok   [stored centre cut to 3 powers and 3 harmonics, J0 90] Lemma 1: errors E 1.45e-04 c 1.50e-05 Z 1.53e-04 P 1.30e-06 <= eps 4.44e-04 5.27e-05 1.62e-02 2.80e-04
+ok   [stored centre cut to 3 powers and 3 harmonics, J0 90] Lemma 3 (j = 0): |dPhi|_w on 98 unit vectors = 5.2272 <= near bound 32.1061
+ok   [stored centre cut to 3 powers and 3 harmonics, J0 90] Lemma 9 system at S 8.9e-03: |dE| 3.69e-02 |dc| 3.64e-04 |dZ| 8.89e-02 |dP| 3.93e-02 |dPhi| 1.98e-02; majorants 1.07e-01, 2.74e-03, 1.51e+00, 1.01e-01, g(S) - g(0) 5.75e-01
+ok   [stored centre cut to 3 powers and 3 harmonics, J0 90] Lemma 9: |D2 Phi(x + v)[a, b]|_* = 3.348e-03 <= Z2~ 3.262e+02 (radius 8.9e-02, a_dag 1)
+ok   [random centre, J0 6] harmonic cut L 36 is exact: edge 1.5e-18
+ok   [random centre, J0 6] Lemma 1: |(1 - L)^-1|_w = 1.0027 <= exp(r sg0 (M_s(E; 0) + K |E' - E|_w)/2) = 1.0853
+ok   [random centre, J0 6] Lemma 1: errors E 6.93e-04 c 6.01e-05 Z 6.13e-04 P 8.92e-08 <= eps 7.52e-04 8.03e-05 8.56e-03 3.82e-06
+ok   [random centre, J0 6] Lemma 3 (j = 0): |dPhi|_w on 98 unit vectors = 3.2291 <= near bound 6.7656
+ok   [random centre, J0 6] Lemma 9 system at S 6.4e-04: |dE| 2.53e-05 |dc| 2.46e-07 |dZ| 4.88e-03 |dP| 2.70e-05 |dPhi| 8.43e-04; majorants 1.01e-04, 2.76e-06, 1.66e-02, 1.01e-04, g(S) - g(0) 4.54e-03
+ok   [random centre, J0 6] Lemma 9: |D2 Phi(x + v)[a, b]|_* = 7.404e-05 <= Z2~ 5.589e+00 (radius 6.4e-03, a_dag 1)
+ok   two channels, block limit: 2 Q_a = 1161.9 against the sum norm Z2 = 1160.5
+ok   two channels, far limit: 2 Q_b/rho^2 = 3387.7 against K Z2~ without omega = 3376.5 (rho 40; the block input still adds a little)
+ok   strip sigma 0.2: block rows of far-harmonic inputs |.|_w = 1.791e-03 <= Op_sigma e^(-sigma (nu1 + 1 - M)) = 7.334e+00 (Op 36.325)
+ok   strip sigma 0.5: block rows of far-harmonic inputs |.|_w = 1.791e-03 <= Op_sigma e^(-sigma (nu1 + 1 - M)) = 2.596e+00 (Op 141.762)
+skip strip sigma 1.0: Op_sigma has no root
+skip strip sigma 1.5: Op_sigma has no root
+skip strip sigma 2.0: Op_sigma has no root
+skip strip sigma 3.0: Op_sigma has no root
+ok   D2 entrywise majorant holds (True, worst excess 3.0e-15); far-harmonic columns: measured |T|_w 2.582e-01 <= sqrt(C R) = 1.084e+00 (C 1.122e+00, R 1.048e+00)
+ok   the strip bound is finite at 2 of 6 weights
+ok   column l2 norm 0.316 is not the operator norm 0.990 of convolution with 10 taps 1/10
