@@ -1,0 +1,15 @@
+D 9.4 M 17 J 410 a 0.09: exit 1, 1 steps, 39 s
+it 0  |R| 2.88e+18  step 1.97e+17  center 3.99e+01  d omega -2.12e+01  7 eliminations over 127 decades, 12.1 s  A 3.588935024183063  omega 1.423406018784951
+a part reaches 2.2e+31 in one row: too large for IL 2, GROW 60
+Traceback (most recent call last):
+  File "/Users/nathan/Source/out-1326serlow/bin/probe_a.py", line 9, in <module>
+    g = S.load(start, M, J, a)
+  File "/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/series_low.py", line 57, in load
+    M0, J0, a0, w, Y, Z = L.read(path)
+                          ~~~~~~^^^^^^
+  File "/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/ladder_n.py", line 20, in read
+    t = open(p).read().split(); M, J, a = int(t[0]), int(t[1]), float(t[2]); K = (M + 1) // 2; x = np.array(t[4:], float).reshape(J + 1, 2, K, 2)
+        ~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'junk/probe_D9.4_M17_J410_a0.09.txt'
+D 9.4 M 17 J 410 a 0.08: exit 0, 4 steps, 48 s, Delta 4.121993371462
+D 9.4 M 17 J 490 a 0.08: exit 0, 4 steps, 63 s, Delta 4.122088019041
