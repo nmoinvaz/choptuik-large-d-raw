@@ -11,3 +11,4 @@ F16 (12:21): 106-bit map at g320: D 9 done about 17:00, D 8.5 about 18:00, +-1.5
  Scored 14:27: F16 not scored (mpfr runs stopped for the double-double port). F19: D 10 1618 s, floor 1.8e-8, constraint 2.4e-7 (all in range); D 12 cancelled by t5.
  F22 scored (14:35): wrong. f64 constraint g256 4.7e-5, g320 4.0e-3, g384 fails (rounding grows with angles). F25: D 9 g384 dd: within 60 min; floor below 3e-7, constraint 3e-6..3e-5.
  F21 scored (14:40): wrong, K 16 to 32 moves 2.7e-9. F26: D 8.5 g320 dd over=16 map: within 90 min; floor 1e-4..3e-3, constraint above 1e-4 (the data's noise, not the sampling).
+ F27 (15:16): D 8 g320 dd over=16: within 100 min; harmonics 0..10 move more than 1e-8 from K 16 to 32 (refused), or floor above 1e-3.
