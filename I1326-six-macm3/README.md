@@ -17,7 +17,7 @@ Code: solver/inner_conv/six_*.py and ladder_newton_n.cpp on branch wip/i1326-six
 
 ## Below D 46
 
-- states/: also one state for each row of kind low (D 42 to 12 so far).  Those rows are points, not nodes of a polynomial.
+- states/: also one state for each row of kind low (D 42 to 11).  Those rows are points, not nodes of a polynomial.
 - From D 19 down the solver is the double-double build (ladder_newton_n.cpp and ladder_dd.h of commit ae7351cab, -DDDNUM),
   and the states have 35 digits.  low_run_dd.log (D 19 to 15) and low_run_dd2.log (D 14 down): two values of a, the J step and the M step at each D.
 - low_run_a.log (D 34 to 26) and low_run_b.log (D 24, 22 and the M step at D 31): the two values of a at each D from 34 down.
