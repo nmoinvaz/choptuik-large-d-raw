@@ -1,0 +1,474 @@
+review/MustFail_leancurv.lean:24:2: error: Invalid `⟨...⟩` notation: The expected type `CheckP ρ n → False` is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leancurv.lean:34:100: error: unsolved goals
+case pos
+j : ℕ
+v : Idx → ℝ
+hv : ∀ (p : Idx), 0 ≤ v p
+p : Idx
+h✝ : p.1 = j
+⊢ False
+
+case neg
+j : ℕ
+v : Idx → ℝ
+hv : ∀ (p : Idx), 0 ≤ v p
+p : Idx
+h✝ : ¬p.1 = j
+⊢ False
+review/MustFail_leancurv.lean:36:102: error: unsolved goals
+case pos
+j : ℕ
+v : Idx → ℝ
+hv : ∀ (p : Idx), 0 ≤ v p
+p : Idx
+h✝ : p.1 = j
+⊢ False
+
+case neg
+j : ℕ
+v : Idx → ℝ
+hv : ∀ (p : Idx), 0 ≤ v p
+p : Idx
+h✝ : ¬p.1 = j
+⊢ False
+review/MustFail_leancurv.lean:38:102: error: unsolved goals
+case pos
+N : ℕ
+v : Idx → ℝ
+hv : ∀ (p : Idx), 0 ≤ v p
+p : Idx
+h✝ : N < p.1
+⊢ False
+
+case neg
+N : ℕ
+v : Idx → ℝ
+hv : ∀ (p : Idx), 0 ≤ v p
+p : Idx
+h✝ : ¬N < p.1
+⊢ False
+review/MustFail_leancurv.lean:40:104: error: unsolved goals
+case pos
+N : ℕ
+v : Idx → ℝ
+hv : ∀ (p : Idx), 0 ≤ v p
+p : Idx
+h✝ : N < p.1
+⊢ False
+
+case neg
+N : ℕ
+v : Idx → ℝ
+hv : ∀ (p : Idx), 0 ≤ v p
+p : Idx
+h✝ : ¬N < p.1
+⊢ False
+review/MustFail_leancurv.lean:52:19: error: Application type mismatch: The argument
+  F
+has type
+  Bd v (∑ j ∈ Finset.range (N + 1), η j * row j + ηm * eps + (1 + gH) * (out + qe)) (H' Q - H Q)
+of sort `Prop` but is expected to have type
+  ?m.330 p
+of sort `Type ?u.202` in the application
+  Membership.mem F
+review/MustFail_leancurv.lean:118:147: error: unsolved goals
+e : ℂ
+m : ℕ
+h1 : 1 - e ≠ 0
+_h2 : 1 + e * (2 * ↑m + 1) ≠ 0
+⊢ ¬(1 - e) / (1 + e * (2 * ↑m + 1)) = (1 - e) / (1 + e * (2 * ↑m + 1))
+review/MustFail_leancurv.lean:165:2: error: Type mismatch
+  div_le_div₀
+    (mul_nonneg
+      (le_of_lt
+        (Right.add_pos_of_nonneg_of_pos
+          (mul_nonneg
+            (le_of_lt
+              (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+                (Eq.refl (Nat.ble 1 2))))
+            (Nat.cast_nonneg' m))
+          (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+            (Eq.refl (Nat.ble 1 2)))))
+      hde0)
+    hnum (mul_pos (sub_pos_of_lt he1) hpos) (mul_le_mul_of_nonneg_left hden (LT.lt.le hd1))
+has type
+  (2 * ↑m + 2) * ‖e' - ↑e‖ / ((1 - e) * ‖1 + e' * (2 * ↑m + 1)‖) ≤
+    (2 * ↑m + 2) * de / ((1 - e) * (1 + low * (2 * ↑m + 1)))
+but is expected to have type
+  ¬(2 * ↑m + 2) * ‖e' - ↑e‖ / ((1 - e) * ‖1 + e' * (2 * ↑m + 1)‖) ≤
+      (2 * ↑m + 2) * de / ((1 - e) * (1 + low * (2 * ↑m + 1)))
+review/MustFail_leancurv.lean:171:2: error: Type mismatch: After simplification, term
+  this
+ has type
+  Bd (uW r σ) (maj r n.Y (Zd r 0 1 eps n) (n.E + eps) e - maj r n.Y n.Z n.E e)
+    (Qg (↑(tp e)) (↑e) (↑ω) Y Em - Qg (↑(tp e)) (↑e) (↑ω) Y E)
+but is expected to have type
+  ¬Bd (uW r σ) (maj r n.Y (Zd r 0 1 eps n) (n.E + eps) e - maj r n.Y n.Z n.E e)
+      (Qg (↑(tp e)) (↑e) (↑ω) Y Em - Qg (↑(tp e)) (↑e) (↑ω) Y E)
+review/MustFail_leancurv.lean:176:2: error: linarith failed to find a contradiction
+gH : ℝ
+hgH : 0 ≤ gH
+D : DEnum
+S1 qe : ℝ
+hS : 0 ≤ S1
+hη : 0 ≤ D.ηm
+hout : 0 ≤ D.out
+heps : 0 ≤ D.eps
+hq : qe ≤ 2 * D.eps
+h1 : (1 + gH) * (D.out + qe) ≤ (1 + gH) * (D.out + 2 * D.eps)
+h2 : D.ηm * D.eps ≤ (1 + gH) * D.ηm * (D.out + 2 * D.eps)
+a✝ : S1 + D.ηm * D.eps + (1 + gH) * (D.out + qe) ≤ S1 * (1 + 1e-9) + (1 + gH) * (1 + D.ηm) * (D.out + 2 * D.eps)
+⊢ False
+failed
+review/MustFail_leancurv.lean:180:2: error: not a positivity goal
+review/MustFail_leancurv.lean:184:4: error: linarith failed to find a contradiction
+case pos
+low : ℝ
+N : ℕ
+h : 0 < 1 + low * (2 * ↑N + 1)
+j : ℕ
+hj : j ≤ N
+hj' : ↑j ≤ ↑N
+hl : 0 ≤ low
+a✝ : 0 < 1 + low * (2 * ↑j + 1)
+⊢ False
+failed
+review/MustFail_leancurv.lean:186:4: error: linarith failed to find a contradiction
+case neg
+low : ℝ
+N : ℕ
+h : 0 < 1 + low * (2 * ↑N + 1)
+j : ℕ
+hj : j ≤ N
+hj' : ↑j ≤ ↑N
+hl : low < 0
+a✝ : 0 < 1 + low * (2 * ↑j + 1)
+⊢ False
+failed
+review/MustFail_leancurv.lean:192:2: error: Tactic `rfl` failed: Expected the goal to be a binary relation
+
+Hint: Reflexivity tactics can only be used on goals of the form `x ~ x` or `R x x`
+
+ρ : ℝ
+inst✝ : Fact (0 < ρ)
+e : ℝ
+he : 0 ≤ e ∧ e < 1
+f : S ρ
+j : ℕ
+μ : ℤ
+⊢ ¬1 / (1 + ↑e / (1 - ↑e) * (2 * ↑j + 2)) * (Alg.coef (j, μ)) f =
+      1 / (1 + ↑e / (1 - ↑e) * (2 * ↑j + 2)) * (Alg.coef (j, μ)) f
+review/MustFail_leancurv.lean:199:2: error: Type mismatch
+  inv_le_one_of_one_le₀ this
+has type
+  (1 + e / (1 - e) * (2 * ↑j + 2))⁻¹ ≤ 1
+but is expected to have type
+  ¬(1 + e / (1 - e) * (2 * ↑j + 2))⁻¹ ≤ 1
+review/MustFail_leancurv.lean:206:2: error: Type mismatch
+  one_div_ne_zero
+    (cast
+      (Eq.trans
+        (Eq.trans
+          (congr
+            (congrArg Ne
+              (congr (congrArg HAdd.hAdd (Eq.symm Nat.cast_one))
+                (congrFun'
+                  (congrArg HMul.hMul
+                    (congrArg (HDiv.hDiv e) (congrFun' (congrArg HSub.hSub (Eq.symm Nat.cast_one)) e)))
+                  (↑2 * ↑j + ↑2))))
+            (Eq.symm Nat.cast_zero))
+          (congrFun'
+            (congrArg Ne
+              (congrArg (HAdd.hAdd ↑1)
+                (congrArg (HMul.hMul (e / (↑1 - e)))
+                  (Eq.trans (congrFun' (congrArg HAdd.hAdd (Nat.cast_mul._simp_1 2 j)) ↑2)
+                    (Nat.cast_add._simp_1 (2 * j) 2)))))
+            ↑0))
+        (congrArg Not
+          (congr
+            (congrArg Eq
+              (congr (congrArg HAdd.hAdd Nat.cast_one)
+                (congrFun' (congrArg HMul.hMul (congrArg (HDiv.hDiv e) (congrFun' (congrArg HSub.hSub Nat.cast_one) e)))
+                  ↑(2 * j + 2))))
+            Nat.cast_zero)))
+      (LT.lt.ne' this))
+has type
+  1 / (1 + e / (1 - e) * ↑(2 * j + 2)) ≠ 0
+but is expected to have type
+  ¬1 / ↑(1 + e / (1 - e) * (2 * ↑j + 2)) ≠ 0
+review/MustFail_leancurv.lean:227:2: error: Type mismatch
+  Bd.mono_C hmain ?m.318
+has type
+  Bd (uW r σ) ?m.316 ((Hop ρ 0 e') (Qof ek (↑ω) Y E) - (Hop ρ 0 ek) (Qof ek (↑ω) Y E))
+but is expected to have type
+  ¬Bd (uW r σ) (dEprog de low ek gH D) ((Hop ρ 0 e') (Qof ek (↑ω) Y E) - (Hop ρ 0 ek) (Qof ek (↑ω) Y E))
+review/MustFail_leancurv.lean:255:2: error: Type mismatch
+  div_le_div₀
+    (le_of_lt
+      (add_pos_of_pos_of_nonneg
+        (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl (Nat.ble 1 1)))
+        (norm_nonneg e)))
+    hn1 hlast hden
+has type
+  ‖1 - e‖ / ‖1 + e * (2 * ↑m + 1)‖ ≤ (1 + ‖e‖) / last
+but is expected to have type
+  ¬‖1 - e‖ / ‖1 + e * (2 * ↑m + 1)‖ ≤ (1 + ‖e‖) / last
+review/MustFail_leancurv.lean:265:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+ρ : ℝ
+inst✝ : Fact (0 < ρ)
+N₀ : ℕ
+ϱ c h : ℝ
+hϱ : 1 < ϱ
+hh : 0 < h
+hc0 : 0 ≤ c
+hb : c + h * ((ϱ + ϱ⁻¹) / 2) < 1
+hlow : -(1 / (2 * ↑N₀ + 1)) < c - h * ((ϱ + ϱ⁻¹) / 2)
+n : GN
+ω : ℝ
+hω : ω ≠ 0
+Y E : S ρ
+hn : FieldNorms ρ 0 (↑c) (↑(tp c)) (↑ω) Y E n
+hfix : E = Phi ρ c (↑ω) Y E
+D : DEnum
+hN : D.N = N₀
+hD : DEHyp (uW ρ 0) (fun F => Qof c (↑ω) Y F) E D
+hq : qmov ρ c n D.eps ≤ 2 * D.eps
+hηm : ∀ j ≤ D.N, etaP (h * ((ϱ + ϱ⁻¹) / 2)) (c - h * ((ϱ + ϱ⁻¹) / 2)) c j ≤ D.ηm
+gH : ℝ
+hlast : 0 < 1 - (2 * ↑N₀ + 1) * max 0 (-(c - h * ((ϱ + ϱ⁻¹) / 2)))
+hgH : (1 + (c + h * ((ϱ + ϱ⁻¹) / 2))) / (1 - (2 * ↑N₀ + 1) * max 0 (-(c - h * ((ϱ + ϱ⁻¹) / 2)))) ≤ gH
+e :
+  ∀ e ∈ Ue ϱ c h,
+    ‖(HopT ρ N₀ e) (Qof c (↑ω) Y E) - (Hop ρ 0 c) (Qof c (↑ω) Y E)‖ ≤
+      dEprog (h * ((ϱ + ϱ⁻¹) / 2)) (c - h * ((ϱ + ϱ⁻¹) / 2)) c gH D
+⊢ False
+review/MustFail_leancurv.lean:334:2: error: Type mismatch
+  dE_ell hϱ hh hc0 e2.hb e2.hlow e2.hωc e2.hn0 e2.hfix e2.hDEN e2.hDE e2.hqm e2.hηm e2.hlast e2.hgHn
+has type
+  ∀ e ∈ Ue (↑n.vr) n.c n.h,
+    ‖(HopT ρ n.N₀ e) (Qof n.c (↑e2.ωc) (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) ↑n.a ↑n.b ↑n.c).1 E₁) -
+          (Hop ρ 0 n.c) (Qof n.c (↑e2.ωc) (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) ↑n.a ↑n.b ↑n.c).1 E₁)‖ ≤
+      dEprog (n.h * ((↑n.vr + (↑n.vr)⁻¹) / 2)) (n.c - n.h * ((↑n.vr + (↑n.vr)⁻¹) / 2)) n.c (↑n.ell.gH) e2.DE
+but is expected to have type
+  ¬∀ e ∈ Ue (↑n.vr) n.c n.h,
+      ‖(HopT ρ n.N₀ e) (Qof n.c (↑e2.ωc) (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) ↑n.a ↑n.b ↑n.c).1 E₁) -
+            (Hop ρ 0 n.c) (Qof n.c (↑e2.ωc) (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) ↑n.a ↑n.b ↑n.c).1 E₁)‖ ≤
+        dEell n e2.DE
+review/MustFail_leancurv.lean:351:9: error: Invalid `⟨...⟩` notation: The expected type
+  (0 ≤ ekB n i ∧
+      0 ≤ deB n i ∧
+        ekB n i + deB n i < 1 ∧
+          0 ≤ lowB n i ∧ ∀ e' ∈ Icc ↑n.a ↑n.b, |e' - ekB n i| ≤ deB n i → lowB n i ≤ e' ∧ 0 ≤ e') →
+    False
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leancurv.lean:361:9: error: Invalid `⟨...⟩` notation: The expected type
+  (∃ E ω₀,
+      ω₀ ≠ 0 ∧
+        ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (ekB n i))).2 = ↑ω₀ ∧
+          E = Phi ρ (ekB n i) (↑ω₀) ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (ekB n i))).1 E ∧
+            FieldNorms ρ 0 (↑(ekB n i)) (↑(tp (ekB n i))) (↑ω₀)
+                ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (ekB n i))).1 E D.g1 ∧
+              FieldNorms (ρ * ↑n.fld.x') 0 (↑(ekB n i)) (↑(tp (ekB n i))) (↑ω₀)
+                  ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (ekB n i))).1 E D.gx ∧
+                (∀ e' ∈ Icc ↑n.a ↑n.b,
+                    |e' - ekB n i| ≤ deB n i →
+                      ‖(Hop ρ 0 e') (Qof (ekB n i) (↑ω₀) ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (ekB n i))).1 E) -
+                            (Hop ρ 0 (ekB n i))
+                              (Qof (ekB n i) (↑ω₀) ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (ekB n i))).1 E)‖ ≤
+                        dEprog (deB n i) (lowB n i) (ekB n i) 1 D.de1) ∧
+                  (∀ e' ∈ Icc ↑n.a ↑n.b,
+                      |e' - ekB n i| ≤ deB n i →
+                        Bd (uW (ρ * ↑n.fld.x') 0) (dEprog (deB n i) (lowB n i) (ekB n i) 1 D.dex)
+                          ((Hop ρ 0 e')
+                              (Qof (ekB n i) (↑ω₀) ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (ekB n i))).1 E) -
+                            (Hop ρ 0 (ekB n i))
+                              (Qof (ekB n i) (↑ω₀) ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (ekB n i))).1 E))) ∧
+                    (growOut ρ (ekB n i) (deB n i) (↑(n.y1.getD i 0))
+                            (1 /
+                              (1 -
+                                ↑(n.rows.getD i
+                                      { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0,
+                                        bk := 0 }).s))
+                            D.g1
+                            ↑(n.rows.getD i
+                                  { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0,
+                                    bk := 0 }).eps1).W ≤
+                        ↑(n.rows.getD i
+                              { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0, bk := 0 }).Wb ∧
+                      (growOut ρ (ekB n i) (deB n i) (↑(n.y1.getD i 0))
+                              (1 /
+                                (1 -
+                                  ↑(n.rows.getD i
+                                        { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0,
+                                          bk := 0 }).s))
+                              D.g1
+                              ↑(n.rows.getD i
+                                    { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0,
+                                      bk := 0 }).eps1).Z ≤
+                          ↑(n.rows.getD i
+                                { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0, bk := 0 }).Zb ∧
+                        (growOut ρ (ekB n i) (deB n i) (↑(n.y1.getD i 0))
+                                (1 /
+                                  (1 -
+                                    ↑(n.rows.getD i
+                                          { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0,
+                                            bk := 0 }).s))
+                                D.g1
+                                ↑(n.rows.getD i
+                                      { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0,
+                                        bk := 0 }).eps1).P ≤
+                            ↑(n.rows.getD i
+                                  { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0,
+                                    bk := 0 }).Pb ∧
+                          (growOut ρ (ekB n i) (deB n i) (↑(n.y1.getD i 0))
+                                  (1 /
+                                    (1 -
+                                      ↑(n.rows.getD i
+                                            { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0,
+                                              bk := 0 }).s))
+                                  D.g1
+                                  ↑(n.rows.getD i
+                                        { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0,
+                                          bk := 0 }).eps1).E ≤
+                              ↑(n.rows.getD i
+                                    { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0,
+                                      bk := 0 }).Eb ∧
+                            stepG ρ (ekB n i) (deB n i) (↑(n.y1.getD i 0))
+                                  (1 /
+                                    (1 -
+                                      ↑(n.rows.getD i
+                                            { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0,
+                                              bk := 0 }).s))
+                                  (dEprog (deB n i) (lowB n i) (ekB n i) 1 D.de1) 1 D.g1 0 <
+                                (1 -
+                                    ↑(n.rows.getD i
+                                          { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0,
+                                            bk := 0 }).q) *
+                                  ↑(n.rows.getD i
+                                        { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0,
+                                          bk := 0 }).eps1 ∧
+                              0 ≤ D.d1 ∧
+                                stepG ρ (ekB n i) (deB n i) (↑(n.y1.getD i 0))
+                                      (1 /
+                                        (1 -
+                                          ↑(n.rows.getD i
+                                                { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0,
+                                                  bk := 0 }).s))
+                                      (dEprog (deB n i) (lowB n i) (ekB n i) 1 D.de1) 1 D.g1 D.d1 ≤
+                                    D.d1 ∧
+                                  0 ≤ D.dx ∧
+                                    stepG (ρ * ↑n.fld.x') (ekB n i) (deB n i) D.y1x
+                                          (1 /
+                                            (1 -
+                                              ↑(n.rows.getD i
+                                                    { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0,
+                                                      Eb := 0, bk := 0 }).s))
+                                          (dEprog (deB n i) (lowB n i) (ekB n i) 1 D.dex) 1 D.gx D.dx ≤
+                                        D.dx ∧
+                                      FldCover n
+                                        (growOut ρ (ekB n i) (deB n i) (↑(n.y1.getD i 0))
+                                          (1 /
+                                            (1 -
+                                              ↑(n.rows.getD i
+                                                    { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0,
+                                                      Eb := 0, bk := 0 }).s))
+                                          D.g1 D.d1)
+                                        (growOut (ρ * ↑n.fld.x') (ekB n i) (deB n i) D.y1x
+                                          (1 /
+                                            (1 -
+                                              ↑(n.rows.getD i
+                                                    { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0,
+                                                      Eb := 0, bk := 0 }).s))
+                                          D.gx D.dx)) →
+    False
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leancurv.lean:362:2: error: No goals to be solved
+review/MustFail_leancurv.lean:376:9: error: Invalid `⟨...⟩` notation: The expected type
+  (∃ E ω₀,
+      ω₀ ≠ 0 ∧
+        ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (ekB n i))).2 = ↑ω₀ ∧
+          E = Phi ρ (ekB n i) (↑ω₀) ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (ekB n i))).1 E ∧
+            FieldNorms ρ σ (↑(ekB n i)) (↑(tp (ekB n i))) (↑ω₀)
+                ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (ekB n i))).1 E D.g ∧
+              (∀ e' ∈ Icc ↑n.a ↑n.b,
+                  |e' - ekB n i| ≤ deB n i →
+                    Bd (uW ρ σ) (dEprog (deB n i) (lowB n i) (ekB n i) 1 D.DEσ)
+                      ((Hop ρ 0 e') (Qof (ekB n i) (↑ω₀) ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (ekB n i))).1 E) -
+                        (Hop ρ 0 (ekB n i))
+                          (Qof (ekB n i) (↑ω₀) ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (ekB n i))).1 E))) ∧
+                0 ≤ D.dσ ∧
+                  stepG ρ (ekB n i) (deB n i) D.y1σ
+                      (1 /
+                        (1 -
+                          ↑(n.rows.getD i
+                                { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0, bk := 0 }).s))
+                      (dEprog (deB n i) (lowB n i) (ekB n i) 1 D.DEσ) 1 D.g D.dσ ≤
+                    D.dσ) →
+    False
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leancurv.lean:377:8: error: No goals to be solved
+review/MustFail_leancurv.lean:387:2: error: linarith failed to find a contradiction
+a b : ℝ
+hab : a ≤ b
+hb : b < 1
+h1 : 0 < 1 - b
+h2 : 0 < 1 - a
+a✝ : a * (1 - b) ≤ b * (1 - a)
+⊢ False
+failed
+review/MustFail_leancurv.lean:412:2: error: linarith failed to find a contradiction
+ρ : ℝ
+inst✝ : Fact (0 < ρ)
+gH e b K Wb Zb Pb Eb ε : ℝ
+hρ : 0 ≤ ρ
+hg : 1 ≤ gH
+he : 0 ≤ e
+heb : e ≤ b
+hb : b < 1
+hK : 0 ≤ K
+hW : 0 ≤ Wb
+hZ : 0 ≤ Zb
+hP : 0 ≤ Pb
+hE : 0 ≤ Eb
+ht : e1 e ≤ tp b
+ht0 : 0 ≤ e1 e
+hex : 0 ≤ Real.exp (ρ * ε)
+h1 :
+  (1 + e1 e * ρ * Eb) * (1 / 2 * e * ρ * K * Real.exp (ρ * ε) * Zb * Wb) + e1 e * ρ * (Pb + 2 * Eb) ≤
+    (1 + tp b * ρ * Eb) * (1 / 2 * b * ρ * K * Real.exp (ρ * ε) * Zb * Wb) + tp b * ρ * (Pb + 2 * Eb)
+h2 : 0 ≤ (1 + tp b * ρ * Eb) * (1 / 2 * b * ρ * K * Real.exp (ρ * ε) * Zb * Wb) + tp b * ρ * (Pb + 2 * Eb)
+a✝ :
+  (1 + e1 e * ρ * Eb) * (1 / 2 * e * ρ * K * Real.exp (ρ * ε) * Zb * Wb) + e1 e * ρ * (Pb + 2 * Eb) ≤
+    gH * ((1 + tp b * ρ * Eb) * (1 / 2 * b * ρ * K * Real.exp (ρ * ε) * Zb * Wb) + tp b * ρ * (Pb + 2 * Eb))
+⊢ False
+failed
+review/MustFail_leancurv.lean:417:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+ρ : ℝ
+inst✝ : Fact (0 < ρ)
+n : BoxNumbers
+hn : BoxNumbers.CheckP ρ n
+hr0 : 0 ≤ ↑n.r
+cx : ℕ → EOdd ρ
+E₁ : S ρ
+hynorm : ∀ k < n.K, ‖yR (cx k)‖ ≤ ↑(n.yk.getD k 0)
+hwnorm : ∀ k < n.K, ‖omegaR (cx k)‖ ≤ ↑(n.wk.getD k 0)
+hell : EllData2 ρ n cx E₁
+e :
+  ∀ e ∈ Icc ↑n.a ↑n.b,
+    ∀ (E₀ : S ρ),
+      E₀ =
+          Phi ρ e ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) e)).2 ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) e)).1
+            E₀ →
+        E₀ ∈ closedBall E₁ ↑n.eps1
+⊢ False
+exit 1
