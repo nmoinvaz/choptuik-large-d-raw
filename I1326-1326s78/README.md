@@ -1,4 +1,4 @@
-# I1326-1326s78: the seventh echoing solution on a grid by the series route (nodes D 56 to infinity, march to D 40), solution 8's start states, walks and logs
+# I1326-1326s78: solution 7 by the series route, D 15 to infinity (rows D 16-50 in ser7/low/states_txt), solution 8 start states, walks and logs
 Machine: dh610-fedora
 Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1326
 
