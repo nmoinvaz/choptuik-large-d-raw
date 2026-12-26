@@ -5,18 +5,21 @@
 Neither count meets the task's bar.
 
 - **Fourth: 9 eigenvalues found** with Re λ ≥ -0.1, so 7 growing modes: 0, 1 (gauge), 2 and three pairs,
-  2.139273 ± 1.126087i, 2.720351 ± 2.227643i, 3.290424 ± 3.345052i. Numerical evidence, a lower bound in practice.
+  2.139273 ± 1.126087i, 2.720351 ± 2.227643i, 3.290424 ± 3.345052i. Numerical evidence for at least these nine.
   Blocks (96, 31) and (100, 35) hold 0, 1, 2 within 1e-10 and agree on the pairs within 3e-12. A walk along Re λ = 1.2
-  counts 7 on each (2 and the pairs); the same walk on the third's (60, 31) block gives 5.0000, its known number. No float64 winding can count the whole line: from about J = 76 the determinant is
+  counts 7 on each (2 and the pairs); the same walk on the third's (60, 31) block gives 5.0000, its known number.
+  No float64 winding can count the whole line: from about J = 76 the determinant is
   rounding left of Re λ ≈ 1. An eigenvalue with -0.1 ≤ Re λ < 1.2 could be missed.
 - **Fifth: not counted.** Three pairs agree within 1e-10 on (108, 35) and (116, 31): 2.6928 ± 2.1924i,
   3.2531 ± 3.2854i, 3.8145 ± 4.3907i. Neither block holds 0, 1, 2 (conditions 5e15 to 3e16), and a walk along
   Re λ = 1.5 does not settle. It needs an inverse more precise than float64; you offered yours.
 - Forecasts were 9 and 11 eigenvalues. The fourth agrees as far as it goes.
 - The limit was the block's powers, not its harmonics, and not the center's cut.
-- Your notes of this run: the coefficients here are formed in 192-bit fixed point, no FFT, and the fourth's values do
+- On your note about the coefficients: here they are formed in 192-bit fixed point, no FFT, and the fourth's values do
   not move between the two blocks. Cutting the center at J 115 or 100 and correcting it again moves them by less than
   5e-16. The float64 part that fails is the determinant of the walk and the preconditioner.
+
+Raw output: choptuik-large-d-raw, folder `I361-361s4modes`, commit 797e0a736.
 
 ## Commits (branch wip/i361-modes-s4s5, from 46bf9feb4)
 
@@ -144,8 +147,8 @@ Repository checks, all exit 0: `wrap_prose.py --since origin/main`, `proof_statu
 
 Notes on lines above:
 
-- `center_mut_jac` passed: that mutation did not fire from a start this close. From a start with ω offset by 1e-6 it does
-  (`center_off2_jac`, exit 1, against `center_off2_none`, exit 0).
+- `center_mut_jac` passed: that mutation did not fire from a start this close. From a start with ω offset by 1e-6 it
+  does (`center_off2_jac`, exit 1, against `center_off2_none`, exit 0).
 - Runs named `_lost`, `_sign`, `_omega` and `_jac` are mutations: exit 1 is wanted.
 - `s4_walk_J96_M31` exits 1 because 7.0176 is 0.018 from an integer and the runs' own limit is 0.01.
 - `s4_dd_J100_M35` prints 10: that code listed mode 1 twice (fixed in 5a99c051f). The table script counts 9.
@@ -168,7 +171,9 @@ Notes on lines above:
 
 ## Proposed findings row (status: numerical evidence)
 
-The fourth echoing solution at D = ∞ has nine eigenvalues with Re λ ≥ −0.1 on blocks (96,31) and (100,35): 0, 1, 2 and pairs 2.14±1.13i, 2.72±2.23i, 3.29±3.35i, so seven growing modes. A walk counts them right of 1.2; left of it no float64 winding works, so the count is not certain.
+The fourth echoing solution at D = ∞ has nine eigenvalues with Re λ ≥ −0.1 on blocks (96,31) and (100,35): 0, 1, 2 and
+pairs 2.14±1.13i, 2.72±2.23i, 3.29±3.35i, so seven growing modes. A walk counts them right of 1.2; left of it no float64
+winding works, so the count is not certain.
 
 ## Proposed issue comment
 
