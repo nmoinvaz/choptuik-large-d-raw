@@ -22,3 +22,5 @@ a 0.07: D 12 (M 33/41, J 520/560) 20 min, Delta 3.88(2), M step 9e-7. D 11.5, 11
 F6 score (05:38): D 12 J step at 560 is 1.8e-6, over (said 520/560 would do); load 20, solves 2-3x slower than said.
 F7 (05:38): D 12 done 06:00. D 11 (M 33/41, J 680/720) 06:50, D 10 (J 800/840) 08:00, then M 49 at D 11 and D 10 by 09:15
 if the load falls as t5 expects; later if not. D 12 Delta 3.89(2), D 11 4.2(1), D 10 4.7(2).
+
+F8 (06:28 UTC). D 10 needs J about 920, not 800: the J at which the step falls under 1e-6 is about 360, 440, 525, 700 at D 14, 13, 12, 11. D 10 at J 920/960 recorded by 08:00, D 11 at M 49 by 08:00, D 10 at M 49 by 09:15. M step at D 10 above 1e-6 at M 41 (1.2e-6 at D 11, J 680).
