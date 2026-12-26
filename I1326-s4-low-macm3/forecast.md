@@ -46,3 +46,4 @@ F17 (12:54): D 8 M 57 J 3600 from M 49 J 3600: ends about 15:30, Delta = M 49's 
  F23 (14:31): D 8 M 33 J 4400 from J 4000: within 35 min; J step -8.6e-7 +- 1e-7, Delta = 5.843728290 +- 1e-7.
  F24 (14:31): D 8 M 49 J 4400 from M 49 J 3600: within 2.2 h; Delta = 5.843293500 +- 3e-7 (M 33's J shift from 3600, -2.51e-6, added).
  Scored 14:51: F23: 20 min; J step +3.5e-7 (wrong sign and size), Delta 5.843729504 (outside). F24's Delta, revised before its result with M 33's J shift -1.30e-6: 5.8432947.
+ Scored 15:15: F24: within time (25 min, 43 min of solve); Delta 5.843296289, outside 5.8432935 +- 3e-7: M 49's J shift is +2.8e-7, not M 33's -2.5e-6.
