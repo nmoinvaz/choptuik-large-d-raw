@@ -1,0 +1,44 @@
+$ ladder_start.py index D:/choptuik-1326s6-out/run/down32b\index_guess.npz D:/choptuik-1326s6-out/run/down32b\D35.from.json --states=6:D:/choptuik-1326s6-out/run/down32b\D40k9.npz --n=6
+D 40, solution 6 from [6]: Delta 2.046036, A 7.9758, ratios 3: 0.2446 5: 0.3667 7: 0.4165 9: 0.4394 11: 0.4614 23: 0.5129
+$ ladder_reduce.py walk D:/choptuik-1326s6-out/run/down32b --states=D:/choptuik-1326s6-out/run/down32b\D40k9.npz,D:\choptuik-1326s6-out\run\down32\D45k9.npz,D:/choptuik-1326s6-out/run/down32b\D46k9.npz,D:\choptuik-1326s6-out\run\down32\D47k9.npz,D:\choptuik-1326s6-out\run\down32\D50k9.npz --deg=4 --kf=7 --tail=7 --quot=D:/choptuik-1326s6-out/run/down32b\D35.from.json --D=35 --M=32 --ks=500 --kc=330 --approach=held --threads=1 --show=1
+D 35, M 32, from D 40 45 46 47 50: Delta 2.1970945321
+    held it 0: |F| 5.73e-04, step 4e-02 times 1, the next 0.0018 of it, Delta 2.1905404068139, 13 s
+    held it 1: |F| 3.70e-06, step 5e-05 times 1, the next 1.2e-05 of it, Delta 2.1905768020584, 13 s
+harmonics to 7 free, 8 directions held, from Delta 2.1905768021, A 8.257134; gains 8e+13 1e+13 1e+12 3e+11 2e+11 8e+10 1e+10 6e+08 1e+02, 121 s
+      it 0: |F| 2.0e-09, |g| 0.0e+00, step 1.2e-09 times 1, the next 3.5e-01 of it
+      it 1: |F| 5.3e-10, |g| 0.0e+00, step 7.8e-10 times 1, the next 2.1e-01 of it
+      it 2: |F| 1.2e-10, |g| 0.0e+00, step 2.8e-10 times 1, the next 1.4e-01 of it
+      it 3: |F| 2.0e-11, |g| 0.0e+00, step 6.1e-11 times 1, the next 1.8e-01 of it
+      it 4: |F| 3.5e-12, |g| 0.0e+00, step 2.7e-11 times 1, the next 1.3e-01 of it
+      it 5: |F| 4.3e-13, |g| 0.0e+00, step 3.8e-12 times 1, the next 8.6e-03 of it
+      it 6: |F| 5.8e-15, |g| 0.0e+00, step 2.8e-14 times 1, the next 2.0e-04 of it
+      it 7: |F| 7.4e-19, |g| 0.0e+00, step 7.3e-18 times 1, the next 3.2e-08 of it
+      it 8: |F| 2.6e-26, |g| 0.0e+00, step 2.0e-25 times 1, the next 7.1e-16 of it
+  directions taken again at Delta 2.1905768029; gains 1e+23 8e+20 7e+19 8e+19 6e+18 4e+18 2e+17 2e+16 1e+02, 1225 s
+      it 0: |F| 8.6e-18, |g| 0.0e+00, step 5.2e-17 times 1, the next 2.9e-07 of it
+      it 1: |F| 2.3e-24, |g| 0.0e+00, step 9.9e-24 times 1, the next 1.8e-19 of it
+  directions taken again at Delta 2.1905768029; gains 2e+23 8e+20 7e+19 8e+19 6e+18 4e+18 2e+17 2e+16 1e+02, 1271 s
+      it 0: |F| 2.0e-18, |g| 0.0e+00, step 1.9e-24 times 1, the next 3.2e-15 of it
+  |t| 0.000000: |s| 8.8e-18, next step 6.7e+01, Delta 2.1905768028950, A 8.2571339, h3/h1 0.2625, |F| 1e-39 in 1, 1305 s
+      it 0: |F| 4.7e-07, |g| 0.0e+00, step 3.1e-05 times 1, the next 6.0e-07 of it
+      it 1: |F| 1.4e-12, |g| 0.0e+00, step 1.4e-11 times 1, the next 1.2e-11 of it
+      it 2: |F| 2.7e-23, |g| 0.0e+00, step 1.4e-22 times 1, the next 3.8e-19 of it
+  |t| 0.150000: |s| 8.8e-18, next step 7.5e+01, Delta 2.1900853673507, A 8.2538649, h3/h1 0.2625, |F| 8e-42 in 3, 1369 s
+      it 0: |F| 3.3e-07, |g| 0.0e+00, step 2.2e-05 times 1, the next 5.0e-07 of it
+      it 1: |F| 7.1e-13, |g| 1.1e-16, step 6.8e-12 times 1, the next 4.8e-12 of it
+      it 2: |F| 6.8e-24, |g| 0.0e+00, step 3.4e-23 times 1, the next 6.4e-20 of it
+  half the step (the next one is 1.00 of it), 1437 s
+      it 0: |F| 4.5e-07, |g| 0.0e+00, step 3.0e-05 times 1, the next 5.4e-07 of it
+      it 1: |F| 1.3e-12, |g| 0.0e+00, step 1.2e-11 times 1, the next 1.0e-11 of it
+      it 2: |F| 2.0e-23, |g| 0.0e+00, step 1.1e-22 times 1, the next 3.0e-19 of it
+  half the step (the next one is 1.00 of it), 1501 s
+      it 0: |F| 2.9e-07, |g| 0.0e+00, step 2.0e-05 times 1, the next 3.5e-07 of it
+      it 1: |F| 5.4e-13, |g| 0.0e+00, step 5.1e-12 times 1, the next 4.6e-12 of it
+      it 2: |F| 3.7e-24, |g| 0.0e+00, step 2.0e-23 times 1, the next 5.7e-20 of it
+  |t| 0.093750: |s| 8.8e-18, next step 5.8e+02, Delta 2.1903068835940, A 8.2550223, h3/h1 0.2625, |F| 2e-43 in 3, 1567 s
+      it 0: |F| 4.9e-07, |g| 1.4e-16, step 3.2e-05 times 1, the next 6.0e-07 of it
+      it 1: |F| 1.5e-12, |g| 0.0e+00, step 1.4e-11 times 1, the next 1.2e-11 of it
+      it 2: |F| 2.9e-23, |g| 0.0e+00, step 1.6e-22 times 1, the next 4.2e-19 of it
+STOP: no shorter next step from t [-1.78125000e-01 -1.83274758e-03 -5.71009970e-04  1.16862749e-04
+ -1.07228261e-04 -5.43892333e-04  6.09114370e-04  6.97536710e-04]
+STOP: D 35 not solved
