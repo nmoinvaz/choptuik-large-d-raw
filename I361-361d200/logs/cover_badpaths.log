@@ -1,0 +1,20 @@
+cmd: nk_box_second_wide.py cover --parts=C:/Users/nathan/Source/out-361d200/old/I361-box-second-macm3/centre.json.gz:C:/Users/nathan/Source/out-361d200/old/I361-box-lower-macm3/box_r0:4,C:/Users/nathan/Source/out-361d200/old/I361-box-lower-macm3/centre_r1.json.gz:C:/Users/nathan/Source/out-361d200/old/I361-box-lower-macm3/box_r1:7,C:/Users/nathan/Source/out-361d200/old/I361-box-lower-macm3/centre_r2b.json.gz:C:/Users/nathan/Source/out-361d200/old/I361-box-lower-macm3/box_r2b:17,C:/Users/nathan/Source/out-361d200/old/I361-box-lower-macm3/centre_r3b.json.gz:C:/Users/nathan/Source/out-361d200/old/I361-box-lower-macm3/box_r3b:4,C:/Users/nathan/Source/out-361d200/old/I361-box-lower2-macm3/centre_r3.json.gz:C:/Users/nathan/Source/out-361d200/old/I361-box-lower2-macm3/box_r4:16,C:/Users/nathan/Source/out-361d200/old/I361-box-lower2-macm3/centre_r4.json.gz:C:/Users/nathan/Source/out-361d200/old/I361-box-lower2-macm3/box_r5:2,C:/Users/nathan/Source/out-361d200/old/I361-box-lower2-macm3/centre_r5.json.gz:C:/Users/nathan/Source/out-361d200/old/I361-box-lower2-macm3/box_r6:5,C:/Users/nathan/Source/out-361d200/work/centre_hi.json.gz:C:/Users/nathan/Source/out-361d200/new/box3:3 --out=C:/Users/nathan/Source/out-361d200/cover
+start: 2026-12-26 03:59:24 UTC pid 8200
+Traceback (most recent call last):
+  File "C:\Users\nathan\Source\out-361d200\low.py", line 35, in <module>
+    runpy.run_path(script, run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\nathan\Source\choptuik-361d200\solver\inner_conv\nk_box_second_wide.py", line 324, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\nathan\Source\choptuik-361d200\solver\inner_conv\nk_box_second_wide.py", line 312, in main
+    if cfg.cmd == "cover": return cover(cfg)
+                                  ~~~~~^^^^^
+  File "C:\Users\nathan\Source\choptuik-361d200\solver\inner_conv\nk_box_second_wide.py", line 254, in cover
+    _, folder, cut = part.split(":")
+    ^^^^^^^^^^^^^^
+ValueError: too many values to unpack (expected 3, got 5)
+done: exit 2 wall 0 s peak_ws 0.04 GB peak_commit 0.02 GB 2026-12-26 03:59:25 UTC

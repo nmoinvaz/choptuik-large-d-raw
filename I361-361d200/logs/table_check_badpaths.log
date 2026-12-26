@@ -1,0 +1,19 @@
+cmd: nk_box_second_table.py --parts=C:/Users/nathan/Source/out-361d200/work/centre_hi.json.gz:C:/Users/nathan/Source/out-361d200/new/box3:3 --start=21/5000 --out=data/nk_box_second_wide.csv --check
+start: 2026-12-26 03:59:25 UTC pid 16500
+Traceback (most recent call last):
+  File "C:\Users\nathan\Source\out-361d200\low.py", line 35, in <module>
+    runpy.run_path(script, run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\nathan\Source\choptuik-361d200\solver\inner_conv\nk_box_second_table.py", line 113, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\nathan\Source\choptuik-361d200\solver\inner_conv\nk_box_second_table.py", line 90, in main
+    table = rows(cfg.parts, programs)
+  File "C:\Users\nathan\Source\choptuik-361d200\solver\inner_conv\nk_box_second_table.py", line 41, in rows
+    _, folder, cut = part.split(":")
+    ^^^^^^^^^^^^^^
+ValueError: too many values to unpack (expected 3, got 5)
+done: exit 2 wall 0 s peak_ws 0.02 GB peak_commit 0.01 GB 2026-12-26 03:59:25 UTC

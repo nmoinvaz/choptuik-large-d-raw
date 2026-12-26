@@ -1,0 +1,22 @@
+cmd: preview.py C:/Users/nathan/Source/out-361d200/work/centre_hi.json.gz 6 5 75 0.0025:7:11/10 0.003:7:11/10 0.002:9:11/10 0.0025:7:23/20
+start: 2026-12-25 22:20:09 UTC pid 360
+22:20:16 products of the centre polynomial
+22:21:23 the triple product E (P - E)
+22:22:47 defects: |dc| 1.29e-24 |dZ| 1.18e-20 |dE| 1.84e-21
+Traceback (most recent call last):
+  File "C:\Users\nathan\Source\out-361d200\low.py", line 35, in <module>
+    runpy.run_path(script, run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\nathan\Source\out-361d200\work\preview.py", line 18, in <module>
+    low = s.consts(None, float(nk.RHO))
+  File "C:\Users/nathan/Source/choptuik-361d200/solver/inner_conv\nk_box_second_wide.py", line 43, in consts
+    if er is None: return super().consts(level, rho, q, er)
+                          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users/nathan/Source/choptuik-361d200/solver/inner_conv\nk_box_second.py", line 647, in consts
+    alpha=(1 / math.hypot(1, s.wlo) + b) * UP / (1 - q))
+                             ^^^^^
+AttributeError: 'Wide' object has no attribute 'wlo'
+done: exit 2 wall 159 s peak_ws 2.49 GB peak_commit 2.55 GB 2026-12-25 22:22:48 UTC
