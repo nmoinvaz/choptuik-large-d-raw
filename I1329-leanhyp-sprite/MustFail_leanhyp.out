@@ -1,0 +1,394 @@
+review/MustFail_leanhyp.lean:30:2: error: `simp` made no progress
+review/MustFail_leanhyp.lean:44:2: error: Type mismatch: After simplification, term
+  this
+ has type
+  Bd (uW r σ) (α + Δ) f'
+but is expected to have type
+  ¬Bd (uW r σ) (α + Δ) f'
+review/MustFail_leanhyp.lean:48:2: error: Invalid `⟨...⟩` notation: The expected type `Pair r σ α' Δ f f' → False` is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leanhyp.lean:51:129: error: Invalid `⟨...⟩` notation: The expected type `Pair r σ α' Δ' f f' → False` is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leanhyp.lean:54:85: error: Invalid `⟨...⟩` notation: The expected type `Pair r σ α 0 f f → False` is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leanhyp.lean:58:9: error: Invalid `⟨...⟩` notation: The expected type
+  Pair r σ (α₁ + α₂) (Δ₁ + Δ₂) (f + g) (f' + g') → False
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leanhyp.lean:59:2: error: No goals to be solved
+review/MustFail_leanhyp.lean:65:9: error: Invalid `⟨...⟩` notation: The expected type
+  Pair r σ (α₁ + α₂) (Δ₁ + Δ₂) (f - g) (f' - g') → False
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leanhyp.lean:66:2: error: No goals to be solved
+review/MustFail_leanhyp.lean:75:9: error: Invalid `⟨...⟩` notation: The expected type
+  Pair r σ (α₁ * α₂) ((α₁ + Δ₁) * (α₂ + Δ₂) - α₁ * α₂) (f * g) (f' * g') → False
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leanhyp.lean:76:2: error: No goals to be solved
+review/MustFail_leanhyp.lean:89:9: error: Invalid `⟨...⟩` notation: The expected type
+  Pair r σ (αa * α) ((αa + Δa) * (α + Δ) - αa * α) (a • f) (a' • f') → False
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leanhyp.lean:90:2: error: No goals to be solved
+review/MustFail_leanhyp.lean:102:24: error: typeclass instance problem is stuck
+  Fact (0 < ?m.35)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Fact` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+review/MustFail_leanhyp.lean:103:77: error(lean.invalidField): Invalid field `add`: The environment does not contain `Function.add`, so it is not possible to project the field `add` from an expression
+  ih
+of type
+  Bd v (∑ i ∈ Finset.range n, c i) (∑ i ∈ Finset.range n, g i) → False
+review/MustFail_leanhyp.lean:110:25: error: typeclass instance problem is stuck
+  Fact (0 < ?m.46)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Fact` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+review/MustFail_leanhyp.lean:113:52: error: Application type mismatch: The argument
+  ih fun i hi => h i (Finset.mem_insert_of_mem hi)
+has type
+  ¬Bd v (∑ i ∈ t, c i) (∑ i ∈ t, g i)
+but is expected to have type
+  Bd v ?m.85 ?m.87
+in the application
+  Bd.add hv (h a (Finset.mem_insert_self a t)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+review/MustFail_leanhyp.lean:119:12: error: Type mismatch: After simplification, term
+  bd_one σ
+ has type
+  Bd (uW r σ) 1 1
+but is expected to have type
+  ¬Bd (uW r σ) 1 1
+review/MustFail_leanhyp.lean:120:65: error: Application type mismatch: The argument
+  ih
+has type
+  ¬Bd (uW r σ) (A ^ n) (a ^ n)
+but is expected to have type
+  Bd (uW r σ) ?m.91 ?m.89
+in the application
+  Bd.mul1 hn hn hm ih
+review/MustFail_leanhyp.lean:128:2: error: Type mismatch
+  Bd.of_tendsto ht (Eventually.of_forall fun N => ?m.139)
+has type
+  Bd ?m.127 ?m.128 (NormedSpace.exp a - 1)
+but is expected to have type
+  ¬Bd (uW r σ) (Real.exp A - 1) (NormedSpace.exp a - 1)
+review/MustFail_leanhyp.lean:147:0: error: Not a definitional equality: the conclusion should be an equality, but is `False` 
+review/MustFail_leanhyp.lean:147:101: error: Type mismatch
+  rfl
+has type
+  ?m.13 = ?m.13
+but is expected to have type
+  ¬Qg (↑(e1 e)) (↑e) ω Y E = Qof e ω Y E
+review/MustFail_leanhyp.lean:148:0: error: Not a definitional equality: the conclusion should be an equality, but is `False` 
+review/MustFail_leanhyp.lean:148:104: error: Type mismatch
+  rfl
+has type
+  ?m.13 = ?m.13
+but is expected to have type
+  ¬Z1g (↑(e1 e)) (↑e) ω Y E = Z1of e ω Y E
+review/MustFail_leanhyp.lean:149:0: error: Not a definitional equality: the conclusion should be an equality, but is `False` 
+review/MustFail_leanhyp.lean:149:104: error: Type mismatch
+  rfl
+has type
+  ?m.13 = ?m.13
+but is expected to have type
+  ¬R1g (↑(e1 e)) (↑e) ω Y E = R1of e ω Y E
+review/MustFail_leanhyp.lean:150:0: error: Not a definitional equality: the conclusion should be an equality, but is `False` 
+review/MustFail_leanhyp.lean:150:108: error: Type mismatch
+  rfl
+has type
+  ?m.30 = ?m.30
+but is expected to have type
+  ¬Y1g (↑(e1 e)) Y E = (1 + ↑(e1 e) • (uEl ρ * E)) * Y
+review/MustFail_leanhyp.lean:154:2: error: Tactic `assumption` failed
+
+ρ : ℝ
+inst✝ : Fact (0 < ρ)
+r σ : ℝ
+hr : 0 < r
+d : ℝ
+g : S ρ
+hg : Bd (vW r σ 0) d g
+this : Bd (uW r σ) (r * d / 2) ((1 / 2) • (integ ρ 0) g)
+⊢ ¬Bd (uW r σ) (r * d / 2) ((1 / 2) • (integ ρ 0) g)
+review/MustFail_leanhyp.lean:159:9: error: Invalid `⟨...⟩` notation: The expected type
+  Pair r σ nc (nc * (Real.exp (r * d / 2) - 1)) (cOf ρ E) (cOf ρ E'') → False
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leanhyp.lean:160:2: error: No goals to be solved
+review/MustFail_leanhyp.lean:167:2: error: Type mismatch
+  Pair.of_bd (Pair.mul hr hσ hc hy) hW
+has type
+  Pair r σ nW ((nc + dc) * (ny + dy) - nc * ny) (cOf ρ E * Y) (cOf ρ E'' * Y'')
+but is expected to have type
+  ¬Pair r σ nW ((nc + dc) * (ny + dy) - nc * ny) (Wof ρ Y E) (Wof ρ Y'' E'')
+review/MustFail_leanhyp.lean:173:9: error: Invalid `⟨...⟩` notation: The expected type
+  Pair r σ nZ ((k - 1) * (nZ + r⁻¹ * dW) + r⁻¹ * dW) ((Bop ρ 0 ↑ω) W) ((Bop ρ 0 ω') W'') → False
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leanhyp.lean:174:2: error: No goals to be solved
+review/MustFail_leanhyp.lean:201:78: error: unsolved goals
+x : ℝ
+hx : 0 ≤ x
+⊢ ¬x ≤ x
+review/MustFail_leanhyp.lean:203:76: error: Type mismatch
+  div_nonneg he
+    (le_of_not_gt fun a =>
+      Mathlib.Tactic.Linarith.lt_irrefl
+        (Eq.mp
+          (congrArg (fun _a => _a < 0)
+            (Mathlib.Tactic.Ring.of_eq
+              (Mathlib.Tactic.Ring.Common.add_congr
+                (Mathlib.Tactic.Ring.Common.sub_congr
+                  (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+                  (Mathlib.Tactic.Ring.Common.atom_pf e rfl
+                    (Eq.mpr
+                      (id
+                        (congrArg (fun _a => e ^ Nat.rawCast 1 * Nat.rawCast 1 = e ^ Nat.rawCast 1 * _a) (Eq.symm rfl)))
+                      (Eq.refl (e ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                  (Mathlib.Tactic.Ring.Common.sub_pf
+                    (Mathlib.Tactic.Ring.Common.neg_add
+                      (Mathlib.Tactic.Ring.Common.neg_mul e (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                            (Eq.refl (Int.negOfNat 1)))))
+                      Mathlib.Tactic.Ring.Common.neg_zero)
+                    (Mathlib.Tactic.Ring.Common.add_pf_zero_add (e ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0))))
+                (Mathlib.Tactic.Ring.Common.sub_congr
+                  (Mathlib.Tactic.Ring.Common.atom_pf e rfl
+                    (Eq.mpr
+                      (id
+                        (congrArg (fun _a => e ^ Nat.rawCast 1 * Nat.rawCast 1 = e ^ Nat.rawCast 1 * _a) (Eq.symm rfl)))
+                      (Eq.refl (e ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                  (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+                  (Mathlib.Tactic.Ring.Common.sub_pf Mathlib.Tactic.Ring.Common.neg_zero
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_zero (e ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))))
+                (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                  (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero e (Nat.rawCast 1)
+                    (Mathlib.Meta.NormNum.IsInt.to_isNat
+                      (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                        (Eq.refl (Int.ofNat 0)))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))
+              (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+          (Mathlib.Tactic.Linarith.add_lt_of_le_of_neg (Mathlib.Tactic.Linarith.sub_nonpos_of_le he)
+            (Mathlib.Tactic.Linarith.sub_neg_of_lt a))))
+has type
+  0 ≤ e / e
+but is expected to have type
+  ¬0 ≤ tp e
+review/MustFail_leanhyp.lean:244:9: error: Invalid `⟨...⟩` notation: The expected type
+  FieldNorms r σ ee' tt' ω' Y' E'' (growOut r e de y1 k n d) ∧
+      Pair r σ (maj r n.Y n.Z n.E e) (maj r (n.Y + y1) (Zd r y1 k d n) (n.E + d) (e + de) - maj r n.Y n.Z n.E e)
+        (Qg (↑(tp e)) (↑e) (↑ω) Y E) (Qg tt' ee' ω' Y' E'') →
+    False
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leanhyp.lean:245:2: error: No goals to be solved
+review/MustFail_leanhyp.lean:291:2: error: Type mismatch
+  Bd.mono_C (Bd.add hn0 hdE h1) ?m.286
+has type
+  Bd (uW r σ) ?m.284
+    (H' (Qg (↑(tp e)) (↑e) (↑ω) Y E) - H (Qg (↑(tp e)) (↑e) (↑ω) Y E) +
+      H' (Qg tt' ee' ω' Y' E'' - Qg (↑(tp e)) (↑e) (↑ω) Y E))
+but is expected to have type
+  ¬Bd (uW r σ) (stepG r e de y1 k dE gH n d)
+      (H' (Qg (↑(tp e)) (↑e) (↑ω) Y E) - H (Qg (↑(tp e)) (↑e) (↑ω) Y E) +
+        H' (Qg tt' ee' ω' Y' E'' - Qg (↑(tp e)) (↑e) (↑ω) Y E))
+review/MustFail_leanhyp.lean:315:8: error: Invalid `⟨...⟩` notation: The expected type
+  Bd (uW r σ) d (E' - E) ∧ FieldNorms r σ ee' tt' ω' Y' E' (growOut r e de y1 k n d) → False
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leanhyp.lean:331:2: error: Type mismatch
+  squeeze_zero (fun m => norm_nonneg (Φ^[m] E - E')) hb ?m.210
+has type
+  Tendsto (fun m => ‖Φ^[m] E - E'‖) ?m.202 (𝓝 0)
+but is expected to have type
+  ¬Tendsto (fun e => ‖Φ^[e] E - E'‖) atTop (𝓝 0)
+review/MustFail_leanhyp.lean:368:2: error: 'calc' expression has type
+  ‖ee' - ↑e‖ * ((1 - e - de) * (1 - e)) ≤ de * (‖1 - ee'‖ * (1 - e))
+but is expected to have type
+  ¬‖ee' - ↑e‖ * ((1 - e - de) * (1 - e)) ≤ de * (‖1 - ee'‖ * (1 - e))
+review/MustFail_leanhyp.lean:394:2: error: Type mismatch
+  grow_bounds hr hσ he hde hb hk1 hω hn hy hee htt hk hfixg hdE
+    (fun C f hf =>
+      Eq.mpr (id (congrArg (fun _a => Bd (uW r σ) _a ((Hop ρ 0 e') f)) (one_mul C)))
+        (Eq.mpr (id (congrArg (fun _a => Bd _a C ((Hop ρ 0 e') f)) (uW_eq_vW r σ)))
+          (bd_Hop (LT.lt.le hr) e' (Eq.mp (congrArg (fun _a => Bd _a C f) (uW_eq_vW r σ)) hf))))
+    hd0 hstep hlim
+has type
+  Bd (uW r σ) d (E' - E) ∧ FieldNorms r σ (↑e') (↑(e1 e')) ω' Y' E' (growOut r e de y1 k n d)
+but is expected to have type
+  ¬(Bd (uW r σ) d (E' - E) ∧ FieldNorms r σ (↑e') (↑(e1 e')) ω' Y' E' (growOut r e de y1 k n d))
+review/MustFail_leanhyp.lean:413:40: error: typeclass instance problem is stuck
+  SeminormedAddGroup ?m.227
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `SeminormedAddGroup` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+review/MustFail_leanhyp.lean:474:19: error: typeclass instance problem is stuck
+  Fact (0 < ?m.34)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Fact` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+review/MustFail_leanhyp.lean:476:124: error: Invalid `⟨...⟩` notation: The expected type `‖Y‖ ≤ n.Y ∧ ‖E‖ ≤ n.E → False` is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leanhyp.lean:487:12: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+ρ : ℝ
+inst✝ : Fact (0 < ρ)
+e de y1 k d₁ ε₁ : ℝ
+he : 0 ≤ e
+hde : 0 ≤ de
+hb : e + de < 1
+hk1 : 1 ≤ k
+n : GN
+ω : ℝ
+hω : ω ≠ 0
+ω' ee' tt' : ℂ
+Y Y' E E₁ : S ρ
+hn : FieldNorms ρ 0 (↑e) (↑(tp e)) (↑ω) Y E n
+hy : ‖Y' - Y‖ ≤ y1
+hE₁ : ‖E₁ - E‖ ≤ d₁
+hee : ‖ee' - ↑e‖ ≤ de
+htt : ‖tt' - ↑(tp e)‖ ≤ tp (e + de) - tp e
+hk :
+  ∀ (g : S ρ) (p : Idx),
+    ‖(Alg.coef p) ((Bop ρ 0 ω') g) - (Alg.coef p) ((Bop ρ 0 ↑ω) g)‖ ≤ (k - 1) * ‖(Alg.coef p) ((Bop ρ 0 ↑ω) g)‖
+E'' :
+  ∀ E'' ∈ closedBall E₁ ε₁,
+    ‖Wof ρ Y' E''‖ ≤ (growOut ρ e de y1 k n (ε₁ + d₁)).W ∧
+      ‖Zof ρ ω' Y' E''‖ ≤ (growOut ρ e de y1 k n (ε₁ + d₁)).Z ∧
+        ‖PofC ρ ee' ω' Y' E''‖ ≤ (growOut ρ e de y1 k n (ε₁ + d₁)).P ∧ ‖E''‖ ≤ (growOut ρ e de y1 k n (ε₁ + d₁)).E
+⊢ False
+review/MustFail_leanhyp.lean:509:2: error: Type mismatch
+  bd_iff_norm.mp
+    (grow_step hρ le_rfl he hde hb hk1 hω hn (bd_iff_norm.mpr hy) (bd_iff_norm.mpr hE₁) hee htt hk hfix
+      (bd_iff_norm.mpr hdE) fun C f hf => bd_iff_norm.mpr ?m.270)
+has type
+  ‖H' (Qg tt' ee' ω' Y' E₁) - E‖ ≤ stepG ρ e de y1 k dE ?m.231 n d₁
+but is expected to have type
+  ¬‖H' (Qg tt' ee' ω' Y' E₁) - E‖ ≤ stepG ρ e de y1 k dE gH n d₁
+review/MustFail_leanhyp.lean:543:2: error: Tactic `constructor` failed: target is not an inductive datatype
+
+ρ : ℝ
+inst✝ : Fact (0 < ρ)
+P : Set ℝ
+x₀ : ℝ → EOdd ρ
+ek de y1 w1 s dE : ℝ
+hek : 0 ≤ ek
+hde : 0 ≤ de
+hb : ek + de < 1
+n : GN
+ω₀ : ℝ
+hω₀ : ω₀ ≠ 0
+hθ : ((thetaX ρ) ↑(x₀ ek)).2 = ↑ω₀
+E : S ρ
+hn : FieldNorms ρ 0 (↑ek) (↑(tp ek)) (↑ω₀) ((thetaX ρ) ↑(x₀ ek)).1 E n
+hfix : E = Phi ρ ek (↑ω₀) ((thetaX ρ) ↑(x₀ ek)).1 E
+hs0 : 0 ≤ s
+hs : s < 1
+hw1 : w1 ≤ s * |ω₀|
+hdE :
+  ∀ e' ∈ P,
+    |e' - ek| ≤ de →
+      ‖(Hop ρ 0 e') (Qof ek (↑ω₀) ((thetaX ρ) ↑(x₀ ek)).1 E) - (Hop ρ 0 ek) (Qof ek (↑ω₀) ((thetaX ρ) ↑(x₀ ek)).1 E)‖ ≤
+        dE
+r : NodeRow
+hWb : (growOut ρ ek de y1 (1 / (1 - s)) n ↑r.eps1).W ≤ ↑r.Wb
+hZb : (growOut ρ ek de y1 (1 / (1 - s)) n ↑r.eps1).Z ≤ ↑r.Zb
+hPb : (growOut ρ ek de y1 (1 / (1 - s)) n ↑r.eps1).P ≤ ↑r.Pb
+hEb : (growOut ρ ek de y1 (1 / (1 - s)) n ↑r.eps1).E ≤ ↑r.Eb
+hres : stepG ρ ek de y1 (1 / (1 - s)) dE 1 n 0 < (1 - ↑r.q) * ↑r.eps1
+hs1 : 0 < 1 - s
+hk1 : 1 ≤ 1 / (1 - s)
+hnorm : ∀ (e' : ℝ), |e' - ek| ≤ de → ‖↑e' - ↑ek‖ ≤ de ∧ ‖↑(e1 e') - ↑(tp ek)‖ ≤ tp (ek + de) - tp ek
+hmult :
+  ∀ (y : S ρ × ℂ),
+    ‖y.2 - ((thetaX ρ) ↑(x₀ ek)).2‖ ≤ w1 →
+      ∀ (g : S ρ) (p : Idx),
+        ‖(Alg.coef p) ((Bop ρ 0 y.2) g) - (Alg.coef p) ((Bop ρ 0 ↑ω₀) g)‖ ≤
+          (1 / (1 - s) - 1) * ‖(Alg.coef p) ((Bop ρ 0 ↑ω₀) g)‖
+hfixg : E = (Hop ρ 0 ek) (Qg (↑(tp ek)) (↑ek) (↑ω₀) ((thetaX ρ) ↑(x₀ ek)).1 E)
+hgH' : ∀ (e' : ℝ) (f : S ρ), ‖(Hop ρ 0 e') f‖ ≤ 1 * ‖f‖
+⊢ ¬NodeBd P x₀ ek de y1 w1 r E
+review/MustFail_leanhyp.lean:568:11: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+ρ : ℝ
+inst✝ : Fact (0 < ρ)
+P : Set ℝ
+x₀ : ℝ → EOdd ρ
+ek de y1 w1 s : ℝ
+r : NodeRow
+E₁ : S ρ
+ω₀ : ℝ
+ρq : ℚ
+hρq : ρ = ↑ρq
+hω₀ : ω₀ ≠ 0
+hθ : ((thetaX ρ) ↑(x₀ ek)).2 = ↑ω₀
+hs : s < 1
+hw1 : w1 ≤ s * |ω₀|
+hK : 1 / (1 - s) ≤ ↑r.K
+hε : 0 < r.eps1
+hq0 : 0 ≤ r.q
+hq1 : r.q < 1
+hK0 : 0 ≤ r.K
+hW0 : 0 ≤ r.Wb
+hZ0 : 0 ≤ r.Zb
+hP0 : 0 ≤ r.Pb
+hE0 : 0 ≤ r.Eb
+hρε : ρq * r.eps1 < 1
+hqb : qbRat ρq r.bk r.K r.Wb r.Zb r.Pb r.Eb r.eps1 ≤ r.q
+hbk0 : 0 ≤ r.bk
+hbk1 : r.bk < 1
+hbk : ek + de ≤ ↑r.bk
+hPnn : ∀ e' ∈ P, 0 ≤ e'
+h : NodeBd P x₀ ek de y1 w1 r E₁
+e' :
+  ∀ e' ∈ P,
+    |e' - ek| ≤ de →
+      ∀ (y : S ρ × ℂ),
+        ‖y.1 - ((thetaX ρ) ↑(x₀ ek)).1‖ ≤ y1 →
+          ‖y.2 - ((thetaX ρ) ↑(x₀ ek)).2‖ ≤ w1 →
+            MapsTo (Phi ρ e' y.2 y.1) (closedBall E₁ ↑r.eps1) (closedBall E₁ ↑r.eps1) ∧
+              LipschitzOnWith (↑r.q).toNNReal (Phi ρ e' y.2 y.1) (closedBall E₁ ↑r.eps1) ∧
+                ∃ E ∈ closedBall E₁ ↑r.eps1, E = Phi ρ e' y.2 y.1 E
+⊢ False
+review/MustFail_leanhyp.lean:620:2: error: Type mismatch
+  nodeNums_of_bd ha hbk0 hbk1 hbk hρ hω hω0 hs hw1 hK hε hq0 hq1 hK0 hW0 hZ0 hP0 hE0 hρε hqb hbd
+has type
+  NodeNums (Icc ↑a ↑b) x₀ ek de y1 w1
+but is expected to have type
+  ¬NodeNums (Icc ↑a ↑b) x₀ ek de y1 w1
+review/MustFail_leanhyp.lean:685:9: error: Invalid `⟨...⟩` notation: The expected type
+  (∃ E₀ ε, E₀ ∈ closedBall E₁ ε₁ ∧ FieldContrE P e x E₀ ε q.toNNReal) → False
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leanhyp.lean:686:2: error: No goals to be solved
+review/MustFail_leanhyp.lean:712:0: error: Unexpected name `XACell` after `end`: The current section is unnamed
+
+Hint: Delete the name `XACell` to end the current unnamed scope; outer named scopes can then be closed using additional `end` command(s):
+  end ̵X̵A̵C̵e̵l̵l̵
+review/MustFail_leanhyp.lean:727:0: error: Invalid name after `end`: Expected `NKHypGrow.XACell`, but found `DSS.NKHypGrow`
+
+Hint: If you meant to end the outer scope(s) `DSS.NKHypGrow`, you must end all the intervening scopes `DSS.NKHypGrow.XACell`:
+  end DSS.NKHypGrow.̲X̲A̲C̲e̲l̲l̲

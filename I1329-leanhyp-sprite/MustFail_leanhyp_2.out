@@ -1,0 +1,1010 @@
+review/MustFail_leanhyp_2.lean:51:35: error: Application type mismatch: The argument
+  hre
+has type
+  ω.re ≠ 0
+but is expected to have type
+  ?m.576.2.re ≠ 0
+in the application
+  @fieldContrE_of_lip' ?m.572 ?m.573 P hP e he ?m.576 hre
+review/MustFail_leanhyp_2.lean:69:2: error: Invalid `⟨...⟩` notation: The expected type
+  FieldBd r σ e ω Y E n.c n.W n.G n.Y1 n.Z1 n.R1 → False
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leanhyp_2.lean:81:9: error: Invalid `⟨...⟩` notation: The expected type
+  TauFields P x₀R x₀C E₁ ε₁ e x' Px Ex nY nZ nE cn Wn Gn y1 z1 r1 cx Wx Gx y1x z1x r1x → False
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leanhyp_2.lean:83:2: error: No goals to be solved
+review/MustFail_leanhyp_2.lean:97:9: error: Invalid `⟨...⟩` notation: The expected type
+  TauFieldsW P x₀R x₀C E₁ ε₁ e x' Px Ex nY nE cn Wn Gn y1 z1 r1 cx Wx Gx y1x z1x r1x Zn Zx → False
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leanhyp_2.lean:99:2: error: No goals to be solved
+review/MustFail_leanhyp_2.lean:130:2: error: Type mismatch
+  h2
+has type
+  Bd (uW r σ) (∑ i ∈ Finset.range K, yw i * min 2 (↑i ^ 2 * |sOf a b e - sOf a b e'|))
+    (∑ i ∈ Finset.range K,
+      ↑(Polynomial.eval (sOf a b e) (Polynomial.Chebyshev.T ℝ ↑i) -
+            Polynomial.eval (sOf a b e') (Polynomial.Chebyshev.T ℝ ↑i)) •
+        yR (c i))
+but is expected to have type
+  ¬Bd (uW r σ) (∑ k ∈ Finset.range K, yw k * min 2 (↑k ^ 2 * |sOf a b e - sOf a b e'|))
+      (∑ k ∈ Finset.range K,
+        ↑(Polynomial.eval (sOf a b e) (Polynomial.Chebyshev.T ℝ ↑k) -
+              Polynomial.eval (sOf a b e') (Polynomial.Chebyshev.T ℝ ↑k)) •
+          yR (c k))
+review/MustFail_leanhyp_2.lean:135:2: error: Type mismatch
+  Bd.mono_C h (Finset.sum_le_sum fun k hk => ?m.131)
+has type
+  Bd (uW r σ) (∑ i ∈ Finset.range K, ?m.126 i) (yR (chebPoly K c a b e) - yR (chebPoly K c a b ek))
+but is expected to have type
+  ¬Bd (uW r σ) (∑ k ∈ Finset.range K, yw k * min 2 (↑k ^ 2 * g))
+      (((thetaX ρ) ↑(chebPoly K c a b e)).1 - ((thetaX ρ) ↑(chebPoly K c a b ek)).1)
+review/MustFail_leanhyp_2.lean:147:2: error: Type mismatch
+  LE.le.trans h1 (Finset.sum_le_sum fun k x => ?m.227)
+has type
+  ‖omegaR (chebPoly K c a b e - chebPoly K c a b ek)‖ ≤ ∑ i ∈ Finset.range K, ?m.222 i
+but is expected to have type
+  ¬‖omegaR (chebPoly K c a b e - chebPoly K c a b ek)‖ ≤ ∑ k ∈ Finset.range K, ‖omegaR (c k)‖ * min 2 (↑k ^ 2 * g)
+review/MustFail_leanhyp_2.lean:150:9: error: Invalid `⟨...⟩` notation: The expected type
+  (∃ ω, ((thetaX ρ) ↑(chebPoly l.length c a b e)).2 = ↑ω) → False
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leanhyp_2.lean:151:6: error: No goals to be solved
+review/MustFail_leanhyp_2.lean:197:9: error: Invalid `⟨...⟩` notation: The expected type
+  FieldNorms ρ 0 (↑e') (↑(e1 e')) ω' Y' E' (growOut ρ ek de y1 (1 / (1 - s)) n d) ∧
+      FieldNorms (ρ * x') 0 (↑e') (↑(e1 e')) ω' Y' E' (growOut (ρ * x') ek de y1x (1 / (1 - s)) nx dx) →
+    False
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leanhyp_2.lean:227:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+ρ : ℝ
+inst✝ : Fact (0 < ρ)
+n : BoxNumbers
+hn : BoxNumbers.Check ρ n
+hr0 : 0 ≤ ↑n.r
+cx : ℕ → EOdd ρ
+nd : ℕ → NodeD
+homegas : ∀ k < n.om.length, omegaR (cx k) = ↑(n.om.getD k 0)
+hynorm : ∀ k < n.K, ‖yR (cx k)‖ ≤ ↑(n.yk.getD k 0)
+hwnorm : ∀ k < n.K, ‖omegaR (cx k)‖ ≤ ↑(n.wk.getD k 0)
+hy :
+  ∀ i < n.N,
+    ∑ k ∈ Finset.range n.K, ↑(n.yk.getD k 0) * min 2 (↑k ^ 2 * (gapAt n.N (rnode n.N) i * (1 + ↑n.eta))) + ↑n.R' ≤
+      ↑(n.y1.getD i 0)
+hw :
+  ∀ i < n.N,
+    ∑ k ∈ Finset.range n.K, ↑(n.wk.getD k 0) * min 2 (↑k ^ 2 * (gapAt n.N (rnode n.N) i * (1 + ↑n.eta))) + ↑n.R' ≤
+      ↑(n.w1.getD i 0)
+ykx : ℕ → ℝ
+hykx : ∀ k < n.K, Bd (uW (ρ * ↑n.fld.x') 0) (ykx k) (yR (cx k))
+hy1x : ∀ i < n.N, ∑ k ∈ Finset.range n.K, ykx k * min 2 (↑k ^ 2 * (gapAt n.N (rnode n.N) i * (1 + ↑n.eta))) ≤ (nd i).y1x
+hok : ∀ i < n.N, NodeOK n cx (nd i) i
+hqn : ∀ i < n.N, NodeQ n i
+hab' : ↑n.a < ↑n.b
+hρn : ↑n.rho = ρ
+hρ : 0 < ρ
+hx' : 1 < ↑n.fld.x'
+hη : 0 < ↑n.eta
+hmemx : ∀ (x : ℝ), |x| ≤ 1 → n.c + n.h * x ∈ Icc ↑n.a ↑n.b
+hsx : ∀ (x : ℝ), sOf (↑n.a) (↑n.b) (n.c + n.h * x) = x
+hRR : 0 < ↑n.R'
+x :
+  ∀ (x : ℝ),
+    |x| ≤ 1 →
+      ∃ E₀ ε q ω n₁ nₓ,
+        FieldContrE (Icc ↑n.a ↑n.b) (n.c + n.h * x) ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x))) E₀ ε
+            q ∧
+          ↑q ≤ ↑n.qq ∧
+            ω ≠ 0 ∧
+              (thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x)) =
+                  (((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x))).1, ↑ω) ∧
+                FieldNorms ρ 0 (↑(n.c + n.h * x)) (↑(e1 (n.c + n.h * x))) (↑ω)
+                    ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x))).1 E₀ n₁ ∧
+                  FieldNorms (ρ * ↑n.fld.x') 0 (↑(n.c + n.h * x)) (↑(e1 (n.c + n.h * x))) (↑ω)
+                      ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x))).1 E₀ nₓ ∧
+                    FldCover n n₁ nₓ ∧ ∃ i E ω₀, CellBall n cx (n.c + n.h * x) i E E₀ ω₀
+⊢ False
+review/MustFail_leanhyp_2.lean:381:2: error: Tactic `constructor` failed: target is not an inductive datatype
+
+ρ : ℝ
+inst✝ : Fact (0 < ρ)
+n : BoxNumbers
+hn : BoxNumbers.Check ρ n
+hr0 : 0 ≤ ↑n.r
+cx : ℕ → EOdd ρ
+E₁ : S ρ
+nd : ℕ → NodeD
+homegas : ∀ k < n.om.length, omegaR (cx k) = ↑(n.om.getD k 0)
+hynorm : ∀ k < n.K, ‖yR (cx k)‖ ≤ ↑(n.yk.getD k 0)
+hwnorm : ∀ k < n.K, ‖omegaR (cx k)‖ ≤ ↑(n.wk.getD k 0)
+hy :
+  ∀ i < n.N,
+    ∑ k ∈ Finset.range n.K, ↑(n.yk.getD k 0) * min 2 (↑k ^ 2 * (gapAt n.N (rnode n.N) i * (1 + ↑n.eta))) + ↑n.R' ≤
+      ↑(n.y1.getD i 0)
+hw :
+  ∀ i < n.N,
+    ∑ k ∈ Finset.range n.K, ↑(n.wk.getD k 0) * min 2 (↑k ^ 2 * (gapAt n.N (rnode n.N) i * (1 + ↑n.eta))) + ↑n.R' ≤
+      ↑(n.w1.getD i 0)
+ykx : ℕ → ℝ
+hykx : ∀ k < n.K, Bd (uW (ρ * ↑n.fld.x') 0) (ykx k) (yR (cx k))
+hy1x : ∀ i < n.N, ∑ k ∈ Finset.range n.K, ykx k * min 2 (↑k ^ 2 * (gapAt n.N (rnode n.N) i * (1 + ↑n.eta))) ≤ (nd i).y1x
+hok : ∀ i < n.N, NodeOK n cx (nd i) i
+hqn : ∀ i < n.N, NodeQ n i
+hEball :
+  ∀ e ∈ Icc ↑n.a ↑n.b,
+    ∀ (E₀ : S ρ),
+      E₀ =
+          Phi ρ e ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) e)).2 ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) e)).1
+            E₀ →
+        E₀ ∈ closedBall E₁ ↑n.eps1
+hq : qB ↑n.fld.Wn ↑n.fld.z1 ↑n.fld.r1 < 1
+hqx : qB ↑n.fld.Wx ↑n.fld.z1x ↑n.fld.r1x < 1
+hab' : ↑n.a < ↑n.b
+key :
+  ∀ (x : ℝ),
+    |x| ≤ 1 →
+      ∃ E₀ ε q ω n₁ nₓ,
+        FieldContrE (Icc ↑n.a ↑n.b) (n.c + n.h * x) ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x))) E₀ ε
+            q ∧
+          ↑q ≤ ↑n.qq ∧
+            ω ≠ 0 ∧
+              (thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x)) =
+                  (((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x))).1, ↑ω) ∧
+                FieldNorms ρ 0 (↑(n.c + n.h * x)) (↑(e1 (n.c + n.h * x))) (↑ω)
+                    ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x))).1 E₀ n₁ ∧
+                  FieldNorms (ρ * ↑n.fld.x') 0 (↑(n.c + n.h * x)) (↑(e1 (n.c + n.h * x))) (↑ω)
+                      ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x))).1 E₀ nₓ ∧
+                    FldCover n n₁ nₓ ∧ ∃ i E ω₀, CellBall n cx (n.c + n.h * x) i E E₀ ω₀
+hmemx : ∀ (x : ℝ), |x| ≤ 1 → n.c + n.h * x ∈ Icc ↑n.a ↑n.b
+hrange : ∀ (x : ℝ), |x| ≤ 1 → 0 ≤ n.c + n.h * x ∧ n.c + n.h * x < 1
+hx₀ :
+  ∀ (x ω : ℝ),
+    (thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x)) =
+        (((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x))).1, ↑ω) →
+      chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) ↑n.a ↑n.b ↑(n.c + n.h * x) =
+        (((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x))).1, ↑ω)
+⊢ ¬((∀ (x : ℝ),
+        |x| ≤ 1 →
+          (0 ≤ n.c + n.h * x ∧ n.c + n.h * x < 1) ∧
+            TauFields (Icc ↑n.a ↑n.b) (chebPoly n.K cx ↑n.a ↑n.b)
+              (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) ↑n.a ↑n.b) E₁ (↑n.eps1) (n.c + n.h * x) ↑n.fld.x' ↑n.fld.Px
+              ↑n.fld.Ex ↑n.fld.nY ↑n.fld.nZ ↑n.fld.nE ↑n.fld.cn ↑n.fld.Wn ↑n.fld.Gn ↑n.fld.y1 ↑n.fld.z1 ↑n.fld.r1
+              ↑n.fld.cx ↑n.fld.Wx ↑n.fld.Gx ↑n.fld.y1x ↑n.fld.z1x ↑n.fld.r1x) ∧
+      ∀ (x : ℝ),
+        |x| ≤ 1 →
+          (0 ≤ n.c + n.h * x ∧ n.c + n.h * x < 1) ∧
+            TauFieldsW (Icc ↑n.a ↑n.b) (chebPoly n.K cx ↑n.a ↑n.b)
+              (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) ↑n.a ↑n.b) E₁ (↑n.eps1) (n.c + n.h * x) ↑n.fld.x' ↑n.fld.Px
+              ↑n.fld.Ex ↑n.fld.nY ↑n.fld.nE ↑n.fld.cn ↑n.fld.Wn ↑n.fld.Gn ↑n.fld.y1 ↑n.fld.z1 ↑n.fld.r1 ↑n.fld.cx
+              ↑n.fld.Wx ↑n.fld.Gx ↑n.fld.y1x ↑n.fld.z1x ↑n.fld.r1x ↑n.fld.Zn ↑n.fld.Zx)
+review/MustFail_leanhyp_2.lean:407:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+ρ : ℝ
+inst✝ : Fact (0 < ρ)
+n : BoxNumbers
+hn : BoxNumbers.Check ρ n
+hr0 : 0 ≤ ↑n.r
+cx : ℕ → EOdd ρ
+nd : ℕ → NodeD
+homegas : ∀ k < n.om.length, omegaR (cx k) = ↑(n.om.getD k 0)
+hynorm : ∀ k < n.K, ‖yR (cx k)‖ ≤ ↑(n.yk.getD k 0)
+hwnorm : ∀ k < n.K, ‖omegaR (cx k)‖ ≤ ↑(n.wk.getD k 0)
+hy :
+  ∀ i < n.N,
+    ∑ k ∈ Finset.range n.K, ↑(n.yk.getD k 0) * min 2 (↑k ^ 2 * (gapAt n.N (rnode n.N) i * (1 + ↑n.eta))) + ↑n.R' ≤
+      ↑(n.y1.getD i 0)
+hw :
+  ∀ i < n.N,
+    ∑ k ∈ Finset.range n.K, ↑(n.wk.getD k 0) * min 2 (↑k ^ 2 * (gapAt n.N (rnode n.N) i * (1 + ↑n.eta))) + ↑n.R' ≤
+      ↑(n.w1.getD i 0)
+ykx : ℕ → ℝ
+hykx : ∀ k < n.K, Bd (uW (ρ * ↑n.fld.x') 0) (ykx k) (yR (cx k))
+hy1x : ∀ i < n.N, ∑ k ∈ Finset.range n.K, ykx k * min 2 (↑k ^ 2 * (gapAt n.N (rnode n.N) i * (1 + ↑n.eta))) ≤ (nd i).y1x
+hok : ∀ i < n.N, NodeOK n cx (nd i) i
+hqn : ∀ i < n.N, NodeQ n i
+hab' : ↑n.a < ↑n.b
+key :
+  ∀ (x : ℝ),
+    |x| ≤ 1 →
+      ∃ E₀ ε q ω n₁ nₓ,
+        FieldContrE (Icc ↑n.a ↑n.b) (n.c + n.h * x) ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x))) E₀ ε
+            q ∧
+          ↑q ≤ ↑n.qq ∧
+            ω ≠ 0 ∧
+              (thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x)) =
+                  (((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x))).1, ↑ω) ∧
+                FieldNorms ρ 0 (↑(n.c + n.h * x)) (↑(e1 (n.c + n.h * x))) (↑ω)
+                    ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x))).1 E₀ n₁ ∧
+                  FieldNorms (ρ * ↑n.fld.x') 0 (↑(n.c + n.h * x)) (↑(e1 (n.c + n.h * x))) (↑ω)
+                      ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x))).1 E₀ nₓ ∧
+                    FldCover n n₁ nₓ ∧ ∃ i E ω₀, CellBall n cx (n.c + n.h * x) i E E₀ ω₀
+e :
+  ∀ e ∈ Icc ↑n.a ↑n.b,
+    ∃ E₀ ε q ω,
+      ω ≠ 0 ∧
+        ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) e)).2 = ↑ω ∧
+          FieldContrE (Icc ↑n.a ↑n.b) e ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) e)) E₀ ε q ∧
+            ↑q ≤ ↑n.qq ∧
+              ‖cOf ρ E₀‖ ≤ ↑n.fld.cn ∧
+                ‖Wof ρ ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) e)).1 E₀‖ ≤ ↑n.fld.Wn ∧
+                  ‖Gof ρ ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) e)).2
+                          ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) e)).1 E₀‖ ≤
+                      ↑n.fld.Gn ∧
+                    ‖(1 + ↑(e1 e) • (uEl ρ * E₀)) * ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) e)).1‖ ≤ ↑n.fld.y1 ∧
+                      ‖(1 + ↑(e1 e) • (uEl ρ * E₀)) *
+                            ↑e •
+                              (uEl ρ *
+                                Zof ρ ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) e)).2
+                                  ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) e)).1 E₀)‖ ≤
+                        ↑n.fld.z1
+⊢ False
+review/MustFail_leanhyp_2.lean:427:2: error: linarith failed to find a contradiction
+ϱ : ℝ
+hϱ : 1 < ϱ
+w : ℂ
+hw : w ∈ Ell ϱ
+h : ‖w - 1‖ + ‖w + 1‖ < ϱ + ϱ⁻¹
+h2 : ‖w - 1‖ + ‖w + 1‖ ≥ 2 * ‖w‖
+a✝ : ‖w‖ < (ϱ + ϱ⁻¹) / 2
+⊢ False
+failed
+review/MustFail_leanhyp_2.lean:434:2: error: Type mismatch
+  mul_le_mul_of_nonneg_left (LT.lt.le h1) (LT.lt.le hh)
+has type
+  h * ‖(e - ↑c) / ↑h‖ ≤ h * ((ϱ + ϱ⁻¹) / 2)
+but is expected to have type
+  ¬h * ‖(e - ↑c) / ↑h‖ ≤ h * ((ϱ + ϱ⁻¹) / 2)
+review/MustFail_leanhyp_2.lean:478:2: error: Type mismatch
+  cnums_of_numbers (isOpen_Ue hϱ c h) (Differentiable.differentiableOn hx) ?m.1229 hε hq0 hq1 hR hωc hs hK ?m.1230 hqb
+    ?m.1231 ?m.1232 hgH ?m.1233 ?m.1234
+has type
+  CNums N₀ (Ue ϱ c h) x₀C ?m.1203 ε₁ q R'
+but is expected to have type
+  ¬CNums N₀ (Ue ϱ c h) x₀C E ε₁ q R'
+review/MustFail_leanhyp_2.lean:534:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+ρ : ℝ
+inst✝ : Fact (0 < ρ)
+N₀ : ℕ
+ϱ c h : ℝ
+hϱ : 1 < ϱ
+hh : 0 < h
+hc0 : 0 ≤ c
+x₀C : ℂ → S ρ × ℂ
+n : GN
+ωc : ℝ
+hωc : ωc ≠ 0
+Y E : S ρ
+hn : FieldNorms ρ 0 (↑c) (↑(tp c)) (↑ωc) Y E n
+hfix : E = Phi ρ c (↑ωc) Y E
+y1 w1 s R' dE gH ε₁ q d : ℝ
+hb : c + h * ((ϱ + ϱ⁻¹) / 2) < 1
+hs0 : 0 ≤ s
+hs : s < 1
+hC : CNums N₀ (Ue ϱ c h) x₀C E ε₁ q R'
+hmY : ∀ e ∈ Ue ϱ c h, ‖(x₀C e).1 - Y‖ ≤ y1
+hmW : ∀ e ∈ Ue ϱ c h, ‖(x₀C e).2 - ↑ωc‖ ≤ w1
+hw1 : w1 ≤ s * |ωc|
+hdE : ∀ e ∈ Ue ϱ c h, ‖(HopT ρ N₀ e) (Qof c (↑ωc) Y E) - (Hop ρ 0 c) (Qof c (↑ωc) Y E)‖ ≤ dE
+hgH : ∀ e ∈ Ue ϱ c h, ‖HopT ρ N₀ e‖ ≤ gH
+hgH0 : 0 ≤ gH
+hd0 : 0 ≤ d
+hstep : stepG ρ c (h * ((ϱ + ϱ⁻¹) / 2)) y1 (1 / (1 - s)) dE gH n d ≤ d
+e :
+  ∀ e ∈ Ue ϱ c h,
+    ∃ Y' ω',
+      x₀C e = (Y', ω') ∧
+        ‖cOf ρ (EfT ρ N₀ E ε₁ e (x₀C e))‖ ≤ (growOut ρ c (h * ((ϱ + ϱ⁻¹) / 2)) y1 (1 / (1 - s)) n d).c ∧
+          ‖Wof ρ Y' (EfT ρ N₀ E ε₁ e (x₀C e))‖ ≤ (growOut ρ c (h * ((ϱ + ϱ⁻¹) / 2)) y1 (1 / (1 - s)) n d).W ∧
+            ‖Gof ρ ω' Y' (EfT ρ N₀ E ε₁ e (x₀C e))‖ ≤ (growOut ρ c (h * ((ϱ + ϱ⁻¹) / 2)) y1 (1 / (1 - s)) n d).G ∧
+              ‖Y1c e Y' (EfT ρ N₀ E ε₁ e (x₀C e))‖ ≤ (growOut ρ c (h * ((ϱ + ϱ⁻¹) / 2)) y1 (1 / (1 - s)) n d).Y1 ∧
+                ‖Z1c e ω' Y' (EfT ρ N₀ E ε₁ e (x₀C e))‖ ≤ (growOut ρ c (h * ((ϱ + ϱ⁻¹) / 2)) y1 (1 / (1 - s)) n d).Z1 ∧
+                  ‖R1c e ω' Y' (EfT ρ N₀ E ε₁ e (x₀C e))‖ ≤
+                      (growOut ρ c (h * ((ϱ + ϱ⁻¹) / 2)) y1 (1 / (1 - s)) n d).R1 ∧
+                    ‖Zof ρ ω' Y' (EfT ρ N₀ E ε₁ e (x₀C e))‖ ≤ (growOut ρ c (h * ((ϱ + ϱ⁻¹) / 2)) y1 (1 / (1 - s)) n d).Z
+⊢ False
+review/MustFail_leanhyp_2.lean:573:47: error: failed to prove nonnegativity, but it would be possible to prove nonzeroness if desired
+review/MustFail_leanhyp_2.lean:602:48: error: failed to prove positivity/nonnegativity/nonzeroness
+review/MustFail_leanhyp_2.lean:611:10: error: typeclass instance problem is stuck
+  Weight ?m.62
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Weight` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+review/MustFail_leanhyp_2.lean:619:2: error: linarith failed to find a contradiction
+ω₀ : ℝ
+ω : ℂ
+s : ℝ
+hω : ‖ω - ↑ω₀‖ ≤ s * |ω₀|
+h : |ω.re - ω₀| ≤ ‖ω - ↑ω₀‖
+h4 : (ω - ↑ω₀).re = ω.re - ω₀
+this : |ω₀| - |ω.re| ≤ |ω.re - ω₀|
+a✝ : (1 - s) * |ω₀| ≤ |ω.re|
+⊢ False
+failed
+review/MustFail_leanhyp_2.lean:631:10: error: typeclass instance problem is stuck
+  Weight ?m.216
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Weight` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+review/MustFail_leanhyp_2.lean:640:2: error: Type mismatch
+  Bd.of_le (fun p => ?m.51)
+    (Bd.scale
+      (le_of_lt
+        (div_pos
+          (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+            (Eq.refl (Nat.ble 1 1)))
+          (Mathlib.Meta.Positivity.abs_pos_of_ne_zero hre)))
+      (bd_wt_iff.mpr le_rfl))
+has type
+  Bd ?m.42 (1 / |ω.re| * ‖(Bop ρ 0 ω) f‖) ?m.49
+but is expected to have type
+  ¬Bd (fun p => ρ ^ p.1) (1 / |ω.re| * ‖(Bop ρ 0 ω) f‖) ((Bder ρ ω) f)
+review/MustFail_leanhyp_2.lean:661:147: error: unsolved goals
+ρ : ℝ
+inst✝ : Fact (0 < ρ)
+K : ℕ
+cf : ℕ → S ρ × ℂ
+a b : ℝ
+e : ℂ
+⊢ False
+review/MustFail_leanhyp_2.lean:663:147: error: unsolved goals
+ρ : ℝ
+inst✝ : Fact (0 < ρ)
+K : ℕ
+cf : ℕ → S ρ × ℂ
+a b : ℝ
+e : ℂ
+⊢ False
+review/MustFail_leanhyp_2.lean:667:10: error: typeclass instance problem is stuck
+  SeminormedAddCommGroup ?m.64
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `SeminormedAddCommGroup` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+review/MustFail_leanhyp_2.lean:678:58: error: `simp` made no progress
+review/MustFail_leanhyp_2.lean:686:10: error: typeclass instance problem is stuck
+  SeminormedAddCommGroup ?m.197
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `SeminormedAddCommGroup` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+review/MustFail_leanhyp_2.lean:695:9: error: typeclass instance problem is stuck
+  AddCommMonoid ?m.119
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddCommMonoid` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+review/MustFail_leanhyp_2.lean:727:9: error: typeclass instance problem is stuck
+  NormedSpace ?m.746 ?m.748
+
+Note: Lean will not try to resolve this typeclass instance problem because the first, second, third, and fourth type arguments to `NormedSpace` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+review/MustFail_leanhyp_2.lean:768:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+ρ : ℝ
+inst✝ : Fact (0 < ρ)
+N₀ : ℕ
+ϱ c h : ℝ
+hϱ : 1 < ϱ
+hh : 0 < h
+hc0 : 0 ≤ c
+x₀C : ℂ → S ρ × ℂ
+n : GN
+ωc : ℝ
+hωc : ωc ≠ 0
+Y E : S ρ
+hn : FieldNorms ρ 0 (↑c) (↑(tp c)) (↑ωc) Y E n
+hfix : E = Phi ρ c (↑ωc) Y E
+y1 w1 s R' dE gH ε₁ q d : ℝ
+hb : c + h * ((ϱ + ϱ⁻¹) / 2) < 1
+hs0 : 0 ≤ s
+hs : s < 1
+hC : CNums N₀ (Ue ϱ c h) x₀C E ε₁ q R'
+hmY : ∀ e ∈ Ue ϱ c h, ‖(x₀C e).1 - Y‖ ≤ y1
+hmW : ∀ e ∈ Ue ϱ c h, ‖(x₀C e).2 - ↑ωc‖ ≤ w1
+hw1 : w1 ≤ s * |ωc|
+hdE : ∀ e ∈ Ue ϱ c h, ‖(HopT ρ N₀ e) (Qof c (↑ωc) Y E) - (Hop ρ 0 c) (Qof c (↑ωc) Y E)‖ ≤ dE
+hgH : ∀ e ∈ Ue ϱ c h, ‖HopT ρ N₀ e‖ ≤ gH
+hgH0 : 0 ≤ gH
+hd0 : 0 ≤ d
+hstep : stepG ρ c (h * ((ϱ + ϱ⁻¹) / 2)) y1 (1 / (1 - s)) dE gH n d ≤ d
+cb Wb Gb y1b z1b r1b kB A Ad bW Yb : ℝ
+hcb : (growOut ρ c (h * ((ϱ + ϱ⁻¹) / 2)) y1 (1 / (1 - s)) n d).c ≤ cb
+hWb : (growOut ρ c (h * ((ϱ + ϱ⁻¹) / 2)) y1 (1 / (1 - s)) n d).W ≤ Wb
+hGb : (growOut ρ c (h * ((ϱ + ϱ⁻¹) / 2)) y1 (1 / (1 - s)) n d).G ≤ Gb
+hy1b : (growOut ρ c (h * ((ϱ + ϱ⁻¹) / 2)) y1 (1 / (1 - s)) n d).Y1 ≤ y1b
+hz1b : (growOut ρ c (h * ((ϱ + ϱ⁻¹) / 2)) y1 (1 / (1 - s)) n d).Z1 ≤ z1b
+hr1b : (growOut ρ c (h * ((ϱ + ϱ⁻¹) / 2)) y1 (1 / (1 - s)) n d).R1 ≤ r1b
+hYb : ∀ e ∈ Ue ϱ c h, ‖(x₀C e).1‖ ≤ Yb
+hgauge : ∀ e ∈ Ue ϱ c h, (Alg.coef (0, 1)) (x₀C e).1 + (Alg.coef (0, -1)) (x₀C e).1 = 0
+hkB : 1 / (1 - s) ≤ kB
+hA : (1 + (c + h * ((ϱ + ϱ⁻¹) / 2))) * (1 / (1 - s)) ≤ A
+hAd : (1 + (c + h * ((ϱ + ϱ⁻¹) / 2))) * (1 / (1 - s)) * (1 / ((1 - s) * |ωc|)) ≤ Ad
+hbW : (growOut ρ c (h * ((ϱ + ϱ⁻¹) / 2)) y1 (1 / (1 - s)) n d).Z * (1 / ((1 - s) * |ωc|)) ≤ bW
+e :
+  ∀ e ∈ Ue ϱ c h,
+    ∃ Y' ω',
+      x₀C e = (Y', ω') ∧
+        ‖cOf ρ (EfT ρ N₀ E ε₁ e (x₀C e))‖ ≤ cb ∧
+          ‖Wof ρ Y' (EfT ρ N₀ E ε₁ e (x₀C e))‖ ≤ Wb ∧
+            ‖Gof ρ ω' Y' (EfT ρ N₀ E ε₁ e (x₀C e))‖ ≤ Gb ∧
+              ‖Y1c e Y' (EfT ρ N₀ E ε₁ e (x₀C e))‖ ≤ y1b ∧
+                ‖Z1c e ω' Y' (EfT ρ N₀ E ε₁ e (x₀C e))‖ ≤ z1b ∧
+                  ‖R1c e ω' Y' (EfT ρ N₀ E ε₁ e (x₀C e))‖ ≤ r1b ∧
+                    ‖Bop ρ 0 ω'‖ ≤ kB / ρ ∧
+                      ‖HopT ρ N₀ e‖ ≤ gH ∧
+                        ‖AopC ρ e ω'‖ ≤ A ∧
+                          ‖AderC ρ e ω'‖ ≤ Ad ∧
+                            ‖(Bder ρ ω') (Wof ρ Y' (EfT ρ N₀ E ε₁ e (x₀C e)))‖ ≤ bW ∧
+                              ‖Y'‖ ≤ Yb ∧ (Alg.coef (0, 1)) Y' + (Alg.coef (0, -1)) Y' = 0
+⊢ False
+review/MustFail_leanhyp_2.lean:829:2: error: linarith failed to find a contradiction
+e : ℝ
+he : 0 ≤ e
+wlow ω : ℝ
+hw : 0 < wlow
+hω : wlow ≤ |ω|
+j : ℕ
+μ : ℤ
+hμ : ¬Even μ
+hμ1 : 1 ≤ |↑μ|
+hνω : wlow ≤ |↑μ * ω|
+hdn : √((2 * ↑j + 1) ^ 2 + wlow ^ 2) ≤ dn j μ ω
+h1 : √(1 + wlow ^ 2) ≤ √((2 * ↑j + 1) ^ 2 + wlow ^ 2)
+hs : 0 < √(1 + wlow ^ 2)
+hdnpos : 0 < dn j μ ω
+h2 : 1 / dn j μ ω ≤ 1 / √(1 + wlow ^ 2)
+h3 : (2 * ↑j + 1) / dn j μ ω ≤ 1
+h4 : e * ((2 * ↑j + 1) / dn j μ ω) ≤ e
+a✝ : 1 / dn j μ ω + e * ((2 * ↑j + 1) / dn j μ ω) ≤ 1 / √(1 + wlow ^ 2) + e
+⊢ False
+failed
+review/MustFail_leanhyp_2.lean:868:24: error: Type mismatch
+  mul_nonneg hde0 (add_nonneg hde0 hde0)
+has type
+  0 ≤ de * (de + de)
+but is expected to have type
+  ¬0 ≤ 1 / (1 - s) * (‖1 + ↑e₀ * (2 * ↑j + 1)‖ / ‖D₀‖ + de)
+review/MustFail_leanhyp_2.lean:877:2: error: linarith failed to find a contradiction
+case neg
+e e₀ de : ℝ
+hde : |e - e₀| ≤ de
+ω₀ ω s : ℝ
+hs0 : 0 ≤ s
+hs : s < 1
+hω : |ω - ω₀| ≤ s * |ω₀|
+j : ℕ
+μ : ℤ
+hs1 : 0 < 1 - s
+hj : 0 < 2 * ↑j + 1
+D : ℂ := 2 * ↑j + 1 + Complex.I * ↑μ * ↑ω
+hD : D = 2 * ↑j + 1 + Complex.I * ↑μ * ↑ω
+D₀ : ℂ := 2 * ↑j + 1 + Complex.I * ↑μ * ↑ω₀
+hD₀ : D₀ = 2 * ↑j + 1 + Complex.I * ↑μ * ↑ω₀
+hD0n : 2 * ↑j + 1 ≤ ‖D₀‖
+h1 : ‖D - D₀‖ ≤ s * ‖D₀‖
+h3 : (1 - s) * ‖D₀‖ ≤ ‖D‖
+hN : ‖1 + ↑e * (2 * ↑j + 1)‖ ≤ ‖1 + ↑e₀ * (2 * ↑j + 1)‖ + de * (2 * ↑j + 1)
+hD0pos : 0 < ‖D₀‖
+hde0 : 0 ≤ de
+hDz : ¬‖D‖ = 0
+hDpos : 0 < ‖D‖
+hk :
+  1 / (1 - s) * (‖1 + ↑e₀ * (2 * ↑j + 1)‖ / ‖D₀‖ + de) * ‖D‖ ≥
+    1 / (1 - s) * (‖1 + ↑e₀ * (2 * ↑j + 1)‖ / ‖D₀‖ + de) * ((1 - s) * ‖D₀‖)
+hk2 : 1 / (1 - s) * (‖1 + ↑e₀ * (2 * ↑j + 1)‖ / ‖D₀‖ + de) * ((1 - s) * ‖D₀‖) = ‖1 + ↑e₀ * (2 * ↑j + 1)‖ + de * ‖D₀‖
+hk3 : de * (2 * ↑j + 1) ≤ de * ‖D₀‖
+a✝ : ‖1 + ↑e * (2 * ↑j + 1)‖ ≤ 1 / (1 - s) * (‖1 + ↑e₀ * (2 * ↑j + 1)‖ / ‖D₀‖ + de) * ‖D‖
+⊢ False
+failed
+review/MustFail_leanhyp_2.lean:886:2: error: linarith failed to find a contradiction
+a a₀ C₀ Cx XA₀ k de nXs gx Af : ℝ
+hk : 0 ≤ k
+hde : 0 ≤ de
+hgx : 0 ≤ gx
+ha : 0 ≤ a
+hC0 : 0 ≤ C₀
+hCx : Cx ≤ C₀ + gx
+hacell : a ≤ k * (a₀ + de)
+hnode : a₀ * C₀ ≤ XA₀
+hC0n : C₀ ≤ nXs
+haf : a ≤ Af
+h1 : a * Cx ≤ a * (C₀ + gx)
+h2 : a * C₀ ≤ k * (a₀ + de) * C₀
+h3 : a * gx ≤ Af * gx
+h4 : k * (a₀ * C₀) ≤ k * XA₀
+h5 : k * de * C₀ ≤ k * de * nXs
+a✝ : a * Cx ≤ XA₀ * k + nXs * k * de + gx * Af
+⊢ False
+failed
+review/MustFail_leanhyp_2.lean:892:15: error: Type mismatch
+  Polynomial.eval₂_at_apply Complex.ofRealHom x
+has type
+  Polynomial.eval₂ Complex.ofRealHom (Complex.ofRealHom x) ?m.36 = Complex.ofRealHom (Polynomial.eval x ?m.36)
+but is expected to have type
+  ¬Polynomial.eval₂ Complex.ofRealHom (↑x) (Polynomial.Chebyshev.T ℝ ↑k) =
+      ↑(Polynomial.eval x (Polynomial.Chebyshev.T ℝ ↑k))
+review/MustFail_leanhyp_2.lean:919:13: error: don't know how to synthesize implicit argument `d`
+  @add_le_add ℝ (∑ i ∈ blk, ‖∑ k ∈ Finset.range K, Polynomial.eval (↑x₀) (Polynomial.Chebyshev.T ℂ ↑k) * M k i‖)
+    (∑ i ∈ blk, ‖∑ k ∈ Finset.range K, Polynomial.eval (↑x₀) (Polynomial.Chebyshev.T ℂ ↑k) * M k i‖)
+    (∑ k ∈ Finset.range K, min 2 (↑k ^ 2 * |x - x₀|) * ∑ i ∈ blk, ‖M k i‖) (∑ i ∈ Finset.range K, ?m.616 i) Real.instAdd
+    Real.instPreorder IsOrderedAddMonoid.toAddLeftMono IsOrderedAddMonoid.toAddRightMono le_rfl
+    (Finset.sum_le_sum fun k hk => ?m.621)
+context:
+Co' : Type u_1
+blk : Finset Co'
+K : ℕ
+M : ℕ → Co' → ℂ
+nX : ℕ → ℝ
+hM : ∀ k < K, ∑ i ∈ blk, ‖M k i‖ ≤ nX k
+x x₀ : ℝ
+hx : |x| ≤ 1
+hx₀ : |x₀| ≤ 1
+h1 :
+  ∀ i ∈ blk,
+    ‖∑ k ∈ Finset.range K, Polynomial.eval (↑x) (Polynomial.Chebyshev.T ℂ ↑k) * M k i‖ ≤
+      ‖∑ k ∈ Finset.range K, Polynomial.eval (↑x₀) (Polynomial.Chebyshev.T ℂ ↑k) * M k i‖ +
+        ∑ k ∈ Finset.range K, min 2 (↑k ^ 2 * |x - x₀|) * ‖M k i‖
+⊢ ℝ
+review/MustFail_leanhyp_2.lean:919:32: error: don't know how to synthesize implicit argument `g`
+  @Finset.sum_le_sum ℕ ℝ Real.instAddCommMonoid Real.instPreorder
+    (fun k => min 2 (↑k ^ 2 * |x - x₀|) * ∑ i ∈ blk, ‖M k i‖) ?m.616 (Finset.range K) IsOrderedAddMonoid.toAddLeftMono
+    fun k hk => ?m.621
+context:
+Co' : Type u_1
+blk : Finset Co'
+K : ℕ
+M : ℕ → Co' → ℂ
+nX : ℕ → ℝ
+hM : ∀ k < K, ∑ i ∈ blk, ‖M k i‖ ≤ nX k
+x x₀ : ℝ
+hx : |x| ≤ 1
+hx₀ : |x₀| ≤ 1
+h1 :
+  ∀ i ∈ blk,
+    ‖∑ k ∈ Finset.range K, Polynomial.eval (↑x) (Polynomial.Chebyshev.T ℂ ↑k) * M k i‖ ≤
+      ‖∑ k ∈ Finset.range K, Polynomial.eval (↑x₀) (Polynomial.Chebyshev.T ℂ ↑k) * M k i‖ +
+        ∑ k ∈ Finset.range K, min 2 (↑k ^ 2 * |x - x₀|) * ‖M k i‖
+⊢ ℕ → ℝ
+review/MustFail_leanhyp_2.lean:918:8: error: don't know how to synthesize placeholder
+context:
+Co' : Type u_1
+blk : Finset Co'
+K : ℕ
+M : ℕ → Co' → ℂ
+nX : ℕ → ℝ
+hM : ∀ k < K, ∑ i ∈ blk, ‖M k i‖ ≤ nX k
+x x₀ : ℝ
+hx : |x| ≤ 1
+hx₀ : |x₀| ≤ 1
+h1 :
+  ∀ i ∈ blk,
+    ‖∑ k ∈ Finset.range K, Polynomial.eval (↑x) (Polynomial.Chebyshev.T ℂ ↑k) * M k i‖ ≤
+      ‖∑ k ∈ Finset.range K, Polynomial.eval (↑x₀) (Polynomial.Chebyshev.T ℂ ↑k) * M k i‖ +
+        ∑ k ∈ Finset.range K, min 2 (↑k ^ 2 * |x - x₀|) * ‖M k i‖
+⊢ ℝ
+review/MustFail_leanhyp_2.lean:918:13: error: unsolved goals
+Co' : Type u_1
+blk : Finset Co'
+K : ℕ
+M : ℕ → Co' → ℂ
+nX : ℕ → ℝ
+hM : ∀ k < K, ∑ i ∈ blk, ‖M k i‖ ≤ nX k
+x x₀ : ℝ
+hx : |x| ≤ 1
+hx₀ : |x₀| ≤ 1
+h1 :
+  ∀ i ∈ blk,
+    ‖∑ k ∈ Finset.range K, Polynomial.eval (↑x) (Polynomial.Chebyshev.T ℂ ↑k) * M k i‖ ≤
+      ‖∑ k ∈ Finset.range K, Polynomial.eval (↑x₀) (Polynomial.Chebyshev.T ℂ ↑k) * M k i‖ +
+        ∑ k ∈ Finset.range K, min 2 (↑k ^ 2 * |x - x₀|) * ‖M k i‖
+⊢ ∑ i ∈ blk, ‖∑ k ∈ Finset.range K, Polynomial.eval (↑x₀) (Polynomial.Chebyshev.T ℂ ↑k) * M k i‖ +
+      ∑ k ∈ Finset.range K, min 2 (↑k ^ 2 * |x - x₀|) * ∑ i ∈ blk, ‖M k i‖ ≤
+    ∑ i ∈ blk, ‖∑ k ∈ Finset.range K, Polynomial.eval (↑x₀) (Polynomial.Chebyshev.T ℂ ↑k) * M k i‖ +
+      ∑ i ∈ Finset.range K, ?m.616 i
+review/MustFail_leanhyp_2.lean:909:2: error: 'calc' expression has type
+  ∑ i ∈ blk, ‖∑ k ∈ Finset.range K, Polynomial.eval (↑x) (Polynomial.Chebyshev.T ℂ ↑k) * M k i‖ ≤
+    ∑ i ∈ blk, ‖∑ k ∈ Finset.range K, Polynomial.eval (↑x₀) (Polynomial.Chebyshev.T ℂ ↑k) * M k i‖ +
+      ∑ i ∈ Finset.range K, ?m.616 i
+but is expected to have type
+  ¬∑ i ∈ blk, ‖∑ k ∈ Finset.range K, Polynomial.eval (↑x) (Polynomial.Chebyshev.T ℂ ↑k) * M k i‖ ≤
+      ∑ i ∈ blk, ‖∑ k ∈ Finset.range K, Polynomial.eval (↑x₀) (Polynomial.Chebyshev.T ℂ ↑k) * M k i‖ +
+        ∑ k ∈ Finset.range K, nX k * min 2 (↑k ^ 2 * |x - x₀|)
+review/MustFail_leanhyp_2.lean:942:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+ρ : ℝ
+inst✝ : Fact (0 < ρ)
+n : BoxNumbers
+hn : BoxNumbers.Check ρ n
+cx : ℕ → EOdd ρ
+Mat : ℕ → Co → Co → ℂ
+homegas : ∀ k < n.om.length, omegaR (cx k) = ↑(n.om.getD k 0)
+hwnorm : ∀ k < n.K, ‖omegaR (cx k)‖ ≤ ↑(n.wk.getD k 0)
+hw :
+  ∀ i < n.N,
+    ∑ k ∈ Finset.range n.K, ↑(n.wk.getD k 0) * min 2 (↑k ^ 2 * (gapAt n.N (rnode n.N) i * (1 + ↑n.eta))) ≤
+      ↑(n.w1.getD i 0)
+hnM : ∀ k < n.K', ∀ c ∈ blockCo n.J n.M, ∑ i ∈ blockCo n.J n.M, ‖Mat k i c‖ ≤ ↑(n.nX.getD k 0)
+xa0 : ℕ → Idx → ℝ
+XAf : Idx → ℝ
+hnode :
+  ∀ i < n.N,
+    ∀ (ω₀ : ℝ),
+      ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (ekB n i))).2 = ↑ω₀ →
+        ∀ (p : Idx),
+          some p ∈ blockCo n.J n.M →
+            ‖(1 + ↑(ekB n i) * (2 * ↑p.1 + 1)) / (2 * ↑p.1 + 1 + Complex.I * ↑p.2 * ↑ω₀)‖ *
+                ∑ i' ∈ blockCo n.J n.M,
+                  ‖∑ k ∈ Finset.range n.K',
+                      Polynomial.eval (↑(rnode n.N i)) (Polynomial.Chebyshev.T ℂ ↑k) * Mat k i' (some p)‖ ≤
+              xa0 i p
+hnum :
+  ∀ i < n.N,
+    ∀ (p : Idx),
+      some p ∈ blockCo n.J n.M →
+        xa0 i p *
+                (1 /
+                  (1 -
+                    ↑(n.rows.getD i
+                          { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0, bk := 0 }).s)) +
+              (∑ k ∈ Finset.range n.K', ↑(n.nX.getD k 0)) *
+                  (1 /
+                    (1 -
+                      ↑(n.rows.getD i
+                            { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0, bk := 0 }).s)) *
+                deB n i +
+            (∑ k ∈ Finset.range n.K', ↑(n.nX.getD k 0) * min 2 (↑k ^ 2 * (gapAt n.N (rnode n.N) i * (1 + ↑n.eta)))) *
+              (1 / √(1 + ↑n.fld.wlow ^ 2) + ↑n.ef) ≤
+          XAf p
+hab' : ↑n.a < ↑n.b
+hη : 0 < ↑n.eta
+x :
+  ∀ (x : ℝ),
+    |x| ≤ 1 →
+      ∀ (Y : S ρ) (ω : ℝ),
+        (thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x)) = (Y, ↑ω) →
+          ∀ (p : Idx),
+            some p ∈ blockCo n.J n.M →
+              ‖(1 + ↑(n.c + n.h * x) * (2 * ↑p.1 + 1)) / (2 * ↑p.1 + 1 + Complex.I * ↑p.2 * ↑ω)‖ *
+                  ∑ i ∈ blockCo n.J n.M,
+                    ‖∑ k ∈ Finset.range n.K', Polynomial.eval (↑x) (Polynomial.Chebyshev.T ℂ ↑k) * Mat k i (some p)‖ ≤
+                XAf p
+⊢ False
+review/MustFail_leanhyp_2.lean:1146:9: error: Invalid `⟨...⟩` notation: The expected type
+  (CNums n.N₀ (Ue (↑n.vr) n.c n.h) x₀C E₁ ↑n.eps1 ↑n.fld.qt ↑n.R' ∧
+      ∀ e ∈ Ue (↑n.vr) n.c n.h,
+        ∃ Y ω,
+          x₀C e = (Y, ω) ∧
+            ‖cOf ρ (EfT ρ n.N₀ E₁ (↑n.eps1) e (x₀C e))‖ ≤ ↑n.ell.cb ∧
+              ‖Wof ρ Y (EfT ρ n.N₀ E₁ (↑n.eps1) e (x₀C e))‖ ≤ ↑n.ell.Wb ∧
+                ‖Gof ρ ω Y (EfT ρ n.N₀ E₁ (↑n.eps1) e (x₀C e))‖ ≤ ↑n.ell.Gb ∧
+                  ‖Y1c e Y (EfT ρ n.N₀ E₁ (↑n.eps1) e (x₀C e))‖ ≤ ↑n.ell.y1b ∧
+                    ‖Z1c e ω Y (EfT ρ n.N₀ E₁ (↑n.eps1) e (x₀C e))‖ ≤ ↑n.ell.z1b ∧
+                      ‖R1c e ω Y (EfT ρ n.N₀ E₁ (↑n.eps1) e (x₀C e))‖ ≤ ↑n.ell.r1b ∧
+                        ‖Bop ρ 0 ω‖ ≤ ↑n.ell.kB / ρ ∧
+                          ‖HopT ρ n.N₀ e‖ ≤ ↑n.ell.gH ∧
+                            ‖AopC ρ e ω‖ ≤ ↑n.ell.A ∧
+                              ‖AderC ρ e ω‖ ≤ ↑n.ell.Ad ∧
+                                ‖(Bder ρ ω) (Wof ρ Y (EfT ρ n.N₀ E₁ (↑n.eps1) e (x₀C e)))‖ ≤ ↑n.ell.bW ∧
+                                  ‖Y‖ ≤ ↑n.ell.Yb ∧ (Alg.coef (0, 1)) Y + (Alg.coef (0, -1)) Y = 0) →
+    False
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review/MustFail_leanhyp_2.lean:1147:2: error: No goals to be solved
+review/MustFail_leanhyp_2.lean:1163:2: error: Type mismatch
+  hC_hnum_of_numbers n hn hr0 cx E₁ hynorm hwnorm hgaugek hell.hωc hell.hxc2 hell.hn0 hell.hfix hell.hb hell.hlow
+    hell.hs0 hell.hs hell.hK hell.hε hell.hq0 hell.hy1 hell.hw1c hell.hw1R hell.hdE hell.hlast hell.hgHn hell.hWb
+    hell.hZb hell.hPb hell.hEb hell.hqb hell.hres hell.hd0 hell.hstep hell.hcb hell.hWb' hell.hGb hell.hy1b hell.hz1b
+    hell.hr1b hell.hA hell.hAd hell.hbW hell.hYb
+has type
+  CNums n.N₀ (Ue (↑n.vr) n.c n.h) (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) ↑n.a ↑n.b) E₁ ↑n.eps1 ↑n.fld.qt ↑n.R' ∧
+    ∀ e ∈ Ue (↑n.vr) n.c n.h,
+      ∃ Y ω,
+        chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) (↑n.a) (↑n.b) e = (Y, ω) ∧
+          ‖cOf ρ (EfT ρ n.N₀ E₁ (↑n.eps1) e (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) (↑n.a) (↑n.b) e))‖ ≤
+              ↑n.ell.cb ∧
+            ‖Wof ρ Y (EfT ρ n.N₀ E₁ (↑n.eps1) e (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) (↑n.a) (↑n.b) e))‖ ≤
+                ↑n.ell.Wb ∧
+              ‖Gof ρ ω Y (EfT ρ n.N₀ E₁ (↑n.eps1) e (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) (↑n.a) (↑n.b) e))‖ ≤
+                  ↑n.ell.Gb ∧
+                ‖Y1c e Y (EfT ρ n.N₀ E₁ (↑n.eps1) e (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) (↑n.a) (↑n.b) e))‖ ≤
+                    ↑n.ell.y1b ∧
+                  ‖Z1c e ω Y
+                          (EfT ρ n.N₀ E₁ (↑n.eps1) e (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) (↑n.a) (↑n.b) e))‖ ≤
+                      ↑n.ell.z1b ∧
+                    ‖R1c e ω Y
+                            (EfT ρ n.N₀ E₁ (↑n.eps1) e (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) (↑n.a) (↑n.b) e))‖ ≤
+                        ↑n.ell.r1b ∧
+                      ‖Bop ρ 0 ω‖ ≤ ↑n.ell.kB / ρ ∧
+                        ‖HopT ρ n.N₀ e‖ ≤ ↑n.ell.gH ∧
+                          ‖AopC ρ e ω‖ ≤ ↑n.ell.A ∧
+                            ‖AderC ρ e ω‖ ≤ ↑n.ell.Ad ∧
+                              ‖(Bder ρ ω)
+                                      (Wof ρ Y
+                                        (EfT ρ n.N₀ E₁ (↑n.eps1) e
+                                          (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) (↑n.a) (↑n.b) e)))‖ ≤
+                                  ↑n.ell.bW ∧
+                                ‖Y‖ ≤ ↑n.ell.Yb ∧ (Alg.coef (0, 1)) Y + (Alg.coef (0, -1)) Y = 0
+but is expected to have type
+  ¬(CNums n.N₀ (Ue (↑n.vr) n.c n.h) (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) ↑n.a ↑n.b) E₁ ↑n.eps1 ↑n.fld.qt ↑n.R' ∧
+      ∀ e ∈ Ue (↑n.vr) n.c n.h,
+        ∃ Y ω,
+          chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) (↑n.a) (↑n.b) e = (Y, ω) ∧
+            ‖cOf ρ (EfT ρ n.N₀ E₁ (↑n.eps1) e (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) (↑n.a) (↑n.b) e))‖ ≤
+                ↑n.ell.cb ∧
+              ‖Wof ρ Y (EfT ρ n.N₀ E₁ (↑n.eps1) e (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) (↑n.a) (↑n.b) e))‖ ≤
+                  ↑n.ell.Wb ∧
+                ‖Gof ρ ω Y (EfT ρ n.N₀ E₁ (↑n.eps1) e (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) (↑n.a) (↑n.b) e))‖ ≤
+                    ↑n.ell.Gb ∧
+                  ‖Y1c e Y (EfT ρ n.N₀ E₁ (↑n.eps1) e (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) (↑n.a) (↑n.b) e))‖ ≤
+                      ↑n.ell.y1b ∧
+                    ‖Z1c e ω Y
+                            (EfT ρ n.N₀ E₁ (↑n.eps1) e (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) (↑n.a) (↑n.b) e))‖ ≤
+                        ↑n.ell.z1b ∧
+                      ‖R1c e ω Y
+                              (EfT ρ n.N₀ E₁ (↑n.eps1) e
+                                (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) (↑n.a) (↑n.b) e))‖ ≤
+                          ↑n.ell.r1b ∧
+                        ‖Bop ρ 0 ω‖ ≤ ↑n.ell.kB / ρ ∧
+                          ‖HopT ρ n.N₀ e‖ ≤ ↑n.ell.gH ∧
+                            ‖AopC ρ e ω‖ ≤ ↑n.ell.A ∧
+                              ‖AderC ρ e ω‖ ≤ ↑n.ell.Ad ∧
+                                ‖(Bder ρ ω)
+                                        (Wof ρ Y
+                                          (EfT ρ n.N₀ E₁ (↑n.eps1) e
+                                            (chebPolyC n.K (fun k => (thetaX ρ) ↑(cx k)) (↑n.a) (↑n.b) e)))‖ ≤
+                                    ↑n.ell.bW ∧
+                                  ‖Y‖ ≤ ↑n.ell.Yb ∧ (Alg.coef (0, 1)) Y + (Alg.coef (0, -1)) Y = 0)
+review/MustFail_leanhyp_2.lean:1183:2: error: Type mismatch
+  mul_le_mul_of_nonneg_left ?m.365 (LT.lt.le (pow_pos hρ ?m.372))
+has type
+  ρ ^ ?m.372 * ?m.362 ≤ ρ ^ ?m.372 * ?m.363
+but is expected to have type
+  ¬ρ ^ p.1 *
+        ‖∑ i ∈ blockCo J M,
+            (∑ k ∈ Finset.range K, Polynomial.eval (↑x) (Polynomial.Chebyshev.T ℂ ↑k) * Mat k i (some p)) •
+              ↑(unitV i)‖ ≤
+      ρ ^ p.1 *
+        ∑ i ∈ blockCo J M, ‖∑ k ∈ Finset.range K, Polynomial.eval (↑x) (Polynomial.Chebyshev.T ℂ ↑k) * Mat k i (some p)‖
+review/MustFail_leanhyp_2.lean:1224:2: error: Type mismatch
+  (grow_real hρ hσ hek0 hde0 hbkl hcb.hde hk1 hcb.hω₀ hg hy' hmult hcb.hfix hdE hq1 hcb.hmap hcb.hlip hEB hcb.hE₀B
+      hcb.hfixE hd0 hstep).right
+has type
+  FieldNorms ρ σ (↑e) (↑(e1 e)) ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) e)).2
+    ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) e)).1 E₀
+    (growOut ρ (ekB n i) (deB n i) y1σ
+      (1 / (1 - ↑(n.rows.getD i { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0, bk := 0 }).s))
+      g dσ)
+but is expected to have type
+  ¬FieldNorms ρ σ (↑e) (↑(e1 e)) ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) e)).2
+      ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) e)).1 E₀
+      (growOut ρ (ekB n i) (deB n i) y1σ
+        (1 /
+          (1 - ↑(n.rows.getD i { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0, bk := 0 }).s))
+        g dσ)
+review/MustFail_leanhyp_2.lean:1272:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+ρ : ℝ
+inst✝ : Fact (0 < ρ)
+n : BoxNumbers
+hn : BoxNumbers.Check ρ n
+hr0 : 0 ≤ ↑n.r
+cx : ℕ → EOdd ρ
+Mat : ℕ → Co → Co → ℂ
+nd : ℕ → NodeD
+homegas : ∀ k < n.om.length, omegaR (cx k) = ↑(n.om.getD k 0)
+hynorm : ∀ k < n.K, ‖yR (cx k)‖ ≤ ↑(n.yk.getD k 0)
+hwnorm : ∀ k < n.K, ‖omegaR (cx k)‖ ≤ ↑(n.wk.getD k 0)
+hy :
+  ∀ i < n.N,
+    ∑ k ∈ Finset.range n.K, ↑(n.yk.getD k 0) * min 2 (↑k ^ 2 * (gapAt n.N (rnode n.N) i * (1 + ↑n.eta))) + ↑n.R' ≤
+      ↑(n.y1.getD i 0)
+hw :
+  ∀ i < n.N,
+    ∑ k ∈ Finset.range n.K, ↑(n.wk.getD k 0) * min 2 (↑k ^ 2 * (gapAt n.N (rnode n.N) i * (1 + ↑n.eta))) + ↑n.R' ≤
+      ↑(n.w1.getD i 0)
+ykx : ℕ → ℝ
+hykx : ∀ k < n.K, Bd (uW (ρ * ↑n.fld.x') 0) (ykx k) (yR (cx k))
+hy1x : ∀ i < n.N, ∑ k ∈ Finset.range n.K, ykx k * min 2 (↑k ^ 2 * (gapAt n.N (rnode n.N) i * (1 + ↑n.eta))) ≤ (nd i).y1x
+hok : ∀ i < n.N, NodeOK n cx (nd i) i
+hqn : ∀ i < n.N, NodeQ n i
+hnM : ∀ k < n.K', ∀ c ∈ blockCo n.J n.M, ∑ i ∈ blockCo n.J n.M, ‖Mat k i c‖ ≤ ↑(n.nX.getD k 0)
+xa0 : ℕ → Idx → ℝ
+aw : ℕ → ℝ
+hnodeXA :
+  ∀ i < n.N,
+    ∀ (ω₀ : ℝ),
+      ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (ekB n i))).2 = ↑ω₀ →
+        ∀ (p : Idx),
+          some p ∈ blockCo n.J n.M →
+            ‖(1 + ↑(ekB n i) * (2 * ↑p.1 + 1)) / (2 * ↑p.1 + 1 + Complex.I * ↑p.2 * ↑ω₀)‖ *
+                ∑ i' ∈ blockCo n.J n.M,
+                  ‖∑ k ∈ Finset.range n.K',
+                      Polynomial.eval (↑(rnode n.N i)) (Polynomial.Chebyshev.T ℂ ↑k) * Mat k i' (some p)‖ ≤
+              xa0 i p
+hnumAW :
+  ∀ i < n.N,
+    ∀ (p : Idx),
+      some p ∈ blockCo n.J n.M →
+        xa0 i p *
+                (1 /
+                  (1 -
+                    ↑(n.rows.getD i
+                          { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0, bk := 0 }).s)) +
+              (∑ k ∈ Finset.range n.K', ↑(n.nX.getD k 0)) *
+                  (1 /
+                    (1 -
+                      ↑(n.rows.getD i
+                            { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0, bk := 0 }).s)) *
+                deB n i +
+            (∑ k ∈ Finset.range n.K', ↑(n.nX.getD k 0) * min 2 (↑k ^ 2 * (gapAt n.N (rnode n.N) i * (1 + ↑n.eta)))) *
+              (1 / √(1 + ↑n.fld.wlow ^ 2) + ↑n.ef) ≤
+          aw p.2.natAbs
+L : ℕ
+σ : ℕ → ℝ
+hσ0 : ∀ l < L, 0 ≤ σ l
+ykσ : ℕ → ℕ → ℝ
+hykσ : ∀ l < L, ∀ k < n.K, Bd (uW ρ (σ l)) (ykσ l k) (yR (cx k))
+nodeσ : ℕ → ℕ → NodeS
+hy1σ :
+  ∀ i < n.N,
+    ∀ l < L,
+      ∑ k ∈ Finset.range n.K, ykσ l k * min 2 (↑k ^ 2 * (gapAt n.N (rnode n.N) i * (1 + ↑n.eta))) ≤ (nodeσ i l).y1σ
+hokσ : ∀ i < n.N, ∀ l < L, NodeSigOK n cx (σ l) (nodeσ i l) i
+mv : ℕ → ℝ
+hmv :
+  ∀ i < n.N,
+    ∀ (m : ℕ),
+      ∃ l < L,
+        qB
+              (growOut ρ (ekB n i) (deB n i) (nodeσ i l).y1σ
+                  (1 /
+                    (1 -
+                      ↑(n.rows.getD i
+                            { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0, bk := 0 }).s))
+                  (nodeσ i l).g (nodeσ i l).dσ).W
+              (growOut ρ (ekB n i) (deB n i) (nodeσ i l).y1σ
+                  (1 /
+                    (1 -
+                      ↑(n.rows.getD i
+                            { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0, bk := 0 }).s))
+                  (nodeσ i l).g (nodeσ i l).dσ).Z1
+              (growOut ρ (ekB n i) (deB n i) (nodeσ i l).y1σ
+                  (1 /
+                    (1 -
+                      ↑(n.rows.getD i
+                            { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0, bk := 0 }).s))
+                  (nodeσ i l).g (nodeσ i l).dσ).R1 <
+            1 ∧
+          opB ρ
+                (growOut ρ (ekB n i) (deB n i) (nodeσ i l).y1σ
+                    (1 /
+                      (1 -
+                        ↑(n.rows.getD i
+                              { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0, bk := 0 }).s))
+                    (nodeσ i l).g (nodeσ i l).dσ).c
+                (growOut ρ (ekB n i) (deB n i) (nodeσ i l).y1σ
+                    (1 /
+                      (1 -
+                        ↑(n.rows.getD i
+                              { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0, bk := 0 }).s))
+                    (nodeσ i l).g (nodeσ i l).dσ).W
+                (growOut ρ (ekB n i) (deB n i) (nodeσ i l).y1σ
+                    (1 /
+                      (1 -
+                        ↑(n.rows.getD i
+                              { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0, bk := 0 }).s))
+                    (nodeσ i l).g (nodeσ i l).dσ).G
+                (growOut ρ (ekB n i) (deB n i) (nodeσ i l).y1σ
+                    (1 /
+                      (1 -
+                        ↑(n.rows.getD i
+                              { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0, bk := 0 }).s))
+                    (nodeσ i l).g (nodeσ i l).dσ).Y1
+                (growOut ρ (ekB n i) (deB n i) (nodeσ i l).y1σ
+                    (1 /
+                      (1 -
+                        ↑(n.rows.getD i
+                              { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0, bk := 0 }).s))
+                    (nodeσ i l).g (nodeσ i l).dσ).Z1
+                (growOut ρ (ekB n i) (deB n i) (nodeσ i l).y1σ
+                    (1 /
+                      (1 -
+                        ↑(n.rows.getD i
+                              { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0, bk := 0 }).s))
+                    (nodeσ i l).g (nodeσ i l).dσ).R1 *
+              Real.exp (-(σ l * ↑m)) ≤
+            mv m
+kk : ℕ
+hkk : kk + n.M ≤ n.M₂ + 1
+haw0 : ∀ (m : ℕ), 0 ≤ aw m
+hq : qB ↑n.fld.Wn ↑n.fld.z1 ↑n.fld.r1 < 1
+hqx : qB ↑n.fld.Wx ↑n.fld.z1x ↑n.fld.r1x < 1
+hwide :
+  wideNum ρ n.J n.M n.M₂ kk (↑n.fld.wlow) (↑n.ef) (↑n.fld.x') (↑n.fld.cn) (↑n.fld.Wn) (↑n.fld.Gn) (↑n.fld.y1)
+      (↑n.fld.z1) (↑n.fld.r1) (↑n.fld.cx) (↑n.fld.Wx) (↑n.fld.Gx) (↑n.fld.y1x) (↑n.fld.z1x) (↑n.fld.r1x) mv aw ≤
+    ↑n.Zwide
+hab' : ↑n.a < ↑n.b
+hρ : 0 < ρ
+hRpos : 0 ≤ ↑n.R'
+hw' :
+  ∀ i < n.N,
+    ∑ k ∈ Finset.range n.K, ↑(n.wk.getD k 0) * min 2 (↑k ^ 2 * (gapAt n.N (rnode n.N) i * (1 + ↑n.eta))) ≤
+      ↑(n.w1.getD i 0)
+hXAc :
+  ∀ (x : ℝ),
+    |x| ≤ 1 →
+      ∀ (Y : S ρ) (ω : ℝ),
+        (thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x)) = (Y, ↑ω) →
+          ∀ (p : Idx),
+            some p ∈ blockCo n.J n.M →
+              ‖(1 + ↑(n.c + n.h * x) * (2 * ↑p.1 + 1)) / (2 * ↑p.1 + 1 + Complex.I * ↑p.2 * ↑ω)‖ *
+                  ∑ i ∈ blockCo n.J n.M,
+                    ‖∑ k ∈ Finset.range n.K', Polynomial.eval (↑x) (Polynomial.Chebyshev.T ℂ ↑k) * Mat k i (some p)‖ ≤
+                aw p.2.natAbs
+key :
+  ∀ (x : ℝ),
+    |x| ≤ 1 →
+      ∃ E₀ ε q ω n₁ nₓ,
+        FieldContrE (Icc ↑n.a ↑n.b) (n.c + n.h * x) ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x))) E₀ ε
+            q ∧
+          ↑q ≤ ↑n.qq ∧
+            ω ≠ 0 ∧
+              (thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x)) =
+                  (((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x))).1, ↑ω) ∧
+                FieldNorms ρ 0 (↑(n.c + n.h * x)) (↑(e1 (n.c + n.h * x))) (↑ω)
+                    ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x))).1 E₀ n₁ ∧
+                  FieldNorms (ρ * ↑n.fld.x') 0 (↑(n.c + n.h * x)) (↑(e1 (n.c + n.h * x))) (↑ω)
+                      ((thetaX ρ) ↑(chebPoly n.K cx (↑n.a) (↑n.b) (n.c + n.h * x))).1 E₀ nₓ ∧
+                    FldCover n n₁ nₓ ∧ ∃ i E ω₀, CellBall n cx (n.c + n.h * x) i E E₀ ω₀
+e :
+  ∀ e ∈ Icc ↑n.a ↑n.b,
+    WideAt (XPoly n.K' (blockCo n.J n.M) Mat ↑n.a ↑n.b) (chebPoly n.K cx ↑n.a ↑n.b) (Icc ↑n.a ↑n.b) n.J n.M n.M₂
+      (↑n.Zwide) e
+⊢ False
+review/MustFail_leanhyp_2.lean:1329:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+ρ : ℝ
+inst✝ : Fact (0 < ρ)
+n : BoxNumbers
+hn : BoxNumbers.Check ρ n
+cx : ℕ → EOdd ρ
+nd : ℕ → NodeD
+homegas : ∀ k < n.om.length, omegaR (cx k) = ↑(n.om.getD k 0)
+hok : ∀ i < n.N, NodeOK n cx (nd i) i
+hw1nn : ∀ i < n.N, 0 ≤ ↑(n.w1.getD i 0)
+hab' : ↑n.a < ↑n.b
+hη : 0 < ↑n.eta
+i :
+  ∀ i < n.N,
+    ∃ E₁,
+      NodeBd (Icc ↑n.a ↑n.b) (chebPoly n.K cx ↑n.a ↑n.b) (ekB n i) (deB n i) (↑(n.y1.getD i 0)) (↑(n.w1.getD i 0))
+        (n.rows.getD i { s := 0, K := 0, eps1 := 0, q := 0, Wb := 0, Zb := 0, Pb := 0, Eb := 0, bk := 0 }) E₁
+⊢ False
+review/MustFail_leanhyp_2.lean:1430:2: error: Type mismatch
+  box_certificate n hn cx Mat E₁ homegas hreal hynorm hwnorm hMrefl (nodeBd_of_ok n hn cx nd homegas hok hw1nn) hy hw
+    (hC_hnum_of_data n hn hr0 cx E₁ hynorm hwnorm hgaugek hell).left
+    (hC_hnum_of_data n hn hr0 cx E₁ hynorm hwnorm hgaugek hell).right hnM
+    (hXAcol_of_nodes n hn cx Mat homegas hwnorm hw' hnM (fun i x => xa0 i) (fun x => ↑n.ell.XA) hnodeXA
+      fun i hi x x_1 => hnumXA i hi)
+    hflds.left hflds.right hnode hnodeW hnodeR
+    (hF_of_nodes n hn hr0 cx nd homegas hynorm hwnorm hy hw ykx hykx hy1x hok hqn)
+    (hW_of_nodes n hn hr0 cx Mat nd homegas hynorm hwnorm hy hw ykx hykx hy1x hok hqn hnM xaW aw hnodeXAW hnumAW L σ hσ0
+      ykσ hykσ nodeσ hy1σ hokσ mv hmv kk hkk haw0 hq hqx hwide)
+    hcurv
+has type
+  BoxConcl ρ n cx
+but is expected to have type
+  ¬BoxConcl ρ n cx
