@@ -45,3 +45,14 @@ Ended the run without --near at 11:17 after 61 min with no output (my own proces
 13 eigenvalues after 766 s; its winding number is still running.
 11:17: the run without --near did print its list (6 of the 13, FAIL: the shift 0 missed, after 3525 s) just
 before I ended it; its winding was redundant with the other run's. Scored: forecast of 11 growing missed for its list.
+
+## Solutions 8, 9 and 10 (written 2026-12-26 11:43 UTC, before any run)
+Fastest spherical rate: 5.35, 5.86, 6.36 (steps 0.508, 0.505, 0.502 after 0.517, 0.512). Growing modes: 15, 17, 19.
+Tensor waves right of 0: l = 2 on 3, 4, 5 complex pairs; l = 3 on 1, 2, 3 pairs.
+t5: fastest 5.35 and 5.86, with 15 and 17 growing modes.
+Blocks: s8 (100,35) and (110,39); s9 (110,39) and (120,43); s10 (120,43) and (130,47). Time: 35, 55 and 80 min at 2 processes
+on the loaded machine; memory at most 9 GB.
+
+## Second program on solution 7, search from a grid (before the run)
+Grid: Re 0,1,2,3,4,5,6,8,11,15,19 by Im omega k/5, k = 0..5 (66 points, from omega and the rectangle only). (J, M) = (130, 25).
+Time: 10 min for the field (--from=7), 75 min for the modes. Result: winding 15, 13 growing, all 15 listed, within 1e-3 of mode_field.py's plus 2.
