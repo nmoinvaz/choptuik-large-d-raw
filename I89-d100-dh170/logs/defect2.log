@@ -1,0 +1,31 @@
+c90_73_90_100 Mc 73 time 129s res_max 7.25e-16 |F|_H 2.084e-15 far-rows |F|_H 1.387e-15 l1 far 1.336e-14
+   |mu| 65-72: |F|_H 1.85e-16 max 1.71e-18
+   |mu| 73-80: |F|_H 3.89e-16 max 1.08e-17
+   |mu| 81-88: |F|_H 1.40e-16 max 1.38e-18
+   |mu| 89-96: |F|_H 1.42e-16 max 1.42e-18
+   |mu| 97-104: |F|_H 1.56e-16 max 1.22e-18
+   |mu| 105-112: |F|_H 2.16e-16 max 2.39e-18
+   |mu| 113-120: |F|_H 1.90e-16 max 2.97e-18
+   |mu| 121-128: |F|_H 1.85e-16 max 2.24e-18
+   |mu| 129-136: |F|_H 1.25e-16 max 8.40e-19
+   |mu| 137-144: |F|_H 1.15e-16 max 8.74e-19
+   |mu| 145-152: |F|_H 7.70e-17 max 4.94e-19
+   powers >= 70, |mu|<=Mc: |F|_H 1.3452703994562636e-15
+c90_85_90_100 Mc 85 time 130s res_max 9.99e-16 |F|_H 2.566e-15 far-rows |F|_H 1.410e-15 l1 far 1.256e-14
+   |mu| 77-84: |F|_H 1.58e-16 max 2.35e-18
+   |mu| 85-92: |F|_H 1.52e-16 max 1.40e-18
+   |mu| 93-100: |F|_H 1.48e-16 max 1.25e-18
+   |mu| 101-108: |F|_H 1.26e-16 max 1.02e-18
+   |mu| 109-116: |F|_H 2.14e-16 max 2.61e-18
+   |mu| 117-124: |F|_H 2.52e-16 max 2.53e-18
+   |mu| 125-132: |F|_H 1.10e-16 max 9.17e-19
+   |mu| 133-140: |F|_H 1.05e-16 max 8.22e-19
+   |mu| 141-148: |F|_H 1.16e-16 max 9.13e-19
+   |mu| 149-156: |F|_H 4.38e-17 max 4.28e-19
+Traceback (most recent call last):
+  File "/home/nathan/Source/out-89hb/scratch/t_defect.py", line 13, in <module>
+    sel = (np.abs(mu) >= lo) & (np.abs(mu) < lo + 8); print(f"   |mu| {lo}-{lo+7}: |F|_H {np.sqrt((np.abs(Fw[:, sel])**2).sum()):.2e} max {np.abs(F[:, sel]).max():.2e}")
+                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/nathan/Source/venv-1326s5/lib64/python3.14/site-packages/numpy/_core/_methods.py", line 41, in _amax
+    return umr_maximum(a, axis, None, out, keepdims, initial, where)
+ValueError: zero-size array to reduction operation maximum which has no identity
