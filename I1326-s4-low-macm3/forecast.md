@@ -24,3 +24,9 @@ F7 (05:38): D 12 done 06:00. D 11 (M 33/41, J 680/720) 06:50, D 10 (J 800/840) 0
 if the load falls as t5 expects; later if not. D 12 Delta 3.89(2), D 11 4.2(1), D 10 4.7(2).
 
 F8 (06:28 UTC). D 10 needs J about 920, not 800: the J at which the step falls under 1e-6 is about 360, 440, 525, 700 at D 14, 13, 12, 11. D 10 at J 920/960 recorded by 08:00, D 11 at M 49 by 08:00, D 10 at M 49 by 09:15. M step at D 10 above 1e-6 at M 41 (1.2e-6 at D 11, J 680).
+F8 at 07:31: D 11 M 41 done 07:29 (J 800, not 760: J step 1.5e-6 at 760). D 10 M 41 J 920 done 07:21.
+F9 (07:31 UTC). D 11 at M 49 J 800 by 08:30, Delta 4.1915290(5). D 10 at J 1040 and 1080 by 08:45, Delta 4.5888(5), J step under 1e-6.
+
+F10 (08:15, new double-double build ladder_newton_dd, ae7351cab): D 10 triple, M33 J1200, M41 J1200, M41 J1400, one thread each, from the
+old-build J920 state. 10 to 20 min. M41 J1400 Delta 4.5889316(1) (t5's J 1200 value is 4.588931600174), J step under 1e-7,
+M step 33 to 41 about 3e-6, so it needs M 49. F9's D 11 score: 4.191527425298 at M 49 (said 4.1915290(5), 1.6e-6 high of it).

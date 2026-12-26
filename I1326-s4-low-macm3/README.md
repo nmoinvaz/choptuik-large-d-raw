@@ -8,3 +8,7 @@ state a solve, s4_D<D>_M<M>_J<J>.txt.gz ("M J a", omega, then for each power re 
 Z). seed/: the start states, solved by the coordinator at a = 0.07. walk.jsonl: one record a point. solver.log: the
 solver's output. logs/: the walks. probe_a0.08/: D 22 at a = 0.08, where J 200 is off by 1.7e-3 in Delta. stoptest/:
 one more step on a finished state with the new stop rule.
+
+From D 11 down (2026-12-26) new solves use the double-double build of commit ae7351cab (-DDDNUM, ladder_dd.h) and that commit's
+series_low.py. dd/: check.py (one solve from a neighbor's state) and its logs: D 12 reproduces the stored Delta. old-mp/: walk.jsonl
+and the D 10 and D 11 states of the earlier build. walk.jsonl holds the redone D 11 point.
