@@ -1,0 +1,22 @@
+# 2026-12-26 12:29:34 UTC: nk_point.py fc/c3_1.json 20002 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=41 --dN=80 --dL=130 --tol=1e-14 --errv=weighted
+[    0 s] code nk_point.py 7d2fc0ab3249, nk_fixed.py ace7bd6ed191, nk_cert.py 79e511395518; fc/c3_1.json 20002 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=41 --dN=80 --dL=130 --tol=1e-14 --errv=weighted
+[  140 s] inverse of the block: 3823
+[  140 s] centre 0: |F| 3.2e-29  Delta 1.4968676398979868
+Traceback (most recent call last):
+  File "<string>", line 10, in <module>
+    script = sys.argv[1]; sys.argv = sys.argv[1:]; sys.path.insert(0, os.path.dirname(script)); runpy.run_path(script, run_name="__main__")
+                                                                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:/Users/nathan/Source/choptuik-361s2box/solver/inner_conv/nk_point.py", line 392, in <module>
+    try: sys.exit(main())
+                  ~~~~^^
+  File "C:/Users/nathan/Source/choptuik-361s2box/solver/inner_conv/nk_point.py", line 382, in main
+    o = s.bounds(); st, mt, b0 = s.st, s.mt, o["b0"]; jj, mc = mt.cols; R = o["R"]
+  File "C:/Users/nathan/Source/choptuik-361s2box/solver/inner_conv/nk_point.py", line 362, in bounds
+    wide = 0.0 if CUT and M2 >= (2 * CUT + 2 if mutate == "beyond" else CUT) else min(beyond(k) for k in range(4, M2 + 2 - M)) + errf if far.q < 1 else np.inf       # --cut: every column of the subspace |mu| <= CUT is in the matrices
+                                                                                  ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() iterable argument is empty
+# peak_gb 1.64
+# exit 1

@@ -29,3 +29,8 @@ Score of the pilot forecasts: wrong on time (38 min an inverse, not 10).
 ## point at D = 20002 with --tol=1e-14, 09:47
 Score of the first point forecast: wrong (did not close, columns 45: --tol 2e-9 too loose for |X'A| 1.3e9).
 Forecast: 100 to 140 min, peak under 8 GB, block and next below 0.75, R about 4e-17, closes.
+13:05 score of point41_errv: failed after 34 min, M2 = M leaves the bound beyond the window empty. point45_errv: forecast 35 to 45 min, block below 0.6, next 0.66 to 0.70.
+13:07 point20002_full (M2 161, --errv=weighted): forecast 3 to 4.5 h, peak under 8 GB, Z 0.66 to 0.72, R 3.8e-17, closes.
+13:18 point20002_full stopped by me after 13 min, to restart on 1b30b671c (faster).
+13:22 point20002_full on 1b30b671c: forecast 1.2 to 2 h, peak under 8 GB, Z 0.66 to 0.72, R 3.8e-17, closes.
+13:47 score of point45_errv: 41 min (forecast 35 to 45), but block and next are cut-dominated at M2 = 45, so no measure. col45: low-harmonic columns, forecast 10 to 25 min, next at mu 1 0.66 to 0.70.

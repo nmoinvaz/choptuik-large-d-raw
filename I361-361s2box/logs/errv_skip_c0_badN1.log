@@ -1,0 +1,13 @@
+# 2026-12-26 13:15:08 UTC: nk_point_errv_check.py bits/c0.json 20 11 --Jc=30 --Mc=23 --M2=31 --dN=30 --dL=24 --N1=16 --Lm=11
+C:/Users/nathan/Source/choptuik-361s2box/solver/inner_conv/nk_point_errv_check.py:58: RuntimeWarning: invalid value encountered in divide
+  part = err / (gam * both)
+C:/Users/nathan/Source/choptuik-361s2box/solver/inner_conv/nk_point_errv_check.py:73: RuntimeWarning: invalid value encountered in divide
+  off = float(np.max(np.abs(on[:-1] - t[:-1]) / t[:-1]))
+D 42953680219042/2003629521: the chain took 2 steps; 12 on the moduli, weighted 12; largest relative difference nan
+C:/Users/nathan/Source/choptuik-361s2box/solver/inner_conv/nk_point_errv_check.py:76: RuntimeWarning: invalid value encountered in divide
+  print(f"weighted over the column sums of |V|: at least {float(np.min(under / entries)):.3f}, at most {float(np.max(under / entries)):.3g}")
+weighted over the column sums of |V|: at least nan, at most nan
+rounding of V, 353 columns of 204 rows: true error over gamma weighted at most nan, w's column 0.000366
+FAIL: (1) same as the float chain on moduli False, (2) at least |V| True, (3) rounding within the bound False
+# peak_gb 0.10
+# exit 1
