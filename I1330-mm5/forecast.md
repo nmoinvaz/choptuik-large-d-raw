@@ -56,3 +56,7 @@ on the loaded machine; memory at most 9 GB.
 ## Second program on solution 7, search from a grid (before the run)
 Grid: Re 0,1,2,3,4,5,6,8,11,15,19 by Im omega k/5, k = 0..5 (66 points, from omega and the rectangle only). (J, M) = (130, 25).
 Time: 10 min for the field (--from=7), 75 min for the modes. Result: winding 15, 13 growing, all 15 listed, within 1e-3 of mode_field.py's plus 2.
+
+Score, solutions 8 to 10 (14:50): fastest 5.3518, 5.8561, 6.3576 and 15, 17, 19 growing, as forecast (t5's too). l = 2 on 3, 4, 5 pairs and
+l = 3 on 1, 2, 3 pairs, as forecast. Blocks of 9 and 10 were changed before their runs, to (110,37), (120,41) and (130,45), so that a second state
+could hold them. Time: 28, 43 and 106 min (forecast 35, 55, 80: missed for 10). Largest memory 8.4 GB, as forecast.
