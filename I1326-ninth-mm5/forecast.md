@@ -114,3 +114,4 @@ F14, F15 stopped 19:17 (t5: the exact Newton solver replaces the weak2 walk of 8
 - Solution 1: M 17 is already the grid value to 1e-12, so it tests nothing about the extrapolation.
 - Harmonics (harm.py): at fixed v <= 0.9 they fall by about 0.22 a harmonic; the power-series coefficients do not (ratios 0.1
   to 9 at j >= 40). No one factor per harmonic in the coefficients, so no tie.
+- F22 2026-12-25 22:40 pilot down in D (M 17 J 130 a .07): 2-30 s a solve; solution 1 within 1e-8 of the grid at D 12, D 8 and 6.5 need J past 200; 3 at D 20 within 1e-5, at D 14 worse than 1e-4; 4 at D 28 within 1e-6. Stop: four halvings, or 25 minutes a solution.

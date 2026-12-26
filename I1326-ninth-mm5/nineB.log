@@ -1,0 +1,31 @@
+   D 250 M 17 J 130: it 13  |R| 2.92e+03  step 7.00e+01  d omega 6.61e-05  grow 7.0e+91  A 6.832346337592170  omega 5.183150908764551
+it 14  |R| 2.88e+03  step 6.89e+01  d omega 6.53e-05  grow 7.0e+91  A 6.832346192198595  omega 5.183151857144493
+it 15  |R| 2.84e+03  step 6.78e+01  d omega 6.45e-05  grow 7.0e+91  A 6.832346047562296  omega 5.183152808860889
+it 16  |R| 2.79e+03  step 6.67e+01  d omega 6.37e-05  grow 7.0e+91  A 6.832345903688953  omega 5.183153763934516
+it 17  |R| 2.75e+03  step 6.56e+01  d omega 6.29e-05  grow 7.0e+91  A 6.832345760584309  omega 5.183154722386360
+it 18  |R| 2.71e+03  step 6.45e+01  d omega 6.20e-05  grow 7.0e+91  A 6.832345618254175  omega 5.183155684237631
+it 19  |R| 2.67e+03  step 6.34e+01  d omega 6.12e-05  grow 7.0e+91  A 6.832345476704425  omega 5.183156649509762
+no convergence  367 s, exit 1
+solution 9: stopped at D 250, M 17
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_series.py", line 120, in <module>
+    if a[0] == "climb": os.makedirs(a[1], exist_ok=True); climb(a[1], int(a[2]), a[3], a[4], int(a[5]), [int(m) for m in a[6:]])
+                                                          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_series.py", line 86, in climb
+    dst = f"{d}/s{sol}_D{D}_M{M}_J{J}.npz"; new = one(start, dst, D, M, J)
+                                                  ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_series.py", line 35, in one
+    L.start(start, dst[:-4] + ".in", M, J); rc, line, sec = L.solve(dst[:-4] + ".in", dst, D, EXE); print(f"   D {D} M {M} J {J}: {line}  {sec:.0f} s, exit {rc}", flush=True)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_n.py", line 37, in start
+    z = np.load(path); s = ConvV(int(z["M"]), int(z["J"]), float(z["a"]), float(z["e"])); Y, Z, w = s.unpack(z["x"]); Y, Z = Y[:, s.o[s.p]], Z[:, s.o[s.p]]
+  File "/Users/nathan/Source/venv-1128m/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nathan/Source/out-1326n9/raw/I1326-ninth-mm5/newton/s/cmp9u/s9_D1000_M17_J130.npz'
+solution 9 D 1000: no state
+   D 120 M 17 J 130: 2 steps; it 1  |R| 1.74e-30  step 1.57e-27  d omega -2.01e-28  grow 2.5e+70  A 6.608936569210696  omega 4.477492922077431  37 s, exit 0
+s9_D120_M17_J130.npz  Delta 1.403282018872  A 6.608936569  residual 1.7e-13
+   D 120 M 25 J 130: 5 steps; it 4  |R| 6.53e-16  step 3.96e-17  d omega -7.95e-19  grow 1.9e+90  A 6.608219471698154  omega 4.473544158699730  217 s, exit 0
+s9_D120_M25_J130.npz  Delta 1.404520685229  A 6.608219472  residual 2.3e-13
+solution 9 D 120: M 25 step +1.24e-03
