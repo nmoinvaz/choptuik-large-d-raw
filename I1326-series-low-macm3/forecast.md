@@ -10,3 +10,4 @@
 2026-12-26 02:00 D 10.7 at J 600 (33, 41, 41 J 640), a 0.08: 25 to 35 min, under 1 GB. Result expected: J step below 1e-8, counts.
 2026-12-26 02:27 D 10.7 scored: counts, J step 6.4e-14, 26 min, 701 MB (forecast 25-35 min, under 1 GB). D 10 at J 500/540: 20 min; J step below 1e-7 expected.
 2026-12-26 02:59 D 10 scored: counts, J step 7.3e-9, 22 min, 590 MB. D 9.4 at J 600/640: 32 min; J step below 1e-6 expected.
+2026-12-26 03:26 D 9.4 scored: counts, J step 8.9e-8, 27 min, 695 MB.
