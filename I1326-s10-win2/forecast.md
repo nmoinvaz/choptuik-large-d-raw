@@ -32,3 +32,6 @@ Score F4 nodes (07:03): D >= 128 done; 12 to 34 min a node; M step 1.2e-9 to 1.4
 
 ## F7: walk of solution 11, inf to D 56 (M 25 J 210, 1 thread, 2026-12-26 07:03)
 Forecast: about 22 points, 60 to 300 s each, done in 60 to 100 min; every miss below 0.4%; A stays about 4% above solution 10.
+
+## F8: low-D nodes with the a step at M 33 (2026-12-26 07:41)
+Forecast: D 96.5449, 78.3027, 67.2623, 74, 100 done by about 11:30 UTC; D 57.1163 and 56 by about 11:30 UTC.
