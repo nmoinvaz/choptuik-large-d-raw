@@ -1,0 +1,72 @@
+== states/s3_D8.8_M41_J940 8.8 --mutate=lapse
+s  0.5  v <= 0.862  momentum 4.8e-04  wave 4.2e-04  dphi 4.9e-04
+s  0.7  v <= 0.925  momentum 6.8e-04  wave 6.3e-04  dphi 7.2e-04
+s 0.85  v <= 0.948  momentum 8.7e-04  wave 7.6e-04  dphi 8.7e-04
+s  1.0  v <= 0.962  momentum 9.8e-04  wave 8.9e-04  dphi 1.0e-03
+s 1.05  v <= 0.965  momentum 1.0e-03  wave 9.2e-04  dphi 1.1e-03
+{"M": 41, "J": 940, "a": 0.08, "D": "8.8", "x_cone_min": 2.5402525870759143, "x_cone_max": 3.6976495779934044, "cone_closes": 2.5027404593203073e-08, "min_1_minus_2m_over_r": 0.8610114437551242, "tol": 1e-06, "worst": 0.0010640458264566796, "failed": ["dphi", "momentum", "wave"]}
+exit 1
+== states/s3_D8.8_M41_J940 8.8 --mutate=omega
+s  0.5  v <= 0.861  momentum 8.6e-05  wave 8.3e-05  dphi 7.4e-05
+s  0.7  v <= 0.924  momentum 8.3e-05  wave 8.1e-05  dphi 7.5e-05
+s 0.85  v <= 0.947  momentum 8.1e-05  wave 7.9e-05  dphi 7.5e-05
+s  1.0  v <= 0.961  momentum 8.0e-05  wave 7.9e-05  dphi 7.6e-05
+s 1.05  v <= 0.965  momentum 8.0e-05  wave 7.9e-05  dphi 7.6e-05
+{"M": 41, "J": 940, "a": 0.08, "D": "8.8", "x_cone_min": 2.533937336280563, "x_cone_max": 3.684531553338884, "cone_closes": 2.4337939219520877e-08, "min_1_minus_2m_over_r": 0.8610178555593039, "tol": 1e-06, "worst": 8.59610526673964e-05, "failed": ["dphi", "momentum", "wave"]}
+exit 1
+== states/s3_D22.1407_M41_J210 22.1407 --mutate=lapse
+/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/series_low_fields.py:116: RuntimeWarning: overflow encountered in divide
+  return np.array([((n - 1) * (1 - g) - u * g * P) / d, (-(n - 1) * gt - u * (Pt * g + P * gt)) / d,
+/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/series_low_fields.py:116: RuntimeWarning: overflow encountered in multiply
+  return np.array([((n - 1) * (1 - g) - u * g * P) / d, (-(n - 1) * gt - u * (Pt * g + P * gt)) / d,
+/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/series_low_fields.py:117: RuntimeWarning: invalid value encountered in divide
+  self.lapse * (n - 1) * (1 - g) / (g * d)])
+/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/series_low_fields.py:116: RuntimeWarning: invalid value encountered in add
+  return np.array([((n - 1) * (1 - g) - u * g * P) / d, (-(n - 1) * gt - u * (Pt * g + P * gt)) / d,
+/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/series_low_fields.py:124: RuntimeWarning: overflow encountered in multiply
+  return s + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/series_low_fields.py:124: RuntimeWarning: invalid value encountered in add
+  return s + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/series_low_fields.py:121: RuntimeWarning: invalid value encountered in add
+  k2 = self.rate(s + h / 2 * k1, v + h / 2, mid)
+/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/series_low_fields.py:116: RuntimeWarning: overflow encountered in add
+  return np.array([((n - 1) * (1 - g) - u * g * P) / d, (-(n - 1) * gt - u * (Pt * g + P * gt)) / d,
+s  0.5  v <= 0.282  momentum 5.0e-05  wave 2.8e-05  dphi 2.3e-05
+s  0.7  v <= 0.435  momentum 1.6e-04  wave 9.2e-05  dphi 1.2e-04
+s 0.85  v <= 0.532  momentum 2.3e-04  wave 1.4e-04  dphi 2.1e-04
+s  1.0  v <= 0.611  momentum 2.9e-04  wave 2.1e-04  dphi 2.9e-04
+s 1.05  v <= 0.634  momentum 3.1e-04  wave 2.4e-04  dphi 3.2e-04
+{"M": 41, "J": 210, "a": 0.08, "D": "22.1407", "x_cone_min": 1.4314149677564472, "x_cone_max": 1.592062089203752, "cone_closes": 3.7967803789840104e-08, "min_1_minus_2m_over_r": 0.9650800958822376, "tol": 1e-06, "worst": 0.00032185589302661675, "failed": ["dphi", "momentum", "wave"]}
+exit 1
+== states/s3_D22.1407_M41_J210 22.1407 --mutate=omega
+/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/series_low_fields.py:116: RuntimeWarning: overflow encountered in divide
+  return np.array([((n - 1) * (1 - g) - u * g * P) / d, (-(n - 1) * gt - u * (Pt * g + P * gt)) / d,
+/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/series_low_fields.py:116: RuntimeWarning: overflow encountered in multiply
+  return np.array([((n - 1) * (1 - g) - u * g * P) / d, (-(n - 1) * gt - u * (Pt * g + P * gt)) / d,
+/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/series_low_fields.py:117: RuntimeWarning: invalid value encountered in divide
+  self.lapse * (n - 1) * (1 - g) / (g * d)])
+/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/series_low_fields.py:116: RuntimeWarning: invalid value encountered in add
+  return np.array([((n - 1) * (1 - g) - u * g * P) / d, (-(n - 1) * gt - u * (Pt * g + P * gt)) / d,
+/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/series_low_fields.py:124: RuntimeWarning: overflow encountered in multiply
+  return s + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/series_low_fields.py:124: RuntimeWarning: invalid value encountered in add
+  return s + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/series_low_fields.py:121: RuntimeWarning: invalid value encountered in add
+  k2 = self.rate(s + h / 2 * k1, v + h / 2, mid)
+/Users/nathan/Source/choptuik-1326serchk/solver/inner_conv/series_low_fields.py:116: RuntimeWarning: overflow encountered in add
+  return np.array([((n - 1) * (1 - g) - u * g * P) / d, (-(n - 1) * gt - u * (Pt * g + P * gt)) / d,
+s  0.5  v <= 0.282  momentum 8.9e-05  wave 9.6e-05  dphi 7.5e-05
+s  0.7  v <= 0.435  momentum 9.5e-05  wave 9.4e-05  dphi 7.6e-05
+s 0.85  v <= 0.532  momentum 9.5e-05  wave 9.2e-05  dphi 7.6e-05
+s  1.0  v <= 0.611  momentum 9.1e-05  wave 9.0e-05  dphi 7.7e-05
+s 1.05  v <= 0.634  momentum 9.1e-05  wave 8.9e-05  dphi 7.7e-05
+{"M": 41, "J": 210, "a": 0.08, "D": "22.1407", "x_cone_min": 1.4307748908015931, "x_cone_max": 1.5911203014273245, "cone_closes": 3.739064635688294e-08, "min_1_minus_2m_over_r": 0.9650858316284631, "tol": 1e-06, "worst": 9.616832413665509e-05, "failed": ["dphi", "momentum", "wave"]}
+exit 1
+== junk/probe_D8.8_M17_J900_a0.08 8.8
+s  0.5  v <= 0.862  momentum 2.9e-04  wave 2.3e-04  dphi 4.5e-04
+s  0.7  v <= 0.925  momentum 1.7e-04  wave 2.1e-04  dphi 4.1e-04
+s 0.85  v <= 0.948  momentum 2.2e-04  wave 2.5e-04  dphi 5.9e-04
+s  1.0  v <= 0.962  momentum 3.3e-04  wave 2.6e-04  dphi 5.8e-04
+s 1.05  v <= 0.965  momentum 3.6e-04  wave 2.4e-04  dphi 5.3e-04
+{"M": 17, "J": 900, "a": 0.08, "D": "8.8", "x_cone_min": 2.5399614183256656, "x_cone_max": 3.6952316732849844, "cone_closes": 2.480794281112253e-08, "min_1_minus_2m_over_r": 0.8609967555089424, "tol": 1e-06, "worst": 0.0005873886249358462, "failed": ["dphi", "momentum", "wave"]}
+exit 1

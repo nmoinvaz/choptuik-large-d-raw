@@ -1,0 +1,13 @@
+#!/bin/sh
+# the field check on the state behind each row of the table
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+O=/Users/nathan/Source/out-1326serlow
+cd /Users/nathan/Source/choptuik-1326serchk
+tail -n +2 hp/data/points_series_low.csv | while IFS=, read -r sol D Delta form M J a rest; do
+  f=$O/states/s${sol}_D${D}_M${M}_J${J}_a$a.txt
+  [ -f $f ] || f=$O/states/s${sol}_D${D}_M${M}_J${J}.txt
+  echo "== D $D $(basename $f) $(head -1 $f)"
+  nice -n 12 /Users/nathan/Source/venv-1274/bin/python solver/inner_conv/series_low_fields.py $f $D
+  echo "exit $?"
+done
+echo done $(date -u +%H:%M)
