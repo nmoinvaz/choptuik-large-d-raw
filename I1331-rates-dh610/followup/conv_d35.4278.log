@@ -1,0 +1,34 @@
+ser/s2_D35.4278_J200.txt: D 35.4278 Delta 1.9577821351814
+cone: 1.176082 <= r/|t| <= 1.230110, iteration 1e-14, |c' - 1| 5e-12, shift -2.176843; Delta 1.957782135181
+p1's last three harmonics are 1e-16 of its first
+wrote c35/n35_M32.grid.npz: M 128, 3073 unknowns, not solved
+/home/nathan/Source/choptuik-1331rates/solver/rt/rt_shoot_map.py:471: RuntimeWarning: invalid value encountered in sqrt
+  H = z * mu * a * W / (x * A.sqrt(-wpx * wmx))
+/home/nathan/Source/choptuik-1331rates/solver/rt/rt_shoot_map.py:78: RuntimeWarning: overflow encountered in cast
+  f64 = lambda a: np.asarray(a, dtype=float)
+/home/nathan/Source/choptuik-1331rates/solver/rt/rt_shoot_map.py:348: RuntimeWarning: invalid value encountered in cast
+  k = np.rint(f64(d) / np.pi).astype(int)
+/home/nathan/Source/choptuik-1331rates/solver/rt/rt_shoot_map.py:373: RuntimeWarning: overflow encountered in multiply
+  a, b = a * h + F[:, k], b * h + G[:, k]
+/home/nathan/Source/choptuik-1331rates/solver/rt/rt_shoot_map.py:383: RuntimeWarning: invalid value encountered in add
+  W = p + m
+/home/nathan/Source/choptuik-1331rates/solver/rt/rt_shoot_map.py:390: RuntimeWarning: invalid value encountered in add
+  return t, xi, 2 - (pt + mt) / (W * self.mu), -(px + mx) / (W * self.mu), g * (m * pt - p * mt), g * (m * px - p * mx)
+/home/nathan/Source/choptuik-1331rates/solver/rt/rt_shoot_map.py:390: RuntimeWarning: invalid value encountered in subtract
+  return t, xi, 2 - (pt + mt) / (W * self.mu), -(px + mx) / (W * self.mu), g * (m * pt - p * mt), g * (m * px - p * mx)
+/home/nathan/Source/choptuik-1331rates/solver/rt/rt_shoot_map.py:384: RuntimeWarning: invalid value encountered in log
+  t, xi = 2 * th - A.log(W / 2) / self.mu, (p - m) / W
+c35/n35_M32.A.npz: D 35.4278 M 128 Delta 1.9577821351813545; lam 0.7483553658754065 mu 0.1165902877640611; steps 112 fields, 528 w^-, 226 w^+; 37.5 s
+  matching of our nodes 6.1e+02; light-ray equations 2.8e-07 on the grid, 1.5e-02 between its angles; inversion 7.8e+00; Delta by RT's formula minus ours -1.9e+00; FAIL; 86.1 s
+  c35/n35_M32.rts: M 32, harmonics to 15 kept, floor of the rest nan
+cone: 1.176082 <= r/|t| <= 1.230111, iteration 1e-14, |c' - 1| 5e-12, shift -2.176843; Delta 1.957782135181
+p1's last three harmonics are 3e-16 of its first
+wrote c35/n35_M32.grid.npz: M 192, 4609 unknowns, not solved
+/home/nathan/Source/choptuik-1331rates/solver/rt/rt_shoot_map.py:78: RuntimeWarning: overflow encountered in cast
+  f64 = lambda a: np.asarray(a, dtype=float)
+/home/nathan/Source/choptuik-1331rates/solver/rt/rt_shoot_map.py:402: RuntimeWarning: invalid value encountered in log
+  self.tab = X, 2 * f64(self.th)[:, None] - np.log(W / 2) / float(self.mu), (P - Q) / W
+/home/nathan/Source/choptuik-1331rates/solver/rt/rt_shoot_map.py:348: RuntimeWarning: invalid value encountered in cast
+  k = np.rint(f64(d) / np.pi).astype(int)
+/home/nathan/Source/choptuik-1331rates/solver/rt/rt_shoot_map.py:384: RuntimeWarning: invalid value encountered in log
+  t, xi = 2 * th - A.log(W / 2) / self.mu, (p - m) / W

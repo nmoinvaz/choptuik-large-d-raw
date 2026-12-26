@@ -1,0 +1,13 @@
+19:49:27
+Traceback (most recent call last):
+  File "/home/nathan/Source/out-1331rates/ser/solve_d3.py", line 23, in <module>
+    s = W.solve(f"{HERE}/work", "2", x, W.shape(g, M, J, a))
+  File "/home/nathan/Source/choptuik-1331rates/solver/inner_conv/ladder_low.py", line 51, in solve
+    L.write(base + ".in", M, J, a, start["w"], start["Y"], start["Z"]); rc, line, sec = L.solve(base + ".in", base + ".npz", D, EXE)
+                                                                                        ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1331rates/solver/inner_conv/ladder_n.py", line 57, in solve
+    sec = time.time() - t; out = r.stdout.strip().splitlines()
+                                 ^
+UnboundLocalError: cannot access local variable 'r' where it is not associated with a value
+exit 1
+19:49:27
