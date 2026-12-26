@@ -1,4 +1,4 @@
-# 1326s6 resume (written 2026-12-26 00:55 UTC)
+# 1326s6 resume (written 2026-12-26 00:40 UTC)
 
 Task: solution 6 on a grid of D. Coordinator t5 (hc: nathans-macbook-air-m5-3/t5). Cap: 08:32 UTC 26 Dec.
 Rules: at most 6 threads; stop only own processes; never push main or touch README/papers; no AI in commits.
@@ -12,7 +12,7 @@ check_csv_makers.py; REPORT.md here, copy to branch as REPORT_1326s6.md in its o
 - Raw worktree D:/choptuik-raw-1326s6, folder I1326-1326s6; push with `bash sync_raw.sh "msg"` in the out folder.
 - Python C:/Users/nathan/Source/venv-forms-rate/Scripts/python.exe; `. env.sh`; bn.py below-normal, idle.py idle.
 
-## t5 orders (00:45 message)
+## t5 orders (message after the 00:37 report)
 1. D 519-1291 walk STOPPED (another runner does D >= 46 by series). Only the low end matters now: D 40, 37.3, 35.
 2. D 40: kc 260 solve 2.046008240 vs kc 330 2.046036472. Check the kc 260 state's center series
    (logs/center2.log, first entry); if both converged, compare first node, free harmonics, constraint.
@@ -20,13 +20,17 @@ check_csv_makers.py; REPORT.md here, copy to branch as REPORT_1326s6.md in its o
    its own quotients, or free 9 or 13). The D 250 5-vs-7 agreement (3e-16) says nothing about the tail.
 4. Then table, push, RESUME.md, REPORT.md.
 
-## Running at write time (background tasks)
-- down32b walk (d2.sh, logs/d2.log): D 46, 40 done; 35 failed from far guess; 37.32 in progress, then 35, 32.
-- D 120 on 48 points (f120.sh, logs/f120.log): 1.4557170126119, next step 4.7e-8, nearly solved.
-- D 40 on 48 points (f40.sh, logs/f40.log, kc 330, 1 thread).
-- series checks (ckc/run2.sh, logs/center2.log).
+## State at 01:14 UTC (supersedes the older sections where they differ)
+- Series checks done, all rows pass (logs/center3.log + center2.log first entry); control first node 0.25 fails. t5 not yet told.
+- TIES: ladder_reduce fixes tied ratios from the START state, so "own quotients" reproduce them for 9, 11. Free 11 moves
+  D 40 by +4.6e-5 (2.046082235505; 13 running, logs/ties40.log), D 45 by -8.0e-6. kc 260 vs 330 at D 40 was ties.
+- All 48-point runs used kf=5: harmonics 7+ tied to their start states. Say so in the note.
+- Running: ties40 (k13), ties40b (run/ties260, check only), ties_a (k11 at D 45..58, logs/ties_a.log), next ties_rows.sh
+  for 63:260:down32 68:260:down32 82:260:walk32 92:260:walk32 105:260:walk32 120:260:walk32; d2 walk (35, 32); f40
+  (bad ties: check only, sync_raw.sh puts full40 and ties260 in check/).
+- Then: ham for new states, table (command in sixth_walk.py docstring), --check and --mutate=bump, note, checks, REPORT.md.
 
-## Results
+## Older: results
 - 32 points (run/walk32, up5, down32, down32b): D 40..360, 519. kf9 check up to D 170; D >= 300 kf5.
 - 48 points: D 63 1.71928187233188036, 68 1.67793132000271862 (sixth_grid.py), 74 1.63592232351114
   (ladder_8up_double.py); ham constraint 2.1e-11, 7.4e-12, 2.4e-12.
