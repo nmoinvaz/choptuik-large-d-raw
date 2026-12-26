@@ -13,3 +13,5 @@ surface-laptop-4. https://github.com/nmoinvaz/choptuik-large-d/issues/361
 Code: branch `wip/i361-second-box` of the main repository.
 - `box10002/`: samples 4, 5, 22 and 24 of 27 of the box [0, 1/10000], made here with `1b30b671c`, fingerprint
   `b8665a82f5ca919a` (`logs/box_s*.log`, jobs `scripts/j_box*.txt`, fingerprint `scripts/tag.py`).
+- `box10002/s27_26center.npz`, `s27_26inverse0.npz`: the box's two controls at node 26 (`logs/box_s26*.log`, estimates
+  before the start from `scripts/forecast26.py`, `logs/forecast26.log`).
