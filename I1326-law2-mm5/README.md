@@ -9,6 +9,8 @@ The runs behind notes/LADDER_LAW.md, from solution 18 on. Solutions 1 to 17 are 
 |---|---|
 | states/nA_B.tar.xz | the accepted states of the solutions A to B (18 to 50, then every fifth), up/nN_Mm.txt at each number of harmonics m, up/nN_Jup.txt with about 20 more powers, up/nN_a2.txt in another map |
 | states/n75_M81.tar.xz, n85_90, n95, n100 | the later steps: 75 at 81 harmonics, and 85 to 100 at every number of harmonics |
+| kk2/ | solves off the list, with the shape held near solution 30 and at omega 4, 5 and 6: the states (npz) and their readings |
+| checks/m30_dir22.tar.xz | solution 30 at 25, 33 and 41 harmonics, and 22 with its neighbors at 57 |
 | solver_dd/ | the double-double build used for solves with the shape held: ladder_newton_n.cpp and ladder_dd.h of the branch wip/i1326-lowd-speed (ae7351cab), with a stop rule relative to the size of the fields |
 | logs/logs.tar.gz | the logs of all chains to 80, the scripts that ran them, and the table of the counts |
 | logs/logs2.tar.gz | the same for 80 to 100 and for the tests of the note |
