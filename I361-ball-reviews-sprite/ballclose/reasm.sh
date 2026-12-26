@@ -1,0 +1,6 @@
+#!/bin/bash
+cd ~/wballclose/solver/inner_conv; C=$HOME/in361b/centre_36_m131.json; O=$HOME/outballclose/small; export OMP_NUM_THREADS=1
+A="--J=20 --N=41 --K=64 --m=36 --prec=128 --sprec=96 --procs=2 --want=5 --dir=$O/steps20 --label=J20_reassembly"
+echo "== 1: same cache as the last run: steps, chain, eta and column bounds reused"; s=$(date +%s); nice -n 10 ~/venv/bin/python mode_cut_ball.py run $C $A --cache=$O/b20b.npz 2>&1 | grep -E "eta nodes|column bounds|FAILS|CLOSES|REFUSED"; echo "exit ${PIPESTATUS[0]}, $(( $(date +%s) - s )) s"
+echo "== 2: provenance.json removed, no --adopt"; mv $O/steps20/provenance.json $O/steps20/provenance.bak; nice -n 10 ~/venv/bin/python mode_cut_ball.py run $C $A --cache=$O/b20b.npz 2>&1 | tail -1 | cut -c1-200; echo "exit ${PIPESTATUS[0]}"
+echo "== 3: --adopt=1 with the other cache (mu1 differs by 1e-9): eta made again, the rest reused"; rm -f $O/steps20/eta.npz.keep; s=$(date +%s); nice -n 10 ~/venv/bin/python mode_cut_ball.py run $C $A --adopt=1 --cache=$O/b20.npz 2>&1 | grep -E "eta nodes|column bounds|FAILS|CLOSES|REFUSED"; echo "exit ${PIPESTATUS[0]}, $(( $(date +%s) - s )) s"; ls -la --time-style=+%H:%M:%S $O/steps20/eta.npz $O/steps20/M.txt $O/steps20/provenance.json | awk '{print $6, $7}'

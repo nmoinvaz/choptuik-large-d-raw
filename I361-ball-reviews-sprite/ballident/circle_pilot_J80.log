@@ -1,0 +1,10 @@
+r1 (Re lambda = -0.1): r = 0.927928, outside 5 (5.2114, 5.2114, 4.4639, 2.1128, 1.0000), nearest multiplier to the circle at distance 0.0721 (relative 0.078), K0 = 36, theta = 0.329, |R11| 9.061e+03, |R22| 8.937e+09, |X R22| 1.355e+12, |R| 1.457e+12
+r2 (Re lambda = 0.5): r = 0.927928, outside 5 (5.2114, 5.2114, 4.4639, 2.1128, 1.0000), nearest multiplier to the circle at distance 0.0721 (relative 0.078), K0 = 36, theta = 0.329, |R11| 9.061e+03, |R22| 8.937e+09, |X R22| 1.355e+12, |R| 1.457e+12
+FAIL circle_pilot (mutation samecircle)
+exit 1
+head J = 80, N = 101, K = 256: n = 162, |M| = 4442.6; the largest multipliers: 5.2114, 5.2114, 4.4639, 2.1128, 1.0000, 0.4343, 0.4343, 0.2500
+r1 (Re lambda = -0.1): r = 0.927928, outside 5 (5.2114, 5.2114, 4.4639, 2.1128, 1.0000), nearest multiplier to the circle at distance 0.0721 (relative 0.078), K0 = 36, theta = 0.204, |R11| 9.061e+03, |R22| 7.529e+09, |X R22| 1.355e+12, |R| 1.455e+12
+r2 (Re lambda = 0.5): r = 1.453545, outside 4 (5.2114, 5.2114, 4.4639, 2.1128), nearest multiplier to the circle at distance 0.4535 (relative 0.312), K0 = 50, theta = 0.365, |R11| 1.626e+02, |R22| 8.924e+08, |X R22| 6.120e+10, |R| 6.505e+10
+PASS circle_pilot
+nice -n 10 ~/venv/bin/python ball_ident_check.py circle_pilot  --J=80 --N=101  13.90s user 0.60s system 98% cpu 14.736 total
+tail -5  0.00s user 0.00s system 0% cpu 14.736 total

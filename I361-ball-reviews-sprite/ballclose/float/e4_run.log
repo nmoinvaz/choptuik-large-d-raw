@@ -1,0 +1,8 @@
+matrices J=80, |nu| <= 101: 2 s; circle r = 0.927928
+/home/sprite/wballclose/solver/inner_conv/mode_cut.py:166: RuntimeWarning: invalid value encountered in matmul
+  c = cb @ Wm; cell = {N: np.minimum(Wm @ (rows[k] + eta[N][k]) + b * h * Fc[k] * wk, math.exp(pj["I0"])) for N in Ns}      # the rows for every s of the cell: carried from s_k by Wm, plus what enters inside it
+/home/sprite/wballclose/solver/inner_conv/mode_cut.py:167: RuntimeWarning: invalid value encountered in matmul
+  aT += h * float(c @ (pj["sl"] @ cell[Ns[0]])); aO += h * float(c @ (pj["slo"] @ cell[Ns[0]])) if "slo" in pj else 0.0
+/home/sprite/wballclose/solver/inner_conv/mode_cut.py:168: RuntimeWarning: invalid value encountered in matmul
+  for N in Ns: aD[N] += h * float(c @ (pj["bd"][N] @ cell[N]))
+J=80: outside 5  a_D nan a_dat nan a_om nan |R|sup 1.46e+12 (factors 9.0e+09, K0 36)  a1 inf  eps_th inf  b 18.2  intF inf  N=101: inf  (61 s)

@@ -1,0 +1,15 @@
+centre : exit 0 (wanted 0) ok: PASS centre
+centre --mutate=centre_omega: exit 1 (wanted 1) ok: FAIL centre
+count --J=56 --K=256: exit 0 (wanted 0) ok: PASS count
+count --J=40 --K=128 --mutate=nowi: exit 1 (wanted 1) ok: FAIL count (mutation nowi)
+count --J=40 --K=128 --mutate=nogi: exit 1 (wanted 1) ok: FAIL count (mutation nogi)
+count --J=40 --K=128 --mutate=halfi: exit 1 (wanted 1) ok: FAIL count (mutation halfi)
+count --J=40 --K=128 --mutate=noch: exit 1 (wanted 1) ok: FAIL count (mutation noch)
+count --J=40 --K=128 --mutate=rho: exit 1 (wanted 1) ok: FAIL count (mutation rho)
+count --J=40 --K=128 --mutate=omega: exit 1 (wanted 1) ok: FAIL count (mutation omega)
+count --J=40 --K=128 --mutate=magnus2: exit 1 (wanted 1) ok: FAIL count (mutation magnus2)
+modes : exit 0 (wanted 0) ok: PASS modes
+modes --mutate=sign: exit 1 (wanted 1) ok: FAIL modes (mutation sign)
+beta : exit 0 (wanted 0) ok: PASS beta
+beta --mutate=exponent: exit 1 (wanted 1) ok: FAIL beta (mutation exponent)
+converge : exit 0 (wanted 0) ok: PASS converge

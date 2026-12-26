@@ -1,0 +1,5 @@
+  plain: cache and centre agree                 exit 0 (want 0)  ok   provenance ok: the cache and the directory belong to this centre
+  omega * (1 + 1e-6)                            exit 1 (want 1)  ok   REFUSED: the cache is for another centre file (sha256 598124531689, this one 68e0b1897fce)
+  omega * (1 + 1e-6), --mutate=nocheck          exit 0 (want 0)  ok   provenance ok: the cache and the directory belong to this centre
+  cache without a centre id                     exit 1 (want 1)  ok   REFUSED: the cache has no centre id (made before the slack fix of F1/F3): rerun profile
+PASS provcontrols

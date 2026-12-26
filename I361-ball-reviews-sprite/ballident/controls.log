@@ -1,0 +1,23 @@
+exit 0 | ball_ident_check.py dyson | PASS dyson | 2 s
+exit 1 | ball_ident_check.py dyson --mutate=exponent | FAIL dyson (mutation exponent) | 1 s
+exit 1 | ball_ident_check.py dyson --mutate=shrink | FAIL dyson (mutation shrink) | 2 s
+exit 1 | ball_ident_check.py dyson --mutate=energy | FAIL dyson (mutation energy) | 1 s
+exit 1 | ball_ident_check.py dyson --mutate=nowendel | FAIL dyson (mutation nowendel) | 1 s
+exit 0 | ball_ident_check.py jordan | PASS jordan | 0 s
+exit 1 | ball_ident_check.py jordan --mutate=nu | FAIL jordan (mutation nu) | 1 s
+exit 1 | ball_ident_check.py jordan --mutate=sign | FAIL jordan (mutation sign) | 1 s
+exit 0 | ball_ident_check.py moments /home/sprite/in361b/centre_36_m131.json | PASS moments | 4 s
+exit 1 | ball_ident_check.py moments /home/sprite/in361b/centre_36_m131.json --mutate=weakA | FAIL moments (mutation weakA) | 4 s
+exit 1 | ball_ident_check.py moments /home/sprite/in361b/centre_36_m131.json --mutate=noB | FAIL moments (mutation noB) | 4 s
+exit 1 | ball_ident_check.py moments /home/sprite/in361b/centre_36_m131.json --mutate=halfmoment | FAIL moments (mutation halfmoment) | 4 s
+exit 0 | ball_ident_check.py weights | PASS weights | 0 s
+exit 1 | ball_ident_check.py weights --mutate=halfexp | FAIL weights (mutation halfexp) | 0 s
+exit 0 | ball_ident_check.py exactmodes /home/sprite/in361b/centre_36_m131.json | PASS exactmodes | 8 s
+exit 1 | ball_ident_check.py exactmodes /home/sprite/in361b/centre_36_m131.json --mutate=nu | FAIL exactmodes (mutation nu) | 7 s
+exit 0 | ball_ident_check.py flatdom /home/sprite/in361b/centre_36_m131.json | PASS flatdom | 6 s
+exit 1 | ball_ident_check.py flatdom /home/sprite/in361b/centre_36_m131.json --mutate=keepweight | FAIL flatdom (mutation keepweight) | 6 s
+exit 0 | ball_ident_check.py circle_pilot /home/sprite/in361b/centre_36_m131.json --J=80 --N=101 --K=256 | PASS circle_pilot | 16 s
+exit 1 | ball_ident_check.py circle_pilot /home/sprite/in361b/centre_36_m131.json --J=80 --N=101 --K=256 --mutate=samecircle | FAIL circle_pilot (mutation samecircle) | 14 s
+exit 0 | ball_ident_check.py circle_run /home/sprite/in361b/centre_36_m131.json /home/sprite/outballrev2/flat/flat.npz --J=80 --N=101 --K=400 | PASS circle_run | 128 s
+exit 1 | ball_ident_check.py circle_run /home/sprite/in361b/centre_36_m131.json /home/sprite/outballrev2/flat/flat.npz --J=80 --N=101 --K=400 --mutate=samecircle | FAIL circle_run (mutation samecircle) | 114 s
+done

@@ -1,0 +1,10 @@
+/home/sprite/venv/bin/python review_mode_ball.py taylor /home/sprite/in361b/centre_36_m131.json --J=8 --N=20 --m=24 | exit 0 | PASS taylor
+/home/sprite/venv/bin/python review_mode_ball.py taylor /home/sprite/in361b/centre_36_m131.json --J=8 --N=20 --m=24 --mutate=norem | exit 1 | FAIL taylor (mutation norem)
+/home/sprite/venv/bin/python review_mode_ball.py majorants /home/sprite/in361b/centre_36_m131.json --csv=/home/sprite/outballrev/mine/majorants_final.csv | exit 0 | PASS majorants
+/home/sprite/venv/bin/python review_mode_ball.py majorants /home/sprite/in361b/centre_36_m131.json --mutate=majorants | exit 1 | FAIL majorants (mutation majorants)
+/home/sprite/venv/bin/python review_mode_ball.py omega /home/sprite/in361b/centre_36_m131.json --J=40 --csv=/home/sprite/outballrev/mine/omega_final.csv | exit 0 | PASS omega
+/home/sprite/venv/bin/python review_mode_ball.py omega /home/sprite/in361b/centre_36_m131.json --J=80 --csv=/home/sprite/outballrev/mine/omega_final.csv | exit 0 | PASS omega
+/home/sprite/venv/bin/python review_mode_ball.py omega /home/sprite/in361b/centre_36_m131.json --J=40 --mutate=scale | exit 1 | FAIL omega (mutation scale)
+/home/sprite/venv/bin/python review_mode_ball.py slack /home/sprite/in361b/centre_36_m131.json --J=80 --cache=/home/sprite/outballrev/float/cache80.npz --out=/home/sprite/outballrev/float/cache80_sl_exact.npz --csv=/home/sprite/outballrev/mine/slack_final.csv | exit 0 | PASS slack
+/home/sprite/venv/bin/python review_mode_ball.py slack /home/sprite/in361b/centre_36_m131.json --J=80 --mutate=nodl | exit 1 | FAIL slack (mutation nodl)
+done

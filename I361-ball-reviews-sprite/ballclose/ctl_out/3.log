@@ -1,0 +1,20 @@
+planted L=24 J=12 beta=300.0: profile done, I0 233.543, I0J 233.543 (23 s)
+Lemma T: remainder bound 2.22e+13 per step (m = 24, rho = 1.5 h)
+steps: 0 new, 0.0 s each (0 s wall)
+chain: monodromy radius (Frobenius, upper) inf  (23 s)
+  schur refinement 0: |T21| 1.28e-12
+  schur refinement 1: |T21| 2.90e-22
+  schur refinement 2: |T21| 7.34e-32
+  Schur: sd 13, delta 1.0e-37, epsQ 2.3e-31, K0 10 theta 0.463 |R22| 2.651e+02 |R11| 3.226e+07 |X R22| 9.283e+04 |R| 3.237e+07, Sylvester residual 4.4e-31, eigenvalues outside: [20847.8279, 1465.0208, 1403.8316, 540.236, 545.8439, 223.4631, 214.0421, 212.6268, 141.3126, 39.3506, 52.6862, 45.4208, 0.7412]  (0 s)
+  (24 s)
+eta nodes up to inf  (24 s)
+column bounds done  (24 s)
+/home/sprite/wballclose/solver/inner_conv/mode_cut_ball.py:619: RuntimeWarning: invalid value encountered in matmul
+  aT += h * float(c @ ((pj["sl"] @ cell) * SAFE)); aD += h * float(c @ ((pj["bd"][N] @ cell) * SAFE))
+/home/sprite/wballclose/solver/inner_conv/mode_cut_ball.py:620: RuntimeWarning: invalid value encountered in matmul
+  if MUT != "noomega": aO += h * float(c @ ((pj["slo"] @ cell) * SAFE))
+FAILS: left side inf >= 1; the largest part is a1 = inf (parts: a1 inf, aD nan, adat nan, aom nan, anum inf, eps_th 4.90e+79)
+label=planted_L24_J12_beta300.0 J=12 N=0 K=64 m=24 prec=128 procs=1 sd=13 K0=10 theta=4.629e-01 a1=inf aD=nan adat=nan aom=nan anum=inf eps_th=4.900e+79 lhs=inf Rnorm=3.237e+07 epsQ=2.288e-31 radM=inf taylor_rem=2.224e+13 eta=inf closes=0 seconds=23
+true sup|R E_hh| 2.985e+10 <= bound a1 + a_num inf; true sup|(z - M0)^-1 E| 2.985e+10 <= left side inf
+head outside 13, whole system outside 4 (float64, DOP853): claim refused; consistent
+PASS planted

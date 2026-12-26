@@ -1,0 +1,19 @@
+tailw | exit 0 | PASS tailw
+h2x | exit 0 | PASS h2x
+h2x_nogain | exit 1 | FAIL h2x (mutation nogain)
+h2x_smalls | exit 1 | FAIL h2x (mutation smalls)
+h2x_x13 | exit 1 | FAIL h2x
+lemmaE | exit 0 | PASS lemmaE
+lemmaE_mut | exit 1 | FAIL lemmaE (mutation halveext)
+omega20 | exit 0 | PASS omega
+omega20_tiny | exit 1 | FAIL omega (mutation tiny)
+dplant_y | exit 0 | PASS dplant
+dplant_y_shrink | exit 1 | FAIL dplant (mutation shrink)
+dplant_w | exit 0 | PASS dplant
+dplant_w_noomega | exit 1 | FAIL dplant (mutation noomega)
+flatrun | exit 0 | PASS flatrun
+flatrun_keep | exit 1 | FAIL flatrun (mutation keepweight)
+tailw_mut | exit 1 | FAIL tailw (mutation keepweight)
+trunc | exit 0 | PASS trunc
+trunc_big | exit 1 | FAIL trunc (mutation big)
+done

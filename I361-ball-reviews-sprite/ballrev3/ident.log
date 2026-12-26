@@ -1,0 +1,25 @@
+0 | dyson | PASS dyson | 6 s
+1 | dyson --mutate=exponent | FAIL dyson (mutation exponent) | 2 s
+1 | dyson --mutate=shrink | FAIL dyson (mutation shrink) | 2 s
+1 | dyson --mutate=energy | FAIL dyson (mutation energy) | 3 s
+1 | dyson --mutate=nowendel | FAIL dyson (mutation nowendel) | 2 s
+0 | jordan | PASS jordan | 1 s
+1 | jordan --mutate=nu | FAIL jordan (mutation nu) | 1 s
+1 | jordan --mutate=sign | FAIL jordan (mutation sign) | 1 s
+0 | moments /home/sprite/in361b/centre_36_m131.json | PASS moments | 12 s
+1 | moments /home/sprite/in361b/centre_36_m131.json --mutate=weakA | FAIL moments (mutation weakA) | 6 s
+1 | moments /home/sprite/in361b/centre_36_m131.json --mutate=noB | FAIL moments (mutation noB) | 8 s
+1 | moments /home/sprite/in361b/centre_36_m131.json --mutate=halfmoment | FAIL moments (mutation halfmoment) | 7 s
+0 | weights | PASS weights | 0 s
+1 | weights --mutate=halfexp | FAIL weights (mutation halfexp) | 0 s
+0 | exactmodes /home/sprite/in361b/centre_36_m131.json | PASS exactmodes | 13 s
+1 | exactmodes /home/sprite/in361b/centre_36_m131.json --mutate=nu | FAIL exactmodes (mutation nu) | 13 s
+0 | crop /home/sprite/in361b/centre_36_m131.json | PASS crop | 32 s
+1 | crop /home/sprite/in361b/centre_36_m131.json --mutate=big | FAIL crop (mutation big) | 19 s
+0 | flatdom /home/sprite/in361b/centre_36_m131.json | PASS flatdom | 6 s
+1 | flatdom /home/sprite/in361b/centre_36_m131.json --mutate=keepweight | FAIL flatdom (mutation keepweight) | 6 s
+0 | circle_pilot /home/sprite/in361b/centre_36_m131.json --J=80 --N=101 --K=256 | PASS circle_pilot | 15 s
+1 | circle_pilot /home/sprite/in361b/centre_36_m131.json --J=80 --N=101 --K=256 --mutate=samecircle | FAIL circle_pilot (mutation samecircle) | 14 s
+0 | circle_run /home/sprite/in361b/centre_36_m131.json /home/sprite/outballrev2/flat/flat.npz --J=80 --N=101 --K=400 | PASS circle_run | 191 s
+1 | circle_run /home/sprite/in361b/centre_36_m131.json /home/sprite/outballrev2/flat/flat.npz --J=80 --N=101 --K=400 --mutate=samecircle | FAIL circle_run (mutation samecircle) | 170 s
+END

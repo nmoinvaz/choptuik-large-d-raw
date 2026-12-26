@@ -1,0 +1,4 @@
+x 1.250 J 110: theta_hh 0.8822 (x = 1: 0.4981) theta_low 161  s 2.172e-06 (low part 8.06e-08, residual 6.98e-10 + 1.74e-07)  J* 146.5
+best: x 1.25, J 110: sum over j >= J of |Y* - Y|_j x^j <= 2.172e-06, so the per-power sum is at most min(R, s x^-j), below R from the power 146.5: --h2env=146.5:1:0.2231
+PASS h2x
+nice -n 10 ~/venv/bin/python mode_cut.py h2x ~/in361b/centre_36_m131.json      5.18s user 0.31s system 10% cpu 50.104 total

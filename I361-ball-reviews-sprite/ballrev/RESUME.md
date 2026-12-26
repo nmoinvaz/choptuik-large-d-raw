@@ -1,0 +1,3 @@
+The sprite stopped answering at about 18:27 UTC, most likely out of memory (8 GB, no swap, load above 20), and was restarted at 18:57 UTC. Your files and commits are intact: last commit 394ccdf54, with an uncommitted change in solver/inner_conv/review_mode_ball.py. All your processes ended, so a control run that was going on must be started again.
+Go on with ~/outballrev/TASK.md from there. First commit your change if it is complete.
+Memory rule from now on: another agent builds Lean on this sprite. Run at most 2 python processes, together under 2500 MB, and look at `free -m` first. Write each control's result to a file as it ends. The cap moves by the lost half hour: 23:00 UTC.
