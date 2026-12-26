@@ -1,0 +1,85 @@
+== check 
+largest distance from the walk's interpolation 9.41e-04 at D 56 (limit 1.7e-03, 15 rows): pass
+solution 10: 12 nodes, D >= 56; largest M step 1.3e-06, J step 8.0e-07
+  held out D 74: miss 3.66e-10
+  held out D 100: miss 2.42e-10
+  held out D 60: miss 9.32e-11
+  held out D 300: miss 1.51e-10
+  node D inf by the other 11: miss 3.20e-08
+  node D 2668.2 by the other 11: miss 1.60e-08
+  node D 682.33 by the other 11: miss 1.60e-08
+  node D 314.917 by the other 11: miss 1.60e-08
+  node D 186.746 by the other 11: miss 1.60e-08
+  node D 127.92 by the other 11: miss 1.60e-08
+  node D 96.5449 by the other 11: miss 1.60e-08
+  node D 78.3027 by the other 11: miss 1.60e-08
+  node D 67.2623 by the other 11: miss 1.60e-08
+  node D 60.6557 by the other 11: miss 1.60e-08
+  node D 57.1163 by the other 11: miss 1.60e-08
+  (the lowest node is left out of the second list: without it the polynomial would have to extrapolate)
+largest held-out miss 3.66e-10 at D 74, tolerance 1e-08: pass; largest leave-one-out miss 3.20e-08 at D inf
+exit 0
+== check --mutate=node
+largest distance from the walk's interpolation 9.41e-04 at D 56 (limit 1.7e-03, 15 rows): pass
+solution 10: 12 nodes, D >= 56; largest M step 1.3e-06, J step 8.0e-07
+  held out D 74: miss 1.90e-07
+  held out D 100: miss 9.70e-07
+  held out D 60: miss 2.70e-08
+  held out D 300: miss 2.23e-08
+  node D inf by the other 11: miss 1.97e-06
+  node D 2668.2 by the other 11: miss 9.84e-07
+  node D 682.33 by the other 11: miss 9.84e-07
+  node D 314.917 by the other 11: miss 9.84e-07
+  node D 186.746 by the other 11: miss 9.84e-07
+  node D 127.92 by the other 11: miss 9.84e-07
+  node D 96.5449 by the other 11: miss 9.84e-07
+  node D 78.3027 by the other 11: miss 9.84e-07
+  node D 67.2623 by the other 11: miss 9.84e-07
+  node D 60.6557 by the other 11: miss 9.84e-07
+  node D 57.1163 by the other 11: miss 9.84e-07
+  (the lowest node is left out of the second list: without it the polynomial would have to extrapolate)
+largest held-out miss 9.70e-07 at D 100, tolerance 1e-08: FAIL; largest leave-one-out miss 1.97e-06 at D inf
+exit 1
+== check --mutate=swap
+the row at D = inf carries solution 11's Delta 0.97276694453826477712344336
+largest distance from the walk's interpolation 9.41e-04 at D 56 (limit 1.7e-03, 15 rows): pass
+solution 10: 12 nodes, D >= 56; largest M step 1.3e-06, J step 8.0e-07
+  held out D 74: miss 6.95e-04
+  held out D 100: miss 5.42e-04
+  held out D 60: miss 1.60e-04
+  held out D 300: miss 7.29e-04
+  node D inf by the other 11: miss 3.06e-02
+  node D 2668.2 by the other 11: miss 1.53e-02
+  node D 682.33 by the other 11: miss 1.53e-02
+  node D 314.917 by the other 11: miss 1.53e-02
+  node D 186.746 by the other 11: miss 1.53e-02
+  node D 127.92 by the other 11: miss 1.53e-02
+  node D 96.5449 by the other 11: miss 1.53e-02
+  node D 78.3027 by the other 11: miss 1.53e-02
+  node D 67.2623 by the other 11: miss 1.53e-02
+  node D 60.6557 by the other 11: miss 1.53e-02
+  node D 57.1163 by the other 11: miss 1.53e-02
+  (the lowest node is left out of the second list: without it the polynomial would have to extrapolate)
+largest held-out miss 7.29e-04 at D 300, tolerance 1e-08: FAIL; largest leave-one-out miss 3.06e-02 at D inf
+exit 1
+== check --mutate=walk
+largest distance from the walk's interpolation 5.19e-03 at D 2668.2 (limit 1.7e-03, 15 rows): FAIL
+solution 10: 12 nodes, D >= 56; largest M step 1.3e-06, J step 8.0e-07
+  held out D 74: miss 2.42e-04
+  held out D 100: miss 1.90e-04
+  held out D 60: miss 5.54e-05
+  held out D 300: miss 2.78e-04
+  node D inf by the other 11: miss 1.04e-02
+  node D 2668.2 by the other 11: miss 5.18e-03
+  node D 682.33 by the other 11: miss 5.18e-03
+  node D 314.917 by the other 11: miss 5.18e-03
+  node D 186.746 by the other 11: miss 5.18e-03
+  node D 127.92 by the other 11: miss 5.18e-03
+  node D 96.5449 by the other 11: miss 5.18e-03
+  node D 78.3027 by the other 11: miss 5.18e-03
+  node D 67.2623 by the other 11: miss 5.18e-03
+  node D 60.6557 by the other 11: miss 5.18e-03
+  node D 57.1163 by the other 11: miss 5.18e-03
+  (the lowest node is left out of the second list: without it the polynomial would have to extrapolate)
+largest held-out miss 2.78e-04 at D 300, tolerance 1e-08: FAIL; largest leave-one-out miss 1.04e-02 at D inf
+exit 1

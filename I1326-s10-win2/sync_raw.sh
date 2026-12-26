@@ -11,7 +11,7 @@ for d in $O/run/*/; do
   n=$(basename $d); mkdir -p $F/$n
   for f in "$d"*.csv "$d"*.log "$d"*.rejected; do [ -f "$f" ] && cp -u "$f" $F/$n/; done
   case $n in
-    nodes*) for f in "$d"*_M49_J250_a*.txt "$d"*_M57_J*.txt; do [ -f "$f" ] && cp -u "$f" $F/$n/; done ;;
+    nodes*) for f in "$d"*_M49_J210_a*.txt "$d"*_M49_J250_a*.txt "$d"*_M57_J*.txt; do [ -f "$f" ] && cp -u "$f" $F/$n/; done ;;
     *) for f in "$d"*.txt; do [ -f "$f" ] && cp -u "$f" $F/$n/; done; [ -d "$d"jshort ] && { mkdir -p $F/$n/jshort; cp -u "$d"jshort/*.txt $F/$n/jshort/; } ;;
   esac
 done

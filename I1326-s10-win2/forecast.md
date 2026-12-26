@@ -42,3 +42,19 @@ Forecast: the low nodes of 10 done by 09:00 UTC, walk 11 to D 56 by 08:30 UTC.
 
 ## F10: M and J ladder of solution 10 at D 56 with ladder_newton_dd (2026-12-26 08:26)
 Forecast: at J 350, M 57 to 65 moves Delta by 5e-8 and 65 to 73 by 2e-9; J 350 to 400 by below 1e-9; 20 to 30 min.
+Score F10 (08:33): M part better than forecast (D 56, J 350: M 57 to 65 -8.4e-10); J part and time still open.
+
+## F11: solution 10's nodes at D >= 127 raised from M 49 to M 57, dd (2026-12-26 08:33)
+Forecast: the seven rows move by 1e-9 to 4e-8 (their old 41 to 49 steps were 1e-9 to 3e-8, and 49 to 57 is smaller); done in 20 min.
+Score F10 J part (08:43): right (J 350 to 400 -1e-18; 65 to 73 -5.4e-11, better than 2e-9; 16 min).
+
+## F12: M and J ladder of solution 11 at infinity and at D 56, dd (2026-12-26 08:43)
+Forecast: at infinity 41 to 49 moves Delta by about 1e-9; at D 56 57 to 65 by about 2e-9 and J 300 to 350 below 1e-10; 25 min.
+
+## F13: J ladder of solution 11 at D 56, M 41, a = 0.030, dd (2026-12-26 08:52)
+Forecast: J 300 to 350 moves Delta by 1e-7 and 350 to 400 by 3e-9, against more at a = 0.028; 10 min.
+Score F12 (09:01): infinity right in size (41 to 49 -5e-9); D 56 wrong: 57 to 65 is +6.9e-8, not 2e-9. J 350 step -2.8e-9, below 1e-10 was wrong.
+Score F13: better than forecast (J 300 to 350 -1.5e-10, 350 to 400 0.0); 4 min.
+
+## F14: solution 11's nodes at D <= 74, M 57/65, J 300/350, a = 0.030 from D 67 down (2026-12-26 09:01)
+Forecast: M step (57 to 65) below 1e-7, J step below 1e-8, three jobs done by 09:45 UTC; the check passes its 1e-8 with held-out misses near 1e-8.
