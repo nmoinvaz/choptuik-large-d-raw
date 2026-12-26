@@ -42,3 +42,5 @@ Memory: my jobs were over the 6 GB limit twice, from about 23:56 to 00:00 (7.5 G
 about 9 GB: a job waiting for the lock kept 4 GB, and my first trim went to the working job instead).
 Score of F6, k = 2 (holds 1/198): done 02:42 (7337 s with 35 min waiting), closes, Z 0.8973 at (81, 1), Y0 5.77e-14,
 Z2 4.12e10, peak 5.15 GB.  Forecast 0.89, 4e-14 and 02:10.
+Score of F6, k = 0: done 03:59, closes, Z 0.9152 at (73, 1), Y0 2.31e-14, Z2 3.01e10, peak 4.33 GB.  Forecast 0.92,
+4e-14 and 04:00.
