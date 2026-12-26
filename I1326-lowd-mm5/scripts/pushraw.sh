@@ -10,6 +10,7 @@ cp $A/*.log $F/tests/; cp $B/tc/*.log $B/t73/*.log $F/tests/ 2>/dev/null || true
 cp $B/n9/*.log $F/rt/n9/; for p in $B/n9/[0-9]*.rts; do cp $p $F/rt/n9/; done
 cp $A/*.sh $A/*.py $B/rtw.sh $B/j[1-9].sh $F/scripts/
 if [ -d $B/rtwalk ]; then rsync -a --exclude 'pre_*' --exclude 'from*' --exclude M256 $B/rtwalk $F/rt/; fi
+mkdir -p $F/rt/rtwalk/s3/M256; for f in 3.0021 3.0017 3.0014; do for e in rts log; do [ -e $B/rtwalk/s3/M256/$f.$e ] && cp $B/rtwalk/s3/M256/$f.$e $F/rt/rtwalk/s3/M256/; done; done; true
 for q in quad cone sigma tau kc deep kick kick3 s4c64 s4d7 s4d9 s4sv dh370; do rsync -a --exclude __pycache__ --exclude "pre_*" --exclude "x*.rts" $B/$q $F/rt/; done
 cp $B/lane*.sh $B/rw3*.sh $B/*.log $F/scripts/
 if find $F -size +90M -print | grep .; then exit 1; fi
