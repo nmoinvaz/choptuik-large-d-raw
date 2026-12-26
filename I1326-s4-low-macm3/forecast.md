@@ -16,3 +16,9 @@ D 11 J 560-640, D 10 J 650-800; 15 to 35 min a point, six states by about 07:00.
 Risk: at a 0.08 the solver's IL 2 is too small above some J (it was for a 0.09 at J 280).
 F5 score (04:05): failed at the first solve. a 0.08 from the walk's predicted guess: "too large for IL 2". The probe at the same
 a and J had solved from another start. Back to a 0.07, J 440 at D 13 (480 as the second J); about 15 min.
+F6 (05:06): a 0.08 dropped (D 12: IL 2 overflow, wide build > 7 min for one M 41 J 440 solve, unfinished).
+a 0.07: D 12 (M 33/41, J 520/560) 20 min, Delta 3.88(2), M step 9e-7. D 11.5, 11, 10.5, 10 (M 41/49) from J 560, 620, 680, 760:
+32, 38, 45, 55 min; last about 08:30. M step 41->49 under 2e-7 down to D 10.
+F6 score (05:38): D 12 J step at 560 is 1.8e-6, over (said 520/560 would do); load 20, solves 2-3x slower than said.
+F7 (05:38): D 12 done 06:00. D 11 (M 33/41, J 680/720) 06:50, D 10 (J 800/840) 08:00, then M 49 at D 11 and D 10 by 09:15
+if the load falls as t5 expects; later if not. D 12 Delta 3.89(2), D 11 4.2(1), D 10 4.7(2).
