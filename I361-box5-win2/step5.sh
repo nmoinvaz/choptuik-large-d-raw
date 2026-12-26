@@ -9,7 +9,7 @@ L=$OUT/logs
 PY=/c/Users/nathan/Source/venv-forms-rate/Scripts/python.exe
 BOX4=D:/choptuik-361box4-out/box4
 CMP=D:/choptuik-361box4/solver/inner_conv/nk_box_compare.py
-OPTS="--Jc=130 --Mc=71 --M2=141 --dN=170 --d1=28 --rho=41/1024"
+OPTS="--Jc=130 --Mc=71 --M2=161 --dN=170 --d1=28 --rho=41/1024"
 export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 cd $OUT/code || exit 9
 bad=0
@@ -32,7 +32,7 @@ JOIN="nk_box.py join 1/198 1/173 10 $BOX 76 31 $N $OPTS"
 run box5-join 0 $JOIN
 run box5-join-center 1 $JOIN --mutate=center
 run box5-join-inverse0 1 $JOIN --mutate=inverse0
-REC="nk_box_record.py 5 $BOX $N $L/box5-join.log --center=$L/box5-join-center.log --inverse0=$L/box5-join-inverse0.log --code=$OUT/code --Jc=130 --Mc=71 --M2=141 --dN=170 --d1=28"
+REC="nk_box_record.py 5 $BOX $N $L/box5-join.log --center=$L/box5-join-center.log --inverse0=$L/box5-join-inverse0.log --code=$OUT/code --Jc=130 --Mc=71 --M2=161 --dN=170 --d1=28"
 run box5-record 0 $REC
 COVER="nk_box_join.py data/nk_box4.json $BOX4/poly.json data/nk_box5.json $BOX/poly.json"
 run box45-cover 0 $COVER

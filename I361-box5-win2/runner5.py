@@ -2,7 +2,7 @@
 queue/procs.txt is the number allowed at once. A job is {"id", "args": [script, ...], "gb", "needs": ids that must have ended with exit 0}; a .sh script runs under bash.
 Writes logs/<id>.log and logs/<id>.rc. queue/stop ends it.
 
-Stop rule (t5's): the first sample (id b5-s<N>-<i>, not a control) that fails, whose Z is over 0.99, or that runs more than 7800 s (2 x 65 min) stops the run: every
+Stop rule (t5's): the first sample (id b5-s<N>-<i>, not a control) that fails, whose Z is over 0.99, or that runs more than 16000 s stops the run: every
 running job of this runner is ended, logs/STOPPED says why, and nothing else starts. A sample's Z is the larger of its high powers, its high harmonics and its near
 columns carried to the box by nk_box.py's join formula with the middle sample's ellipse bounds (without them: the near columns at the node)."""
 import ctypes, json, os, re, subprocess, sys, time
@@ -14,7 +14,7 @@ OUT = os.path.dirname(os.path.abspath(__file__)).replace(os.sep, "/"); Q = f"{OU
 PY = r"C:/Users/nathan/Source/venv-forms-rate/Scripts/python.exe"
 BASH = r"C:/Program Files/Git/bin/bash.exe"
 ELL = (3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 14.0, 17.0, 20.0)
-ZMAX, TMAX = 0.99, 7800
+ZMAX, TMAX = 0.99, 16000
 k32 = ctypes.WinDLL("kernel32"); k32.CreateJobObjectW.restype = W.HANDLE; k32.CreateJobObjectW.argtypes = [ctypes.c_void_p, W.LPCWSTR]
 k32.AssignProcessToJobObject.argtypes = [W.HANDLE, W.HANDLE]; k32.TerminateJobObject.argtypes = [W.HANDLE, W.UINT]; k32.CloseHandle.argtypes = [W.HANDLE]
 
