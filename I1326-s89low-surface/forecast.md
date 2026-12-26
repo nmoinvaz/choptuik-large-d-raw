@@ -37,3 +37,11 @@ Scored 2026-12-26 14:40 UTC.  By 13:05: 9 had D 29 only and 8 had D 31 only: wro
 ## D 24, written 2026-12-26 14:40 UTC
 No lead-in, a capped, J raised.  8 at D 24 (M 57/65, J 560 to 660, a 0.0509): Delta 2.98831 within 1e-4, a row that counts by 15:25 (65%).
 9 at D 24 (M 65/73, J 660 to 760, a 0.0499): Delta 3.12479 within 1e-4, a row that counts by 15:50 (60%).
+
+Scored 2026-12-26 20:55 UTC.  D 24: both rows counted at 15:09, Delta within 1e-5 of the forecast values: right.
+
+## 9 at D 19, written 2026-12-26 21:14 UTC
+(81, 1600) at a 0.0499 on 2 threads and at a 0.0479 on 1 thread, from the J 1380 state: both done by 21:55 (65%), the J step from 1380 below 1e-6 (95%).
+
+Scored 2026-12-26 22:12 UTC.  9 at D 19, both solves by 21:55 (65%): wrong, the a-step solve took 3290 s on 1 thread and ended about 22:08.  J step from 1380
+below 1e-6 (95%): right, 6e-10.
