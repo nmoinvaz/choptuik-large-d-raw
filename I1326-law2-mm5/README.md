@@ -11,7 +11,7 @@ The runs behind notes/LADDER_LAW.md, from solution 18 on. Solutions 1 to 17 are 
 | states/n75_M81.tar.xz, n85_90, n95, n100 | the later steps: 75 at 81 harmonics, and 85 to 100 at every number of harmonics |
 | kk2/ | solves off the list, with the shape held near solution 30 and at omega 4, 5 and 6: the states (npz) and their readings |
 | checks/m30_dir22.tar.xz | solution 30 at 25, 33 and 41 harmonics, and 22 with its neighbors at 57 |
-| held/ | solves with omega of a solution and the shape held at l: held_wOMEGA_lL_JJ_MM.npz with the powers of Y, the map's a and omega, for `ladder_law_tail.py parts`; and the readings of the solves with a fixed shape |
+| held/ | solves with omega of a solution and the shape held at l: held_wOMEGA_lL_JJ_MM.npz with the powers of Y, the map's a and omega, for `ladder_law_tail.py parts`; and the readings of the solves with a fixed shape. The solves at l 5.7 and above for solutions 28 and 36 use solver/inner_conv/ladder_newton.cpp built with -DFL=5 -DIL=9 -DGROW=124. near.csv has one row per power for `parts`. settle.csv and the two files with l6.8 belong to a test that was ended before its values were read (notes/LADDER_LAW.md) |
 | solver_dd/ | the double-double build used for solves with the shape held: ladder_newton_n.cpp and ladder_dd.h of the branch wip/i1326-lowd-speed (ae7351cab), with a stop rule relative to the size of the fields |
 | logs/logs.tar.gz | the logs of all chains to 80, the scripts that ran them, and the table of the counts |
 | logs/logs3.tar.gz | the logs and scripts of the held solves |
