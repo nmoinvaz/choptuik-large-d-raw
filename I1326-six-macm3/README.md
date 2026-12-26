@@ -29,3 +29,6 @@ Code: solver/inner_conv/six_*.py and ladder_newton_n.cpp on branch wip/i1326-six
 - Superseded runs, kept for the record: low_run_a003.log (a = 0.03 below D 34, whose J step did not converge: D 31 and 28),
   low_run_a006.log (a = 0.06 at D 34 diverges), low_run_step001.log (a second a 0.01 below, itself unconverged at D 31).
 - step_again_run2.log ends with its --mutate control ("1 states ... 2.18e-10, 1 fail"), which fails as it should.
+- D 10 (not a row: the J step failed): d10_run.log gives Delta at J 3500 and 4100, d10_M*.log and d10.5_M49_J2930.log (the
+  helper start) the Newton steps, states/s6_D10_M65_J4100_a0.075.txt.gz the state at J 4100.
+  d10_M49_J2930_from_D11_12.log is the first start, from D 11 and 12, stopped after 3 steps without settling.

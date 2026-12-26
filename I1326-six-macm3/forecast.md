@@ -101,3 +101,19 @@ M 57 to 65 would be above 1e-6 (1.2e-7 at D 12, 13 times that per unit of D goin
 ## F15 score (19:50)
 M 49 J 2090 converged at 17:21 as forecast.  The row came at 19:49, before 20:00: Delta 5.31680007799426 (forecast 5.3 +- 0.05), J step 4.1e-8
 and M step 2.1e-8, both below 1e-6.  J 2490 was too short (2090 to 2490 moved Delta by -3.1e-5), so the rise went on to 2930.
+
+## F16 (19:56): D 10, a 0.075, 6 threads, cap 04:00 UTC
+Stages: M 49 J 2930 from a degree-1 extrapolation of D 11 to 16 (omega from the six rows above), M 65 J 3500, M 65 J 4100, M 73 J 4100.
+Forecast: about 3 h in all (25, 35, 40 and 75 min), Delta 5.935 +- 0.001, J step 3500 to 4100 below 1e-6 (D 11: 4.1e-8 at 2490 to 2930), at most 4.5 GB.
+
+## F16 amended (20:15)
+The D 10 solve from D 11 and 12 did not settle (3 steps, |R| 2.6e3 to 1.07e3, omega 0.973 against 1.059), stopped.  Now D 10.5 first, then D 10.
+Forecast: D 10.5 settles in at most 8 steps (|R| below 10 after 5), Delta 5.605 +- 0.001; D 10 rows by about 00:30 UTC; J step below 1e-6.
+
+## F16 score, first part (21:26)
+D 10.5 (M 49 J 2930) settled in 5 steps, |R| 3.3e-9 after the 5th: forecast held.  Delta 5.60468649004024, forecast 5.605 +- 0.001: held.
+D 10 M 65 J 3500 at 21:25: Delta 5.93532628891086, 4.9e-6 below the six rows above.  J step and time not yet scored.
+
+## F16 score, end (21:58)
+D 10 M 65 J 4100 at 21:56: Delta 5.93531215307321, 1.9e-5 below the six rows above; J step from 3500 is -1.41e-5.  Forecast "J step below 1e-6": failed.
+Stopped there, M 73 not run.  "D 10 rows by about 00:30": no row.  Memory 3.40 GB (forecast at most 4.5): held.  Time 2 h 0 min from the first launch.
