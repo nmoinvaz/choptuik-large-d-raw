@@ -42,3 +42,4 @@ F14 (10:41): D 8.5 M 57 step at J 2800: between -1e-9 and -1e-7 (D 9: -1.9e-10 a
 F15: converter floor at D 8.5 changes with the series' J and the lapse top (series near the cone converges slowly), not only with the grid.
 
 F17 (12:54): D 8 M 57 J 3600 from M 49 J 3600: ends about 15:30, Delta = M 49's (5.843296011) -3e-6..+3e-6.
+ Scored 14:27: F14: M step +1.4e-9 (wrong sign; passes as said). F17: ended 14:16 (early), M 57 - M 49 = +5.4e-8 (in range).
