@@ -25,3 +25,8 @@ hp/fourth_solution_low.py).
 - Below D 30: `s/top63/D28.npz` (64 points, p1 to 63), then `s/top47w/` (48 points, last node 0.8, p1 to 47, held
   solver), made by `runs/walk48.sh`. `runs/top47s`, `runs/top23` and `runs/ctl47` are `hp/sixth_grid.py` failing its
   test at D 28; `runs/top47w_2threads` is a walk ended early to restart on more threads.
+- The center series (hp/horizon_ks_check.py --kc2): with the first node at x = 0.15, D 24, D 22 and D 28 on 64 points are
+  short of converged; those solves are under runs/ only. `s/top47n/` (D 22, D 20) and `s/top63n/D24` have the node at 0.1,
+  from the states moved there in `runs/n10/`. `s/top47o/D24` is D 24 solved again on its own quotients (`runs/own48/`).
+- From D 30 down these grid rows miss the series solver (every harmonic free; folder I1326-s4-low-macm3): the law
+  holding p1's upper harmonics is off. The table grades them "tied tail" and gives the miss as their error.

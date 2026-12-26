@@ -301,3 +301,24 @@ F44 ran on 2 threads for 8 min (top47w_2threads, held it 0: 209 s), then restart
 F44 score (20:53): held. D 26: Delta 2.3508575526 (forecast 2.35086), tail 7.7e-7, horizon check 0.0, 32 min on 5 threads.
 F45 (20:55): walk48.sh top47w 20 2 5, D 24, 22, 20 from 26. Delta(24) 2.44605 +- 1e-4, Delta(22) 2.5609 +- 5e-4,
 Delta(20) 2.702 +- 2e-3 (cubics in 1/(D-2)). Tail 2e-6, 6e-6, 2e-5. 30 to 45 min each, all three solved.
+
+F45 score (23:10): missed. D 22 passed the walk but its center series had not converged (4.2e-7 from 330 to 420 terms);
+D 20 and D 21 broke for the same reason (|F| 1e7 and 13 at the start). D 24 and 22 were inside 1e-4 and 5e-4.
+F46: D 24 again with the first node at 0.1 (./check64.sh 24 n10 5 top47n 330 48). Delta moves from 2.4460494387921 by
+under 1e-9 (the old node's series was off by 1e-18). 10 to 25 min.
+
+F46 score (23:27): missed. Delta(24) 2.4460493676071 with the first node at 0.1, 7.1e-8 under the old value (forecast
+under 1e-9). 1011 s. Delta's error by the gain fell from 2.9e-12 to 4.1e-19.
+F47 (23:31): ./walk48n.sh 20 2 5 (48 points, first node 0.1): D 22 and 20 from 24. Delta(22) 2.5608353 +- 2e-6,
+Delta(20) 2.7021 +- 5e-4. Miss of the D 22 guess under 3e-5. Center check passes at both. 15 to 30 min each.
+F48 (23:32): check64.sh 24 top47n 5 top63n 330 64 (D 24 on 64 points, first node 0.1), after the walk to D 20:
+|Delta64 - Delta48| under 1e-9 (D 30: 3e-12; tail 2.0e-7 there, 1.7e-6 at D 24). 30 to 60 min.
+F49 (23:32): check64.sh 28 n10 5 top63n 330 64 (D 28 on 64 points, first node 0.1): Delta moves by 1e-8 to 1e-6 from
+2.270590708031 (center rows moved 9.2e-18 there; D 24 moved 7e-8 for 1.2e-18). 20 to 40 min.
+F47 score at D 22 (23:56): Delta 2.5608355166222, inside the forecast; miss -1.4e-5 (under 3e-5); 1559 s.
+F48 score (01:29): missed by far. Delta64 - Delta48 = -8.4e-8 at D 24. 3630 s.
+F50 (01:36): the two solves did not share the held law: top47n/D24 took its quotients from the node-0.15 state (r11/r9 over
+r9/r7 1.03678), the 64-point solve from top47n/D24 (1.03939). D 24 on 48 points on its own quotients
+(./check64.sh 24 top47n 5 own48 330 48): Delta moves by -8e-8 +- 4e-8, to within 2e-8 of the 64-point value. 17 min.
+F50 score (01:52): right. D 24 on 48 points on its own quotients is 2.4460492834875, -8.41e-8 (forecast -8e-8 +- 4e-8),
+3.8e-12 from the 64-point value. 1315 s. It is 1.5e-7 below the series value t5 gave: own quotients do not reach it.

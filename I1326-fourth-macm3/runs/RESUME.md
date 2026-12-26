@@ -72,3 +72,12 @@ Status: 1 test running, failing so far. 2 columns done; the forecast waits for D
 - macbook-air-m3 sleeps: caffeinate -is in every script. Disk 4 GB free; stop below 3 GB. hc is ~/.local/bin/hc.
 - Waits: wait-arriba in one background shell; process-arriba list/kill (--tree), kill only your own.
 - Shared raw clone: fetch then git show/archive only. ~/Source/out-rt: run its binary, never write there.
+
+## Since 20:10 UTC 2026-12-25 (second session; cap 04:08 UTC 2026-12-26)
+
+- sixth_grid.py is dropped (failed; section 5 of the note). The walk is `./walk48.sh top47w 20 2 5` (log walk48_20.out,
+  solves in top47w/). D 26, 24 solved. It restarts from the states in top47w/ (rerun with a lower --to).
+- Next: D 20, then `./check64.sh 24 top47w 5` (64 points, into top63/), then `./walk48.sh top47w 14 3 5` (D 17, 14),
+  64-point checks at every third D. One hc line to t5 at D 20.
+- Push raw after each D: `mkraw.py raw/I1326-fourth-macm3`, then the recipe above. `ham` and `table --csv` in a gap
+  between solves (ham takes a thread).
