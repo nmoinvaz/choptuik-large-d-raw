@@ -1,0 +1,27 @@
+check_leannk.py none exit=0 FAIL=no Traceback=no | 
+check_leannk.py Z exit=1 FAIL=yes Traceback=no | FAIL: box4: the rounded values [1.48e-14, 0.999, 5670000000.0, 7.1e-13] differ from NKStored.lean [1.48e-14, 0.959, 5670
+check_leannk.py round exit=1 FAIL=yes Traceback=no | FAIL: box1: the rounded values [9.18e-14, 0.701, 332000000.0, 6.15e-13] differ from NKStored.lean [9.18e-14, 0.701, 3320
+check_leannk.py lean exit=1 FAIL=yes Traceback=no | FAIL: box2: the rounded values [2.41e-12, 0.8578, 550000000.0, 3.34e-11] differ from NKStored.lean [2.41e-12, 0.8578, 55
+check_leannk.py join exit=1 FAIL=yes Traceback=no | FAIL: delta12: delta + r_small = 1.00613e-10 > r_big = 3.34e-11
+check_leannk.py raise exit=1 FAIL=yes Traceback=no | FAIL: box2: the raised R 2.3e-12 is below the printed one rounded up, 2.39e-12
+check_leannk.py C exit=1 FAIL=yes Traceback=no | FAIL: (B) ||X (F'(x) - F'(x0))|| = 2.832e-11 > C |x - x0| = 2.475e-11
+check_leannk.py R exit=1 FAIL=yes Traceback=no | FAIL: (B) ||X F(x0)|| = 7.376e-11 > R = 7.376e-13
+check_leannk.py inverse exit=1 FAIL=yes Traceback=no | FAIL: (B) the inequalities of Lemma 2 fail: R 1.549e-10 Z 1.281 C 2.186 r 1.0
+check_leannk.py conj exit=1 FAIL=yes Traceback=no | FAIL: (B) a zero of the complex ball is not the real one
+check_leannk.py zero exit=1 FAIL=yes Traceback=no | FAIL: (C) 2 zeros in the ball at e = 0.125
+check_leannk.py B exit=1 FAIL=yes Traceback=no | FAIL: (D) ||B f|| = 2.39 > ||f||/rho-ish bound 2.341
+check_leannk.py A exit=1 FAIL=yes Traceback=no | FAIL: (D) ||A f|| = 3.401 > 0.5 ||f|| = 3.311
+check_leannk.py rows exit=1 FAIL=yes Traceback=no | FAIL: (D) the l1 operator norm is 4.582829713872085 (a column), the claim is 4.510763303457721
+check_leanbind.py none exit=0 FAIL=no Traceback=no | 
+check_leanbind.py cos exit=1 FAIL=yes Traceback=no | FAIL cos box 1 c0 = 0.819013 (d 10, 20, N 25)
+check_leanbind.py eps exit=1 FAIL=yes Traceback=no | FAIL zbox box 1 Z 6853.37747 <= stored 0.70100; eps 3.06e+03
+check_leanbind.py tau exit=1 FAIL=yes Traceback=no | FAIL zbox box 1 Z 1.33068 <= stored 0.70100; eps 3.06e-03
+check_leanbind.py rho exit=1 FAIL=yes Traceback=no | FAIL zbox box 1 Z 257424633216774.12500 <= stored 0.70100; eps 1.15e+14
+check_leanbind.py closes exit=1 FAIL=yes Traceback=no | FAIL closes box 1
+check_leanbind.py join exit=1 FAIL=yes Traceback=no | FAIL join 1-2 delta 6.28e-11, radii 6.14e-13, 3.35e-11
+check_leanbind.py q exit=1 FAIL=yes Traceback=no | FAIL q box 1 max q 1.3002
+check_leanbind.py high exit=1 FAIL=yes Traceback=no | FAIL high: zHigh = the program's high (without errf)
+check_leanbind.py dg exit=1 FAIL=yes Traceback=no | FAIL dg: dGF <= 1.01 * the program's dG
+check_leanbind.py ellipse exit=1 FAIL=yes Traceback=no | FAIL ellipse: qEll, d0Ell, opEll = nk_box.py:121-124
+check_leanbind.py omega exit=1 FAIL=yes Traceback=no | FAIL omega: Lean's column bound <= the program's
+check_leanbind.py nodeq exit=1 FAIL=yes Traceback=no | FAIL nodeq box 1 max qbRat 1.2427, ratio to the stored q 91.764

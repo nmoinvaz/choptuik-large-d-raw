@@ -1,0 +1,23 @@
+FAIL: box2: the rounded values [2.39e-12, 0.8578, 550000000.0, 3.34e-11] differ from NKStored.lean [2.41e-12, 0.8578, 550000000.0, 3.34e-11]
+FAIL: box4: the rounded values [1.47e-14, 0.959, 5670000000.0, 7.1e-13] differ from NKStored.lean [1.48e-14, 0.959, 5670000000.0, 7.1e-13]
+(A) 5 stored sets, 3 joins, 12 controls checked
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-361num/lean/review/zz_orig_leannk.py", line 435, in <module>
+    part_b()
+    ~~~~~~^^
+  File "/Users/nathan/Source/choptuik-361num/lean/review/zz_orig_leannk.py", line 304, in part_b
+    x0 = mp.matrix([mp.mpf(mp.nstr(t, 9)) for t in z])
+                    ~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/venv-1326k/lib/python3.14/site-packages/mpmath/ctx_mp_python.py", line 79, in __new__
+    v._mpf_ = mpf_pos(cls.mpf_convert_arg(val, prec, rounding), prec, rounding)
+                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/venv-1326k/lib/python3.14/site-packages/mpmath/ctx_mp_python.py", line 86, in mpf_convert_arg
+    if isinstance(x, basestring): return from_str(x, prec, rounding)
+                                         ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/venv-1326k/lib/python3.14/site-packages/mpmath/libmp/libmpf.py", line 1331, in from_str
+    man, exp = str_to_man_exp(x, base=10)
+               ~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/nathan/Source/venv-1326k/lib/python3.14/site-packages/mpmath/libmp/libmpf.py", line 1294, in str_to_man_exp
+    float(x)
+    ~~~~~^^^
+ValueError: could not convert string to float: '(0.864015694 + 0.00025872403j)'

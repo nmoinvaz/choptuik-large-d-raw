@@ -1,0 +1,21 @@
+ok   cos box 1 c0 = 0.809013 (d 10, 20, N 25)
+FAIL zbox box 1 Z 257424633216774.12500 <= stored 0.70100; eps 1.15e+14
+FAIL rbox box 1 R 1.639e+14 <= stored 9.180e-14; eps 3.87e+13
+ok   closes box 1
+ok   q box 1 max q 0.0130
+ok   nodeq box 1 max qbRat 0.0157, ratio to the stored q 1.171
+ok   cos box 2 c0 = 0.770507 (d 11, 22, N 25)
+FAIL zbox box 2 Z 353715822418903.12500 <= stored 0.85780; eps 1.54e+14
+FAIL rbox box 2 R 3.429e+14 <= stored 2.410e-12; eps 5.41e+13
+ok   closes box 2
+ok   q box 2 max q 0.0333
+ok   nodeq box 2 max qbRat 0.0403, ratio to the stored q 1.174
+ok   join 1-2 delta 6.28e-19, radii 6.14e-13, 3.35e-11
+ok   join radii = stored r the csv radii are the printed r
+ok   high: zHigh = the program's high (without errf)
+ok   dg: dGF <= 1.01 * the program's dG
+ok   ellipse: qEll, d0Ell, opEll = nk_box.py:121-124
+ok   omega: Lean's column bound <= the program's
+ok   omega: |d_omega a_p| <= |a_p|/|omega|
+note  XA must also be >= 1 + e for the even harmonics (Lean's hXA covers every f of S rho): the program's Amax alone is 0.262 < 1 (nk_point.py:324); the stored XA is not in the json
+FAILED: zbox box 1, rbox box 1, zbox box 2, rbox box 2

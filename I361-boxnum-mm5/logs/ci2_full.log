@@ -1,0 +1,1077 @@
+Lean proofs	Set up job	﻿2026-12-26T08:08:40.6267597Z Current runner version: '2.338.2'
+Lean proofs	Set up job	2026-12-26T08:08:40.6293741Z ##[group]Runner Image Provisioner
+Lean proofs	Set up job	2026-12-26T08:08:40.6294849Z Hosted Compute Agent
+Lean proofs	Set up job	2026-12-26T08:08:40.6295569Z Version: 20261207.648
+Lean proofs	Set up job	2026-12-26T08:08:40.6296195Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+Lean proofs	Set up job	2026-12-26T08:08:40.6297036Z Build Date: 2026-12-07T12:11:09Z
+Lean proofs	Set up job	2026-12-26T08:08:40.6297754Z Worker ID: {ee786d7f-eb1a-4dfa-8710-c2ee444d49b6}
+Lean proofs	Set up job	2026-12-26T08:08:40.6298593Z Region: eastus
+Lean proofs	Set up job	2026-12-26T08:08:40.6299155Z Cloud: Azure
+Lean proofs	Set up job	2026-12-26T08:08:40.6299728Z ##[endgroup]
+Lean proofs	Set up job	2026-12-26T08:08:40.6301419Z ##[group]Operating System
+Lean proofs	Set up job	2026-12-26T08:08:40.6302108Z Ubuntu
+Lean proofs	Set up job	2026-12-26T08:08:40.6302779Z 26.04.1
+Lean proofs	Set up job	2026-12-26T08:08:40.6303348Z LTS
+Lean proofs	Set up job	2026-12-26T08:08:40.6303909Z ##[endgroup]
+Lean proofs	Set up job	2026-12-26T08:08:40.6304496Z ##[group]Runner Image
+Lean proofs	Set up job	2026-12-26T08:08:40.6305110Z Image: ubuntu-26.04
+Lean proofs	Set up job	2026-12-26T08:08:40.6305774Z Version: 20261214.36.1
+Lean proofs	Set up job	2026-12-26T08:08:40.6306832Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+Lean proofs	Set up job	2026-12-26T08:08:40.6308772Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+Lean proofs	Set up job	2026-12-26T08:08:40.6309775Z ##[endgroup]
+Lean proofs	Set up job	2026-12-26T08:08:40.6311805Z ##[group]GITHUB_TOKEN Permissions
+Lean proofs	Set up job	2026-12-26T08:08:40.6314101Z Contents: read
+Lean proofs	Set up job	2026-12-26T08:08:40.6314889Z Metadata: read
+Lean proofs	Set up job	2026-12-26T08:08:40.6315491Z ##[endgroup]
+Lean proofs	Set up job	2026-12-26T08:08:40.6317890Z Secret source: Actions
+Lean proofs	Set up job	2026-12-26T08:08:40.6319043Z Cache mode: write
+Lean proofs	Set up job	2026-12-26T08:08:40.6320019Z Prepare workflow directory
+Lean proofs	Set up job	2026-12-26T08:08:40.6716147Z Prepare all required actions
+Lean proofs	Set up job	2026-12-26T08:08:40.6785901Z Getting action download info
+Lean proofs	Set up job	2026-12-26T08:08:40.9158904Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Lean proofs	Set up job	2026-12-26T08:08:41.0392062Z Download action repository 'actions/cache@v6' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+Lean proofs	Set up job	2026-12-26T08:08:41.2211079Z Complete job name: Lean proofs
+Lean proofs	Checkout repository	﻿2026-12-26T08:08:41.3090658Z ##[group]Run actions/checkout@v7
+Lean proofs	Checkout repository	2026-12-26T08:08:41.3091646Z with:
+Lean proofs	Checkout repository	2026-12-26T08:08:41.3092136Z   persist-credentials: false
+Lean proofs	Checkout repository	2026-12-26T08:08:41.3092694Z   repository: nmoinvaz/choptuik-large-d
+Lean proofs	Checkout repository	2026-12-26T08:08:41.3096639Z   token: ***
+Lean proofs	Checkout repository	2026-12-26T08:08:41.3097089Z   ssh-strict: true
+Lean proofs	Checkout repository	2026-12-26T08:08:41.3097549Z   ssh-user: git
+Lean proofs	Checkout repository	2026-12-26T08:08:41.3097990Z   clean: true
+Lean proofs	Checkout repository	2026-12-26T08:08:41.3098450Z   sparse-checkout-cone-mode: true
+Lean proofs	Checkout repository	2026-12-26T08:08:41.3098998Z   fetch-depth: 1
+Lean proofs	Checkout repository	2026-12-26T08:08:41.3099435Z   fetch-tags: false
+Lean proofs	Checkout repository	2026-12-26T08:08:41.3099892Z   show-progress: true
+Lean proofs	Checkout repository	2026-12-26T08:08:41.3100515Z   lfs: false
+Lean proofs	Checkout repository	2026-12-26T08:08:41.3100999Z   submodules: false
+Lean proofs	Checkout repository	2026-12-26T08:08:41.3101451Z   set-safe-directory: true
+Lean proofs	Checkout repository	2026-12-26T08:08:41.3101959Z   allow-unsafe-pr-checkout: false
+Lean proofs	Checkout repository	2026-12-26T08:08:41.3102743Z ##[endgroup]
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4104133Z Syncing repository: nmoinvaz/choptuik-large-d
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4107081Z ##[group]Getting Git version info
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4108564Z Working directory is '/home/runner/work/choptuik-large-d/choptuik-large-d'
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4111149Z [command]/usr/bin/git version
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4118487Z git version 2.56.1
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4142364Z ##[endgroup]
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4154449Z Temporarily overriding HOME='/home/runner/work/_temp/8fd09666-83ff-4857-b683-209dabefd529' before making global git config changes
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4157276Z Adding repository directory to the temporary git global config as a safe directory
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4160456Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/choptuik-large-d/choptuik-large-d
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4264711Z Deleting the contents of '/home/runner/work/choptuik-large-d/choptuik-large-d'
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4268105Z ##[group]Determining repository object format
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4269898Z ##[endgroup]
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4271483Z ##[group]Initializing the repository
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4275542Z [command]/usr/bin/git init /home/runner/work/choptuik-large-d/choptuik-large-d
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4433803Z hint: Using 'master' as the name for the initial branch. This default branch name
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4436172Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4437274Z hint: to use in all of your new repositories, which will suppress this warning,
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4438121Z hint: call:
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4438618Z hint:
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4439236Z hint: 	git config --global init.defaultBranch <name>
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4440003Z hint:
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4441254Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4442859Z hint: 'development'. The just-created branch can be renamed via this command:
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4444240Z hint:
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4444977Z hint: 	git branch -m <name>
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4446100Z hint:
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4447166Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4449074Z Initialized empty Git repository in /home/runner/work/choptuik-large-d/choptuik-large-d/.git/
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4452541Z [command]/usr/bin/git remote add origin https://github.com/nmoinvaz/choptuik-large-d
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4524924Z ##[endgroup]
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4526807Z ##[group]Disabling automatic garbage collection
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4528361Z [command]/usr/bin/git config --local gc.auto 0
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4550399Z ##[endgroup]
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4552085Z ##[group]Setting up auth
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4553083Z Removing SSH command configuration
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4556408Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Lean proofs	Checkout repository	2026-12-26T08:08:41.4591067Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Lean proofs	Checkout repository	2026-12-26T08:08:41.5110567Z Removing HTTP extra header
+Lean proofs	Checkout repository	2026-12-26T08:08:41.5116518Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Lean proofs	Checkout repository	2026-12-26T08:08:41.5150827Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Lean proofs	Checkout repository	2026-12-26T08:08:41.5416323Z Removing includeIf entries pointing to credentials config files
+Lean proofs	Checkout repository	2026-12-26T08:08:41.5421995Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Lean proofs	Checkout repository	2026-12-26T08:08:41.5458250Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Lean proofs	Checkout repository	2026-12-26T08:08:41.5731599Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-43eedce3-707c-45de-b5de-23fe55cc2477.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Lean proofs	Checkout repository	2026-12-26T08:08:41.5768700Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git.path /home/runner/work/_temp/git-credentials-43eedce3-707c-45de-b5de-23fe55cc2477.config
+Lean proofs	Checkout repository	2026-12-26T08:08:41.5801666Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-43eedce3-707c-45de-b5de-23fe55cc2477.config
+Lean proofs	Checkout repository	2026-12-26T08:08:41.5839738Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-43eedce3-707c-45de-b5de-23fe55cc2477.config
+Lean proofs	Checkout repository	2026-12-26T08:08:41.5882151Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-43eedce3-707c-45de-b5de-23fe55cc2477.config
+Lean proofs	Checkout repository	2026-12-26T08:08:41.5919272Z ##[endgroup]
+Lean proofs	Checkout repository	2026-12-26T08:08:41.5920480Z ##[group]Fetching the repository
+Lean proofs	Checkout repository	2026-12-26T08:08:41.5928341Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +24569eadc3f7798c7b37ee4914a490b8f1e12f95:refs/remotes/origin/wip/i361-box-numbers
+Lean proofs	Checkout repository	2026-12-26T08:08:44.7167667Z From https://github.com/nmoinvaz/choptuik-large-d
+Lean proofs	Checkout repository	2026-12-26T08:08:44.7170454Z  * [new ref]         24569eadc3f7798c7b37ee4914a490b8f1e12f95 -> origin/wip/i361-box-numbers
+Lean proofs	Checkout repository	2026-12-26T08:08:44.7181631Z [command]/usr/bin/git branch --list --remote origin/wip/i361-box-numbers
+Lean proofs	Checkout repository	2026-12-26T08:08:44.7207610Z   origin/wip/i361-box-numbers
+Lean proofs	Checkout repository	2026-12-26T08:08:44.7217020Z [command]/usr/bin/git rev-parse refs/remotes/origin/wip/i361-box-numbers
+Lean proofs	Checkout repository	2026-12-26T08:08:44.7244186Z 24569eadc3f7798c7b37ee4914a490b8f1e12f95
+Lean proofs	Checkout repository	2026-12-26T08:08:44.7249278Z ##[endgroup]
+Lean proofs	Checkout repository	2026-12-26T08:08:44.7250879Z ##[group]Determining the checkout info
+Lean proofs	Checkout repository	2026-12-26T08:08:44.7251977Z ##[endgroup]
+Lean proofs	Checkout repository	2026-12-26T08:08:44.7255395Z [command]/usr/bin/git sparse-checkout disable
+Lean proofs	Checkout repository	2026-12-26T08:08:44.7316613Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Lean proofs	Checkout repository	2026-12-26T08:08:44.7347865Z ##[group]Checking out the ref
+Lean proofs	Checkout repository	2026-12-26T08:08:44.7352267Z [command]/usr/bin/git checkout --progress --force -B wip/i361-box-numbers refs/remotes/origin/wip/i361-box-numbers
+Lean proofs	Checkout repository	2026-12-26T08:08:45.7501295Z Updating files:  97% (7837/8052)
+Lean proofs	Checkout repository	2026-12-26T08:08:45.7571713Z Updating files:  98% (7891/8052)
+Lean proofs	Checkout repository	2026-12-26T08:08:45.7621465Z Updating files:  99% (7972/8052)
+Lean proofs	Checkout repository	2026-12-26T08:08:45.7623000Z Updating files: 100% (8052/8052)
+Lean proofs	Checkout repository	2026-12-26T08:08:45.7624414Z Updating files: 100% (8052/8052), done.
+Lean proofs	Checkout repository	2026-12-26T08:08:45.7698385Z Switched to a new branch 'wip/i361-box-numbers'
+Lean proofs	Checkout repository	2026-12-26T08:08:45.7705786Z branch 'wip/i361-box-numbers' set up to track 'origin/wip/i361-box-numbers'.
+Lean proofs	Checkout repository	2026-12-26T08:08:45.7746180Z ##[endgroup]
+Lean proofs	Checkout repository	2026-12-26T08:08:45.7802995Z [command]/usr/bin/git log -1 --format=%H
+Lean proofs	Checkout repository	2026-12-26T08:08:45.7831561Z 24569eadc3f7798c7b37ee4914a490b8f1e12f95
+Lean proofs	Checkout repository	2026-12-26T08:08:45.7841830Z ##[group]Removing auth
+Lean proofs	Checkout repository	2026-12-26T08:08:45.7843486Z Removing SSH command configuration
+Lean proofs	Checkout repository	2026-12-26T08:08:45.7846094Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Lean proofs	Checkout repository	2026-12-26T08:08:45.7883661Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8172478Z Removing HTTP extra header
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8175316Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8208992Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8493107Z Removing includeIf entries pointing to credentials config files
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8496833Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8525236Z includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git.path
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8529429Z includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git/worktrees/*.path
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8532969Z includeif.gitdir:/github/workspace/.git.path
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8535550Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8542502Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git.path
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8559816Z /home/runner/work/_temp/git-credentials-43eedce3-707c-45de-b5de-23fe55cc2477.config
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8572447Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-43eedce3\-707c\-45de\-b5de\-23fe55cc2477\.config
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8608339Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git/worktrees/*.path
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8637465Z /home/runner/work/_temp/git-credentials-43eedce3-707c-45de-b5de-23fe55cc2477.config
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8648311Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-43eedce3\-707c\-45de\-b5de\-23fe55cc2477\.config
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8689117Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8714559Z /github/runner_temp/git-credentials-43eedce3-707c-45de-b5de-23fe55cc2477.config
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8725252Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-43eedce3\-707c\-45de\-b5de\-23fe55cc2477\.config
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8760561Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8788777Z /github/runner_temp/git-credentials-43eedce3-707c-45de-b5de-23fe55cc2477.config
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8797324Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-43eedce3\-707c\-45de\-b5de\-23fe55cc2477\.config
+Lean proofs	Checkout repository	2026-12-26T08:08:45.8832773Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Lean proofs	Checkout repository	2026-12-26T08:08:45.9115893Z Removing credentials config '/home/runner/work/_temp/git-credentials-43eedce3-707c-45de-b5de-23fe55cc2477.config'
+Lean proofs	Checkout repository	2026-12-26T08:08:45.9128670Z ##[endgroup]
+Lean proofs	Install elan	﻿2026-12-26T08:08:45.9378281Z ##[group]Run curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+Lean proofs	Install elan	2026-12-26T08:08:45.9382130Z ^[[36;1mcurl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none^[[0m
+Lean proofs	Install elan	2026-12-26T08:08:45.9384448Z ^[[36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"^[[0m
+Lean proofs	Install elan	2026-12-26T08:08:45.9428301Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Lean proofs	Install elan	2026-12-26T08:08:45.9429923Z ##[endgroup]
+Lean proofs	Install elan	2026-12-26T08:08:46.0699303Z info: downloading installer
+Lean proofs	Set cache key	﻿2026-12-26T08:08:46.2462017Z ##[group]Run deps=$(cat lean-toolchain lake-manifest.json | sha256sum | cut -c1-16)
+Lean proofs	Set cache key	2026-12-26T08:08:46.2464531Z ^[[36;1mdeps=$(cat lean-toolchain lake-manifest.json | sha256sum | cut -c1-16)^[[0m
+Lean proofs	Set cache key	2026-12-26T08:08:46.2466695Z ^[[36;1mecho "CACHE_KEY=lean-Linux-X64-$deps" >> "$GITHUB_ENV"^[[0m
+Lean proofs	Set cache key	2026-12-26T08:08:46.2507562Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Lean proofs	Set cache key	2026-12-26T08:08:46.2509073Z ##[endgroup]
+Lean proofs	Restore build	﻿2026-12-26T08:08:46.2769094Z ##[group]Run actions/cache/restore@v6
+Lean proofs	Restore build	2026-12-26T08:08:46.2770545Z with:
+Lean proofs	Restore build	2026-12-26T08:08:46.2771439Z   path: lean/.lake
+Lean proofs	Restore build	2026-12-26T08:08:46.2772979Z   key: lean-Linux-X64-7b3d9c494f7b33d9-24569eadc3f7798c7b37ee4914a490b8f1e12f95
+Lean proofs	Restore build	2026-12-26T08:08:46.2774934Z   restore-keys: lean-Linux-X64-7b3d9c494f7b33d9-
+Lean proofs	Restore build	2026-12-26T08:08:46.2776307Z   enableCrossOsArchive: false
+Lean proofs	Restore build	2026-12-26T08:08:46.2777424Z   fail-on-cache-miss: false
+Lean proofs	Restore build	2026-12-26T08:08:46.2778490Z   lookup-only: false
+Lean proofs	Restore build	2026-12-26T08:08:46.2779443Z env:
+Lean proofs	Restore build	2026-12-26T08:08:46.2780557Z   CACHE_KEY: lean-Linux-X64-7b3d9c494f7b33d9
+Lean proofs	Restore build	2026-12-26T08:08:46.2781835Z ##[endgroup]
+Lean proofs	Restore build	2026-12-26T08:08:46.4706098Z Cache hit for restore-key: lean-Linux-X64-7b3d9c494f7b33d9-ffcc02f9893db5d9ec4d6942d26b196bc9b1b481
+Lean proofs	Restore build	2026-12-26T08:08:47.5445946Z Received 247463936 of 2811724895 (8.8%), 235.5 MBs/sec
+Lean proofs	Restore build	2026-12-26T08:08:48.5448098Z Received 536870912 of 2811724895 (19.1%), 255.7 MBs/sec
+Lean proofs	Restore build	2026-12-26T08:08:49.5567658Z Received 805306368 of 2811724895 (28.6%), 254.8 MBs/sec
+Lean proofs	Restore build	2026-12-26T08:08:50.5631494Z Received 1077936128 of 2811724895 (38.3%), 256.0 MBs/sec
+Lean proofs	Restore build	2026-12-26T08:08:51.5629647Z Received 1350565888 of 2811724895 (48.0%), 256.6 MBs/sec
+Lean proofs	Restore build	2026-12-26T08:08:52.5746062Z Received 1610612736 of 2811724895 (57.3%), 254.7 MBs/sec
+Lean proofs	Restore build	2026-12-26T08:08:53.5790045Z Received 1887436800 of 2811724895 (67.1%), 255.8 MBs/sec
+Lean proofs	Restore build	2026-12-26T08:08:54.5817696Z Received 2189426688 of 2811724895 (77.9%), 259.7 MBs/sec
+Lean proofs	Restore build	2026-12-26T08:08:55.5911306Z Received 2449473536 of 2811724895 (87.1%), 258.2 MBs/sec
+Lean proofs	Restore build	2026-12-26T08:08:56.5961666Z Received 2759852032 of 2811724895 (98.2%), 261.8 MBs/sec
+Lean proofs	Restore build	2026-12-26T08:08:56.7585359Z Received 2811724895 of 2811724895 (100.0%), 262.5 MBs/sec
+Lean proofs	Restore build	2026-12-26T08:08:56.7588220Z Cache Size: ~2681 MB (2811724895 B)
+Lean proofs	Restore build	2026-12-26T08:08:56.7629709Z [command]/usr/bin/tar -xf /home/runner/work/_temp/ef04460e-90f9-4d59-9289-cedd18da972f/cache.tzst -P -C /home/runner/work/choptuik-large-d/choptuik-large-d --use-compress-program unzstd
+Lean proofs	Restore build	2026-12-26T08:09:19.2279740Z Cache restored successfully
+Lean proofs	Restore build	2026-12-26T08:09:19.3539353Z Cache restored from key: lean-Linux-X64-7b3d9c494f7b33d9-ffcc02f9893db5d9ec4d6942d26b196bc9b1b481
+Lean proofs	Fetch Mathlib cache	﻿2026-12-26T08:09:19.4193498Z ##[group]Run lake exe cache get
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:19.4194038Z ^[[36;1mlake exe cache get^[[0m
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:19.4254338Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:19.4255066Z env:
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:19.4255461Z   CACHE_KEY: lean-Linux-X64-7b3d9c494f7b33d9
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:19.4255954Z ##[endgroup]
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:19.8022019Z info: downloading https://releases.lean-lang.org/lean4/v4.34.1/lean-4.34.1-linux.tar.zst
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:24.2229032Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:35.8865719Z Current branch: HEAD
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:35.8866393Z Using cache from origin: (some leanprover-community/mathlib4)
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:35.8869225Z Attempting to download 8908 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:36.0065062Z 
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:36.1100432Z Downloaded: 1 file(s) [attempted 1/8908 = 0%, 613 KB/s], Decompressed: 0
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:36.2093551Z Downloaded: 158 file(s) [attempted 158/8908 = 1%, 2985 KB/s], Decompressed: 156
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:36.3101668Z Downloaded: 380 file(s) [attempted 380/8908 = 4%, 1777 KB/s], Decompressed: 371
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:36.4093321Z Downloaded: 560 file(s) [attempted 560/8908 = 6%, 884 KB/s], Decompressed: 554
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:36.5093298Z Downloaded: 699 file(s) [attempted 699/8908 = 7%, 957 KB/s], Decompressed: 677
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:36.6100515Z Downloaded: 907 file(s) [attempted 907/8908 = 10%, 1183 KB/s], Decompressed: 893
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:36.7102625Z Downloaded: 1086 file(s) [attempted 1086/8908 = 12%, 5745 KB/s], Decompressed: 1078
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:36.8106735Z Downloaded: 1177 file(s) [attempted 1177/8908 = 13%, 1020 KB/s], Decompressed: 1167
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:36.9109311Z Downloaded: 1343 file(s) [attempted 1343/8908 = 15%, 3052 KB/s], Decompressed: 1322
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:37.0188368Z Downloaded: 1540 file(s) [attempted 1540/8908 = 17%, 1301 KB/s], Decompressed: 1531
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:37.1198937Z Downloaded: 1755 file(s) [attempted 1755/8908 = 19%, 590 KB/s], Decompressed: 1750
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:37.2203047Z Downloaded: 1894 file(s) [attempted 1894/8908 = 21%, 1945 KB/s], Decompressed: 1887
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:37.3220545Z Downloaded: 2063 file(s) [attempted 2063/8908 = 23%, 258 KB/s], Decompressed: 2054
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:37.4200987Z Downloaded: 2255 file(s) [attempted 2255/8908 = 25%, 5085 KB/s], Decompressed: 2246
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:37.5192119Z Downloaded: 2467 file(s) [attempted 2467/8908 = 27%, 2379 KB/s], Decompressed: 2459
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:37.6195830Z Downloaded: 2659 file(s) [attempted 2659/8908 = 29%, 3830 KB/s], Decompressed: 2630
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:37.7284267Z Downloaded: 2842 file(s) [attempted 2842/8908 = 31%, 832 KB/s], Decompressed: 2829
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:37.8331952Z Downloaded: 3001 file(s) [attempted 3001/8908 = 33%, 399 KB/s], Decompressed: 2997
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:37.9434114Z Downloaded: 3124 file(s) [attempted 3124/8908 = 35%, 324 KB/s], Decompressed: 3117
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:38.0439488Z Downloaded: 3332 file(s) [attempted 3332/8908 = 37%, 1723 KB/s], Decompressed: 3329
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:38.1459464Z Downloaded: 3509 file(s) [attempted 3509/8908 = 39%, 2415 KB/s], Decompressed: 3501
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:38.2530050Z Downloaded: 3719 file(s) [attempted 3719/8908 = 41%, 9306 KB/s], Decompressed: 3710
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:38.3523301Z Downloaded: 3922 file(s) [attempted 3922/8908 = 44%, 8383 KB/s], Decompressed: 3908
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:38.4522227Z Downloaded: 4148 file(s) [attempted 4148/8908 = 46%, 1908 KB/s], Decompressed: 4142
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:38.5528230Z Downloaded: 4252 file(s) [attempted 4252/8908 = 47%, 389 KB/s], Decompressed: 4233
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:38.6538051Z Downloaded: 4401 file(s) [attempted 4401/8908 = 49%, 2129 KB/s], Decompressed: 4388
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:38.7551296Z Downloaded: 4600 file(s) [attempted 4600/8908 = 51%, 5582 KB/s], Decompressed: 4585
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:38.8649011Z Downloaded: 4783 file(s) [attempted 4783/8908 = 53%, 939 KB/s], Decompressed: 4779
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:38.9677274Z Downloaded: 4994 file(s) [attempted 4994/8908 = 56%, 5404 KB/s], Decompressed: 4993
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:39.0729657Z Downloaded: 5205 file(s) [attempted 5205/8908 = 58%, 1152 KB/s], Decompressed: 5191
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:39.1741209Z Downloaded: 5372 file(s) [attempted 5372/8908 = 60%, 9287 KB/s], Decompressed: 5369
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:39.2738085Z Downloaded: 5497 file(s) [attempted 5497/8908 = 61%, 2247 KB/s], Decompressed: 5486
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:39.3734385Z Downloaded: 5698 file(s) [attempted 5698/8908 = 63%, 331 KB/s], Decompressed: 5696
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:39.4736429Z Downloaded: 5880 file(s) [attempted 5880/8908 = 66%, 1247 KB/s], Decompressed: 5865
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:39.5742127Z Downloaded: 6075 file(s) [attempted 6075/8908 = 68%, 2007 KB/s], Decompressed: 6064
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:39.6746282Z Downloaded: 6281 file(s) [attempted 6281/8908 = 70%, 484 KB/s], Decompressed: 6256
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:39.7859230Z Downloaded: 6464 file(s) [attempted 6464/8908 = 72%, 4591 KB/s], Decompressed: 6461
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:39.8852405Z Downloaded: 6629 file(s) [attempted 6629/8908 = 74%, 1120 KB/s], Decompressed: 6624
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:39.9881628Z Downloaded: 6752 file(s) [attempted 6752/8908 = 75%, 610 KB/s], Decompressed: 6729
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:40.0910908Z Downloaded: 6960 file(s) [attempted 6960/8908 = 78%, 1849 KB/s], Decompressed: 6958
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:40.1891680Z Downloaded: 7164 file(s) [attempted 7164/8908 = 80%, 316 KB/s], Decompressed: 7146
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:40.2886538Z Downloaded: 7365 file(s) [attempted 7365/8908 = 82%, 1133 KB/s], Decompressed: 7344
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:40.3911357Z Downloaded: 7549 file(s) [attempted 7549/8908 = 84%, 564 KB/s], Decompressed: 7507
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:40.4890589Z Downloaded: 7732 file(s) [attempted 7732/8908 = 86%, 502 KB/s], Decompressed: 7715
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:40.5883201Z Downloaded: 7851 file(s) [attempted 7851/8908 = 88%, 2369 KB/s], Decompressed: 7845
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:40.6913681Z Downloaded: 7959 file(s) [attempted 7959/8908 = 89%, 444 KB/s], Decompressed: 7946
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:40.7941348Z Downloaded: 8136 file(s) [attempted 8136/8908 = 91%, 232 KB/s], Decompressed: 8122
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:40.8938668Z Downloaded: 8346 file(s) [attempted 8346/8908 = 93%, 670 KB/s], Decompressed: 8302
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:40.9932365Z Downloaded: 8508 file(s) [attempted 8508/8908 = 95%, 220 KB/s], Decompressed: 8501
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:41.1088427Z Downloaded: 8717 file(s) [attempted 8717/8908 = 97%, 546 KB/s], Decompressed: 8673
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:41.1187449Z Downloaded: 8874 file(s) [attempted 8874/8908 = 99%, 1764 KB/s], Decompressed: 8840
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:41.1201112Z Downloaded: 8908 file(s) [attempted 8908/8908 = 100%, 1764 KB/s], Decompressed: 8892
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:41.8455357Z Decompressed 8908 file(s)
+Lean proofs	Fetch Mathlib cache	2026-12-26T08:09:41.8455904Z Already decompressed 8908 file(s)
+Lean proofs	Build	﻿2026-12-26T08:09:41.8936857Z ##[group]Run lake build
+Lean proofs	Build	2026-12-26T08:09:41.8937167Z ^[[36;1mlake build^[[0m
+Lean proofs	Build	2026-12-26T08:09:41.9015184Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Lean proofs	Build	2026-12-26T08:09:41.9015535Z env:
+Lean proofs	Build	2026-12-26T08:09:41.9015758Z   CACHE_KEY: lean-Linux-X64-7b3d9c494f7b33d9
+Lean proofs	Build	2026-12-26T08:09:41.9016055Z   LEAN_NUM_THREADS: 2
+Lean proofs	Build	2026-12-26T08:09:41.9016272Z ##[endgroup]
+Lean proofs	Build	2026-12-26T08:09:47.9991391Z ✔ [9102/9159] Built DSS.NKStored (1.9s)
+Lean proofs	Build	2026-12-26T08:09:50.2013169Z ✔ [9103/9159] Built DSS.NKCenterData (2.2s)
+Lean proofs	Build	2026-12-26T08:09:50.5016735Z ✔ [9104/9159] Built DSS.NKCertificate (2.6s)
+Lean proofs	Build	2026-12-26T08:09:52.9032600Z ✔ [9105/9159] Built DSS.NKCertLocal (2.4s)
+Lean proofs	Build	2026-12-26T08:09:57.6116391Z ✔ [9106/9159] Built DSS.NKConcrete (4.7s)
+Lean proofs	Build	2026-12-26T08:10:02.6139945Z ✔ [9107/9159] Built DSS.NKFinal (5.0s)
+Lean proofs	Build	2026-12-26T08:10:10.9321951Z ✔ [9108/9159] Built DSS.NKReal (8.3s)
+Lean proofs	Build	2026-12-26T08:10:23.3515687Z ✔ [9109/9159] Built DSS.NKFieldWF (12s)
+Lean proofs	Build	2026-12-26T08:10:29.8697562Z ✔ [9110/9159] Built DSS.NKSmooth (6.6s)
+Lean proofs	Build	2026-12-26T08:10:32.2838733Z ✔ [9111/9159] Built DSS.NKCenters (21s)
+Lean proofs	Build	2026-12-26T08:10:33.5813574Z ✔ [9112/9159] Built DSS.NKBoxArith (3.7s)
+Lean proofs	Build	2026-12-26T08:10:37.3943107Z ✔ [9113/9159] Built DSS.NKIdFin (3.8s)
+Lean proofs	Build	2026-12-26T08:10:37.9956446Z ✔ [9114/9159] Built DSS.NKSmoothFin (5.7s)
+Lean proofs	Build	2026-12-26T08:10:45.4151860Z ✔ [9115/9159] Built DSS.NKSmoothJoint (7.4s)
+Lean proofs	Build	2026-12-26T08:10:46.4157728Z ✔ [9116/9159] Built DSS.NKFinalReal (9.1s)
+Lean proofs	Build	2026-12-26T08:10:54.0368449Z ✔ [9117/9159] Built DSS.NKRot (7.6s)
+Lean proofs	Build	2026-12-26T08:10:55.4391381Z ✔ [9118/9159] Built DSS.NKColumns (9.0s)
+Lean proofs	Build	2026-12-26T08:11:03.9556725Z ✔ [9119/9159] Built DSS.NKWideWeights (8.5s)
+Lean proofs	Build	2026-12-26T08:11:04.7566750Z ✔ [9120/9159] Built DSS.NKEfixIFT (10s)
+Lean proofs	Build	2026-12-26T08:11:13.7670788Z ✔ [9121/9159] Built DSS.NKFinalSmooth (9.1s)
+Lean proofs	Build	2026-12-26T08:11:25.0786866Z ✔ [9122/9159] Built DSS.NKBoxLocal (11s)
+Lean proofs	Build	2026-12-26T08:11:42.1253000Z ✔ [9123/9159] Built DSS.NKComplexE (17s)
+Lean proofs	Build	2026-12-26T08:11:42.9264641Z ✔ [9124/9159] Built DSS.NKHigh (17s)
+Lean proofs	Build	2026-12-26T08:11:44.6311547Z ✔ [9125/9159] Built DSS.NKBindOne (2.5s)
+Lean proofs	Build	2026-12-26T08:11:57.5588831Z ✔ [9126/9159] Built DSS.NKComplexCol (12s)
+Lean proofs	Build	2026-12-26T08:11:59.0595399Z ✔ [9127/9159] Built DSS.NKBoxCover (16s)
+Lean proofs	Build	2026-12-26T08:12:05.8808056Z ✔ [9128/9159] Built DSS.NKWideColumn (8.3s)
+Lean proofs	Build	2026-12-26T08:12:09.3876159Z ✔ [9129/9159] Built DSS.NKLipT (10s)
+Lean proofs	Build	2026-12-26T08:12:10.9931366Z ✔ [9130/9159] Built DSS.NKBoxShift (5.1s)
+Lean proofs	Build	2026-12-26T08:12:13.2001462Z ✔ [9131/9159] Built DSS.NKWideDelta (3.9s)
+Lean proofs	Build	2026-12-26T08:12:19.2116555Z ✔ [9132/9159] Built DSS.NKColumnBound (6.0s)
+Lean proofs	Build	2026-12-26T08:12:37.5432742Z ✔ [9133/9159] Built DSS.NKBoxAllow (26s)
+Lean proofs	Build	2026-12-26T08:12:40.2437139Z ✔ [9134/9159] Built DSS.NKColumnProg (2.8s)
+Lean proofs	Build	2026-12-26T08:12:45.7551592Z ✔ [9135/9159] Built DSS.NKWideBound (26s)
+Lean proofs	Build	2026-12-26T08:12:47.3550030Z ✔ [9136/9159] Built DSS.NKContrNumbers (7.1s)
+Lean proofs	Build	2026-12-26T08:12:49.7607823Z ✔ [9137/9159] Built DSS.NKWideTau (4.1s)
+Lean proofs	Build	2026-12-26T08:12:55.5758126Z ✔ [9138/9159] Built DSS.NKWideTau2 (5.8s)
+Lean proofs	Build	2026-12-26T08:13:01.2915980Z ✔ [9139/9159] Built DSS.NKWideTau3 (5.7s)
+Lean proofs	Build	2026-12-26T08:13:04.0991463Z ✔ [9140/9159] Built DSS.NKWideRefl (16s)
+Lean proofs	Build	2026-12-26T08:13:09.8101475Z ✔ [9141/9159] Built DSS.NKWideTau4 (8.5s)
+Lean proofs	Build	2026-12-26T08:13:27.5438262Z ✔ [9142/9159] Built DSS.NKWideContr (23s)
+Lean proofs	Build	2026-12-26T08:13:29.7494532Z ✔ [9143/9159] Built DSS.NKWideB (19s)
+Lean proofs	Build	2026-12-26T08:13:31.8543373Z ✔ [9144/9159] Built DSS.NKWideTau5 (4.3s)
+Lean proofs	Build	2026-12-26T08:13:49.5896453Z ✔ [9145/9159] Built DSS.NKWideOm (17s)
+Lean proofs	Build	2026-12-26T08:14:00.4082434Z ✔ [9146/9159] Built DSS.NKWideTau6 (10s)
+Lean proofs	Build	2026-12-26T08:14:02.8161344Z ✔ [9147/9159] Built DSS.NKBindForm (33s)
+Lean proofs	Build	2026-12-26T08:14:15.7383482Z ✔ [9148/9159] Built DSS.NKWideTauOm (15s)
+Lean proofs	Build	2026-12-26T08:14:16.1387310Z ✔ [9149/9159] Built DSS.NKBindNorm (13s)
+Lean proofs	Build	2026-12-26T08:14:19.1423870Z ✔ [9150/9159] Built DSS.NKWideTauNum (3.4s)
+Lean proofs	Build	2026-12-26T08:14:22.9441528Z ✔ [9151/9159] Built DSS.NKBindCol (3.8s)
+Lean proofs	Build	2026-12-26T08:14:27.2482584Z ✔ [9152/9159] Built DSS.NKBindContr (4.3s)
+Lean proofs	Build	2026-12-26T08:14:32.9600933Z ✔ [9153/9159] Built DSS.NKBindRes (5.8s)
+Lean proofs	Build	2026-12-26T08:14:35.9619321Z ✔ [9154/9159] Built DSS.NKBindNums (3.0s)
+Lean proofs	Build	2026-12-26T08:14:41.1708329Z ✔ [9155/9159] Built DSS.NKBoxNumbers (5.2s)
+Lean proofs	Build	2026-12-26T08:15:03.5879210Z ✔ [9156/9159] Built DSS.NKBindBox (27s)
+Lean proofs	Build	2026-12-26T08:15:07.1912092Z ✔ [9157/9159] Built DSS.NKBindJoin (3.7s)
+Lean proofs	Build	2026-12-26T08:15:11.0950081Z ✔ [9158/9159] Built DSS (3.7s)
+Lean proofs	Build	2026-12-26T08:15:11.1062667Z Build completed successfully (9159 jobs).
+Lean proofs	Review files	﻿2026-12-26T08:15:11.1485251Z ##[group]Run python3 review/ci_review.py
+Lean proofs	Review files	2026-12-26T08:15:11.1485623Z ^[[36;1mpython3 review/ci_review.py^[[0m
+Lean proofs	Review files	2026-12-26T08:15:11.1533897Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Lean proofs	Review files	2026-12-26T08:15:11.1534422Z env:
+Lean proofs	Review files	2026-12-26T08:15:11.1534650Z   CACHE_KEY: lean-Linux-X64-7b3d9c494f7b33d9
+Lean proofs	Review files	2026-12-26T08:15:11.1534939Z ##[endgroup]
+Lean proofs	Review files	2026-12-26T08:56:59.2309539Z review/Axioms.lean                   PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2311002Z review/Axioms1130.lean               PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2312288Z review/Axioms1133.lean               PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2312901Z review/Axioms1135.lean               PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2313510Z review/Axioms1135b.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2314115Z review/Axioms1135ba.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2314727Z review/Axioms1135bi.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2315345Z review/Axioms1135c.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2315949Z review/Axioms1135cov.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2316557Z review/Axioms1135d.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2317261Z review/Axioms1135e.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2317761Z review/Axioms1135f.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2318158Z review/Axioms1135g.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2318543Z review/Axioms1135ga.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2318926Z review/Axioms1135h.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2319305Z review/Axioms1135i.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2319689Z review/Axioms1135j.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2320083Z review/Axioms1135k.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2320801Z review/Axioms1135l.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2321141Z review/Axioms1135m.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2321478Z review/Axioms1135n.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2321816Z review/Axioms1135o.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2322150Z review/Axioms1135p.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2322487Z review/Axioms1135pa.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2322825Z review/Axioms1135q.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2323163Z review/Axioms1135r.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2323495Z review/Axioms1135s.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2323825Z review/Axioms1135t.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2324157Z review/Axioms1135u.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2324500Z review/Axioms1135w.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2324832Z review/Axioms1135wa.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2325170Z review/Axioms1135x.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2325501Z review/Axioms1135y.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2325841Z review/Axioms1135z.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2326178Z review/Axioms1135za.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2326513Z review/Axioms1135zb.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2326848Z review/Axioms1135zc.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2327188Z review/Axioms1135zd.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2327525Z review/Axioms1135ze.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2327858Z review/Axioms1135zf.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2328191Z review/Axioms1135zg.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2328533Z review/Axioms1135zh.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2328866Z review/Axioms1135zi.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2329202Z review/Axioms1135zj.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2329533Z review/Axioms1135zk.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2329870Z review/Axioms1135zp.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2330406Z review/Axioms1135zr.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2330756Z review/Axioms1135zt.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2331080Z review/Axioms1135zv.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2331351Z review/Axioms1305.lean               PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2331631Z review/Axioms1308.lean               PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2331907Z review/Axioms1308b.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2332176Z review/Axioms1309.lean               PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2332741Z review/Axioms1310.lean               PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2333014Z review/Axioms1311.lean               PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2333276Z review/Axioms1311b.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2333540Z review/Axioms1312.lean               PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2333800Z review/Axioms1312b.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2334069Z review/Axioms1312c.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2334332Z review/Axioms1312d.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2334731Z review/Axioms1313.lean               PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2334995Z review/Axioms1313b.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2335260Z review/Axioms1313c.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2335522Z review/Axioms1313d.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2335784Z review/Axioms1314.lean               PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2336084Z review/Axioms1314b.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2336445Z review/Axioms1314c.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2336724Z review/Axioms1314d.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2336985Z review/Axioms1316.lean               PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2337249Z review/Axioms1317.lean               PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2337511Z review/Axioms1317b.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2337777Z review/Axioms1317c.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2338046Z review/Axioms1321.lean               PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2338311Z review/Axioms1321b.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2338583Z review/Axioms1322.lean               PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2338844Z review/Axioms1322b.lean              PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2339115Z review/Axioms_leanbind.lean          PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2339386Z review/Axioms_leanbox.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2339655Z review/Axioms_leancenter.lean        PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2339933Z review/Axioms_leancenter2.lean       PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2340439Z review/Axioms_leanecho.lean          PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2340731Z review/Axioms_leankoebe.lean         PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2341008Z review/Axioms_leanmap.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2341275Z review/Axioms_leannk.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2341548Z review/Axioms_leanreal.lean          PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2341815Z review/Axioms_leansmooth.lean        PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2342095Z review/Axioms_leansmoothnum.lean     PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2342371Z review/Axioms_leanstrip.lean         PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2342649Z review/Axioms_leanwhole.lean         PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2342921Z review/Axioms_leanwide.lean          PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2343190Z review/MustFail.lean                 PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2343454Z review/MustFail1130.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2343723Z review/MustFail1133.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2343987Z review/MustFail1135.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2344252Z review/MustFail1135b.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2344521Z review/MustFail1135ba.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2344794Z review/MustFail1135bb.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2345072Z review/MustFail1135bc.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2345343Z review/MustFail1135bd.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2345614Z review/MustFail1135bi.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2345882Z review/MustFail1135bj.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2346153Z review/MustFail1135bk.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2346419Z review/MustFail1135c.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2346694Z review/MustFail1135d.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2346959Z review/MustFail1135e.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2347234Z review/MustFail1135f.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2347504Z review/MustFail1135g.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2347775Z review/MustFail1135ga.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2348044Z review/MustFail1135h.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2348319Z review/MustFail1135i.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2348594Z review/MustFail1135j.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2349037Z review/MustFail1135k.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2349349Z review/MustFail1135l.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2349630Z review/MustFail1135m.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2349896Z review/MustFail1135n.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2350160Z review/MustFail1135o.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2350635Z review/MustFail1135p.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2350906Z review/MustFail1135pa.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2351312Z review/MustFail1135pb.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2351628Z review/MustFail1135pc.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2351902Z review/MustFail1135q.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2352185Z review/MustFail1135r.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2352480Z review/MustFail1135s.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2352749Z review/MustFail1135t.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2353036Z review/MustFail1135u.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2353307Z review/MustFail1135v.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2353578Z review/MustFail1135w.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2353845Z review/MustFail1135wa.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2354114Z review/MustFail1135wb.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2354403Z review/MustFail1135x.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2354676Z review/MustFail1135y.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2354948Z review/MustFail1135z.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2355248Z review/MustFail1135za.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2355518Z review/MustFail1135zb.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2355794Z review/MustFail1135zc.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2356064Z review/MustFail1135zd.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2356332Z review/MustFail1135ze.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2356598Z review/MustFail1135zf.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2356873Z review/MustFail1135zg.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2357149Z review/MustFail1135zh.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2357418Z review/MustFail1135zi.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2357691Z review/MustFail1135zj.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2357965Z review/MustFail1135zk.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2358229Z review/MustFail1135zl.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2358503Z review/MustFail1135zm.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2358774Z review/MustFail1135zn.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2359049Z review/MustFail1135zo.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2359325Z review/MustFail1135zp.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2359594Z review/MustFail1135zq.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2359862Z review/MustFail1135zr.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2360134Z review/MustFail1135zs.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2360687Z review/MustFail1135zt.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2360986Z review/MustFail1135zu.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2361261Z review/MustFail1135zv.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2361536Z review/MustFail1135zw.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2361806Z review/MustFail1135zx.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2362076Z review/MustFail1135zy.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2362342Z review/MustFail1135zz.lean           PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2362615Z review/MustFail1305.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2362918Z review/MustFail1308.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2363184Z review/MustFail1308b.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2363458Z review/MustFail1309.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2363723Z review/MustFail1310.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2363992Z review/MustFail1311.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2364260Z review/MustFail1311b.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2364524Z review/MustFail1312.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2364788Z review/MustFail1312b.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2365059Z review/MustFail1312c.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2365664Z review/MustFail1312d.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2366105Z review/MustFail1313.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2366601Z review/MustFail1313b.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2367073Z review/MustFail1313c.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2367611Z review/MustFail1313d.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2368086Z review/MustFail1314.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2368541Z review/MustFail1314b.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2369270Z review/MustFail1314c.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2369765Z review/MustFail1314d.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2370077Z review/MustFail1316.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2370672Z review/MustFail1317.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2371145Z review/MustFail1317b.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2371505Z review/MustFail1317c.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2371777Z review/MustFail1321.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2372053Z review/MustFail1321b.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2372364Z review/MustFail1322.lean             PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2372640Z review/MustFail1322b.lean            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2372908Z review/MustFail_leanbind.lean        PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2373180Z review/MustFail_leanbox.lean         PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2373451Z review/MustFail_leanbox_2.lean       PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2373730Z review/MustFail_leanbox_3.lean       PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2374000Z review/MustFail_leanbox_4.lean       PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2374285Z review/MustFail_leancenter.lean      PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2374564Z review/MustFail_leancenter2.lean     PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2374840Z review/MustFail_leanecho.lean        PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2375128Z review/MustFail_leankoebe.lean       PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2375412Z review/MustFail_leankoebe_b.lean     PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2375688Z review/MustFail_leanmap.lean         PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2375962Z review/MustFail_leanmap_2.lean       PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2376240Z review/MustFail_leanmap_3.lean       PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2376515Z review/MustFail_leanmap_4.lean       PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2376784Z review/MustFail_leannk.lean          PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2377060Z review/MustFail_leanreal.lean        PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2377329Z review/MustFail_leanreal_2.lean      PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2377600Z review/MustFail_leanreal_3.lean      PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2377875Z review/MustFail_leanreal_4.lean      PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2378148Z review/MustFail_leanreal_5.lean      PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2378419Z review/MustFail_leanreal_6.lean      PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2378692Z review/MustFail_leansmooth.lean      PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2378973Z review/MustFail_leansmooth_2.lean    PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2379246Z review/MustFail_leansmooth_3.lean    PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2379519Z review/MustFail_leansmooth_4.lean    PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2379801Z review/MustFail_leansmoothnum.lean   PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2380102Z review/MustFail_leansmoothnum_2.lean PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2380681Z review/MustFail_leansmoothnum_3.lean PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2380972Z review/MustFail_leanstrip.lean       PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2381251Z review/MustFail_leanstrip_2.lean     PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2381534Z review/MustFail_leanstrip_3.lean     PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2381809Z review/MustFail_leanstrip_4.lean     PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2382088Z review/MustFail_leanwhole.lean       PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2382362Z review/MustFail_leanwhole_b.lean     PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2382647Z review/MustFail_leanwhole_c.lean     PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2382921Z review/MustFail_leanwide.lean        PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2383203Z review/MustFail_leanwide_2.lean      PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2383476Z review/MustFail_leanwide_3.lean      PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2383751Z review/MustFail_leanwide_4.lean      PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2384020Z review/MustFail_leanwide_5.lean      PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2384289Z review/Mutations.lean                PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2384734Z review/NonVacuous.lean               PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2385004Z review/Theorems.lean                 PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2385277Z review/coverage.txt                  PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2385538Z coverage of 4964 theorems            PASS
+Lean proofs	Review files	2026-12-26T08:56:59.2385908Z control: review/Axioms.lean without Quot.sound allowed                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2386405Z control: review/Axioms1130.lean without Quot.sound allowed            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2387011Z control: review/Axioms1133.lean without Quot.sound allowed            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2387486Z control: review/Axioms1135.lean without Quot.sound allowed            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2387962Z control: review/Axioms1135b.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2388445Z control: review/Axioms1135ba.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2388921Z control: review/Axioms1135bi.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2389401Z control: review/Axioms1135c.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2389878Z control: review/Axioms1135cov.lean without Quot.sound allowed         caught
+Lean proofs	Review files	2026-12-26T08:56:59.2390587Z control: review/Axioms1135d.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2391067Z control: review/Axioms1135e.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2391542Z control: review/Axioms1135f.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2392023Z control: review/Axioms1135g.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2392500Z control: review/Axioms1135ga.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2392979Z control: review/Axioms1135h.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2393453Z control: review/Axioms1135i.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2393927Z control: review/Axioms1135j.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2394411Z control: review/Axioms1135k.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2394887Z control: review/Axioms1135l.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2395361Z control: review/Axioms1135m.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2395835Z control: review/Axioms1135n.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2396321Z control: review/Axioms1135o.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2396796Z control: review/Axioms1135p.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2397274Z control: review/Axioms1135pa.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2397758Z control: review/Axioms1135q.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2398236Z control: review/Axioms1135r.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2398719Z control: review/Axioms1135s.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2399196Z control: review/Axioms1135t.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2399676Z control: review/Axioms1135u.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2400150Z control: review/Axioms1135w.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2400850Z control: review/Axioms1135wa.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2401340Z control: review/Axioms1135x.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2401825Z control: review/Axioms1135y.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2402304Z control: review/Axioms1135z.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2402779Z control: review/Axioms1135za.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2403258Z control: review/Axioms1135zb.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2403886Z control: review/Axioms1135zc.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2404365Z control: review/Axioms1135zd.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2404856Z control: review/Axioms1135ze.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2405346Z control: review/Axioms1135zf.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2405820Z control: review/Axioms1135zg.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2406503Z control: review/Axioms1135zh.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2406975Z control: review/Axioms1135zi.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2407455Z control: review/Axioms1135zj.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2407927Z control: review/Axioms1135zk.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2408400Z control: review/Axioms1135zp.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2408878Z control: review/Axioms1135zr.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2409359Z control: review/Axioms1135zt.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2409833Z control: review/Axioms1135zv.lean without Quot.sound allowed          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2410518Z control: review/Axioms1305.lean without Quot.sound allowed            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2411006Z control: review/Axioms1308.lean without Quot.sound allowed            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2411490Z control: review/Axioms1308b.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2411964Z control: review/Axioms1309.lean without Quot.sound allowed            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2412441Z control: review/Axioms1310.lean without Quot.sound allowed            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2412911Z control: review/Axioms1311.lean without Quot.sound allowed            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2413403Z control: review/Axioms1311b.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2413895Z control: review/Axioms1312.lean without Quot.sound allowed            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2414376Z control: review/Axioms1312b.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2414859Z control: review/Axioms1312c.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2415332Z control: review/Axioms1312d.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2415812Z control: review/Axioms1313.lean without Quot.sound allowed            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2416288Z control: review/Axioms1313b.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2416773Z control: review/Axioms1313c.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2417248Z control: review/Axioms1313d.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2417722Z control: review/Axioms1314.lean without Quot.sound allowed            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2418201Z control: review/Axioms1314b.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2418680Z control: review/Axioms1314c.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2419156Z control: review/Axioms1314d.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2419633Z control: review/Axioms1316.lean without Quot.sound allowed            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2420110Z control: review/Axioms1317.lean without Quot.sound allowed            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2420873Z control: review/Axioms1317b.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2421356Z control: review/Axioms1317c.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2421834Z control: review/Axioms1321.lean without Quot.sound allowed            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2422307Z control: review/Axioms1321b.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2422791Z control: review/Axioms1322.lean without Quot.sound allowed            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2423420Z control: review/Axioms1322b.lean without Quot.sound allowed           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2423899Z control: review/Axioms_leanbind.lean without Quot.sound allowed       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2424388Z control: review/Axioms_leanbox.lean without Quot.sound allowed        caught
+Lean proofs	Review files	2026-12-26T08:56:59.2424869Z control: review/Axioms_leancenter.lean without Quot.sound allowed     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2425470Z control: review/Axioms_leancenter2.lean without Quot.sound allowed    caught
+Lean proofs	Review files	2026-12-26T08:56:59.2425949Z control: review/Axioms_leanecho.lean without Quot.sound allowed       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2426433Z control: review/Axioms_leankoebe.lean without Quot.sound allowed      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2426910Z control: review/Axioms_leanmap.lean without Quot.sound allowed        caught
+Lean proofs	Review files	2026-12-26T08:56:59.2427382Z control: review/Axioms_leannk.lean without Quot.sound allowed         caught
+Lean proofs	Review files	2026-12-26T08:56:59.2427878Z control: review/Axioms_leanreal.lean without Quot.sound allowed       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2428375Z control: review/Axioms_leansmooth.lean without Quot.sound allowed     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2428867Z control: review/Axioms_leansmoothnum.lean without Quot.sound allowed  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2429350Z control: review/Axioms_leanstrip.lean without Quot.sound allowed      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2429831Z control: review/Axioms_leanwhole.lean without Quot.sound allowed      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2430608Z control: review/Axioms_leanwide.lean without Quot.sound allowed       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2431122Z control: review/MustFail.lean with the count + 1                      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2431600Z control: review/MustFail.lean with a planted unknown-name error       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2432084Z control: review/MustFail.lean with a planted error-cap line           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2432557Z control: review/MustFail1130.lean with the count + 1                  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2433038Z control: review/MustFail1130.lean with a planted unknown-name error   caught
+Lean proofs	Review files	2026-12-26T08:56:59.2433521Z control: review/MustFail1130.lean with a planted error-cap line       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2434002Z control: review/MustFail1133.lean with the count + 1                  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2434476Z control: review/MustFail1133.lean with a planted unknown-name error   caught
+Lean proofs	Review files	2026-12-26T08:56:59.2434962Z control: review/MustFail1133.lean with a planted error-cap line       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2435445Z control: review/MustFail1135.lean with the count + 1                  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2435922Z control: review/MustFail1135.lean with a planted unknown-name error   caught
+Lean proofs	Review files	2026-12-26T08:56:59.2436408Z control: review/MustFail1135.lean with a planted error-cap line       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2436887Z control: review/MustFail1135b.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2437367Z control: review/MustFail1135b.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2437866Z control: review/MustFail1135b.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2438351Z control: review/MustFail1135ba.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2438854Z control: review/MustFail1135ba.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2439350Z control: review/MustFail1135ba.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2439846Z control: review/MustFail1135bb.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2440539Z control: review/MustFail1135bb.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2441039Z control: review/MustFail1135bb.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2441523Z control: review/MustFail1135bc.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2442005Z control: review/MustFail1135bc.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2442646Z control: review/MustFail1135bc.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2443127Z control: review/MustFail1135bd.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2443616Z control: review/MustFail1135bd.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2444109Z control: review/MustFail1135bd.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2444589Z control: review/MustFail1135bi.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2445186Z control: review/MustFail1135bi.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2445678Z control: review/MustFail1135bi.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2446158Z control: review/MustFail1135bj.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2446635Z control: review/MustFail1135bj.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2447122Z control: review/MustFail1135bj.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2447607Z control: review/MustFail1135bk.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2448087Z control: review/MustFail1135bk.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2448574Z control: review/MustFail1135bk.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2449055Z control: review/MustFail1135c.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2449534Z control: review/MustFail1135c.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2450027Z control: review/MustFail1135c.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2450693Z control: review/MustFail1135d.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2451179Z control: review/MustFail1135d.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2451665Z control: review/MustFail1135d.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2452139Z control: review/MustFail1135e.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2452621Z control: review/MustFail1135e.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2453116Z control: review/MustFail1135e.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2453593Z control: review/MustFail1135f.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2454073Z control: review/MustFail1135f.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2454566Z control: review/MustFail1135f.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2455047Z control: review/MustFail1135g.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2455524Z control: review/MustFail1135g.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2456011Z control: review/MustFail1135g.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2456490Z control: review/MustFail1135ga.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2456984Z control: review/MustFail1135ga.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2457476Z control: review/MustFail1135ga.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2457956Z control: review/MustFail1135h.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2458444Z control: review/MustFail1135h.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2458932Z control: review/MustFail1135h.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2459424Z control: review/MustFail1135i.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2459903Z control: review/MustFail1135i.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2460632Z control: review/MustFail1135i.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2461119Z control: review/MustFail1135j.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2461603Z control: review/MustFail1135j.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2462246Z control: review/MustFail1135j.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2462737Z control: review/MustFail1135k.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2472390Z control: review/MustFail1135k.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2473021Z control: review/MustFail1135k.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2473547Z control: review/MustFail1135l.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2474251Z control: review/MustFail1135l.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2474753Z control: review/MustFail1135l.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2475237Z control: review/MustFail1135m.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2475722Z control: review/MustFail1135m.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2476209Z control: review/MustFail1135m.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2476694Z control: review/MustFail1135n.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2477175Z control: review/MustFail1135n.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2477671Z control: review/MustFail1135n.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2478146Z control: review/MustFail1135o.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2478636Z control: review/MustFail1135o.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2479125Z control: review/MustFail1135o.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2479606Z control: review/MustFail1135p.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2480087Z control: review/MustFail1135p.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2480849Z control: review/MustFail1135p.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2481343Z control: review/MustFail1135pa.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2481827Z control: review/MustFail1135pa.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2482315Z control: review/MustFail1135pa.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2482795Z control: review/MustFail1135pb.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2483282Z control: review/MustFail1135pb.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2483776Z control: review/MustFail1135pb.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2484258Z control: review/MustFail1135pc.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2484737Z control: review/MustFail1135pc.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2485240Z control: review/MustFail1135pc.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2485723Z control: review/MustFail1135q.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2486205Z control: review/MustFail1135q.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2486691Z control: review/MustFail1135q.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2487168Z control: review/MustFail1135r.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2487646Z control: review/MustFail1135r.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2488131Z control: review/MustFail1135r.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2488608Z control: review/MustFail1135s.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2489089Z control: review/MustFail1135s.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2489574Z control: review/MustFail1135s.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2490050Z control: review/MustFail1135t.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2490787Z control: review/MustFail1135t.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2491445Z control: review/MustFail1135t.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2491925Z control: review/MustFail1135u.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2492402Z control: review/MustFail1135u.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2492893Z control: review/MustFail1135u.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2493489Z control: review/MustFail1135v.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2493968Z control: review/MustFail1135v.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2494451Z control: review/MustFail1135v.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2494932Z control: review/MustFail1135w.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2495409Z control: review/MustFail1135w.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2495896Z control: review/MustFail1135w.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2496375Z control: review/MustFail1135wa.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2496871Z control: review/MustFail1135wa.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2497364Z control: review/MustFail1135wa.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2497847Z control: review/MustFail1135wb.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2498334Z control: review/MustFail1135wb.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2498853Z control: review/MustFail1135wb.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2499344Z control: review/MustFail1135x.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2499828Z control: review/MustFail1135x.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2500615Z control: review/MustFail1135x.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2501116Z control: review/MustFail1135y.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2501596Z control: review/MustFail1135y.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2502081Z control: review/MustFail1135y.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2502560Z control: review/MustFail1135z.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2503036Z control: review/MustFail1135z.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2503526Z control: review/MustFail1135z.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2504003Z control: review/MustFail1135za.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2504493Z control: review/MustFail1135za.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2504982Z control: review/MustFail1135za.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2505478Z control: review/MustFail1135zb.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2505970Z control: review/MustFail1135zb.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2506464Z control: review/MustFail1135zb.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2506945Z control: review/MustFail1135zc.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2507425Z control: review/MustFail1135zc.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2507922Z control: review/MustFail1135zc.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2508399Z control: review/MustFail1135zd.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2508879Z control: review/MustFail1135zd.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2509366Z control: review/MustFail1135zd.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2509850Z control: review/MustFail1135ze.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2510706Z control: review/MustFail1135ze.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2511203Z control: review/MustFail1135ze.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2511685Z control: review/MustFail1135zf.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2512173Z control: review/MustFail1135zf.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2512664Z control: review/MustFail1135zf.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2513285Z control: review/MustFail1135zg.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2513769Z control: review/MustFail1135zg.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2514263Z control: review/MustFail1135zg.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2514741Z control: review/MustFail1135zh.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2515219Z control: review/MustFail1135zh.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2515713Z control: review/MustFail1135zh.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2516200Z control: review/MustFail1135zi.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2516683Z control: review/MustFail1135zi.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2517169Z control: review/MustFail1135zi.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2517658Z control: review/MustFail1135zj.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2518146Z control: review/MustFail1135zj.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2518640Z control: review/MustFail1135zj.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2519116Z control: review/MustFail1135zk.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2519622Z control: review/MustFail1135zk.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2520119Z control: review/MustFail1135zk.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2520879Z control: review/MustFail1135zl.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2521365Z control: review/MustFail1135zl.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2521858Z control: review/MustFail1135zl.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2522339Z control: review/MustFail1135zm.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2522825Z control: review/MustFail1135zm.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2523313Z control: review/MustFail1135zm.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2523795Z control: review/MustFail1135zn.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2524275Z control: review/MustFail1135zn.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2524764Z control: review/MustFail1135zn.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2525256Z control: review/MustFail1135zo.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2525733Z control: review/MustFail1135zo.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2526223Z control: review/MustFail1135zo.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2526703Z control: review/MustFail1135zp.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2527190Z control: review/MustFail1135zp.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2527684Z control: review/MustFail1135zp.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2528161Z control: review/MustFail1135zq.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2528662Z control: review/MustFail1135zq.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2529168Z control: review/MustFail1135zq.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2529651Z control: review/MustFail1135zr.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2530470Z control: review/MustFail1135zr.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2530974Z control: review/MustFail1135zr.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2531461Z control: review/MustFail1135zs.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2531943Z control: review/MustFail1135zs.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2532432Z control: review/MustFail1135zs.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2533040Z control: review/MustFail1135zt.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2533526Z control: review/MustFail1135zt.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2534017Z control: review/MustFail1135zt.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2534494Z control: review/MustFail1135zu.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2534979Z control: review/MustFail1135zu.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2535466Z control: review/MustFail1135zu.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2535938Z control: review/MustFail1135zv.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2536410Z control: review/MustFail1135zv.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2536895Z control: review/MustFail1135zv.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2537376Z control: review/MustFail1135zw.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2537849Z control: review/MustFail1135zw.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2538331Z control: review/MustFail1135zw.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2538806Z control: review/MustFail1135zx.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2539278Z control: review/MustFail1135zx.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2539769Z control: review/MustFail1135zx.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2540479Z control: review/MustFail1135zy.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2540973Z control: review/MustFail1135zy.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2541464Z control: review/MustFail1135zy.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2541941Z control: review/MustFail1135zz.lean with the count + 1                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2542431Z control: review/MustFail1135zz.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2542920Z control: review/MustFail1135zz.lean with a planted error-cap line     caught
+Lean proofs	Review files	2026-12-26T08:56:59.2543399Z control: review/MustFail1305.lean with the count + 1                  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2543876Z control: review/MustFail1305.lean with a planted unknown-name error   caught
+Lean proofs	Review files	2026-12-26T08:56:59.2544367Z control: review/MustFail1305.lean with a planted error-cap line       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2544847Z control: review/MustFail1308.lean with the count + 1                  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2545320Z control: review/MustFail1308.lean with a planted unknown-name error   caught
+Lean proofs	Review files	2026-12-26T08:56:59.2545817Z control: review/MustFail1308.lean with a planted error-cap line       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2546298Z control: review/MustFail1308b.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2546779Z control: review/MustFail1308b.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2547273Z control: review/MustFail1308b.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2547757Z control: review/MustFail1309.lean with the count + 1                  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2548250Z control: review/MustFail1309.lean with a planted unknown-name error   caught
+Lean proofs	Review files	2026-12-26T08:56:59.2548739Z control: review/MustFail1309.lean with a planted error-cap line       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2549211Z control: review/MustFail1310.lean with the count + 1                  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2549882Z control: review/MustFail1310.lean with a planted unknown-name error   caught
+Lean proofs	Review files	2026-12-26T08:56:59.2550548Z control: review/MustFail1310.lean with a planted error-cap line       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2551029Z control: review/MustFail1311.lean with the count + 1                  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2551507Z control: review/MustFail1311.lean with a planted unknown-name error   caught
+Lean proofs	Review files	2026-12-26T08:56:59.2552118Z control: review/MustFail1311.lean with a planted error-cap line       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2552593Z control: review/MustFail1311b.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2553072Z control: review/MustFail1311b.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2553563Z control: review/MustFail1311b.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2554037Z control: review/MustFail1312.lean with the count + 1                  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2554516Z control: review/MustFail1312.lean with a planted unknown-name error   caught
+Lean proofs	Review files	2026-12-26T08:56:59.2554996Z control: review/MustFail1312.lean with a planted error-cap line       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2555472Z control: review/MustFail1312b.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2555953Z control: review/MustFail1312b.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2556438Z control: review/MustFail1312b.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2556919Z control: review/MustFail1312c.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2557401Z control: review/MustFail1312c.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2557885Z control: review/MustFail1312c.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2558359Z control: review/MustFail1312d.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2558836Z control: review/MustFail1312d.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2559333Z control: review/MustFail1312d.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2559810Z control: review/MustFail1313.lean with the count + 1                  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2560544Z control: review/MustFail1313.lean with a planted unknown-name error   caught
+Lean proofs	Review files	2026-12-26T08:56:59.2561052Z control: review/MustFail1313.lean with a planted error-cap line       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2561527Z control: review/MustFail1313b.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2562014Z control: review/MustFail1313b.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2562502Z control: review/MustFail1313b.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2562983Z control: review/MustFail1313c.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2563463Z control: review/MustFail1313c.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2563955Z control: review/MustFail1313c.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2564438Z control: review/MustFail1313d.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2564922Z control: review/MustFail1313d.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2565413Z control: review/MustFail1313d.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2565886Z control: review/MustFail1314.lean with the count + 1                  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2566367Z control: review/MustFail1314.lean with a planted unknown-name error   caught
+Lean proofs	Review files	2026-12-26T08:56:59.2566857Z control: review/MustFail1314.lean with a planted error-cap line       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2567332Z control: review/MustFail1314b.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2567847Z control: review/MustFail1314b.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2568333Z control: review/MustFail1314b.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2568958Z control: review/MustFail1314c.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2569435Z control: review/MustFail1314c.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2569917Z control: review/MustFail1314c.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2570631Z control: review/MustFail1314d.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2571119Z control: review/MustFail1314d.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2571744Z control: review/MustFail1314d.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2572219Z control: review/MustFail1316.lean with the count + 1                  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2572706Z control: review/MustFail1316.lean with a planted unknown-name error   caught
+Lean proofs	Review files	2026-12-26T08:56:59.2573187Z control: review/MustFail1316.lean with a planted error-cap line       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2573657Z control: review/MustFail1317.lean with the count + 1                  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2574137Z control: review/MustFail1317.lean with a planted unknown-name error   caught
+Lean proofs	Review files	2026-12-26T08:56:59.2574628Z control: review/MustFail1317.lean with a planted error-cap line       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2575103Z control: review/MustFail1317b.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2575581Z control: review/MustFail1317b.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2576069Z control: review/MustFail1317b.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2576557Z control: review/MustFail1317c.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2577044Z control: review/MustFail1317c.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2577532Z control: review/MustFail1317c.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2578012Z control: review/MustFail1321.lean with the count + 1                  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2578482Z control: review/MustFail1321.lean with a planted unknown-name error   caught
+Lean proofs	Review files	2026-12-26T08:56:59.2578968Z control: review/MustFail1321.lean with a planted error-cap line       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2579441Z control: review/MustFail1321b.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2579927Z control: review/MustFail1321b.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2580682Z control: review/MustFail1321b.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2581182Z control: review/MustFail1322.lean with the count + 1                  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2581662Z control: review/MustFail1322.lean with a planted unknown-name error   caught
+Lean proofs	Review files	2026-12-26T08:56:59.2582152Z control: review/MustFail1322.lean with a planted error-cap line       caught
+Lean proofs	Review files	2026-12-26T08:56:59.2582630Z control: review/MustFail1322b.lean with the count + 1                 caught
+Lean proofs	Review files	2026-12-26T08:56:59.2583107Z control: review/MustFail1322b.lean with a planted unknown-name error  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2583600Z control: review/MustFail1322b.lean with a planted error-cap line      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2584088Z control: review/MustFail_leanbind.lean with the count + 1             caught
+Lean proofs	Review files	2026-12-26T08:56:59.2584591Z control: review/MustFail_leanbind.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2585099Z control: review/MustFail_leanbind.lean with a planted error-cap line  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2585579Z control: review/MustFail_leanbox.lean with the count + 1              caught
+Lean proofs	Review files	2026-12-26T08:56:59.2586083Z control: review/MustFail_leanbox.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2586580Z control: review/MustFail_leanbox.lean with a planted error-cap line   caught
+Lean proofs	Review files	2026-12-26T08:56:59.2587056Z control: review/MustFail_leanbox_2.lean with the count + 1            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2587556Z control: review/MustFail_leanbox_2.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2588058Z control: review/MustFail_leanbox_2.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2588683Z control: review/MustFail_leanbox_3.lean with the count + 1            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2589173Z control: review/MustFail_leanbox_3.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2589674Z control: review/MustFail_leanbox_3.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2590147Z control: review/MustFail_leanbox_4.lean with the count + 1            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2590949Z control: review/MustFail_leanbox_4.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2591452Z control: review/MustFail_leanbox_4.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2591937Z control: review/MustFail_leancenter.lean with the count + 1           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2592443Z control: review/MustFail_leancenter.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2592967Z control: review/MustFail_leancenter.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2593463Z control: review/MustFail_leancenter2.lean with the count + 1          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2593979Z control: review/MustFail_leancenter2.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2594508Z control: review/MustFail_leancenter2.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2594995Z control: review/MustFail_leanecho.lean with the count + 1             caught
+Lean proofs	Review files	2026-12-26T08:56:59.2595493Z control: review/MustFail_leanecho.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2596002Z control: review/MustFail_leanecho.lean with a planted error-cap line  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2596483Z control: review/MustFail_leankoebe.lean with the count + 1            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2596976Z control: review/MustFail_leankoebe.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2597489Z control: review/MustFail_leankoebe.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2597973Z control: review/MustFail_leankoebe_b.lean with the count + 1          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2598484Z control: review/MustFail_leankoebe_b.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2599002Z control: review/MustFail_leankoebe_b.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2599495Z control: review/MustFail_leanmap.lean with the count + 1              caught
+Lean proofs	Review files	2026-12-26T08:56:59.2599983Z control: review/MustFail_leanmap.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2600739Z control: review/MustFail_leanmap.lean with a planted error-cap line   caught
+Lean proofs	Review files	2026-12-26T08:56:59.2601223Z control: review/MustFail_leanmap_2.lean with the count + 1            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2601720Z control: review/MustFail_leanmap_2.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2602222Z control: review/MustFail_leanmap_2.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2602701Z control: review/MustFail_leanmap_3.lean with the count + 1            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2603209Z control: review/MustFail_leanmap_3.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2603708Z control: review/MustFail_leanmap_3.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2604184Z control: review/MustFail_leanmap_4.lean with the count + 1            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2604671Z control: review/MustFail_leanmap_4.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2605180Z control: review/MustFail_leanmap_4.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2605681Z control: review/MustFail_leannk.lean with the count + 1               caught
+Lean proofs	Review files	2026-12-26T08:56:59.2606182Z control: review/MustFail_leannk.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2606697Z control: review/MustFail_leannk.lean with a planted error-cap line    caught
+Lean proofs	Review files	2026-12-26T08:56:59.2607188Z control: review/MustFail_leanreal.lean with the count + 1             caught
+Lean proofs	Review files	2026-12-26T08:56:59.2607687Z control: review/MustFail_leanreal.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2608341Z control: review/MustFail_leanreal.lean with a planted error-cap line  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2608823Z control: review/MustFail_leanreal_2.lean with the count + 1           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2609326Z control: review/MustFail_leanreal_2.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2609837Z control: review/MustFail_leanreal_2.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2610557Z control: review/MustFail_leanreal_3.lean with the count + 1           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2611201Z control: review/MustFail_leanreal_3.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2611711Z control: review/MustFail_leanreal_3.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2612192Z control: review/MustFail_leanreal_4.lean with the count + 1           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2612705Z control: review/MustFail_leanreal_4.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2613238Z control: review/MustFail_leanreal_4.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2613732Z control: review/MustFail_leanreal_5.lean with the count + 1           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2614232Z control: review/MustFail_leanreal_5.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2614741Z control: review/MustFail_leanreal_5.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2615228Z control: review/MustFail_leanreal_6.lean with the count + 1           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2615732Z control: review/MustFail_leanreal_6.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2616241Z control: review/MustFail_leanreal_6.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2616729Z control: review/MustFail_leansmooth.lean with the count + 1           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2617238Z control: review/MustFail_leansmooth.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2617751Z control: review/MustFail_leansmooth.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2618243Z control: review/MustFail_leansmooth_2.lean with the count + 1         caught
+Lean proofs	Review files	2026-12-26T08:56:59.2618766Z control: review/MustFail_leansmooth_2.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2619303Z control: review/MustFail_leansmooth_2.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2619800Z control: review/MustFail_leansmooth_3.lean with the count + 1         caught
+Lean proofs	Review files	2026-12-26T08:56:59.2620452Z control: review/MustFail_leansmooth_3.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2620989Z control: review/MustFail_leansmooth_3.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2621490Z control: review/MustFail_leansmooth_4.lean with the count + 1         caught
+Lean proofs	Review files	2026-12-26T08:56:59.2621997Z control: review/MustFail_leansmooth_4.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2622524Z control: review/MustFail_leansmooth_4.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2623034Z control: review/MustFail_leansmoothnum.lean with the count + 1        caught
+Lean proofs	Review files	2026-12-26T08:56:59.2623554Z control: review/MustFail_leansmoothnum.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2624110Z control: review/MustFail_leansmoothnum.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2624618Z control: review/MustFail_leansmoothnum_2.lean with the count + 1      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2625146Z control: review/MustFail_leansmoothnum_2.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2625711Z control: review/MustFail_leansmoothnum_2.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2626222Z control: review/MustFail_leansmoothnum_3.lean with the count + 1      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2626746Z control: review/MustFail_leansmoothnum_3.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2627299Z control: review/MustFail_leansmoothnum_3.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2627808Z control: review/MustFail_leanstrip.lean with the count + 1            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2628455Z control: review/MustFail_leanstrip.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2628977Z control: review/MustFail_leanstrip.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2629470Z control: review/MustFail_leanstrip_2.lean with the count + 1          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2629971Z control: review/MustFail_leanstrip_2.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2630717Z control: review/MustFail_leanstrip_2.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2631217Z control: review/MustFail_leanstrip_3.lean with the count + 1          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2631714Z control: review/MustFail_leanstrip_3.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2632234Z control: review/MustFail_leanstrip_3.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2632721Z control: review/MustFail_leanstrip_4.lean with the count + 1          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2633230Z control: review/MustFail_leanstrip_4.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2633750Z control: review/MustFail_leanstrip_4.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2634238Z control: review/MustFail_leanwhole.lean with the count + 1            caught
+Lean proofs	Review files	2026-12-26T08:56:59.2634738Z control: review/MustFail_leanwhole.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2635246Z control: review/MustFail_leanwhole.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2635733Z control: review/MustFail_leanwhole_b.lean with the count + 1          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2636229Z control: review/MustFail_leanwhole_b.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2636752Z control: review/MustFail_leanwhole_b.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2637241Z control: review/MustFail_leanwhole_c.lean with the count + 1          caught
+Lean proofs	Review files	2026-12-26T08:56:59.2637743Z control: review/MustFail_leanwhole_c.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2638262Z control: review/MustFail_leanwhole_c.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2638758Z control: review/MustFail_leanwide.lean with the count + 1             caught
+Lean proofs	Review files	2026-12-26T08:56:59.2639251Z control: review/MustFail_leanwide.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2639753Z control: review/MustFail_leanwide.lean with a planted error-cap line  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2640335Z control: review/MustFail_leanwide_2.lean with the count + 1           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2640839Z control: review/MustFail_leanwide_2.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2641352Z control: review/MustFail_leanwide_2.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2641838Z control: review/MustFail_leanwide_3.lean with the count + 1           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2642338Z control: review/MustFail_leanwide_3.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2642854Z control: review/MustFail_leanwide_3.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2643339Z control: review/MustFail_leanwide_4.lean with the count + 1           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2643835Z control: review/MustFail_leanwide_4.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2644352Z control: review/MustFail_leanwide_4.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2644840Z control: review/MustFail_leanwide_5.lean with the count + 1           caught
+Lean proofs	Review files	2026-12-26T08:56:59.2645341Z control: review/MustFail_leanwide_5.lean with a planted unknown-name error caught
+Lean proofs	Review files	2026-12-26T08:56:59.2645848Z control: review/MustFail_leanwide_5.lean with a planted error-cap line caught
+Lean proofs	Review files	2026-12-26T08:56:59.2646348Z control: coverage without the printed name DSS.B5Geometry.alpha_lt_pi caught
+Lean proofs	Review files	2026-12-26T08:56:59.2646839Z control: coverage without the breaks of DSS.B5Geometry.alpha_lt_pi    caught
+Lean proofs	Review files	2026-12-26T08:56:59.2647433Z control: coverage with a planted theorem                              caught
+Lean proofs	Review files	2026-12-26T08:56:59.2647884Z control: coverage with a planted private theorem                      caught
+Lean proofs	Review files	2026-12-26T08:56:59.2648344Z control: coverage with a planted break of no theorem                  caught
+Lean proofs	Review files	2026-12-26T08:56:59.2648804Z control: coverage with an unbroken line for no theorem                caught
+Lean proofs	Review files	2026-12-26T08:56:59.2649335Z control: coverage with an unbroken line for DSS.B5Geometry.alpha_lt_pi, which is broken caught
+Lean proofs	Review files	2026-12-26T08:56:59.2650067Z control: coverage with an unprinted line for DSS.B5Geometry.alpha_lt_pi, which is printed caught
+Lean proofs	Review files	2026-12-26T08:56:59.2650648Z all review files pass and every control is caught
+Lean proofs	Post Checkout repository	﻿2026-12-26T08:56:59.2796845Z Post job cleanup.
+Lean proofs	Post Checkout repository	2026-12-26T08:56:59.4844141Z [command]/usr/bin/git version
+Lean proofs	Post Checkout repository	2026-12-26T08:56:59.4905865Z git version 2.56.1
+Lean proofs	Post Checkout repository	2026-12-26T08:56:59.4947570Z Temporarily overriding HOME='/home/runner/work/_temp/72ecae10-f2cc-4dfe-9ccc-7fecc8160f85' before making global git config changes
+Lean proofs	Post Checkout repository	2026-12-26T08:56:59.4949019Z Adding repository directory to the temporary git global config as a safe directory
+Lean proofs	Post Checkout repository	2026-12-26T08:56:59.4953856Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/choptuik-large-d/choptuik-large-d
+Lean proofs	Post Checkout repository	2026-12-26T08:56:59.4994590Z Removing SSH command configuration
+Lean proofs	Post Checkout repository	2026-12-26T08:56:59.5002534Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Lean proofs	Post Checkout repository	2026-12-26T08:56:59.5044606Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Lean proofs	Post Checkout repository	2026-12-26T08:56:59.5413016Z Removing HTTP extra header
+Lean proofs	Post Checkout repository	2026-12-26T08:56:59.5420067Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Lean proofs	Post Checkout repository	2026-12-26T08:56:59.5461611Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Lean proofs	Post Checkout repository	2026-12-26T08:56:59.5794683Z Removing includeIf entries pointing to credentials config files
+Lean proofs	Post Checkout repository	2026-12-26T08:56:59.5801052Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Lean proofs	Post Checkout repository	2026-12-26T08:56:59.5836629Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Lean proofs	Complete job	﻿2026-12-26T08:56:59.6281549Z Cleaning up orphan processes
