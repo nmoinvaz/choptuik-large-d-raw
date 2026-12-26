@@ -1,0 +1,933 @@
+== 2026-12-26 10:37:15 mode_field.py spectrum /Users/nathan/Source/out-1330modes/law/st/n1.txt --J=40 --M=21 --out=/Users/nathan/Source/out-1330modes/runs/s1 --procs=2
+state /Users/nathan/Source/out-1330modes/law/st/n1.txt (3f10a8603a8474d7), block (40, 21), order 1804, omega 3.82213590495805
+dense eigenvalues in 6 s
+9 with Re > -2.1 and |Im| <= 1.05 omega; 0 near the top side
+  lam -0.000000000000 +3.822135904958i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam +0.000000000000 -3.822135904958i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam -0.000000000000 +0.000000000000i  L +2.000000000000  step 8.6e-13  scalings 1.8e-15  from dense 8.6e-13
+  lam -1.000000000000 -0.000000000000i  L +1.000000000000  step 2.9e-13  scalings 4.4e-15  from dense 2.9e-13
+  lam -1.000000000000 +3.822135904958i  L +1.000000000000  step 1.4e-13  scalings 3.3e-16  from dense 1.4e-13
+  lam -1.000000000000 -3.822135904958i  L +1.000000000000  step 5.3e-14  scalings 5.6e-16  from dense 5.3e-14
+  lam -2.000000000000 -0.000000000000i  L -0.000000000000  step 7.1e-13  scalings 2.8e-14  from dense 7.1e-13
+  lam -2.000000000108 -3.822135904958i  L -0.000000000108  step 2.8e-12  scalings 4.4e-13  from dense 2.8e-12
+  lam -2.000000000108 +3.822135904958i  L -0.000000000108  step 4.5e-13  scalings 1.5e-13  from dense 4.5e-13
+rates 0, 1, 2 missed by at most 1.5e-13, the copies at Im +-omega by 1.1e-10; 0 found twice; total 7 s
+PASS spectrum_J40_M21
+        6.98 real         6.89 user         0.15 sys
+           250494976  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               32231  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  17  voluntary context switches
+                1634  involuntary context switches
+         48196590537  instructions retired
+         21199255708  cycles elapsed
+           233194240  peak memory footprint
+exit 0
+== 2026-12-26 10:37:22 mode_field.py spectrum /Users/nathan/Source/out-1330modes/law/st/n1.txt --J=60 --M=31 --out=/Users/nathan/Source/out-1330modes/runs/s1 --procs=2
+state /Users/nathan/Source/out-1330modes/law/st/n1.txt (3f10a8603a8474d7), block (60, 31), order 3904, omega 3.82213590495805
+dense eigenvalues in 42 s
+9 with Re > -2.1 and |Im| <= 1.05 omega; 0 near the top side
+  lam -0.000000000000 +0.000000000000i  L +2.000000000000  step 1.6e-12  scalings 9.5e-16  from dense 1.6e-12
+  lam +0.000000000000 +3.822135904958i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam +0.000000000000 -3.822135904958i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam -1.000000000000 +3.822135904958i  L +1.000000000000  step 1.7e-13  scalings 1.3e-15  from dense 1.7e-13
+  lam -1.000000000000 -3.822135904958i  L +1.000000000000  step 2.2e-13  scalings 9.9e-16  from dense 2.2e-13
+  lam -1.000000000000 -0.000000000000i  L +1.000000000000  step 2.9e-13  scalings 8.7e-15  from dense 2.9e-13
+  lam -2.000000000000 -3.822135904958i  L +0.000000000000  step 1.0e-11  scalings 2.4e-13  from dense 1.0e-11
+  lam -2.000000000000 -0.000000000000i  L -0.000000000000  step 1.5e-12  scalings 3.0e-14  from dense 1.5e-12
+  lam -2.000000000000 +3.822135904958i  L +0.000000000000  step 7.3e-12  scalings 3.2e-14  from dense 7.3e-12
+rates 0, 1, 2 missed by at most 1.6e-14, the copies at Im +-omega by 7.5e-14; 0 found twice; total 44 s
+PASS spectrum_J60_M31
+       44.35 real        43.27 user         0.29 sys
+           933167104  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               89131  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  14  voluntary context switches
+                9993  involuntary context switches
+        235220589603  instructions retired
+        145083339755  cycles elapsed
+           916276400  peak memory footprint
+exit 0
+== 2026-12-26 10:38:07 mode_field.py walk /Users/nathan/Source/out-1330modes/law/st/n1.txt --list=/Users/nathan/Source/out-1330modes/runs/s1/spectrum_J60_M31.json --out=/Users/nathan/Source/out-1330modes/runs/s1 --pieces=48 --procs=2
+walk along Re -2.1 and 1.0726e+10, |Im| <= 4.013243, scalings 0.7 and 0.85, 48 pieces a side, 2 processes; 0 points read
+    point 1: z = 1.0726e+10+0i, 0.14 s a point, 0 s in all
+    point 101: z = -0.997295+4.01324i, 0.15 s a point, 7 s in all
+    point 201: z = -2.1+0.0418046i, 0.14 s a point, 14 s in all
+segment right: 4 steps, argument +0.000000, largest step 0.000, scalings differ by at most 0.0e+00
+segment top  : 83 steps, argument +7.644220, largest step 0.693, scalings differ by at most 4.0e-12
+segment left : 53 steps, argument +20.630114, largest step 0.614, scalings differ by at most 8.6e-12
+winding 9.000000: 9 eigenvalues in the rectangle, the list holds 9
+total 20 s
+PASS walk_J60_M31_p48
+       19.99 real        39.14 user         0.22 sys
+           213172224  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               35219  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 288  voluntary context switches
+                7497  involuntary context switches
+          2519580375  instructions retired
+          1414925850  cycles elapsed
+            44892784  peak memory footprint
+exit 0
+== 2026-12-26 10:38:27 mode_field.py walk /Users/nathan/Source/out-1330modes/law/st/n1.txt --list=/Users/nathan/Source/out-1330modes/runs/s1/spectrum_J60_M31.json --out=/Users/nathan/Source/out-1330modes/runs/s1 --pieces=96 --procs=2
+walk along Re -2.1 and 1.0726e+10, |Im| <= 4.013243, scalings 0.7 and 0.85, 96 pieces a side, 2 processes; 0 points read
+    point 1: z = 1.0726e+10+0i, 0.16 s a point, 0 s in all
+    point 101: z = 121786+4.01324i, 0.14 s a point, 8 s in all
+    point 201: z = -1.85+4.01324i, 0.18 s a point, 16 s in all
+    point 301: z = -2.1+1.94391i, 0.18 s a point, 25 s in all
+    point 401: z = 592.028+4.01324i, 0.15 s a point, 33 s in all
+segment right: 4 steps, argument +0.000000, largest step 0.000, scalings differ by at most 0.0e+00
+segment top  : 118 steps, argument +7.644220, largest step 0.691, scalings differ by at most 7.3e-12
+segment left : 96 steps, argument +20.630114, largest step 0.594, scalings differ by at most 8.4e-12
+winding 9.000000: 9 eigenvalues in the rectangle, the list holds 9
+total 36 s
+PASS walk_J60_M31_p96
+       35.89 real        68.77 user         0.35 sys
+           217333760  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               50606  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 443  voluntary context switches
+               17102  involuntary context switches
+          2595446827  instructions retired
+          1588445337  cycles elapsed
+            45630064  peak memory footprint
+exit 0
+== 2026-12-26 10:39:03 mode_field.py spectrum /Users/nathan/Source/out-1330modes/law/st/n2.txt --J=50 --M=25 --out=/Users/nathan/Source/out-1330modes/runs/s2 --procs=2
+state /Users/nathan/Source/out-1330modes/law/st/n2.txt (69b38d51e95519da), block (50, 25), order 2652, omega 4.199926222344798
+dense eigenvalues in 15 s
+11 with Re > -2.1 and |Im| <= 1.05 omega; 0 near the top side
+  lam +0.206976486157 +1.187381881067i  L +2.206976486157  step 5.1e-13  scalings 9.2e-16  from dense 5.1e-13
+  lam +0.206976486157 -1.187381881067i  L +2.206976486157  step 4.5e-13  scalings 5.6e-15  from dense 4.5e-13
+  lam -0.000000000000 +4.199926222345i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam +0.000000000000 -4.199926222345i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam +0.000000000000 +0.000000000000i  L +2.000000000000  step 5.8e-13  scalings 3.9e-15  from dense 5.8e-13
+  lam -0.999999999999 -4.199926222345i  L +1.000000000001  step 1.5e-12  scalings 6.5e-15  from dense 1.5e-12
+  lam -0.999999999999 +4.199926222345i  L +1.000000000001  step 9.3e-13  scalings 2.8e-15  from dense 9.3e-13
+  lam -0.999999999999 -0.000000000000i  L +1.000000000001  step 7.9e-12  scalings 1.3e-13  from dense 7.9e-12
+  lam -1.999999999994 -0.000000000000i  L +0.000000000006  step 1.6e-13  scalings 7.3e-13  from dense 9.1e-11
+  lam -2.000000062582 +4.199926222342i  L -0.000000062582  step 1.0e-13  scalings 5.4e-13  from dense 3.0e-10
+  lam -2.000000062581 -4.199926222342i  L -0.000000062581  step 2.0e-12  scalings 1.6e-12  from dense 2.1e-10
+rates 0, 1, 2 missed by at most 6.3e-12, the copies at Im +-omega by 6.3e-08; 0 found twice; total 16 s
+PASS spectrum_J50_M25
+       16.35 real        16.46 user         0.19 sys
+           466960384  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               53684  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  16  voluntary context switches
+                3455  involuntary context switches
+         94186212085  instructions retired
+         52696275904  cycles elapsed
+           449741712  peak memory footprint
+exit 0
+== 2026-12-26 10:39:19 mode_field.py spectrum /Users/nathan/Source/out-1330modes/law/st/n2.txt --J=60 --M=31 --out=/Users/nathan/Source/out-1330modes/runs/s2 --procs=2
+state /Users/nathan/Source/out-1330modes/law/st/n2.txt (69b38d51e95519da), block (60, 31), order 3904, omega 4.199926222344798
+dense eigenvalues in 43 s
+11 with Re > -2.1 and |Im| <= 1.05 omega; 0 near the top side
+  lam +0.206976486157 +1.187381881067i  L +2.206976486157  step 7.9e-13  scalings 4.0e-15  from dense 7.9e-13
+  lam +0.206976486157 -1.187381881067i  L +2.206976486157  step 5.5e-13  scalings 5.3e-15  from dense 5.5e-13
+  lam +0.000000000000 +4.199926222345i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam +0.000000000000 -4.199926222345i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam -0.000000000000 +0.000000000000i  L +2.000000000000  step 1.7e-12  scalings 5.0e-15  from dense 1.7e-12
+  lam -1.000000000000 +0.000000000000i  L +1.000000000000  step 5.1e-14  scalings 8.0e-14  from dense 5.1e-11
+  lam -1.000000000000 +4.199926222345i  L +1.000000000000  step 6.1e-13  scalings 7.3e-15  from dense 6.1e-13
+  lam -1.000000000000 -4.199926222345i  L +1.000000000000  step 1.9e-12  scalings 1.1e-14  from dense 1.9e-12
+  lam -1.999999999999 +4.199926222345i  L +0.000000000001  step 4.5e-13  scalings 7.2e-13  from dense 8.7e-10
+  lam -2.000000000000 -0.000000000000i  L +0.000000000000  step 2.6e-13  scalings 8.3e-14  from dense 2.8e-10
+  lam -1.999999999999 -4.199926222345i  L +0.000000000001  step 1.6e-12  scalings 1.2e-12  from dense 3.9e-10
+rates 0, 1, 2 missed by at most 2.1e-13, the copies at Im +-omega by 9.6e-13; 0 found twice; total 46 s
+PASS spectrum_J60_M31
+       46.61 real        46.04 user         0.33 sys
+           933396480  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               96776  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  15  voluntary context switches
+               10464  involuntary context switches
+        241136453434  instructions retired
+        149996068943  cycles elapsed
+           916489368  peak memory footprint
+exit 0
+== 2026-12-26 10:40:06 mode_field.py walk /Users/nathan/Source/out-1330modes/law/st/n2.txt --list=/Users/nathan/Source/out-1330modes/runs/s2/spectrum_J60_M31.json --out=/Users/nathan/Source/out-1330modes/runs/s2 --pieces=48 --procs=2
+walk along Re -2.1 and 2.31501e+07, |Im| <= 4.409923, scalings 0.7 and 0.85, 48 pieces a side, 2 processes; 0 points read
+    point 1: z = 2.31501e+07+0i, 0.22 s a point, 1 s in all
+    point 101: z = -1.20623+4.40992i, 0.16 s a point, 10 s in all
+    point 201: z = -2.1+0.0459367i, 0.18 s a point, 18 s in all
+segment right: 4 steps, argument +0.000000, largest step 0.000, scalings differ by at most 0.0e+00
+segment top  : 63 steps, argument +6.359923, largest step 0.657, scalings differ by at most 1.3e-11
+segment left : 57 steps, argument +28.197596, largest step 0.680, scalings differ by at most 3.7e-11
+winding 11.000000: 11 eigenvalues in the rectangle, the list holds 11
+total 23 s
+PASS walk_J60_M31_p48
+       22.98 real        42.03 user         0.27 sys
+           217530368  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               43143  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 257  voluntary context switches
+               10002  involuntary context switches
+          2499733821  instructions retired
+          1507933709  cycles elapsed
+            44647048  peak memory footprint
+exit 0
+== 2026-12-26 10:40:29 mode_field.py walk /Users/nathan/Source/out-1330modes/law/st/n2.txt --list=/Users/nathan/Source/out-1330modes/runs/s2/spectrum_J60_M31.json --out=/Users/nathan/Source/out-1330modes/runs/s2 --pieces=96 --procs=2
+walk along Re -2.1 and 2.31501e+07, |Im| <= 4.409923, scalings 0.7 and 0.85, 96 pieces a side, 2 processes; 0 points read
+    point 1: z = 2.31501e+07+0i, 0.19 s a point, 1 s in all
+    point 101: z = 4952.55+4.40992i, 0.17 s a point, 9 s in all
+    point 201: z = -1.85+4.40992i, 0.19 s a point, 17 s in all
+    point 301: z = -2.1+2.13606i, 0.15 s a point, 26 s in all
+    point 401: z = -1.975+4.40992i, 0.14 s a point, 34 s in all
+segment right: 4 steps, argument +0.000000, largest step 0.000, scalings differ by at most 0.0e+00
+segment top  : 102 steps, argument +6.359923, largest step 0.644, scalings differ by at most 1.3e-11
+segment left : 98 steps, argument +28.197596, largest step 0.636, scalings differ by at most 3.7e-11
+winding 11.000000: 11 eigenvalues in the rectangle, the list holds 11
+total 35 s
+PASS walk_J60_M31_p96
+       34.98 real        65.24 user         0.33 sys
+           217661440  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               43251  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 410  voluntary context switches
+               15343  involuntary context switches
+          2581236396  instructions retired
+          1698016978  cycles elapsed
+            46498440  peak memory footprint
+exit 0
+== 2026-12-26 10:41:04 mode_field.py spectrum /Users/nathan/Source/out-1330modes/law/e25/n3.txt --J=60 --M=29 --out=/Users/nathan/Source/out-1330modes/runs/s3 --procs=2
+state /Users/nathan/Source/out-1330modes/law/e25/n3.txt (d4753962af44bb2c), block (60, 29), order 3660, omega 4.535617972170927
+dense eigenvalues in 33 s
+13 with Re > -2.1 and |Im| <= 1.05 omega; 0 near the top side
+  lam +0.757804230343 +2.280364952822i  L +2.757804230343  step 2.5e-13  scalings 5.9e-15  from dense 2.5e-13
+  lam +0.757804230343 -2.280364952822i  L +2.757804230343  step 4.9e-13  scalings 3.2e-15  from dense 4.9e-13
+  lam +0.167013297645 -1.149526923579i  L +2.167013297645  step 4.6e-12  scalings 3.5e-14  from dense 4.6e-12
+  lam +0.167013297645 +1.149526923579i  L +2.167013297645  step 6.6e-12  scalings 1.6e-14  from dense 6.6e-12
+  lam -0.000000000000 +4.535617972171i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam +0.000000000000 -4.535617972171i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam +0.000000000000 +0.000000000000i  L +2.000000000000  step 3.3e-14  scalings 2.7e-14  from dense 1.1e-11
+  lam -0.999999999994 +0.000000000000i  L +1.000000000006  step 8.2e-13  scalings 1.7e-12  from dense 2.8e-10
+  lam -1.000000000004 +4.535617972171i  L +0.999999999996  step 5.2e-12  scalings 7.4e-15  from dense 5.2e-12
+  lam -1.000000000004 -4.535617972171i  L +0.999999999996  step 3.2e-12  scalings 4.2e-14  from dense 3.2e-12
+  lam -1.999999999363 +0.000000000004i  L +0.000000000637  step 2.1e-12  scalings 3.2e-12  from dense 2.0e-09
+  lam -2.000001690504 +4.535617972139i  L -0.000001690504  step 8.1e-12  scalings 8.1e-12  from dense 4.7e-09
+  lam -2.000001690474 -4.535617972139i  L -0.000001690474  step 1.5e-12  scalings 8.4e-12  from dense 5.5e-09
+rates 0, 1, 2 missed by at most 6.4e-10, the copies at Im +-omega by 1.7e-06; 0 found twice; total 36 s
+PASS spectrum_J60_M29
+       36.12 real        36.86 user         0.28 sys
+           831029248  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               87753  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  18  voluntary context switches
+                8677  involuntary context switches
+        210100102901  instructions retired
+        117625616236  cycles elapsed
+           814056528  peak memory footprint
+exit 0
+== 2026-12-26 10:41:40 mode_field.py spectrum /Users/nathan/Source/out-1330modes/law/e25/n3.txt --J=70 --M=31 --out=/Users/nathan/Source/out-1330modes/runs/s3 --procs=2
+state /Users/nathan/Source/out-1330modes/law/e25/n3.txt (d4753962af44bb2c), block (70, 31), order 4544, omega 4.535617972170927
+dense eigenvalues in 61 s
+13 with Re > -2.1 and |Im| <= 1.05 omega; 0 near the top side
+  lam +0.757804230343 +2.280364952822i  L +2.757804230343  step 3.5e-13  scalings 1.3e-14  from dense 3.5e-13
+  lam +0.757804230343 -2.280364952822i  L +2.757804230343  step 3.5e-13  scalings 8.9e-15  from dense 3.5e-13
+  lam +0.167013297645 -1.149526923579i  L +2.167013297645  step 6.0e-12  scalings 5.3e-14  from dense 6.0e-12
+  lam +0.167013297645 +1.149526923579i  L +2.167013297645  step 2.5e-12  scalings 4.9e-15  from dense 2.5e-12
+  lam +0.000000000000 -0.000000000000i  L +2.000000000000  step 3.0e-12  scalings 1.8e-14  from dense 3.0e-12
+  lam -0.000000000000 +4.535617972171i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam +0.000000000000 -4.535617972171i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam -1.000000000000 -0.000000000000i  L +1.000000000000  step 1.1e-12  scalings 5.0e-13  from dense 3.7e-10
+  lam -1.000000000000 -4.535617972171i  L +1.000000000000  step 3.3e-12  scalings 2.7e-14  from dense 3.3e-12
+  lam -1.000000000000 +4.535617972171i  L +1.000000000000  step 5.3e-12  scalings 8.3e-15  from dense 5.3e-12
+  lam -1.999999999999 +4.535617972174i  L +0.000000000001  step 1.3e-11  scalings 8.3e-12  from dense 2.9e-09
+  lam -2.000000000001 +0.000000000008i  L -0.000000000001  step 7.4e-12  scalings 6.8e-12  from dense 3.9e-09
+  lam -2.000000000007 -4.535617972173i  L -0.000000000007  step 8.5e-12  scalings 6.2e-12  from dense 5.0e-09
+rates 0, 1, 2 missed by at most 8.0e-12, the copies at Im +-omega by 7.8e-12; 0 found twice; total 65 s
+PASS spectrum_J70_M31
+       65.16 real        64.53 user         0.39 sys
+          1243660288  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              125877  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  18  voluntary context switches
+               14117  involuntary context switches
+        317229436486  instructions retired
+        212106243263  cycles elapsed
+          1226900848  peak memory footprint
+exit 0
+== 2026-12-26 10:42:45 mode_field.py walk /Users/nathan/Source/out-1330modes/law/e25/n3.txt --list=/Users/nathan/Source/out-1330modes/runs/s3/spectrum_J70_M31.json --out=/Users/nathan/Source/out-1330modes/runs/s3 --pieces=48 --procs=2
+walk along Re -2.1 and 7.37269e+08, |Im| <= 4.762399, scalings 0.7 and 0.85, 48 pieces a side, 2 processes; 0 points read
+    point 1: z = 7.37269e+08+0i, 0.26 s a point, 1 s in all
+    point 101: z = -1.09434+4.7624i, 0.27 s a point, 14 s in all
+    point 201: z = -2.1+0.0496083i, 0.21 s a point, 24 s in all
+segment right: 4 steps, argument +0.000000, largest step 0.000, scalings differ by at most 0.0e+00
+segment top  : 70 steps, argument +5.042342, largest step 0.623, scalings differ by at most 1.0e-10
+segment left : 69 steps, argument +35.798363, largest step 0.699, scalings differ by at most 3.8e-10
+winding 13.000000: 13 eigenvalues in the rectangle, the list holds 13
+total 34 s
+PASS walk_J70_M31_p48
+       33.93 real        62.35 user         0.33 sys
+           272596992  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               57904  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 292  voluntary context switches
+               13843  involuntary context switches
+          2943167001  instructions retired
+          1596392115  cycles elapsed
+            47219336  peak memory footprint
+exit 0
+== 2026-12-26 10:43:19 mode_field.py walk /Users/nathan/Source/out-1330modes/law/e25/n3.txt --list=/Users/nathan/Source/out-1330modes/runs/s3/spectrum_J70_M31.json --out=/Users/nathan/Source/out-1330modes/runs/s3 --pieces=96 --procs=2
+walk along Re -2.1 and 7.37269e+08, |Im| <= 4.762399, scalings 0.7 and 0.85, 96 pieces a side, 2 processes; 0 points read
+    point 1: z = 7.37269e+08+0i, 0.21 s a point, 1 s in all
+    point 101: z = 30127.8+4.7624i, 0.21 s a point, 11 s in all
+    point 201: z = -1.85+4.7624i, 0.21 s a point, 23 s in all
+    point 301: z = -2.1+2.30679i, 0.24 s a point, 34 s in all
+    point 401: z = -0.0850932+4.7624i, 0.23 s a point, 46 s in all
+segment right: 4 steps, argument +0.000000, largest step 0.000, scalings differ by at most 0.0e+00
+segment top  : 105 steps, argument +5.042342, largest step 0.698, scalings differ by at most 1.0e-10
+segment left : 100 steps, argument +35.798363, largest step 0.699, scalings differ by at most 3.9e-10
+winding 13.000000: 13 eigenvalues in the rectangle, the list holds 13
+total 48 s
+PASS walk_J70_M31_p96
+       48.41 real        88.24 user         0.39 sys
+           272547840  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               63365  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 420  voluntary context switches
+               19929  involuntary context switches
+          3014215691  instructions retired
+          1683194310  cycles elapsed
+            47579784  peak memory footprint
+exit 0
+== 2026-12-26 10:44:07 mode_field.py spectrum /Users/nathan/Source/out-1330modes/law/e25/n4.txt --J=70 --M=29 --out=/Users/nathan/Source/out-1330modes/runs/s4 --procs=2
+state /Users/nathan/Source/out-1330modes/law/e25/n4.txt (e59fc8a7e5a5d698), block (70, 29), order 4260, omega 4.838377137178398
+dense eigenvalues in 48 s
+15 with Re > -2.1 and |Im| <= 1.05 omega; 0 near the top side
+  lam +1.290424166064 +3.345052406659i  L +3.290424166064  step 5.4e-13  scalings 1.4e-14  from dense 5.4e-13
+  lam +1.290424166064 -3.345052406659i  L +3.290424166064  step 1.5e-12  scalings 7.0e-15  from dense 1.5e-12
+  lam +0.720351076396 -2.227643482712i  L +2.720351076396  step 5.5e-14  scalings 4.8e-14  from dense 1.8e-11
+  lam +0.720351076396 +2.227643482712i  L +2.720351076396  step 5.0e-12  scalings 5.3e-14  from dense 5.0e-12
+  lam +0.139273101746 +1.126086629001i  L +2.139273101746  step 3.2e-13  scalings 5.1e-14  from dense 3.4e-11
+  lam +0.139273101746 -1.126086629001i  L +2.139273101746  step 2.3e-13  scalings 4.1e-13  from dense 1.1e-10
+  lam +0.000000000014 -0.000000000000i  L +2.000000000014  step 2.7e-13  scalings 2.3e-13  from dense 6.5e-11
+  lam -0.000000000000 +4.838377137178i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam +0.000000000000 -4.838377137178i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam -0.999999999963 -4.838377137133i  L +1.000000000037  step 2.0e-13  scalings 1.2e-13  from dense 5.9e-11
+  lam -0.999999999964 +4.838377137133i  L +1.000000000036  step 1.8e-13  scalings 2.5e-13  from dense 3.9e-11
+  lam -0.999999999742 +0.000000000000i  L +1.000000000258  step 5.1e-12  scalings 8.4e-12  from dense 3.7e-09
+  lam -2.000000005840 -0.000000000008i  L -0.000000005840  step 3.8e-11  scalings 3.4e-11  from dense 2.2e-08
+  lam -2.000014174851 +4.838377133642i  L -0.000014174851  step 3.3e-11  scalings 4.3e-11  from dense 3.6e-08
+  lam -2.000014174884 -4.838377133591i  L -0.000014174884  step 7.2e-11  scalings 5.9e-11  from dense 2.0e-08
+rates 0, 1, 2 missed by at most 5.8e-09, the copies at Im +-omega by 1.4e-05; 0 found twice; total 54 s
+PASS spectrum_J70_M29
+       53.78 real        54.71 user         0.34 sys
+          1100873728  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              111380  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  20  voluntary context switches
+               11311  involuntary context switches
+        281277994285  instructions retired
+        167266286536  cycles elapsed
+          1084065064  peak memory footprint
+exit 0
+== 2026-12-26 10:45:01 mode_field.py spectrum /Users/nathan/Source/out-1330modes/law/e25/n4.txt --J=80 --M=31 --out=/Users/nathan/Source/out-1330modes/runs/s4 --procs=2
+state /Users/nathan/Source/out-1330modes/law/e25/n4.txt (e59fc8a7e5a5d698), block (80, 31), order 5184, omega 4.838377137178398
+dense eigenvalues in 83 s
+15 with Re > -2.1 and |Im| <= 1.05 omega; 0 near the top side
+  lam +1.290424166064 +3.345052406659i  L +3.290424166064  step 8.1e-13  scalings 1.1e-15  from dense 8.1e-13
+  lam +1.290424166064 -3.345052406659i  L +3.290424166064  step 1.2e-12  scalings 6.5e-15  from dense 1.2e-12
+  lam +0.720351076399 -2.227643482714i  L +2.720351076399  step 4.4e-12  scalings 2.6e-14  from dense 4.4e-12
+  lam +0.720351076399 +2.227643482714i  L +2.720351076399  step 5.4e-14  scalings 1.0e-13  from dense 1.1e-11
+  lam +0.139273101756 -1.126086628983i  L +2.139273101756  step 2.3e-13  scalings 2.6e-13  from dense 7.0e-11
+  lam +0.139273101757 +1.126086628983i  L +2.139273101757  step 1.9e-13  scalings 3.3e-13  from dense 8.2e-11
+  lam -0.000000000002 -0.000000000000i  L +1.999999999998  step 1.7e-13  scalings 2.9e-13  from dense 1.3e-10
+  lam +0.000000000000 +4.838377137178i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam -0.000000000000 -4.838377137178i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam -0.999999999999 +4.838377137185i  L +1.000000000001  step 1.2e-13  scalings 2.3e-13  from dense 4.9e-11
+  lam -0.999999999999 -4.838377137185i  L +1.000000000001  step 1.7e-13  scalings 2.5e-13  from dense 6.3e-11
+  lam -1.000000000050 +0.000000000001i  L +0.999999999950  step 3.4e-12  scalings 4.5e-12  from dense 3.9e-09
+  lam -2.000000000589 +4.838377137274i  L -0.000000000589  step 7.6e-11  scalings 8.5e-11  from dense 6.6e-08
+  lam -1.999999999784 -0.000000000035i  L +0.000000000216  step 4.7e-11  scalings 1.5e-11  from dense 4.7e-08
+  lam -2.000000000496 -4.838377137286i  L -0.000000000496  step 5.9e-11  scalings 6.2e-11  from dense 9.9e-08
+rates 0, 1, 2 missed by at most 2.2e-10, the copies at Im +-omega by 6.0e-10; 0 found twice; total 92 s
+PASS spectrum_J80_M31
+       92.24 real        92.61 user         0.45 sys
+          1600454656  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              157143  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  20  voluntary context switches
+               21483  involuntary context switches
+        406320967936  instructions retired
+        290540220508  cycles elapsed
+          1583892112  peak memory footprint
+exit 0
+== 2026-12-26 10:46:33 mode_field.py walk /Users/nathan/Source/out-1330modes/law/e25/n4.txt --list=/Users/nathan/Source/out-1330modes/runs/s4/spectrum_J80_M31.json --out=/Users/nathan/Source/out-1330modes/runs/s4 --pieces=48 --procs=2
+walk along Re -2.1 and 2.67e+10, |Im| <= 5.080296, scalings 0.7 and 0.85, 48 pieces a side, 2 processes; 0 points read
+    point 1: z = 2.67e+10+0i, 0.35 s a point, 1 s in all
+    point 101: z = -0.961945+5.0803i, 0.30 s a point, 16 s in all
+    point 201: z = -2.1+0.0529197i, 0.28 s a point, 31 s in all
+    point 301: z = -2.1+1.50821i, 0.28 s a point, 45 s in all
+segment right: 4 steps, argument +0.000000, largest step 0.000, scalings differ by at most 0.0e+00
+segment top  : 92 steps, argument +3.772016, largest step 0.615, scalings differ by at most 8.3e-10
+segment left : 101 steps, argument +43.351874, largest step 0.677, scalings differ by at most 3.2e-09
+winding 15.000000: 15 eigenvalues in the rectangle, the list holds 15
+total 59 s
+PASS walk_J80_M31_p48
+       59.14 real       108.05 user         0.46 sys
+           326303744  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               82673  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 400  voluntary context switches
+               23555  involuntary context switches
+          3412208917  instructions retired
+          1827306839  cycles elapsed
+            48349832  peak memory footprint
+exit 0
+== 2026-12-26 10:47:33 mode_field.py walk /Users/nathan/Source/out-1330modes/law/e25/n4.txt --list=/Users/nathan/Source/out-1330modes/runs/s4/spectrum_J80_M31.json --out=/Users/nathan/Source/out-1330modes/runs/s4 --pieces=96 --procs=2
+walk along Re -2.1 and 2.67e+10, |Im| <= 5.080296, scalings 0.7 and 0.85, 96 pieces a side, 2 processes; 0 points read
+    point 1: z = 2.67e+10+0i, 0.31 s a point, 1 s in all
+    point 101: z = 195992+5.0803i, 0.29 s a point, 16 s in all
+    point 201: z = -1.85+5.0803i, 0.28 s a point, 31 s in all
+    point 301: z = -2.1+2.46077i, 0.25 s a point, 46 s in all
+    point 401: z = 124.205+5.0803i, 0.27 s a point, 60 s in all
+segment right: 4 steps, argument +0.000000, largest step 0.000, scalings differ by at most 0.0e+00
+segment top  : 123 steps, argument +3.772016, largest step 0.644, scalings differ by at most 8.3e-10
+segment left : 101 steps, argument +43.351874, largest step 0.677, scalings differ by at most 3.2e-09
+winding 15.000000: 15 eigenvalues in the rectangle, the list holds 15
+total 68 s
+PASS walk_J80_M31_p96
+       67.98 real       124.29 user         0.55 sys
+           326385664  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               95910  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 461  voluntary context switches
+               28351  involuntary context switches
+          3461314365  instructions retired
+          1902529269  cycles elapsed
+            47563400  peak memory footprint
+exit 0
+== 2026-12-26 10:48:41 mode_field.py spectrum /Users/nathan/Source/out-1330modes/law/e25/n5.txt --J=80 --M=29 --out=/Users/nathan/Source/out-1330modes/runs/s5 --procs=2
+state /Users/nathan/Source/out-1330modes/law/e25/n5.txt (c4ee8650b203767c), block (80, 29), order 4860, omega 5.115715842550937
+dense eigenvalues in 69 s
+17 with Re > -2.1 and |Im| <= 1.05 omega; 0 near the top side
+  lam +1.814530929759 -4.390660019847i  L +3.814530929759  step 3.6e-12  scalings 2.0e-14  from dense 3.6e-12
+  lam +1.814530929759 +4.390660019847i  L +3.814530929759  step 2.9e-12  scalings 1.8e-14  from dense 2.9e-12
+  lam +1.253125037058 +3.285373685974i  L +3.253125037058  step 3.4e-14  scalings 8.5e-14  from dense 2.2e-11
+  lam +1.253125037058 -3.285373685974i  L +3.253125037058  step 2.4e-14  scalings 5.4e-14  from dense 2.3e-11
+  lam +0.692782913920 -2.192350898360i  L +2.692782913920  step 8.4e-13  scalings 4.3e-13  from dense 9.2e-11
+  lam +0.692782913920 +2.192350898360i  L +2.692782913920  step 1.7e-13  scalings 3.1e-13  from dense 5.2e-11
+  lam +0.118373873003 -1.109976043906i  L +2.118373873003  step 2.4e-12  scalings 3.1e-12  from dense 4.2e-10
+  lam +0.118373873001 +1.109976043906i  L +2.118373873001  step 4.0e-12  scalings 1.3e-12  from dense 3.7e-10
+  lam +0.000000000572 +0.000000000000i  L +2.000000000572  step 6.6e-13  scalings 1.3e-12  from dense 5.3e-10
+  lam -0.000000000000 +5.115715842551i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam -0.000000000000 -5.115715842551i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam -0.999999972273 -0.000000000037i  L +1.000000027727  step 2.5e-11  scalings 6.6e-11  from dense 4.2e-08
+  lam -0.999999998854 -5.115715841227i  L +1.000000001146  step 1.3e-12  scalings 7.3e-13  from dense 2.9e-10
+  lam -0.999999998852 +5.115715841226i  L +1.000000001148  step 2.3e-12  scalings 1.0e-12  from dense 5.0e-10
+  lam -2.000000036943 +0.000000001128i  L -0.000000036943  step 8.2e-10  scalings 8.9e-10  from dense 2.7e-07
+  lam -2.000065124468 -5.115715793603i  L -0.000065124468  step 3.4e-09  scalings 3.2e-09  from dense 3.2e-07
+  lam -2.000065123999 +5.115715793576i  L -0.000065123999  step 1.3e-09  scalings 2.1e-09  from dense 6.8e-07
+rates 0, 1, 2 missed by at most 3.7e-08, the copies at Im +-omega by 6.5e-05; 0 found twice; total 78 s
+PASS spectrum_J80_M29
+       78.28 real        82.70 user         0.41 sys
+          1414316032  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              139877  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  22  voluntary context switches
+               13334  involuntary context switches
+        357336140580  instructions retired
+        269480085428  cycles elapsed
+          1397655040  peak memory footprint
+exit 0
+== 2026-12-26 10:49:59 mode_field.py spectrum /Users/nathan/Source/out-1330modes/law/e25/n5.txt --J=90 --M=31 --out=/Users/nathan/Source/out-1330modes/runs/s5 --procs=2
+state /Users/nathan/Source/out-1330modes/law/e25/n5.txt (c4ee8650b203767c), block (90, 31), order 5824, omega 5.115715842550937
+dense eigenvalues in 123 s
+17 with Re > -2.1 and |Im| <= 1.05 omega; 0 near the top side
+  lam +1.814530929755 +4.390660019853i  L +3.814530929755  step 5.0e-12  scalings 1.1e-14  from dense 5.0e-12
+  lam +1.814530929755 -4.390660019853i  L +3.814530929755  step 4.7e-12  scalings 2.7e-14  from dense 4.7e-12
+  lam +1.253125037141 +3.285373686006i  L +3.253125037141  step 1.1e-13  scalings 8.0e-14  from dense 4.7e-11
+  lam +1.253125037141 -3.285373686006i  L +3.253125037141  step 7.7e-14  scalings 3.3e-14  from dense 2.7e-11
+  lam +0.692782914065 -2.192350897869i  L +2.692782914065  step 8.2e-13  scalings 2.6e-12  from dense 5.5e-11
+  lam +0.692782914065 +2.192350897870i  L +2.692782914065  step 7.4e-13  scalings 1.1e-12  from dense 1.6e-10
+  lam +0.118373871119 -1.109976043366i  L +2.118373871119  step 4.1e-12  scalings 5.1e-12  from dense 4.5e-10
+  lam +0.118373871119 +1.109976043367i  L +2.118373871119  step 3.5e-12  scalings 4.0e-12  from dense 3.5e-10
+  lam -0.000000000000 +5.115715842551i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam +0.000000000000 -5.115715842551i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam +0.000000000047 +0.000000000001i  L +2.000000000047  step 3.8e-13  scalings 1.4e-12  from dense 5.1e-10
+  lam -0.999999999859 +0.000000000067i  L +1.000000000141  step 4.2e-11  scalings 1.1e-10  from dense 5.5e-08
+  lam -1.000000000058 +5.115715842727i  L +0.999999999942  step 2.0e-12  scalings 1.6e-12  from dense 4.6e-10
+  lam -1.000000000058 -5.115715842729i  L +0.999999999942  step 2.9e-12  scalings 1.8e-12  from dense 3.6e-10
+  lam -2.000000015765 +5.115715838982i  L -0.000000015765  step 9.4e-11  scalings 1.1e-09  from dense 2.0e-07
+  lam -2.000000016376 -5.115715838738i  L -0.000000016376  step 1.2e-09  scalings 2.0e-10  from dense 8.6e-08
+  lam -2.000000018854 +0.000000000168i  L -0.000000018854  step 1.8e-10  scalings 2.8e-10  from dense 5.8e-07
+rates 0, 1, 2 missed by at most 1.9e-08, the copies at Im +-omega by 1.7e-08; 0 found twice; total 135 s
+PASS spectrum_J90_M31
+      135.42 real       138.30 user         0.62 sys
+          2004140032  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              193746  page reclaims
+                  15  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  20  voluntary context switches
+               27325  involuntary context switches
+        508518991078  instructions retired
+        435237401685  cycles elapsed
+          1987757976  peak memory footprint
+exit 0
+== 2026-12-26 10:52:14 mode_field.py walk /Users/nathan/Source/out-1330modes/law/e25/n5.txt --list=/Users/nathan/Source/out-1330modes/runs/s5/spectrum_J90_M31.json --out=/Users/nathan/Source/out-1330modes/runs/s5 --pieces=48 --procs=2
+walk along Re -2.1 and 1.00223e+12, |Im| <= 5.371502, scalings 0.7 and 0.85, 48 pieces a side, 2 processes; 0 points read
+    point 1: z = 1.00223e+12+1.34288i, 0.41 s a point, 1 s in all
+    point 101: z = -0.808738+5.3715i, 0.38 s a point, 20 s in all
+    point 201: z = -2.1+0.0559531i, 0.41 s a point, 41 s in all
+    point 301: z = -2.1+1.48276i, 0.44 s a point, 63 s in all
+    point 401: z = 175.801+5.3715i, 0.38 s a point, 83 s in all
+segment right: 4 steps, argument +0.000000, largest step 0.000, scalings differ by at most 0.0e+00
+segment top  : 115 steps, argument +2.568126, largest step 0.692, scalings differ by at most 6.4e-09
+segment left : 104 steps, argument +50.838949, largest step 0.660, scalings differ by at most 2.9e-08
+winding 17.000000: 17 eigenvalues in the rectangle, the list holds 17
+total 92 s
+PASS walk_J90_M31_p48
+       92.19 real       167.32 user         0.68 sys
+           396591104  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              141491  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 455  voluntary context switches
+               33215  involuntary context switches
+          3929271549  instructions retired
+          2070204745  cycles elapsed
+            50152048  peak memory footprint
+exit 0
+== 2026-12-26 10:53:47 mode_field.py walk /Users/nathan/Source/out-1330modes/law/e25/n5.txt --list=/Users/nathan/Source/out-1330modes/runs/s5/spectrum_J90_M31.json --out=/Users/nathan/Source/out-1330modes/runs/s5 --pieces=96 --procs=2
+walk along Re -2.1 and 1.00223e+12, |Im| <= 5.371502, scalings 0.7 and 0.85, 96 pieces a side, 2 processes; 0 points read
+    point 1: z = 1.00223e+12+0i, 0.38 s a point, 1 s in all
+    point 101: z = 1.29947e+06+5.3715i, 0.36 s a point, 20 s in all
+    point 201: z = -1.85+5.3715i, 0.41 s a point, 40 s in all
+    point 301: z = -2.1+2.60182i, 0.32 s a point, 59 s in all
+    point 401: z = 209.265+5.3715i, 0.30 s a point, 74 s in all
+    point 501: z = -2.0375+5.3715i, 0.32 s a point, 89 s in all
+segment right: 4 steps, argument +0.000000, largest step 0.000, scalings differ by at most 0.0e+00
+segment top  : 142 steps, argument +2.568126, largest step 0.644, scalings differ by at most 6.4e-09
+segment left : 104 steps, argument +50.838949, largest step 0.660, scalings differ by at most 2.9e-08
+winding 17.000000: 17 eigenvalues in the rectangle, the list holds 17
+total 89 s
+PASS walk_J90_M31_p96
+       89.28 real       167.87 user         0.66 sys
+           394493952  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              125500  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 510  voluntary context switches
+               35083  involuntary context switches
+          4031928985  instructions retired
+          2182607986  cycles elapsed
+            50037360  peak memory footprint
+exit 0
+== 2026-12-26 10:55:16 done controls
+== 2026-12-26 10:55:16 mode_field.py check /Users/nathan/Source/out-1330modes/law/e25/n3.txt
+det M(z) / det(z - L) - 1: at most 3.4e-13 over 8 points
+PASS check
+        0.26 real         0.20 user         0.03 sys
+            65323008  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                4940  page reclaims
+                  16  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   2  voluntary context switches
+                  69  involuntary context switches
+          1643453137  instructions retired
+           851519982  cycles elapsed
+            47563376  peak memory footprint
+exit 0
+== 2026-12-26 10:55:16 mode_field.py check /Users/nathan/Source/out-1330modes/law/e25/n3.txt --mutate=term
+det M(z) / det(z - L) - 1: at most 5.0e+01 over 8 points
+FAIL check (mutation term)
+        0.24 real         0.20 user         0.03 sys
+            65929216  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                4992  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                  69  involuntary context switches
+          1594733943  instructions retired
+           919185878  cycles elapsed
+            48153176  peak memory footprint
+exit 1
+== 2026-12-26 10:55:16 mode_field.py spectrum /Users/nathan/Source/out-1330modes/law/st/n1.txt --J=30 --M=15 --out=/Users/nathan/Source/out-1330modes/pilot/s1 --procs=2
+state /Users/nathan/Source/out-1330modes/law/st/n1.txt (3f10a8603a8474d7), block (30, 15), order 992, omega 3.82213590495805
+dense eigenvalues in 1 s
+9 with Re > -2.1 and |Im| <= 1.05 omega; 0 near the top side
+  lam +0.000000000039 -0.000000000000i  L +2.000000000039  step 4.1e-13  scalings 2.3e-15  from dense 4.1e-13
+  lam -0.000000000000 +3.822135904958i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam -0.000000000000 -3.822135904958i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam -1.000000000437 +3.822135905094i  L +0.999999999563  step 7.5e-14  scalings 4.4e-16  from dense 7.4e-14
+  lam -1.000000000437 -3.822135905094i  L +0.999999999563  step 1.4e-13  scalings 1.2e-15  from dense 1.4e-13
+  lam -1.000000002154 -0.000000000000i  L +0.999999997846  step 9.8e-14  scalings 1.4e-14  from dense 9.8e-14
+  lam -1.999999799931 +0.000000000000i  L +0.000000200069  step 4.3e-13  scalings 1.8e-14  from dense 4.3e-13
+  lam -2.000172101497 +3.822135902737i  L -0.000172101497  step 1.5e-12  scalings 7.3e-14  from dense 1.5e-12
+  lam -2.000172101497 -3.822135902737i  L -0.000172101497  step 1.5e-12  scalings 1.9e-13  from dense 1.5e-12
+rates 0, 1, 2 missed by at most 2.0e-07, the copies at Im +-omega by 1.7e-04; 0 found twice; total 2 s
+PASS spectrum_J30_M15
+        1.99 real         2.07 user         0.12 sys
+           117981184  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               21049  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  14  voluntary context switches
+                 532  involuntary context switches
+         19203316951  instructions retired
+          5418390950  cycles elapsed
+           100582048  peak memory footprint
+exit 0
+== 2026-12-26 10:55:18 mode_field.py spectrum /Users/nathan/Source/out-1330modes/law/st/n1.txt --J=30 --M=15 --out=/Users/nathan/Source/out-1330modes/pilot/s1 --procs=2 --mutate=q
+state /Users/nathan/Source/out-1330modes/law/st/n1.txt (3f10a8603a8474d7), block (30, 15), order 992, omega 3.82213590495805
+dense eigenvalues in 1 s
+8 with Re > -2.1 and |Im| <= 1.05 omega; 0 near the top side
+  lam -0.000000000000 +3.822135904958i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam -0.000000000000 -3.822135904958i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam -0.614646184691 +2.236196031406i  L +1.385353815309  step 4.9e-14  scalings 1.4e-15  from dense 4.9e-14
+  lam -0.614646184691 -2.236196031406i  L +1.385353815309  step 9.4e-14  scalings 3.8e-15  from dense 9.4e-14
+  lam -0.938111903016 +3.822135904958i  L +1.061888096984  step 3.1e-14  scalings 2.0e-15  from dense 3.1e-14
+  lam -0.938111903016 -3.822135904958i  L +1.061888096984  step 1.7e-13  scalings 9.9e-16  from dense 1.7e-13
+  lam -2.083244468390 -3.822135904958i  L -0.083244468390  step 3.7e-13  scalings 3.6e-15  from dense 3.7e-13
+  lam -2.083244468390 +3.822135904958i  L -0.083244468390  step 1.0e-12  scalings 1.8e-14  from dense 1.0e-12
+rates 0, 1, 2 missed by at most 2.6e+00, the copies at Im +-omega by 8.3e-02; 0 found twice; total 2 s
+FAIL spectrum_J30_M15_q (mutation q)
+        1.96 real         2.08 user         0.12 sys
+           118145024  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               21031  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  13  voluntary context switches
+                 542  involuntary context switches
+         19317852717  instructions retired
+          5607712702  cycles elapsed
+           100795064  peak memory footprint
+exit 1
+== 2026-12-26 10:55:20 mode_field.py spectrum /Users/nathan/Source/out-1330modes/law/st/n1.txt --J=30 --M=15 --out=/Users/nathan/Source/out-1330modes/pilot/s1 --procs=2 --mutate=shift
+state /Users/nathan/Source/out-1330modes/law/st/n1.txt (3f10a8603a8474d7), block (30, 15), order 992, omega 3.82213590495805
+dense eigenvalues in 1 s
+11 with Re > -2.1 and |Im| <= 1.05 omega; 0 near the top side
+  lam +0.495703659865 -0.000000000000i  L +2.495703659865  step 1.1e-13  scalings 9.9e-16  from dense 1.1e-13
+  lam -0.000000000000 +3.822135904958i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam -0.000000000000 -3.822135904958i  L +2.000000000000  step 0.0e+00  scalings 0.0e+00  from dense 0.0e+00
+  lam -0.000795409722 +3.822135904972i  L +1.999204590278  step 3.1e-14  scalings 4.5e-16  from dense 3.1e-14
+  lam -0.000795409722 -3.822135904972i  L +1.999204590278  step 5.6e-14  scalings 1.6e-15  from dense 5.6e-14
+  lam -0.510722919819 +0.000000000000i  L +1.489277080181  step 1.4e-13  scalings 4.2e-15  from dense 1.4e-13
+  lam -1.803066715597 +0.000000000000i  L +0.196933284403  step 1.2e-12  scalings 3.4e-14  from dense 1.2e-12
+  lam -1.859950636267 -3.822135905314i  L +0.140049363733  step 9.7e-12  scalings 1.2e-12  from dense 9.7e-12
+  lam -1.859950636266 +3.822135905314i  L +0.140049363734  step 9.3e-12  scalings 2.4e-13  from dense 9.3e-12
+  lam -2.087797982900 +3.822135892273i  L -0.087797982900  step 6.9e-12  scalings 3.2e-12  from dense 6.9e-12
+  lam -2.087797982897 -3.822135892273i  L -0.087797982897  step 2.9e-12  scalings 7.8e-13  from dense 2.0e-11
+rates 0, 1, 2 missed by at most 5.0e-01, the copies at Im +-omega by 8.6e-01; 0 found twice; total 2 s
+FAIL spectrum_J30_M15_shift (mutation shift)
+        2.08 real         2.24 user         0.13 sys
+           117751808  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               21266  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  16  voluntary context switches
+                 591  involuntary context switches
+         19200319223  instructions retired
+          5600844807  cycles elapsed
+           100369056  peak memory footprint
+exit 1
+== 2026-12-26 10:55:22 mode_field.py walk /Users/nathan/Source/out-1330modes/law/st/n1.txt --list=/Users/nathan/Source/out-1330modes/pilot/s1/spectrum_J30_M15.json --out=/Users/nathan/Source/out-1330modes/pilot/s1 --procs=2
+walk along Re -2.1 and 576454, |Im| <= 4.013243, scalings 0.7 and 0.85, 48 pieces a side, 2 processes; 0 points read
+    point 1: z = 576454+0i, 0.02 s a point, 0 s in all
+    point 101: z = -1.31077+4.01324i, 0.01 s a point, 1 s in all
+    point 201: z = -2.1+0.0418046i, 0.02 s a point, 2 s in all
+segment right: 4 steps, argument +0.000000, largest step 0.000, scalings differ by at most 0.0e+00
+segment top  : 62 steps, argument +7.690633, largest step 0.700, scalings differ by at most 1.2e-12
+segment left : 53 steps, argument +20.583701, largest step 0.613, scalings differ by at most 6.9e-12
+winding 9.000000: 9 eigenvalues in the rectangle, the list holds 9
+total 2 s
+PASS walk_J30_M15_p48
+        2.41 real         4.14 user         0.15 sys
+            69304320  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               17436  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 234  voluntary context switches
+                1713  involuntary context switches
+          1676086788  instructions retired
+          1145264218  cycles elapsed
+            41419400  peak memory footprint
+exit 0
+== 2026-12-26 10:55:25 mode_field.py walk /Users/nathan/Source/out-1330modes/law/st/n1.txt --list=/Users/nathan/Source/out-1330modes/pilot/s1/spectrum_J30_M15.json --out=/Users/nathan/Source/out-1330modes/pilot/s1 --procs=2 --mutate=scale
+walk along Re -2.1 and 576454, |Im| <= 4.013243, scalings 0.7 and 0.85, 48 pieces a side, 2 processes; 0 points read
+    point 1: z = 576454+0i, 0.02 s a point, 0 s in all
+    point 101: z = -1.31077+4.01324i, 0.01 s a point, 1 s in all
+    point 201: z = -2.1+0.0418046i, 0.01 s a point, 2 s in all
+segment right: 4 steps, argument +0.000000, largest step 0.000, scalings differ by at most 1.9e+00
+segment top  : 62 steps, argument +7.690633, largest step 0.700, scalings differ by at most 3.1e+00
+segment left : 53 steps, argument +20.583701, largest step 0.613, scalings differ by at most 1.0e-01
+winding 9.000000: not a count (the list holds 9)
+total 2 s
+FAIL walk_J30_M15_p48_scale (mutation scale)
+        2.43 real         4.17 user         0.16 sys
+            69287936  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               17403  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 234  voluntary context switches
+                1537  involuntary context switches
+          1668499191  instructions retired
+          1186722371  cycles elapsed
+            41452168  peak memory footprint
+exit 1
+== 2026-12-26 10:55:27 mode_field.py walk /Users/nathan/Source/out-1330modes/law/st/n1.txt --list=/Users/nathan/Source/out-1330modes/pilot/s1/spectrum_J30_M15.json --out=/Users/nathan/Source/out-1330modes/pilot/s1 --procs=2 --mutate=drop
+walk along Re -2.1 and 576454, |Im| <= 4.013243, scalings 0.7 and 0.85, 48 pieces a side, 2 processes; 0 points read
+    point 1: z = 576454+0i, 0.02 s a point, 0 s in all
+    point 101: z = -1.31077+4.01324i, 0.01 s a point, 1 s in all
+    point 201: z = -2.1+0.0418046i, 0.02 s a point, 2 s in all
+segment right: 4 steps, argument +0.000000, largest step 0.000, scalings differ by at most 0.0e+00
+segment top  : 62 steps, argument +7.690633, largest step 0.700, scalings differ by at most 1.2e-12
+segment left : 53 steps, argument +20.583701, largest step 0.613, scalings differ by at most 6.9e-12
+winding 9.000000: 9 eigenvalues in the rectangle, the list holds 8
+total 2 s
+FAIL walk_J30_M15_p48_drop (mutation drop)
+        2.44 real         4.19 user         0.15 sys
+            69304320  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               17415  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 234  voluntary context switches
+                1542  involuntary context switches
+          1670835615  instructions retired
+          1198677096  cycles elapsed
+            41288304  peak memory footprint
+exit 1
+== 2026-12-26 10:55:30 done mutations

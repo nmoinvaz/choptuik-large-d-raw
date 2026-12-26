@@ -1,0 +1,24 @@
+# I1330-mm5: growing modes of echoing solutions 6 and 7 at D = infinity, counted on a test field
+
+Machine: macmini-m5-pro (arm64 macOS). https://github.com/nmoinvaz/choptuik-large-d/issues/1330
+
+Program: `solver/inner_conv/mode_field.py` of the code repository, branch wip/i1330-modes67. float64, one thread a
+process, python-flint 0.9.0, scipy 1.18.1, numpy 2.5.4.
+
+The bar, written before the runs (the task's): the same whole winding number from 48 and from 96 pieces and equal to
+the list; every growing rate moves by less than 1e-3 when J and M are raised; 0, 1, 2 come out to 1e-3; a mutated
+operator exits 1.
+
+| folder or file | what it holds |
+|---|---|
+| `sN/spectrum_J*_M*.json` | the eigenvalues of solution N in the rectangle, at each block |
+| `sN/walk_J*_M*_p*.jsonl`, `_summary.json` | the points and result of each winding walk |
+| `s7_top105/` | solution 7 at `--top=1.05`: walks 23 = 23, both lists FAIL on the margin to the top side |
+| `mutations/` | the outputs of the mutated and unmutated small runs |
+| `second/` | the second program's own field of solutions 1 to 6 and its counts |
+| `logs/`, `scripts/` | what ran, with exit codes |
+| `forecast.md` | forecasts written before the long runs, and their scores |
+
+The states are those of `I1326-law-mm5/law_states.tar.xz`: `st/n1.txt`, `st/n2.txt`, `e25/n3.txt` to `e25/n7.txt`; each JSON
+records its state's sha256. A block of the first list smaller than the two named in the table may print FAIL: its test-only
+copies at Im +-omega were not yet converged under the criterion of that run.
