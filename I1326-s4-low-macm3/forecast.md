@@ -40,3 +40,5 @@ Score F12 (D 9.5, D 9): D 9.5 Delta 4.8324073 (said 4.824 +- 0.01, right), M ste
 
 F14 (10:41): D 8.5 M 57 step at J 2800: between -1e-9 and -1e-7 (D 9: -1.9e-10 after -4.8e-7; D 8.5 M 33 to 49 is -1.3e-4), so it passes 1e-6. About 50 min.
 F15: converter floor at D 8.5 changes with the series' J and the lapse top (series near the cone converges slowly), not only with the grid.
+
+F17 (12:54): D 8 M 57 J 3600 from M 49 J 3600: ends about 15:30, Delta = M 49's (5.843296011) -3e-6..+3e-6.

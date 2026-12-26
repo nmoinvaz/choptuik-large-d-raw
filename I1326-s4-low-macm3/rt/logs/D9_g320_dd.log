@@ -1,16 +1,5 @@
-Traceback (most recent call last):
-  File "/Users/nathan/Source/out-1326s4rt/src-dd/solver/rt/rt_shoot_map.py", line 658, in <module>
-    main()
-    ~~~~^^
-  File "/Users/nathan/Source/out-1326s4rt/src-dd/solver/rt/rt_shoot_map.py", line 636, in main
-    g = Map(pos[0], bits=106 if dd else int(kw.get("bits", 64 if LONG else 53)), kt=int(kw.get("kt", 0)),
-            mutate=kw.get("mutate"), dd=dd)
-  File "/Users/nathan/Source/out-1326s4rt/src-dd/solver/rt/rt_shoot_map.py", line 141, in __init__
-    self.trim(cen), self.trim(hor)
-    ~~~~~~~~~^^^^^
-  File "/Users/nathan/Source/out-1326s4rt/src-dd/solver/rt/rt_shoot_map.py", line 173, in trim
-    e.lo, e.hi = (e.lo, x) if e.s > 0 else (x, e.hi)
-                              ^^^^^^^
-TypeError: '>' not supported between instances of 'DD' and 'int'
-exit 1
-12:38
+floor/D9_top0.99_g320.A.npz: D 9.0 M 320 Delta 5.115261042572026; lam 0.3110966659017572 mu 0.1266348657378394; steps 1879 fields, 4207 w^-, 1899 w^+; 397.2 s
+  matching of our nodes 3.0e-10; light-ray equations 1.3e-14 on the grid, 1.0e-08 between its angles; inversion 3.8e-28; Delta by RT's formula minus ours +9.1e-12; ok; 734.0 s
+  floor/D9_g320_dd.rts: M 96, harmonics to 10 kept, floor of the rest 3.0e-05
+exit 0
+12:54

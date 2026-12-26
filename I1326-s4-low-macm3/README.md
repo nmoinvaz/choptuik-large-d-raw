@@ -20,3 +20,6 @@ rt/: RT starts made from the series states by solver/rt/series_to_rt.py of wip/i
   environment variable `LAPSE_TOP`. `D*_b106.log`: the last map in 106 bits.
 - `rt/start-dd/`: starts whose last map ran in 106 bits.
 - `dd/record.py` appends a `walk.jsonl` record from states solved by `dd/check.py`; `dd/atest.py` solves at another a.
+- `dd/*.txt.gz`: states in dd/ that are not copies of one in states/ (solves at another a, and the D 14 to 16 solves).
+- `rt/scripts/`: the diagnostic and driver scripts of the converter runs; `rt/d12/`: D 12 maps.
+- `rt/start-dd/`: since 2026-12-26 13:00 UTC the maps run in double-double on 8 points of t per grid angle (branch wip/i1326-s4-conv); older start files are faulty from D 11 down.
