@@ -1,0 +1,13 @@
+mode_shift_review2.py numtest 
+  [ok] state solves kappa_s = D^2 kappa - sigma kappa^3 (own equation, sigma = 1/2, s = u t^2 / 2) (max 6.4e-14 against 2.2e+02, powers < 12, |mu| <= 25; omega 4.199926222)
+   growing test-field eigenvalues (Re > 0.05, 0 < Im < omega): 0.206976+1.187382j
+  [ok] the pair's rate is within 1e-5 of 0.2069764859 + 1.1873818809i (solution 2's spherical rate minus 2, data/modes_by_solution.csv) (lam = 0.0000000002+0.0000000000j)
+   eigenvalue after inverse iteration 0.000000000179-0.000000000000j, residual 6.4e-15
+   sizes: max |chi| 2.38e-01, |f| 1.00e+00, |a| 3.69e+00, |p| 1.35e+01
+  [ok] g = 0 at s = 0 (the gauge) (max |G_0| 2.2e-16)
+  [ok] linearized wave equation 2 P_u = c^-1 (ls + 1 + i mu om + 2T) K - G c^-1 (1 + ..) Y holds at rate lt + 2 (relative residual 1.7e-14, powers < 12)
+  [ok] linearized c equation G_u = sigma Y K holds at rate lt + 2 (relative residual 1.4e-15)
+  [ok] the converse recovers f = Q from (p, g) (relative difference 1.6e-15, powers < 12)
+  [ok] the converse recovers a (5.9e-16)
+  [ok] the converse recovers u = chi, the eigenvector of the test field (4.6e-15)
+PASS (64 s)

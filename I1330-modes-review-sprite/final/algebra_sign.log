@@ -1,0 +1,10 @@
+mode_shift_review2.py algebra --mutate=sign
+  [ok] linearized wave equation is P_s = D(dk) - G D kappa, dk = D P - G kappa 
+  [ok] linearized c equation is G_s = 2 sigma kappa dk 
+  [FAIL] proposition: d_s p = D(dk) - g D kappa for p = D f + kappa a 
+  [FAIL] proposition: d_s g = 2 sigma kappa dk for g = D a + sigma kappa f 
+  [ok] error E1: d_s E1 = -sigma kappa^2 E1 - D kappa E2 (no derivative of E) 
+  [ok] error E2: d_s E2 = -sigma kappa^2 E2 - sigma D kappa E1 
+  [ok] with E = 0: f_s = D^2 f - sigma kappa^2 f 
+  [ok] step 3: u_s = D f and f_s = D^2 f - sigma kappa^2 f give d_s(D u - f) = -sigma kappa^2 (D u - f) 
+2 FAILED (1 s)

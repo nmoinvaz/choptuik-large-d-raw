@@ -1,0 +1,24 @@
+algebra exit 0 : mode_shift_review2.py algebra
+algebra_sign exit 1 : mode_shift_review2.py algebra --mutate=sign
+algebra_gauge exit 1 : mode_shift_review2.py algebra --mutate=gauge
+algebra_coef exit 1 : mode_shift_review2.py algebra --mutate=coef
+algebra_drift exit 1 : mode_shift_review2.py algebra --mutate=drift
+algebra_lin exit 1 : mode_shift_review2.py algebra --mutate=lin
+numtest exit 0 : mode_shift_review2.py numtest /home/sprite/outmodesrev/states6/st/n2.txt
+numtest_shift exit 1 : mode_shift_review2.py numtest /home/sprite/outmodesrev/states6/st/n2.txt --mutate=shift
+numtest_sigma exit 1 : mode_shift_review2.py numtest /home/sprite/outmodesrev/states6/st/n2.txt --mutate=sigma
+numtest_gauge exit 1 : mode_shift_review2.py numtest /home/sprite/outmodesrev/states6/st/n2.txt --mutate=gauge
+numtest_back exit 1 : mode_shift_review2.py numtest /home/sprite/outmodesrev/states6/st/n2.txt --mutate=back
+numtest_phi exit 0 : mode_shift_review2.py numtest /home/sprite/outmodesrev/states6/st/n2.txt --target=0,0
+rates4_b1 exit 0 : mode_shift_review2.py rates /home/sprite/outmodesrev/states6/e25/n4.txt --J=70 --M=29 --b=1.0 --out=/home/sprite/outmodesrev/final --csv=/home/sprite/outmodesrev/b67/mode_field.csv --solution=4
+rates4_q exit 1 : mode_shift_review2.py rates /home/sprite/outmodesrev/states6/e25/n4.txt --J=70 --M=29 --b=1.0 --out=/home/sprite/outmodesrev/final --csv=/home/sprite/outmodesrev/b67/mode_field.csv --solution=4 --mutate=q
+rates4_b05 exit 0 : mode_shift_review2.py rates /home/sprite/outmodesrev/states6/e25/n4.txt --J=70 --M=29 --b=0.5 --out=/home/sprite/outmodesrev/final --csv=/home/sprite/outmodesrev/b67/mode_field.csv --solution=4 --above=3.2
+rates4_b05_mutb exit 1 : mode_shift_review2.py rates /home/sprite/outmodesrev/states6/e25/n4.txt --J=70 --M=29 --b=0.5 --out=/home/sprite/outmodesrev/final --csv=/home/sprite/outmodesrev/b67/mode_field.csv --solution=4 --above=3.2 --mutate=b
+score exit 0 : mode_shift_review2.py score --csv=/home/sprite/outmodesrev/b67/mode_field.csv --st6=/home/sprite/outmodesrev/states6/e25/n6.txt --st7=/home/sprite/outmodesrev/states6/e25/n7.txt
+score_fc exit 1 : mode_shift_review2.py score --csv=/home/sprite/outmodesrev/b67/mode_field.csv --st6=/home/sprite/outmodesrev/states6/e25/n6.txt --st7=/home/sprite/outmodesrev/states6/e25/n7.txt --mutate=fc
+rates6_b1 exit 0 : mode_shift_review2.py rates /home/sprite/outmodesrev/states6/e25/n6.txt --J=110 --M=35 --b=1.0 --out=/home/sprite/outmodesrev/final --csv=/home/sprite/outmodesrev/b67/mode_field.csv --solution=6
+rates6_b05 exit 0 : mode_shift_review2.py rates /home/sprite/outmodesrev/states6/e25/n6.txt --J=110 --M=35 --b=0.5 --out=/home/sprite/outmodesrev/final --csv=/home/sprite/outmodesrev/b67/mode_field.csv --solution=6 --above=2.5
+rates7_b1 exit 0 : mode_shift_review2.py rates /home/sprite/outmodesrev/states6/e25/n7.txt --J=110 --M=33 --b=1.0 --out=/home/sprite/outmodesrev/final --csv=/home/sprite/outmodesrev/b67/mode_field.csv --solution=7
+done
+score_ladder exit 0 : mode_shift_review2.py score --csv=mode_field.csv --st6= --st7= --ladder=data/mode_zeros_ladder.csv 
+score_ladder_fc exit 1 : mode_shift_review2.py score --csv=mode_field.csv --st6= --st7= --ladder=data/mode_zeros_ladder.csv --mutate=fc

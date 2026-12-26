@@ -1,0 +1,36 @@
+mode_shift_review2.py rates 
+  [ok] state, re-expanded in w = u/(u + b a), solves kappa_s = D^2 kappa - sigma kappa^3 (max 1.6e-13 against 4.5e+02, powers < 36, |mu| <= 25; b/a = 0.5)
+   matrix 7992 built in 11 s; omega 5.372918166
+   dense eigenvalues in 265 s
+   lam +2.3318788 +5.4233576i   L +4.3318788
+   lam +2.3318788 +5.3224787i   L +4.3318788
+   lam +2.3318788 -5.3224787i   L +4.3318788
+   lam +2.3318788 -5.4233576i   L +4.3318788
+   lam +1.7788972 -4.3273590i   L +3.7788972
+   lam +1.7788972 +4.3273590i   L +3.7788972
+   lam +1.2238474 -3.2424780i   L +3.2238474
+   lam +1.2238474 +3.2424780i   L +3.2238474
+   lam +0.6712483 +2.1672259i   L +2.6712483
+   lam +0.6712483 -2.1672259i   L +2.6712483
+   lam +0.3844924 +4.2696527i   L +2.3844924
+   lam +0.3844924 -4.2696527i   L +2.3844924
+   lam +0.1038164 +1.0961829i   L +2.1038164
+   lam +0.1038164 -1.0961830i   L +2.1038164
+   lam +0.0032842 -0.0000000i   L +2.0032842
+   lam -0.0000000 -5.3729182i   L +2.0000000
+   CSV /home/sprite/outmodesrev/b67/mode_field.csv (sha256 f82756ff6f36a0b5), solution 6
+  [ok] solution 6: spherical rate +4.3318788-5.3224787i of the CSV is a test-field eigenvalue plus 2 (distance 2.1e-10)
+  [ok] solution 6: spherical rate +4.3318788+5.3224787i of the CSV is a test-field eigenvalue plus 2 (distance 1.8e-10)
+  [ok] solution 6: spherical rate +3.7788972+4.3273590i of the CSV is a test-field eigenvalue plus 2 (distance 2.2e-08)
+  [ok] solution 6: spherical rate +3.7788972-4.3273590i of the CSV is a test-field eigenvalue plus 2 (distance 2.2e-08)
+  [ok] solution 6: spherical rate +3.2238462+3.2424763i of the CSV is a test-field eigenvalue plus 2 (distance 2.1e-06)
+  [ok] solution 6: spherical rate +3.2238462-3.2424763i of the CSV is a test-field eigenvalue plus 2 (distance 2.0e-06)
+  [ok] solution 6: spherical rate +2.6711645+2.1672216i of the CSV is a test-field eigenvalue plus 2 (distance 8.4e-05)
+  [ok] solution 6: spherical rate +2.6711645-2.1672216i of the CSV is a test-field eigenvalue plus 2 (distance 8.4e-05)
+   eigenvalues with Re L > 0.1 and Im >= 0 of this list that are in no row of the CSV (even mod 2 omega), distance > 1e-2: 5
+      L +2.3845 +4.2697i
+      L +1.7266 +2.8608i
+      L +1.4136 +1.8321i
+      L +1.3508 +0.4899i
+      L +0.9667 +5.3729i
+PASS (267 s)

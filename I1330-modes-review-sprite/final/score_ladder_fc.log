@@ -1,0 +1,18 @@
+mode_shift_review2.py score --mutate=fc
+   solution 6: top pair of the CSV L = 4.331879 + 5.322479i, test field 2.331879 + 5.322479i; 2 omega - Im = 5.423358 (omega 5.372918165891166)
+  [FAIL] solution 6: forecast Re 2.38 within 0.01 of 2.3319 (error +0.0481)
+  [ok] solution 6: forecast Im 5.422 within 0.01 of Im taken as 2 omega - Im, 5.4234 (error -0.0014)
+   solution 6: read without the mod 2 omega, the forecast Im 5.422 is off from the CSV's 5.3225 by +0.0995
+  [ok] solution 6: spherical Re within 0.01 of 4.33 (error -0.0019)
+   solution 7: top pair of the CSV L = 4.843937 + 4.780630i, test field 2.843937 + 4.780630i; 2 omega - Im = 6.446844 (omega 5.613736539417849)
+  [FAIL] solution 7: forecast Re 2.887 within 0.01 of 2.8439 (error +0.0431)
+  [ok] solution 7: forecast Im 6.444 within 0.01 of Im taken as 2 omega - Im, 6.4468 (error -0.0028)
+   solution 7: read without the mod 2 omega, the forecast Im 6.444 is off from the CSV's 4.7806 by +1.6634
+  [ok] solution 7: spherical Re within 0.01 of 4.84 (error -0.0039)
+   solution 6: the stated rule (second differences of Re and of the gap, ladder of solutions 2 to 5) gives Re 2.3301, gap -0.0496, Im 5.4225
+  [ok] solution 6: the forecast's Re 2.38 follows from its stated inputs (rule 2.3301)
+  [ok] solution 6: the forecast's Im 5.422 follows from its stated inputs (omega of the M = 49 state) (rule 5.4225)
+   solution 7: the stated rule (second differences of Re and of the gap, ladder of solutions 2 to 5) gives Re 2.8372, gap -0.8305, Im 6.4442
+  [ok] solution 7: the forecast's Re 2.887 follows from its stated inputs (rule 2.8372)
+  [ok] solution 7: the forecast's Im 6.444 follows from its stated inputs (omega of the M = 49 state) (rule 6.4442)
+2 FAILED (0 s)

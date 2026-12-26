@@ -1,0 +1,31 @@
+mode_shift_review2.py rates 
+  [ok] state, re-expanded in w = u/(u + b a), solves kappa_s = D^2 kappa - sigma kappa^3 (max 1.1e-13 against 2.8e+02, powers < 23, |mu| <= 25; b/a = 0.5)
+   matrix 4260 built in 2 s; omega 4.838377137
+   dense eigenvalues in 43 s
+   lam +1.2904304 +3.3450529i   L +3.2904304
+   lam +1.2904304 -3.3450529i   L +3.2904304
+   lam +0.7207696 -2.2272965i   L +2.7207696
+   lam +0.7207696 +2.2272965i   L +2.7207696
+   lam +0.6109368 +2.8695699i   L +2.6109368
+   lam +0.6109368 -2.8695699i   L +2.6109368
+   lam +0.1588442 +1.0878791i   L +2.1588442
+   lam +0.1588442 -1.0878791i   L +2.1588442
+   lam -0.0000000 -4.8383771i   L +2.0000000
+   lam -0.0000000 +4.8383771i   L +2.0000000
+   lam -0.0134266 -0.2257313i   L +1.9865734
+   lam -0.0134266 +0.2257313i   L +1.9865734
+   lam -0.2237409 -1.7398450i   L +1.7762591
+   lam -0.2237409 +1.7398450i   L +1.7762591
+   lam -0.6658314 -0.7888398i   L +1.3341686
+   lam -0.6658314 +0.7888398i   L +1.3341686
+   CSV /home/sprite/outmodesrev/b67/mode_field.csv (sha256 f82756ff6f36a0b5), solution 4
+  [ok] solution 4: spherical rate +3.2904242-3.3450524i of the CSV is a test-field eigenvalue plus 2 (distance 6.3e-06)
+  [ok] solution 4: spherical rate +3.2904242+3.3450524i of the CSV is a test-field eigenvalue plus 2 (distance 6.3e-06)
+   eigenvalues with Re L > 0.1 and Im >= 0 of this list that are in no row of the CSV (even mod 2 omega), distance > 1e-2: 6
+      L +2.6109 +2.8696i
+      L +2.1588 +1.0879i
+      L +1.9866 +0.2257i
+      L +1.7763 +1.7398i
+      L +1.3342 +0.7888i
+      L +0.9535 +4.8384i
+PASS (43 s)

@@ -1,0 +1,36 @@
+mode_shift_review2.py rates --mutate=q
+  [ok] state, re-expanded in w = u/(u + b a), solves kappa_s = D^2 kappa - sigma kappa^3 (max 2.3e-13 against 4.9e+02, powers < 23, |mu| <= 25; b/a = 1.0)
+   matrix 4260 built in 2 s; omega 4.838377137
+   dense eigenvalues in 43 s
+   lam +1.7907547 -3.3388155i   L +3.7907547
+   lam +1.7907547 +3.3388155i   L +3.7907547
+   lam +1.2201677 +2.2210628i   L +3.2201677
+   lam +1.2201677 -2.2210628i   L +3.2201677
+   lam +0.6285060 +1.1169881i   L +2.6285060
+   lam +0.6285060 -1.1169881i   L +2.6285060
+   lam +0.4741663 -0.0000000i   L +2.4741663
+   lam +0.0013931 -4.8383771i   L +2.0013931
+   lam +0.0013931 +4.8383771i   L +2.0013931
+   lam -0.0000000 +4.8383771i   L +2.0000000
+   lam -0.0000000 -4.8383771i   L +2.0000000
+   lam -0.4896299 +0.0000000i   L +1.5103701
+   lam -1.9905627 -4.6917567i   L +0.0094373
+   lam -1.9905627 +4.6917567i   L +0.0094373
+   lam -1.9905628 -4.9849976i   L +0.0094372
+   lam -1.9905628 +4.9849976i   L +0.0094372
+   CSV /home/sprite/outmodesrev/b67/mode_field.csv (sha256 f82756ff6f36a0b5), solution 4
+  [FAIL] solution 4: spherical rate +3.2904242-3.3450524i of the CSV is a test-field eigenvalue plus 2 (distance 5.0e-01)
+  [FAIL] solution 4: spherical rate +3.2904242+3.3450524i of the CSV is a test-field eigenvalue plus 2 (distance 5.0e-01)
+  [FAIL] solution 4: spherical rate +2.7203511-2.2276435i of the CSV is a test-field eigenvalue plus 2 (distance 5.0e-01)
+  [FAIL] solution 4: spherical rate +2.7203511+2.2276435i of the CSV is a test-field eigenvalue plus 2 (distance 5.0e-01)
+  [FAIL] solution 4: spherical rate +2.1392731+1.1260866i of the CSV is a test-field eigenvalue plus 2 (distance 4.9e-01)
+  [FAIL] solution 4: spherical rate +2.1392731-1.1260866i of the CSV is a test-field eigenvalue plus 2 (distance 4.9e-01)
+  [FAIL] solution 4: spherical rate +2.0000000-0.0000000i of the CSV is a test-field eigenvalue plus 2 (distance 4.7e-01)
+  [FAIL] solution 4: spherical rate +1.0000000+0.0000000i of the CSV is a test-field eigenvalue plus 2 (distance 5.1e-01)
+   eigenvalues with Re L > 0.1 and Im >= 0 of this list that are in no row of the CSV (even mod 2 omega), distance > 1e-2: 5
+      L +3.7908 +3.3388i
+      L +3.2202 +2.2211i
+      L +2.6285 +1.1170i
+      L +2.4742 -0.0000i
+      L +1.5104 +0.0000i
+8 FAILED (43 s)
