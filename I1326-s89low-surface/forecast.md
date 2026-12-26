@@ -20,3 +20,13 @@ The value at J 500 and a 0.032 is 2.582881348, the cubic 2.582897.  At a 0.038, 
 
 9 at D 31, J 340, a 0.032 to 0.050: the miss falls as a rises up to 0.044, and 0.050 is no worse than 0.044 (60%).
 8 at D 40, J 260, a 0.025 to 0.040: the smallest miss is at 0.035 or 0.040 (70%).  20 min on 1 thread.
+
+Scored 2026-12-26 10:59 UTC.  9: the miss fell up to 0.044 as forecast, and 0.050 was worse than 0.044 (+3.7e-3): wrong.
+8: a plateau from 0.035 up, 0.046 the smallest: right on the floor, wrong on the values.  Time: 30 min, forecast 20.
+
+## Walks, rescored 2026-12-26 12:05 UTC
+D 20 in 2 h (by about 10:30 UTC) for both: wrong. At 12:05 the walks are at D 29 and D 28. A fixed a, then a guess cut by re-expansion, then a tolerance
+below the rounding floor cost most of the time.
+
+## Walks on t5's rules, written 2026-12-26 12:05 UTC
+9 reaches D 29, 27, 25 by 13:05 and 8 reaches D 28, 25 by 13:00, all rows with four misses below 1e-6 (60%).

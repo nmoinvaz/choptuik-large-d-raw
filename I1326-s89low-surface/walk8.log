@@ -6,3 +6,20 @@ solution 8 D 34: J step +1.2e-04 at J 340, again
 solution 8 D 34: Delta 2.357893851948  M 57 step +4.3e-07  J 380 step +1.2e-07  a 0.03357 step -1.0e-10  cubic -8.3e-06  2440 s
 solution 8 D 31: J step +9.5e-06 at J 420, again
 solution 8 D 31: M step +1.3e-06 at M 57, again
+Traceback (most recent call last):
+  File "C:\Users\nathan\Source\choptuik-1326s89\solver\inner_conv\series_low_a.py", line 379, in <module>
+    sys.exit(walk(os.path.abspath(args[1]), int(args[2]), args[3:], kw["seed"], os.path.abspath(kw["exe"]), kw["above"], float(kw["a"]), float(kw.get("da", 0.002)),
+             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  int(kw.get("M", 49)), int(kw.get("J", 300)), int(kw.get("dJ", 40)), int(kw.get("Jmax", 1000)), float(kw.get("aim", 1e-7)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  int(kw.get("threads", 1)), float(kw.get("free", 3.2)), float(kw.get("slope", 0)), {k: v for k, v in kw.items() if k in ("afit", "also", "atD", "seta", "setJ", "setM")}))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\choptuik-1326s89\solver\inner_conv\series_low_a.py", line 287, in walk
+    print(f"solution {sol} D {D}: Delta {r['Delta']}  M {M + 8} step {Ms:+.1e}  J {J + dJ} step {Ju:+.1e}  a {a_D:g} step {As:+.1e}  cubic {branch:+.1e}  loo {loo:+.1e}  "
+                                                                                                 ^^
+NameError: name 'Ju' is not defined. Did you mean: 'J'?
+exit 1 
+solution 8 D 28: lead at M 33 J 340 a 0.0468: Delta 2.674356, 100 s
+solution 8 D 28: lead at M 33 J 340 a 0.048267: Delta 2.674363, 51 s
+solution 8 D 28: lead at M 33 J 340 a 0.049733: Delta 2.674365, 50 s
+solution 8 D 28: lead at M 33 J 340 a 0.0512: Delta 2.674366, 53 s
