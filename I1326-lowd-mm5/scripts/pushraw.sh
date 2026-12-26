@@ -1,0 +1,15 @@
+# pushraw.sh MESSAGE: copies this task's output into the sparse raw worktree and pushes it as one new commit
+set -e
+cd ~/Source/out-rt3low/raw-lowd; F=I1326-lowd-mm5; A=~/Source/out-lowd; B=~/Source/out-rt3low
+git fetch -q origin main; git checkout -q --detach origin/main
+mkdir -p $F/series/s3/states $F/rt/n9 $F/tests $F/scripts
+cp $A/README_raw.md $F/README.md
+cp $A/s3/walk.jsonl $A/s3/solver.log $F/series/s3/
+for p in $A/s3/states/s3_D[5-9]*.txt; do b=$(basename $p); case $b in s3_D8.8_*|s3_D9.4_*) continue;; esac; [ -e $F/series/s3/states/$b.gz ] || gzip -9 -c $p > $F/series/s3/states/$b.gz; done
+cp $A/*.log $F/tests/; cp $B/tc/*.log $B/t73/*.log $F/tests/ 2>/dev/null || true
+cp $B/n9/*.log $F/rt/n9/; for p in $B/n9/[0-9]*.rts; do cp $p $F/rt/n9/; done
+cp $A/*.sh $A/*.py $B/rtw.sh $B/j[1-9].sh $F/scripts/
+if [ -d $B/rtwalk ]; then rsync -a --exclude 'pre_*' --exclude 'from*' $B/rtwalk $F/rt/; fi
+if find $F -size +90M -print | grep .; then exit 1; fi
+python3 make_index.py > /dev/null; n=$(git diff --numstat -- INDEX.md | awk '{print $1+$2}'); [ "${n:-0}" -le 2 ] || { echo "INDEX.md: $n lines change, not pushed"; exit 1; }
+git add $F INDEX.md; git commit -q -m "$F: $1"; git push -q origin HEAD:main; git log -1 --format='%h %s'; du -sh $F | cut -f1
