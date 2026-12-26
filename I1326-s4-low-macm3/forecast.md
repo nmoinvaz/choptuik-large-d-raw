@@ -49,3 +49,8 @@ F17 (12:54): D 8 M 57 J 3600 from M 49 J 3600: ends about 15:30, Delta = M 49's 
  Scored 15:15: F24: within time (25 min, 43 min of solve); Delta 5.843296289, outside 5.8432935 +- 3e-7: M 49's J shift is +2.8e-7, not M 33's -2.5e-6.
  F28 (15:18): D 7.5 M 33 J 5000 from the cubic seed: within 75 min; Delta 6.30 to 6.32; peak under 2 GB.
  F29 (15:42): D 8 M 49 J 5000 from J 4400: within 75 min; J step from 4400 within +-6e-7; peak under 3 GB.
+ F30 (15:43): D 8 M 57 J 5000 from J 3600: within 3 h; M step 49 to 57 at J 5000 below 2e-7; peak under 4 GB.
+ Scored 16:25: F28: within time (40 min to 16:25 counted from 15:18 is 67 min; 75 allowed), peak 1.2 GB ok, Delta 6.322857 just above 6.30..6.32. F31: D 8 M 33 J 5000: within 40 min at a 0.07; the a 0.072 solve after it within 75 min; the two Deltas agree to 1e-6.
+ F29 scored 16:50: 68 min, within; J step +5.2e-11, within; peak 2.4 GB.
+ F30 scored 17:19: 96 min, within; M step 7.8e-9, within; peak 3.2 GB.
+ F32 (17:19): D 7.5 M 33 J 6300 from J 5600: within 75 min; step from 5600 within +-6e-6. F33: D 7.5 M 49 J 5600: within 2.5 h; Delta 6.3222 to 6.3224; peak under 3 GB.

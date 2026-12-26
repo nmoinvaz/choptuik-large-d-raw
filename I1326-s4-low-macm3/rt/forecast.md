@@ -14,3 +14,4 @@ F16 (12:21): 106-bit map at g320: D 9 done about 17:00, D 8.5 about 18:00, +-1.5
  F27 (15:16): D 8 g320 dd over=16: within 100 min; harmonics 0..10 move more than 1e-8 from K 16 to 32 (refused), or floor above 1e-3.
  F25 scored (15:34): time ok (73 min, slightly over 60); floor 6.8e-6 and constraint 1.5e-4, both above the ranges.
  F26 scored (15:42): floor 2.8e-3 and constraint 6.7e-2 in range; time 72 min, within.
+ F27 not scored: D 8 map stopped on t5's order 15:43.
