@@ -1,0 +1,18 @@
+[   39 s] second pair      lam +0.206976 +1.187382i  dJ 3e-05 dM 1e-09  zeros chi 2.54/2.54/2.54/2.54  J-8 2.54/2.54/2.54/2.54  M-4 2.54/2.54/2.54/2.54  Q 2.54/2.54/2.54/2.54  fixed s 2.00-3.00/2.00-3.00/2.00-3.00 | 2.00-3.00/2.00-3.00/2.00-3.00
+[   39 s] second phi       lam +0.000000 +0.000000i  dJ 1e-04 dM 5e-09  zeros chi 2.00/2.00/2.00/2.00  J-8 2.00/2.00/2.00/2.00  M-4 2.00/2.00/2.00/2.00  Q 2.00/2.00/2.00/2.00  fixed s 2.00/2.00/2.00 | 2.00/2.00/2.00
+[   39 s] second constant  lam -0.000000 +4.199926i  dJ 0e+00 dM 0e+00  zeros chi 0.00/0.00/0.00/0.00  J-8 0.00/0.00/0.00/0.00  M-4 0.00/0.00/0.00/0.00  Q 0.00/0.00/0.00/0.00  fixed s 0.00/0.00/0.00 | 0.00/0.00/0.00
+[   40 s] second t_shift   lam -1.000000 -0.000000i  dJ 4e-04 dM 2e-08  zeros chi 2.00/2.00/2.00/2.00  J-8 2.00/2.00/2.00/2.00  M-4 2.00/2.00/2.00/2.00  Q 2.00/2.00/2.00/2.00  fixed s 2.00/2.00/2.00 | 2.00/2.00/2.00
+  [ok] solution 2: phi (lam = 0) found, 2 zeros per echo at the center (['2.00/2.00/2.00/2.00'])
+  [ok] solution 2: the constant (Im = omega) found with 0 zeros 
+  [ok] solution 2: the rate -1 found 
+Traceback (most recent call last):
+  File "/home/sprite/wmodeheat/solver/inner_conv/mode_zeros.py", line 264, in <module>
+    elif pos[0] == "table": sys.exit(table())
+                                     ~~~~~^^
+  File "/home/sprite/wmodeheat/solver/inner_conv/mode_zeros.py", line 205, in table
+    write(rows, kw["csv"]); bad = verify(rows)
+                                  ~~~~~~^^^^^^
+  File "/home/sprite/wmodeheat/solver/inner_conv/mode_zeros.py", line 186, in verify
+    f"(largest distance {max([min(near(g, s) for g in got) for s in sph] or [0]):.1e}; table has {len(got)})")
+                              ~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() iterable argument is empty
