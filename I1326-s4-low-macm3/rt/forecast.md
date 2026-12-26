@@ -6,3 +6,4 @@ F16 (12:21): 106-bit map at g320: D 9 done about 17:00, D 8.5 about 18:00, +-1.5
  F18 (13:27): D 9 and D 8.5 g320 dd maps with 8 t-points per grid angle: each ends within 60 min; D 9 floor 1e-8..1e-6 (was 3.0e-5), D 8.5 passes its checks (was FAIL, floor 6.3e-2).
  F19 (13:59): D 10 and D 12 g320 dd starts with the settled converter: each within 60 min; floors D 10 1e-8..5e-7, D 12 below 1e-7; both exit 0 with |C/factor| below 3e-5.
  F20 (14:09): D 11 g320 dd start: ends within 45 min, floor 1e-8..3e-7, exit 0, |C/factor| below 1e-5. F18 scored: D 9 floor 7.6e-7 (in range), 36 min; D 8.5 FAIL, floor 2.8e-3 (wrong).
+ F21 (14:25): D 8.5 line at K 32: within 45 min; K 16 to 32 moves 1e-8..1e-4 (K alone does not fix it).
