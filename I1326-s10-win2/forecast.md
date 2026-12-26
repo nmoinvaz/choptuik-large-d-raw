@@ -35,3 +35,10 @@ Forecast: about 22 points, 60 to 300 s each, done in 60 to 100 min; every miss b
 
 ## F8: low-D nodes with the a step at M 33 (2026-12-26 07:41)
 Forecast: D 96.5449, 78.3027, 67.2623, 74, 100 done by about 11:30 UTC; D 57.1163 and 56 by about 11:30 UTC.
+Score F8 (07:57): superseded. t5 gave a double-double build; it met the stored D 96.54 value to 8e-25 in 65 s against 895 s. All jobs moved to it.
+
+## F9: everything left of solution 10, and the walk of 11, with ladder_newton_dd (2026-12-26 07:57)
+Forecast: the low nodes of 10 done by 09:00 UTC, walk 11 to D 56 by 08:30 UTC.
+
+## F10: M and J ladder of solution 10 at D 56 with ladder_newton_dd (2026-12-26 08:26)
+Forecast: at J 350, M 57 to 65 moves Delta by 5e-8 and 65 to 73 by 2e-9; J 350 to 400 by below 1e-9; 20 to 30 min.

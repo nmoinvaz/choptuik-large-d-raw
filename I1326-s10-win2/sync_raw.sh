@@ -20,5 +20,5 @@ $PY -B make_index.py >/dev/null
 git add I1326-s10-win2 INDEX.md
 git diff --cached --quiet || git commit -q -m "I1326-s10-win2: $1"
 git pull -q --rebase origin main || { $PY -B make_index.py && git add INDEX.md && GIT_EDITOR=true git rebase --continue; }
-git push -q origin HEAD:main
+git push -q origin HEAD:main 2>/dev/null || { git pull -q --rebase origin main && git push -q origin HEAD:main; }
 git log --oneline -1; du -sh $F
