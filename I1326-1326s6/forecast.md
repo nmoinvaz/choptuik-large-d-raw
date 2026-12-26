@@ -40,3 +40,8 @@ Scores (01:45 UTC 26 Dec):
 - D 63 node 0.8: not scored as forecast. The first step left Delta unchanged, then the solve could not form ds/dt (gain 2e33).
 - D 120 on 48 points: Delta 1.4557170125, 8.9e-7 from the 32-point value, hit. Time about 3 h, at the top of the range.
 - Grid rows below D 58: forecast "64 points soon". Not run. 48-point comparisons there differ by 1.2e-3 to 1.3e-3.
+
+Scores at the end (03:27 UTC 26 Dec):
+- The grid rows: forecast and errors assumed 32 points good to about their 48-point differences. Against the center series,
+  D 40 is off by 6.0e-3 where the rows' own checks said 1.3e-3, and D 92 by 1.0e-5 where they said 8.9e-7. A miss.
+- The batches with 11 free harmonics, the re-tie solves and the series checks ran without a written forecast.
