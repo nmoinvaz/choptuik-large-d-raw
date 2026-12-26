@@ -43,3 +43,6 @@ F15: converter floor at D 8.5 changes with the series' J and the lapse top (seri
 
 F17 (12:54): D 8 M 57 J 3600 from M 49 J 3600: ends about 15:30, Delta = M 49's (5.843296011) -3e-6..+3e-6.
  Scored 14:27: F14: M step +1.4e-9 (wrong sign; passes as said). F17: ended 14:16 (early), M 57 - M 49 = +5.4e-8 (in range).
+ F23 (14:31): D 8 M 33 J 4400 from J 4000: within 35 min; J step -8.6e-7 +- 1e-7, Delta = 5.843728290 +- 1e-7.
+ F24 (14:31): D 8 M 49 J 4400 from M 49 J 3600: within 2.2 h; Delta = 5.843293500 +- 3e-7 (M 33's J shift from 3600, -2.51e-6, added).
+ Scored 14:51: F23: 20 min; J step +3.5e-7 (wrong sign and size), Delta 5.843729504 (outside). F24's Delta, revised before its result with M 33's J shift -1.30e-6: 5.8432947.
