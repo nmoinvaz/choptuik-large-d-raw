@@ -71,3 +71,31 @@ Centre defect in H (J0 90): M 73 2.1e-15, M 85 2.6e-15, against the 1.8e-14 the 
 
 Time 50 +- 10 min (Mats 45 min, two weights 2 to 3 min each). Result: J0 90: d 0.724 +- 0.002, Z (max) 0.85 +- 0.01, test closes with margin 2.7.
 J0 45: a_dag 1e8 +- 0.5 decades, bN 0.55 +- 0.05, bQ at k 77: 20 (from the a_dag of J0 90; D1 at J0 45 needs k about 95), so b 20 and the test FAILS at J0 45 with this M2.
+
+## F6 score (19:00 UTC)
+
+Two-weight run on one build (M 33, M2 109, Lm 123), 18:21 to 18:56: J0 90 closes (d 0.7241, b 1.465, b c 0.1036 < 0.2759, Z 0.8466, needed defect 1.73e-14, 9.98e-15 with sqrt 3, centre 2.08e-15). Forecast d 0.724 +- 0.002, Z 0.85 +- 0.01, margin 2.7: all inside (margin 2.66).
+J0 45 FAILS at M2 109 (forecast: fails): a_dag 6.52e7 (forecast 1e8 +- 0.5 decade: inside), bN 0.542 (inside), bQ 15.0 (forecast 20: inside), b c 1.06 > 0.270.
+Scan with the measured a, bN, c, d_N, D2, dH (t_scan_m2.py): J0 90 closes from M2 109 (Z 0.85) and has Z 0.774 from M2 121; J0 45 closes from M2 115 (Z 0.944, needed defect 3.5e-15, below the centre's 4.2e-15, so not with margin) and has Z 0.78 from M2 127.
+
+## F7, 19:02 UTC: M 33, M2 127, Lm 141, J0 90 and 45 (d2 0.16192, 0.16301 from nu1 109, an upper bound since D2 falls with nu1)
+
+Time 75 +- 20 min (Mats 2726 s at M2 109 scales with nc and rows: x1.35), memory 4.5 +- 1 GB.
+Result: d_N 0.3524 and 0.3517 to 6 digits (same as at M2 109), b 0.545 / 0.551, Z 0.774 / 0.780, closes at both weights; needed defect with sqrt 3: 2.2e-14 (J0 90) and 3.1e-14 (J0 45), against the centre's 2.1e-15 and 4.2e-15.
+
+## F8, 19:05 UTC: the block alone with weight 1 (s 0), M 33, M2 35, Lm 49: a_dag in l2 and the l1 column-sum norm of X' (the sum norm's a_dag)
+
+Time 3 +- 2 min. Result: a_dag (l2, weight 1) 8.9e7 +- 0.3 decade (the weight at J0 90 is 1 to 7 over the block); l1 a_dag 1e8 to 5e8 (F4 quoted 1.75e8 in l1).
+
+## F9, 19:07 UTC: rho sensitivity, r 0.035, 0.045 and 0.050 (r 0.04 is the base), block alone (M 33, M2 35, Lm 75), J0 90 and 45, with D1 and Lemma C at M2 109
+
+Time 4 +- 2 min each. Result: a_dag falls with r (the note: x47 from r 0.040 to 0.045 at D 60); at D 100 I forecast a_dag 3e7 +- 1 decade at r 0.045 and 1e7 +- 1 decade at 0.05, b_N and c rise (0.8, 0.1), dH rises 0.61 -> 0.68 +- 0.05 -> 0.80 +- 0.1, and Op_sigma (so bQ) goes inf at a smaller sigma: bQ at k 77 changes by a factor of 3 +- 2 decades at most; verdict: r 0.045 closes with a smaller margin, r 0.05 fails (b c above 0.2 from c and b_N).
+
+## F9 score (19:40 UTC)
+
+rho sweep, block alone (M 33, M2 35), J0 90: a_dag 1.77e9 (r 0.035), 8.9e7 (0.040), 9.8e6 (0.045), 1.75e6 (0.050): falls 1000x over the range (forecast 3e7 and 1e7 at 0.045/0.05: a_dag at 0.045 is 3x smaller than forecast, at 0.05 5x smaller: inside a decade). bN 0.65, 0.545, 0.470, 0.414 (forecast: rises: WRONG, it falls with r), c 0.059, 0.071, 0.084, 0.103 (rises: right), dH 0.663, 0.611, 0.577, 0.563 (forecast: rises, WRONG: it falls with r, since the floor is alpha sup|c|^2/r).
+bQ at M2 109 (k 77), J0 90: 0.28 (r 0.035), 1.36 (0.04), 243 (0.045), 1.2e5 (0.05): the strip sigma where Op_sigma stays finite shrinks with r. Verdict forecast "r 0.045 closes with a smaller margin, r 0.05 fails" holds only through bQ at this M2: both close with a larger M2.
+
+## F7 score (19:58 UTC)
+
+Run took 15 min once Mats finished (unit 19:02 to 19:56 = 54 min wall; forecast 75 +- 20: faster by 21 min, inside the band's edge); t_mats 3221 s. d_N 0.352399200131816 and 0.3517439595795029: identical to 15 digits with M2 109 (hit). b 0.5447 / 0.5508 (forecast 0.545 / 0.551, hit). Z 0.7739 / 0.7802 (forecast 0.774 / 0.780, hit). Needed defect with sqrt 3: 2.17e-14 / 3.15e-14 (forecast 2.2e-14 / 3.1e-14). With the review's 1.22: 3.08e-14 / 4.47e-14. Closes at both weights. D2 and dH were not recomputed at M2 127: D2 is the M2 109 value (an upper bound, it falls with nu1), dH does not depend on M2.
