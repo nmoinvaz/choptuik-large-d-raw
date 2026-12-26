@@ -928,7 +928,7 @@ int main(int argc, char** argv) {
                 if (!(H && k == J && j < 2)) res = std::max(res, fabs(dbl(R2[k][j])) / (1 + 2 * k));
             }
         printf("solved to |R| %.2e\n", res);
-        rc = !(res < (DD ? 1e-12 : 1e-20) * (H ? size : 1.0));
+        rc = !(res < (getenv("LADDER_RES") ? atof(getenv("LADDER_RES")) : DD ? 1e-12 : 1e-20) * (H ? size : 1.0));
     }
     if (rc) {
         puts("no convergence, nothing written");
