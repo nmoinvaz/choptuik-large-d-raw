@@ -1,0 +1,425 @@
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:94:18: error: linarith failed to find a contradiction
+case left
+r h : ℝ → ℝ
+v0 ε L R : ℝ
+hε : 0 < ε
+hL : 0 ≤ L
+hR : 0 ≤ R
+hv0 : 0 < v0
+hd : ∀ w ∈ Ioo 0 v0, HasDerivAt r (r w * h w) w
+hh : ∀ w ∈ Ioo 0 v0, |h w| ≤ L * w ^ (ε - 1)
+hr : ∀ w ∈ Ioo 0 v0, |r w| ≤ R
+A : ℝ := L * R / ε
+hA : A = L * R / ε
+hA0 : 0 ≤ A
+hWd : ∀ w ∈ Ioo 0 v0, HasDerivAt (fun w => A * w ^ ε) (L * R * w ^ (ε - 1)) w
+hpow : ∀ w ∈ Ioo 0 v0, 0 ≤ L * R * w ^ (ε - 1)
+hbd : ∀ w ∈ Ioo 0 v0, |r w * h w| ≤ L * R * w ^ (ε - 1)
+hmono : MonotoneOn (fun w => r w + A * w ^ ε) (Ioo 0 v0)
+hanti : AntitoneOn (fun w => r w - A * w ^ ε) (Ioo 0 v0)
+hbdd : BddBelow ((fun w => r w + A * w ^ ε) '' Ioo 0 v0)
+hlin : Tendsto (fun w => A * w ^ ε) (𝓝[>] 0) (𝓝 0)
+w : ℝ
+hw : w ∈ Ioo 0 v0
+C : ℝ := sInf ((fun w => r w + A * w ^ ε) '' Ioo 0 v0)
+hlim : Tendsto (fun w => r w + A * w ^ ε) (𝓝[>] 0) (𝓝 C)
+hrlim : Tendsto r (𝓝[>] 0) (𝓝 C)
+hC : C = sInf ((fun w => r w + A * w ^ ε) '' Ioo 0 v0)
+e1 : ∀ᶠ (w' : ℝ) in 𝓝[>] 0, r w' + A * w' ^ ε ≤ r w + A * w ^ ε ∧ r w - A * w ^ ε ≤ r w' - A * w' ^ ε
+hup : Tendsto (fun w' => r w + A * w ^ ε - A * w' ^ ε) (𝓝[>] 0) (𝓝 (r w + A * w ^ ε - 0))
+hlo : Tendsto (fun w' => r w - A * w ^ ε + A * w' ^ ε) (𝓝[>] 0) (𝓝 (r w - A * w ^ ε + 0))
+c1 : C ≤ r w + A * w ^ ε - 0
+c2 : r w - A * w ^ ε + 0 ≤ C
+a✝ : r w - C < -(L * R * w ^ ε)
+⊢ False
+failed
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:94:18: error: linarith failed to find a contradiction
+case right
+r h : ℝ → ℝ
+v0 ε L R : ℝ
+hε : 0 < ε
+hL : 0 ≤ L
+hR : 0 ≤ R
+hv0 : 0 < v0
+hd : ∀ w ∈ Ioo 0 v0, HasDerivAt r (r w * h w) w
+hh : ∀ w ∈ Ioo 0 v0, |h w| ≤ L * w ^ (ε - 1)
+hr : ∀ w ∈ Ioo 0 v0, |r w| ≤ R
+A : ℝ := L * R / ε
+hA : A = L * R / ε
+hA0 : 0 ≤ A
+hWd : ∀ w ∈ Ioo 0 v0, HasDerivAt (fun w => A * w ^ ε) (L * R * w ^ (ε - 1)) w
+hpow : ∀ w ∈ Ioo 0 v0, 0 ≤ L * R * w ^ (ε - 1)
+hbd : ∀ w ∈ Ioo 0 v0, |r w * h w| ≤ L * R * w ^ (ε - 1)
+hmono : MonotoneOn (fun w => r w + A * w ^ ε) (Ioo 0 v0)
+hanti : AntitoneOn (fun w => r w - A * w ^ ε) (Ioo 0 v0)
+hbdd : BddBelow ((fun w => r w + A * w ^ ε) '' Ioo 0 v0)
+hlin : Tendsto (fun w => A * w ^ ε) (𝓝[>] 0) (𝓝 0)
+w : ℝ
+hw : w ∈ Ioo 0 v0
+C : ℝ := sInf ((fun w => r w + A * w ^ ε) '' Ioo 0 v0)
+hlim : Tendsto (fun w => r w + A * w ^ ε) (𝓝[>] 0) (𝓝 C)
+hrlim : Tendsto r (𝓝[>] 0) (𝓝 C)
+hC : C = sInf ((fun w => r w + A * w ^ ε) '' Ioo 0 v0)
+e1 : ∀ᶠ (w' : ℝ) in 𝓝[>] 0, r w' + A * w' ^ ε ≤ r w + A * w ^ ε ∧ r w - A * w ^ ε ≤ r w' - A * w' ^ ε
+hup : Tendsto (fun w' => r w + A * w ^ ε - A * w' ^ ε) (𝓝[>] 0) (𝓝 (r w + A * w ^ ε - 0))
+hlo : Tendsto (fun w' => r w - A * w ^ ε + A * w' ^ ε) (𝓝[>] 0) (𝓝 (r w - A * w ^ ε + 0))
+c1 : C ≤ r w + A * w ^ ε - 0
+c2 : r w - A * w ^ ε + 0 ≤ C
+a✝ : L * R * w ^ ε < r w - C
+⊢ False
+failed
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:183:2: error: Type mismatch
+  this
+has type
+  ψ w ^ 2 ≤ T0 * w ^ (1 + ε)
+but is expected to have type
+  ψ w ^ 2 ≤ max (ψ w1 ^ 2 / w1 ^ (2 + ε)) (Y ^ 2) * w ^ (1 + ε)
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:192:81: error: unsolved goals
+κ N w : ℝ
+ψ0 ψ0' ψ ψ' : ℝ → ℝ
+hwp : 0 < w
+h0 : HasDerivAt ψ0 (ψ0' w) w
+e0 : (w * (w + 2) + κ * (w + ψ0 w) ^ 2) * ψ0' w = 2 * N * ((1 + w) * ψ0 w - w)
+h1 : HasDerivAt ψ (ψ' w) w
+e1 : (w * (w + 2) + κ * (w + ψ w) ^ 2) * ψ' w = 2 * N * ((1 + w) * ψ w - w)
+hD1 : 0 < w * (w + 2) + κ * (w + ψ w) ^ 2
+hz' : HasDerivAt (ψ - ψ0) (ψ' w - ψ0' w) w
+hp : HasDerivAt (fun x => x ^ N) (N * w ^ (N - 1)) w
+hA : 0 < w ^ N
+hq : HasDerivAt ((ψ - ψ0) / fun x => x ^ N) (((ψ' w - ψ0' w) * w ^ N - (ψ - ψ0) w * (N * w ^ (N - 1))) / (w ^ N) ^ 2) w
+key :
+  (w * (w + 2) + κ * (w + ψ w) ^ 2) * (ψ' w - ψ0' w) =
+    (ψ w - ψ0 w) * (2 * N * (1 + w) - κ * (2 * (w + ψ0 w) + (ψ w - ψ0 w)) * ψ0' w)
+hsum : w + ψ0 w + (ψ w - ψ0 w) = w + ψ w
+hzp :
+  ψ' w - ψ0' w =
+    (ψ w - ψ0 w) *
+      ((2 * N * (1 + w) - κ * (2 * (w + ψ0 w) + (ψ w - ψ0 w)) * ψ0' w) /
+        (w * (w + 2) + κ * (w + ψ0 w + (ψ w - ψ0 w)) ^ 2))
+hpow : w ^ (N - 1) = w ^ N / w
+⊢ (ψ w - ψ0 w) * 2 *
+      (w * (2 * N * (1 + w) - κ * (2 * (w + ψ0 w) + (ψ w - ψ0 w)) * ψ0' w) /
+          (w * (w + 2) + κ * (w + ψ0 w + (ψ w - ψ0 w)) ^ 2) -
+        N) =
+    (ψ w - ψ0 w) *
+      (2 * w * (2 * N * (1 + w) - κ * (2 * (w + ψ0 w) + (ψ w - ψ0 w)) * ψ0' w) /
+          (w * (w + 2) + κ * (w + ψ0 w + (ψ w - ψ0 w)) ^ 2) -
+        N)
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:273:2: error: Type mismatch
+  pow_bound hκ0 hN0 hwp (LE.le.trans (LT.lt.le hw.right) hw21) hε1
+    (le_of_lt
+      (mul_pos
+        (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl (Nat.ble 1 2)))
+        hB0))
+    (le_of_lt
+      (mul_pos
+        (lt_trans
+          (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+            (Eq.refl (Nat.ble 1 1)))
+          hN1)
+        (add_pos'
+          (mul_pos
+            (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+              (Eq.refl (Nat.ble 1 2)))
+            (mul_pos
+              (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+                (Eq.refl (Nat.ble 1 2)))
+              hB0))
+          (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+            (Eq.refl (Nat.ble 1 1))))))
+    (le_of_lt
+      (Right.add_pos_of_nonneg_of_pos
+        (mul_nonneg
+          (le_of_lt
+            (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+              (Eq.refl (Nat.ble 1 2))))
+          (abs_nonneg T))
+        (mul_pos
+          (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+            (Eq.refl (Nat.ble 1 2)))
+          (pow_pos
+            (mul_pos
+              (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+                (Eq.refl (Nat.ble 1 2)))
+              hB0)
+            2))))
+    hu0 (hzz w hw) hp
+has type
+  |(2 * N * (1 + w) -
+            (2 * N / n - 1) * (2 * (w + ev (ser (echoA n N)) w) + (1 - χ (1 + w) - ev (ser (echoA n N)) w)) *
+              ev (d⁄dX (ser (echoA n N))) w) /
+          (w * (w + 2) +
+            (2 * N / n - 1) * (w + ev (ser (echoA n N)) w + (1 - χ (1 + w) - ev (ser (echoA n N)) w)) ^ 2) -
+        N / w| ≤
+    ((N + 2 * N * (2 * N / n - 1) * (1 + 2 * slowB N) ^ 2 +
+            (2 * N / n - 1) * (N * (2 * (2 * slowB N) + 1)) * (2 * (1 + 2 * slowB N) + 1 / 2)) /
+          2 +
+        (2 * N * (2 * N / n - 1) + (2 * N / n - 1) * (N * (2 * (2 * slowB N) + 1)) / 2) / 2 *
+          (2 * |T| + 2 * (2 * slowB N) ^ 2)) *
+      w ^ ((n - 1) / (2 * (n + 1)) - 1)
+but is expected to have type
+  |(2 * N * (1 + w) -
+            (2 * N / n - 1) * (2 * (w + ev (ser (echoA n N)) w) + (1 - χ (1 + w) - ev (ser (echoA n N)) w)) *
+              ev (d⁄dX (ser (echoA n N))) w) /
+          (w * (w + 2) +
+            (2 * N / n - 1) * (w + ev (ser (echoA n N)) w + (1 - χ (1 + w) - ev (ser (echoA n N)) w)) ^ 2) -
+        N / w| ≤
+    Lf n N T * w ^ ((n - 1) / (2 * (n + 1)))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:285:47: error: unsolved goals
+n N b T wa c w2 : ℝ
+χ : ℝ → ℝ
+hn : 1 < n
+hN : n / 2 < N
+hN1 : 1 < N
+hc : 0 < c
+hden : ∀ (j : ℕ), 2 ≤ j → c * ↑j ≤ |N - ↑j|
+hode : ∀ y ∈ Ioc 1 b, HasDerivWithinAt χ (fld (2 * N / n - 1) N y (χ y)) (Ioc 1 b) y
+hcone : ∀ y ∈ Ioc 1 b, 0 < χ y ∧ y * χ y < 1 ∧ 0 < gg y (χ y)
+hT : ∀ w ∈ Ioc 0 wa, (1 - χ (1 + w)) ^ 2 ≤ T * w ^ (1 + (n - 1) / (2 * (n + 1)))
+hw2 : 0 < w2
+hw2a : w2 ≤ wa
+hw2b : w2 ≤ b - 1
+hw2ρ : w2 ≤ slowRho n N c / 2
+hw21 : w2 ≤ 1
+hN0 : 0 < N
+hn0 : 0 < n
+hκ0 : 0 ≤ 2 * N / n - 1
+hκ' : kap n N = 2 * N / n - 1
+hρ0 : 0 < slowRho n N c
+hε0 : 0 < (n - 1) / (2 * (n + 1))
+hε1 : (n - 1) / (2 * (n + 1)) ≤ 1
+hB0 : 0 < slowB N
+hΨd : ∀ w ∈ Ioo 0 w2, HasDerivAt (fun w => 1 - χ (1 + w)) (-fld (2 * N / n - 1) N (1 + w) (χ (1 + w))) w
+hΨe :
+  ∀ w ∈ Ioo 0 w2,
+    (w * (w + 2) + (2 * N / n - 1) * (w + (1 - χ (1 + w))) ^ 2) * -fld (2 * N / n - 1) N (1 + w) (χ (1 + w)) =
+      2 * N * ((1 + w) * (1 - χ (1 + w)) - w)
+hΨpos : ∀ w ∈ Ioo 0 w2, 0 < 1 - χ (1 + w)
+hcurve0 :
+  ∀ w ∈ Ioo 0 w2,
+    HasDerivAt (ev (ser (echoA n N))) (ev (d⁄dX (ser (echoA n N))) w) w ∧
+      (w * (w + 2) + kap n N * (w + ev (ser (echoA n N)) w) ^ 2) * ev (d⁄dX (ser (echoA n N))) w =
+        2 * N * ((1 + w) * ev (ser (echoA n N)) w - w)
+hbd :
+  ∀ w ∈ Ioo 0 w2,
+    |(2 * N * (1 + w) -
+              (2 * N / n - 1) * (2 * (w + ev (ser (echoA n N)) w) + (1 - χ (1 + w) - ev (ser (echoA n N)) w)) *
+                ev (d⁄dX (ser (echoA n N))) w) /
+            (w * (w + 2) +
+              (2 * N / n - 1) * (w + ev (ser (echoA n N)) w + (1 - χ (1 + w) - ev (ser (echoA n N)) w)) ^ 2) -
+          N / w| ≤
+      Lf n N T * w ^ ((n - 1) / (2 * (n + 1)) - 1)
+C : ℝ
+hC2 : Tendsto (fun w => (1 - χ (1 + w) - ev (ser (echoA n N)) w) / w ^ N) (𝓝[>] 0) (𝓝 C)
+hD : ∀ w ∈ Ioo 0 w2, 0 < w * (w + 2) + (2 * N / n - 1) * (w + (1 - χ (1 + w))) ^ 2
+hrd :
+  ∀ w ∈ Ioo 0 w2,
+    HasDerivAt (rr n N χ)
+      (rr n N χ w *
+        ((2 * N * (1 + w) -
+              (2 * N / n - 1) * (2 * (w + ev (ser (echoA n N)) w) + (1 - χ (1 + w) - ev (ser (echoA n N)) w)) *
+                ev (d⁄dX (ser (echoA n N))) w) /
+            (w * (w + 2) +
+              (2 * N / n - 1) * (w + ev (ser (echoA n N)) w + (1 - χ (1 + w) - ev (ser (echoA n N)) w)) ^ 2) -
+          N / w))
+      w
+v : ℝ
+hv : v ∈ Ioo 0 w2
+w : ℝ
+hw : w ∈ Ioo 0 v
+Λ : ℝ := Lf n N T / ((n - 1) / (2 * (n + 1)))
+hC1 :
+  ∀ v ∈ Ioo 0 w2,
+    ∀ w ∈ Ioo 0 v,
+      ((1 - χ (1 + v) - ev (ser (echoA n N)) v) / v ^ N) ^ 2 *
+            Real.exp (-(2 * (Λ * (v ^ ((n - 1) / (2 * (n + 1))) - w ^ ((n - 1) / (2 * (n + 1))))))) ≤
+          ((1 - χ (1 + w) - ev (ser (echoA n N)) w) / w ^ N) ^ 2 ∧
+        ((1 - χ (1 + w) - ev (ser (echoA n N)) w) / w ^ N) ^ 2 ≤
+          ((1 - χ (1 + v) - ev (ser (echoA n N)) v) / v ^ N) ^ 2 *
+            Real.exp (2 * (Λ * (v ^ ((n - 1) / (2 * (n + 1))) - w ^ ((n - 1) / (2 * (n + 1))))))
+hΛ : Λ = Lf n N T / ((n - 1) / (2 * (n + 1)))
+hL0 : 0 ≤ Lf n N T
+hΛ0 : 0 ≤ Λ
+R : ℝ := |rr n N χ v| * Real.exp (Λ * v ^ ((n - 1) / (2 * (n + 1))))
+hR : R = |rr n N χ v| * Real.exp (Λ * v ^ ((n - 1) / (2 * (n + 1))))
+hR0 : 0 ≤ R
+hvw : ∀ w' ∈ Ioo 0 v, |rr n N χ w'| ≤ R
+hvsub : ∀ w' ∈ Ioo 0 v, w' ∈ Ioo 0 w2
+C' : ℝ
+hC'1 : Tendsto (rr n N χ) (𝓝[>] 0) (𝓝 C')
+hC'2 : ∀ w ∈ Ioo 0 v, |rr n N χ w - C'| ≤ Lf n N T * R / ((n - 1) / (2 * (n + 1))) * w ^ ((n - 1) / (2 * (n + 1)))
+hCC : C' = C
+⊢ Lf n N T * R * (n * (2 + n * 2)⁻¹ - (2 + n * 2)⁻¹)⁻¹ * w ^ (n * (2 + n * 2)⁻¹ - (2 + n * 2)⁻¹) =
+    Lf n N T * R * (n * (2 + n * 2)⁻¹ - (2 + n * 2)⁻¹)⁻¹ * w ^ (n * (2 + n * 2)⁻¹ * (1 / 2) + (2 + n * 2)⁻¹ * (-1 / 2))
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:366:28: error: linarith failed to find a contradiction
+n N b w1 : ℝ
+χ : ℝ → ℝ
+hn : 1 < n
+hN : 0 < N
+hw1 : 0 < w1
+hw11 : w1 ≤ 1
+hw1b : w1 ≤ b
+hcone : ∀ y ∈ Ioc 1 b, 0 < χ y ∧ y * χ y < 1 ∧ 0 < gg y (χ y)
+hn0 : 0 < n
+κ : ℝ := 2 * N / n - 1
+hκ0 : 0 ≤ κ
+hs :
+  ∀ w ∈ Ioc 0 w1,
+    (1 + (n - 1) / (2 * (n + 1))) * ((1 + κ) * w + 2 * κ * √(2 * w)) ≤ 2 * N * (2 * n + 1) * (n - 1) / (2 * n * (n + 1))
+hf : ∀ y ∈ Ioc 1 b, HasDerivWithinAt χ (fld κ N y (χ y)) (Ioc 1 b) y
+hκdef : κ = 2 * N / n - 1
+w : ℝ
+hw : w ∈ Ioc 0 w1
+a✝ : b < 1 + w
+⊢ False
+failed
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:426:48: error: linarith failed to find a contradiction
+n N y₁ χ₁ : ℝ
+hn : 1 < n
+hN : 0 < N
+hy : 1 < y₁
+h0 : 0 < χ₁
+h1 : y₁ * χ₁ < 1
+hg : 0 < gg y₁ χ₁
+hN0 : 0 < N
+a✝ : 2 * N < 1 * n
+⊢ False
+failed
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:444:17: error: Application type mismatch: The argument
+  h2a
+has type
+  2 * a ^ 2 = 1 - n / (2 * N)
+but is expected to have type
+  2 * a ^ 2 = 1 - n / (2 * (N + 1))
+in the application
+  And.intro h2a
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:444:41: error: Application type mismatch: The argument
+  hode
+has type
+  ∀ y ∈ Ioc 1 (yc n a x₁), HasDerivWithinAt χ (fld (2 * N / n - 1) N y (χ y)) (Ioc 1 (yc n a x₁)) y
+but is expected to have type
+  ∀ y ∈ Ioc 1 (yc n a x₁), HasDerivWithinAt χ (fld (2 * (N + 1) / n - 1) (N + 1) y (χ y)) (Ioc 1 (yc n a x₁)) y
+in the application
+  And.intro hode
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:479:77: error: Application type mismatch: The argument
+  hx
+has type
+  x₁ ≤ x₂
+but is expected to have type
+  x₂ ≤ x₁
+in the application
+  ⟨hx₂0, hx⟩
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:480:58: error: Application type mismatch: The argument
+  hx
+has type
+  x₁ ≤ x₂
+but is expected to have type
+  x₂ ≤ x₁
+in the application
+  ⟨le_rfl, hx⟩
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:546:47: error: Application type mismatch: The argument
+  hx
+has type
+  x₁ ≤ x₂
+but is expected to have type
+  x₂ ≤ x₁
+in the application
+  And.intro hx
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:583:121: error: unsolved goals
+case hbc
+n Nlo Nhi N wd0 wd b : ℝ
+χ : ℝ → ℝ
+hn : 1 < n
+hN : N ≤ Nlo
+hN' : N ≤ Nhi
+hNn : n / 2 < N
+hsm :
+  ∀ w ∈ Ioc 0 wd0,
+    (1 + (n - 1) / (2 * (n + 1))) * ((1 + (2 * Nhi / n - 1)) * w + 2 * (2 * Nhi / n - 1) * √(2 * w)) ≤
+      2 * Nlo * (2 * n + 1) * (n - 1) / (2 * n * (n + 1))
+hwd : 0 < wd
+hwd0 : wd ≤ wd0
+hwd1 : wd ≤ 1
+hwb : wd ≤ b - 1
+hd : ∀ y ∈ Ioc 1 b, HasDerivWithinAt χ (fld (2 * N / n - 1) N y (χ y)) (Ioc 1 b) y
+hcone : ∀ y ∈ Ioc 1 b, 0 < χ y ∧ y * χ y < 1 ∧ 0 < gg y (χ y)
+hn0 : 0 < n
+hN0' : 0 < N
+hκ0 : 0 ≤ 2 * N / n - 1
+w : ℝ
+hw : w ∈ Ioc 0 wd
+h0 :
+  (1 + (n - 1) / (2 * (n + 1))) * ((1 + (2 * Nhi / n - 1)) * w + 2 * (2 * Nhi / n - 1) * √(2 * w)) ≤
+    2 * Nlo * (2 * n + 1) * (n - 1) / (2 * n * (n + 1))
+hκle : 2 * N / n - 1 ≤ 2 * Nhi / n - 1
+h1 :
+  (1 + (2 * N / n - 1)) * w + 2 * (2 * N / n - 1) * √(2 * w) ≤
+    (1 + (2 * Nhi / n - 1)) * w + 2 * (2 * Nhi / n - 1) * √(2 * w)
+hn1 : 0 < n - 1
+⊢ Nlo ≤ N
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:619:52: error: Type mismatch: After simplification, term
+  hδ2
+ has type
+  0 < δ2
+but is expected to have type
+  dist ?m.526 N₀ < δ2
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:635:25: error: Application type mismatch: The argument
+  hχ
+has type
+  ValidCenter n N (aof n N) x₁ χ ∧ ∀ y ∈ Ioc 1 (yc n (aof n N) x₁), 0 < gg y (χ y)
+but is expected to have type
+  ValidCenter n (N + 1) (aof n N) x₁ χ ∧ ∀ y ∈ Ioc 1 (yc n (aof n N) x₁), 0 < gg y (χ y)
+in the application
+  Exists.intro χ hχ
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:639:41: error: Application type mismatch: The argument
+  hint
+has type
+  ∀ (k : ℕ), N ≠ ↑k + 1000
+but is expected to have type
+  ∀ (k : ℕ), N ≠ ↑k
+in the application
+  exists_gap hN1 hint
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:667:49: error: Application type mismatch: The argument
+  hint
+has type
+  ∀ (k : ℕ), N ≠ ↑k + 1000
+but is expected to have type
+  ∀ (k : ℕ), N ≠ ↑k
+in the application
+  limit_exists_valid hn hN hN1 hint
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:695:2: error: Type mismatch
+  Classical.choose_spec h
+has type
+  CenterConstProp n N (Classical.choose h)
+but is expected to have type
+  CenterConstProp n N (Classical.choose h + 1)
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:700:125: error: linarith failed to find a contradiction
+n N₀ T : ℝ
+hN1 : 0 < N₀
+h : N₀ - 1 = 0
+⊢ False
+failed
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:710:2: error: Type mismatch
+  ContinuousAt.comp (Continuous.continuousAt Real.continuous_sqrt) ?m.85
+has type
+  ContinuousAt ((fun x => √x) ∘ fun N => (2 * N - n) / (4 * N)) ?m.83
+but is expected to have type
+  ContinuousAt (fun N => √((2 * N - n) / (4 * N)) / (N - N₀)) N₀
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:722:109: error: Application type mismatch: The argument
+  hint
+has type
+  ∀ (k : ℕ), N₀ ≠ ↑k + 1000
+but is expected to have type
+  ∀ (k : ℕ), N₀ ≠ ↑k
+in the application
+  EchoFreeSlowCont.slow_unif hN1 hint
+/home/sprite/outleannode/run/MustFail_leannode_2.lean:847:31: error: mod_cast has type
+  0 ≤ k
+but is expected to have type
+  2 ≤ k

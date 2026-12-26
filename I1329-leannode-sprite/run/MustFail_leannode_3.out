@@ -1,0 +1,958 @@
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:39:2: error: unsolved goals
+case inl.calc.step
+w τ : ℝ
+hw : 0 < w
+hw1 : w ≤ 1
+hτ0 : τ ≠ 0
+hτ : |τ| ≤ 1 / 4
+L : ℝ := -Real.log w
+hL : L = -Real.log w
+hL0 : 0 ≤ L
+hwτ : w ^ τ = Real.exp (-(τ * L))
+hLb : L ≤ 4 * w ^ (-(1 / 4))
+hw4 : w ^ (-|τ|) ≤ w ^ (-(1 / 4))
+hsq : w ^ (-(1 / 4)) * w ^ (-(1 / 4)) = w ^ (-(1 / 2))
+hwt : 0 < w ^ (-(1 / 4))
+hneg : τ < 0
+hy : 0 ≤ -τ * L
+hexp : w ^ τ = Real.exp (-τ * L)
+hge : 1 ≤ w ^ τ
+h2 : Real.exp (-τ * L) - 1 ≤ -τ * L * Real.exp (-τ * L)
+h5 : Real.exp (-τ * L) = w ^ (-|τ|)
+this : w ^ τ - 1 ≤ -τ * L * w ^ τ
+hwτ' : w ^ τ = w ^ (-|τ|)
+⊢ 4 * -τ * w ^ (-(1 / 2)) ≤ 4 * -τ * w ^ (1 / 2)
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:60:2: error: unsolved goals
+case inr.calc.step
+w τ : ℝ
+hw : 0 < w
+hw1 : w ≤ 1
+hτ0 : τ ≠ 0
+hτ : |τ| ≤ 1 / 4
+L : ℝ := -Real.log w
+hL : L = -Real.log w
+hL0 : 0 ≤ L
+hwτ : w ^ τ = Real.exp (-(τ * L))
+hLb : L ≤ 4 * w ^ (-(1 / 4))
+hw4 : w ^ (-|τ|) ≤ w ^ (-(1 / 4))
+hsq : w ^ (-(1 / 4)) * w ^ (-(1 / 4)) = w ^ (-(1 / 2))
+hwt : 0 < w ^ (-(1 / 4))
+hpos : 0 < τ
+hy : 0 ≤ τ * L
+h1 : 1 - τ * L ≤ Real.exp (-(τ * L))
+h2 : Real.exp (-(τ * L)) ≤ 1
+hw3 : 1 ≤ w ^ (-(1 / 4))
+⊢ 4 * τ * w ^ (-(1 / 2)) ≤ 4 * τ * w ^ (1 / 2)
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:75:2: error: Type mismatch
+  HasDerivAt.const_mul (R / (2 * (N - ↑k))) (HasDerivAt.sub h1 h2)
+has type
+  HasDerivAt (fun y => R / (2 * (N - ↑k)) * ((fun x => x ^ k) - fun x => x ^ N) y)
+    (R / (2 * (N - ↑k)) * (↑k * w ^ (k - 1) - N * w ^ (N - 1))) w
+but is expected to have type
+  HasDerivAt (theta R N k) (-theta' R N k w) w
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:78:70: error: unsolved goals
+R N : ℝ
+k : ℕ
+hk : 1 ≤ k
+hNk : N ≠ ↑k
+w : ℝ
+hw : 0 < w
+hτ : N - ↑k ≠ 0
+e1 : w * w ^ (k - 1) = w ^ k
+e2 : w * w ^ (N - 1) = w ^ N
+this :
+  2 * w * (R / (2 * (N - ↑k)) * (↑k * w ^ (k - 1) - N * w ^ (N - 1))) =
+    R / (2 * (N - ↑k)) * (2 * ↑k * (w * w ^ (k - 1)) - 2 * N * (w * w ^ (N - 1)))
+⊢ 0 = N - ↑k
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:92:58: error: unsolved goals
+case calc.step
+R N : ℝ
+k : ℕ
+hNk : N ≠ ↑k
+hτ : |N - ↑k| ≤ 1 / 4
+w : ℝ
+hw : 0 < w
+hw1 : w ≤ 1
+hτ0 : N - ↑k ≠ 0
+e : w ^ N = w ^ k * w ^ (N - ↑k)
+h : |1 - w ^ (N - ↑k)| ≤ 4 * |N - ↑k| * w ^ (-(1 / 2))
+hτa : 0 < |N - ↑k|
+this : |2 * (N - ↑k)| = 2 * |N - ↑k|
+⊢ 2 * |R| * w ^ k * w ^ (-(1 / 2)) ≤ |R| * w ^ k * w ^ (-(1 / 2))
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:108:85: error: unsolved goals
+case calc.step
+R N : ℝ
+k : ℕ
+hk : 1 ≤ k
+hNk : N ≠ ↑k
+hτ : |N - ↑k| ≤ 1 / 4
+w : ℝ
+hw : 0 < w
+hw1 : w ≤ 1
+hτ0 : N - ↑k ≠ 0
+e : w ^ (N - 1) = w ^ (k - 1) * w ^ (N - ↑k)
+h : |1 - w ^ (N - ↑k)| ≤ 4 * |N - ↑k| * w ^ (-(1 / 2))
+hw0 : 1 ≤ w ^ (-(1 / 2))
+hτa : 0 < |N - ↑k|
+key : theta' R N k w = -(R / 2) * w ^ (k - 1) + R * N / (2 * (N - ↑k)) * (w ^ (k - 1) * (1 - w ^ (N - ↑k)))
+hp : 0 < w ^ (k - 1)
+h1 : |R * N / (2 * (N - ↑k)) * (w ^ (k - 1) * (1 - w ^ (N - ↑k)))| ≤ |R| * |N| * 2 * w ^ (k - 1) * w ^ (-(1 / 2))
+h2 : |-(R / 2) * w ^ (k - 1)| ≤ |R| / 2 * w ^ (k - 1) * w ^ (-(1 / 2))
+⊢ |R| / 2 * (1 + 4 * |N|) * w ^ (k - 1) * w ^ (-(1 / 2)) ≤ |R| / 2 * (1 + 2 * |N|) * w ^ (k - 1) * w ^ (-(1 / 2))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:227:13: error: unsolved goals
+w a s κ N R Mp Mp' Mres c0 c1 P P' θ θ' Eres : ℝ
+hw : 0 < w
+hw1 : w ≤ 1
+ha : 0 < a
+haw : a ≤ w
+hs : 1 ≤ s
+hws : w * s ^ 2 = 1
+hκ : 0 ≤ κ
+hMres : 0 ≤ Mres
+hMp : 0 ≤ Mp
+hc0 : 0 ≤ c0
+hc1 : 0 ≤ c1
+hP : |P| ≤ Mp * w
+hP' : |P'| ≤ Mp'
+hθ : |θ| ≤ c0 * (w * a) * s
+hθ' : |θ'| ≤ c1 * a * s
+hEres : Eres = (w * (w + 2) + κ * (w + P) ^ 2) * P' - 2 * N * ((1 + w) * P - w)
+hres : |Eres - R * (w * a)| ≤ Mres * (w ^ 2 * a)
+hθres : R * (w * a) + 2 * w * θ' - 2 * N * θ = 0
+hid :
+  (w * (w + 2) + κ * (w + (P + θ)) ^ 2) * (P' + θ') - 2 * N * ((1 + w) * (P + θ) - w) =
+    Eres - R * (w * a) + (R * (w * a) + 2 * w * θ' - 2 * N * θ) + (w ^ 2 + κ * (w + P) ^ 2) * θ' - 2 * N * w * θ +
+      κ * (2 * (w + P) * θ + θ ^ 2) * (P' + θ')
+has : a * s ≤ 1
+hPw : |w + P| ≤ (1 + Mp) * w
+hPt : |P' + θ'| ≤ Mp' + c1
+hws2 : 0 ≤ w ^ 2 * a * s
+t0 : |Eres - R * (w * a)| ≤ Mres * (w ^ 2 * a) * s
+t1 : |(w ^ 2 + κ * (w + P) ^ 2) * θ'| ≤ (1 + κ * (1 + Mp) ^ 2) * c1 * (w ^ 2 * a) * s
+t2 : |2 * N * w * θ| ≤ 2 * |N| * c0 * (w ^ 2 * a) * s
+t3 :
+  |κ * (2 * (w + P) * θ + θ ^ 2) * (P' + θ')| ≤
+    (2 * κ * (1 + Mp) * c0 * (Mp' + c1) + κ * c0 ^ 2 * (Mp' + c1)) * (w ^ 2 * a) * s
+⊢ Mres * w ^ 2 * a * s + w ^ 2 * a * s * κ * Mp * c1 * 2 + w ^ 2 * a * s * κ * Mp * c1 * c0 * 2 +
+                      w ^ 2 * a * s * κ * Mp * c0 * Mp' * 2 +
+                    w ^ 2 * a * s * κ * Mp ^ 2 * c1 +
+                  w ^ 2 * a * s * κ * c1 +
+                w ^ 2 * a * s * κ * c1 * c0 * 2 +
+              w ^ 2 * a * s * κ * c1 * c0 ^ 2 +
+            w ^ 2 * a * s * κ * c0 * Mp' * 2 +
+          w ^ 2 * a * s * κ * c0 ^ 2 * Mp' +
+        w ^ 2 * a * s * c1 +
+      w ^ 2 * a * s * |N| * c0 * 2 =
+    Mres * w ^ 2 * a * s + w ^ 2 * a * s * κ * Mp * c1 * 2 + w ^ 2 * a * s * κ * Mp * c1 * c0 * 2 +
+                      w ^ 2 * a * s * κ * Mp * c0 * Mp' * 2 +
+                    w ^ 2 * a * s * κ * Mp ^ 2 * c1 +
+                  w ^ 2 * a * s * κ * c1 +
+                w ^ 2 * a * s * κ * c1 * c0 * 2 +
+              w ^ 2 * a * s * κ * c1 * c0 ^ 2 +
+            w ^ 2 * a * s * κ * c0 * Mp' * 2 +
+          w ^ 2 * a * s * κ * c0 ^ 2 * Mp' +
+        w ^ 2 * a * s * c1 +
+      w ^ 2 * a * s * |N| * c0
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:234:92: error: unsolved goals
+case calc.step
+q h f : ℝ → ℝ
+v L M ε : ℝ
+hε : 0 < ε
+hL : 0 ≤ L
+hM : 0 ≤ M
+hd : ∀ w ∈ Ioo 0 v, HasDerivAt q (h w * q w + f w) w
+hh : ∀ w ∈ Ioo 0 v, |h w| ≤ L * w ^ (ε - 1)
+hf : ∀ w ∈ Ioo 0 v, |f w| ≤ M * w ^ (-(3 / 4))
+G : ℝ → ℝ := fun w => 2 * (L / ε * w ^ ε) + 4 * M * w ^ (1 / 4)
+hG : G = fun w => 2 * (L / ε * w ^ ε) + 4 * M * w ^ (1 / 4)
+hGd : ∀ w ∈ Ioo 0 v, HasDerivAt G (2 * L * w ^ (ε - 1) + M * w ^ (-(3 / 4))) w
+Y : ℝ → ℝ := fun w => (1 + q w ^ 2) * Real.exp (G w)
+hY : Y = fun w => (1 + q w ^ 2) * Real.exp (G w)
+hYd :
+  ∀ w ∈ Ioo 0 v,
+    HasDerivAt Y
+      (Real.exp (G w) * (2 * q w * (h w * q w + f w) + (1 + q w ^ 2) * (2 * L * w ^ (ε - 1) + M * w ^ (-(3 / 4))))) w
+hmono : MonotoneOn Y (Ioo 0 v)
+u : ℝ
+hu : u ∈ Ioo 0 v
+w : ℝ
+hw : w ∈ Ioo 0 u
+hw' : w ∈ Ioo 0 v
+h1 : (1 + q w ^ 2) * Real.exp (G w) ≤ (1 + q u ^ 2) * Real.exp (G u)
+hGw : 0 ≤ G w
+⊢ (1 + q u ^ 2) * Real.exp (G u) ≤ (1 + q u ^ 2) * Real.exp (2 * (L / ε * u ^ ε) + 2 * M * u ^ (1 / 4))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:296:64: error: unsolved goals
+κ N w E : ℝ
+ψ0 ψ0' ψ ψ' : ℝ → ℝ
+hwp : 0 < w
+h0 : HasDerivAt ψ0 (ψ0' w) w
+e0 : (w * (w + 2) + κ * (w + ψ0 w) ^ 2) * ψ0' w = 2 * N * ((1 + w) * ψ0 w - w) + E
+h1 : HasDerivAt ψ (ψ' w) w
+e1 : (w * (w + 2) + κ * (w + ψ w) ^ 2) * ψ' w = 2 * N * ((1 + w) * ψ w - w)
+hD1 : 0 < w * (w + 2) + κ * (w + ψ w) ^ 2
+hz' : HasDerivAt (ψ - ψ0) (ψ' w - ψ0' w) w
+hp : HasDerivAt (fun x => x ^ N) (N * w ^ (N - 1)) w
+hA : 0 < w ^ N
+hq : HasDerivAt ((ψ - ψ0) / fun x => x ^ N) (((ψ' w - ψ0' w) * w ^ N - (ψ - ψ0) w * (N * w ^ (N - 1))) / (w ^ N) ^ 2) w
+key :
+  (w * (w + 2) + κ * (w + ψ w) ^ 2) * (ψ' w - ψ0' w) =
+    (ψ w - ψ0 w) * (2 * N * (1 + w) - κ * (2 * (w + ψ0 w) + (ψ w - ψ0 w)) * ψ0' w) - E
+hsum : w + ψ0 w + (ψ w - ψ0 w) = w + ψ w
+hDne : w * (w + 2) + κ * (w + ψ w) ^ 2 ≠ 0
+hzp :
+  ψ' w - ψ0' w =
+    (ψ w - ψ0 w) *
+        ((2 * N * (1 + w) - κ * (2 * (w + ψ0 w) + (ψ w - ψ0 w)) * ψ0' w) / (w * (w + 2) + κ * (w + ψ w) ^ 2)) -
+      E / (w * (w + 2) + κ * (w + ψ w) ^ 2)
+hpow : w ^ (N - 1) = w ^ N / w
+⊢ w * ψ w * ψ0 w * N * κ * 2 - w * ψ w ^ 2 * N * κ * 2 - w * ψ w ^ 2 * κ * ψ0' w + w * ψ0 w ^ 2 * κ * ψ0' w - w * E +
+                    w ^ 2 * ψ w * N -
+                  w ^ 2 * ψ w * N * κ -
+                w ^ 2 * ψ w * κ * ψ0' w * 2 -
+              w ^ 2 * ψ0 w * N +
+            w ^ 2 * ψ0 w * N * κ +
+          w ^ 2 * ψ0 w * κ * ψ0' w * 2 +
+        ψ w ^ 2 * ψ0 w * N * κ -
+      ψ w ^ 3 * N * κ =
+    w * ψ w * ψ0 w * N * κ * 2 - w * ψ w ^ 2 * N * κ * 2 - w * ψ w ^ 2 * κ * ψ0' w + w * ψ0 w ^ 2 * κ * ψ0' w + w * E +
+                    w ^ 2 * ψ w * N -
+                  w ^ 2 * ψ w * N * κ -
+                w ^ 2 * ψ w * κ * ψ0' w * 2 -
+              w ^ 2 * ψ0 w * N +
+            w ^ 2 * ψ0 w * N * κ +
+          w ^ 2 * ψ0 w * κ * ψ0' w * 2 +
+        ψ w ^ 2 * ψ0 w * N * κ -
+      ψ w ^ 3 * N * κ
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:317:93: error: unsolved goals
+k : ℕ
+a : ℕ → ℝ
+j : ℕ
+⊢ k ≤ j → 0 = a j
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:320:78: warning: This simp argument is unused:
+  trunc'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Ppoly, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:324:112: error: unsolved goals
+n N : ℝ
+k : ℕ
+a : ℕ → ℝ
+⊢ (X * (X + 2) + C (kap n N) * (X + ser (trunc' k a)) ^ 2) * d⁄dX (ser (trunc' k a)) -
+      C (2 * N) * ((1 + X) * ser (trunc' k a) - X) =
+    (X * (X + 2) + C (kap n N) * (X + ser a) ^ 2) * d⁄dX (ser a) - C (2 * N) * ((1 + X) * ser a - X)
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:336:20: error: Application type mismatch: The argument
+  le_rfl
+has type
+  ?m.94 ≤ ?m.94
+but is expected to have type
+  1 < 0 + 1
+in the application
+  h 1 le_rfl
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:337:64: error: Application type mismatch: The argument
+  le_rfl
+has type
+  ?m.132 ≤ ?m.132
+but is expected to have type
+  j + 2 < j + 1 + 1
+in the application
+  h (j + 2) le_rfl
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:343:133: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  b - c ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+  a - c ≤ 0
+where
+ a := ↑k
+ b := ↑j
+ c := ↑i
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:343:102: error: unsolved goals
+n N : ℝ
+k : ℕ
+hN : N ≠ 1
+hNj : ∀ i < k, ↑i ≠ N
+j : ℕ
+hj : j ≤ k
+hb0 : trunc' k (echoA n N) 0 = 0
+i : ℕ
+hi : i ≤ j
+⊢ k ≤ i → 0 = echoA n N i
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:344:36: error: Application type mismatch: The argument
+  hj
+has type
+  j ≤ k
+but is expected to have type
+  j < k
+in the application
+  hNj j hj
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:347:58: error: unsolved goals
+n N : ℝ
+k : ℕ
+hk : 2 ≤ k
+a : ℕ → ℝ
+ha0 : a 0 = 0
+hb0 : trunc' k a 0 = 0
+hg :
+  ∀ (j : ℕ),
+    2 ≤ j →
+      (coeff j) (Eser n N (trunc' k a)) =
+        2 * (↑j - N) * trunc' k a j + (↑j - 1 - 2 * N) * trunc' k a (j - 1) + kap n N * cub (trunc' k a) j
+e1 : trunc' k a k = 0
+e2 : trunc' k a (k - 1) = a (k - 1)
+⊢ ↑k * a (k - 1) - N * a (k - 1) * 2 - a (k - 1) + kap n N * cub a k =
+    -(N * a (1 + k - 1) * 2) + kap n N * cub a (1 + k) + ↑(1 + k) * a (1 + k - 1) - a (1 + k - 1)
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:359:26: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 1
+where
+ b := ↑i
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:369:31: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 1
+  c ≥ 1
+  c + d ≥ 0
+  b ≥ 2
+  b - c ≥ 1
+  b - c - d ≤ 0
+  b - d ≥ 1
+where
+ b := ↑k
+ c := ↑i
+ d := ↑(m - i)
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:384:84: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 2
+  c + d ≥ 0
+  b ≥ 2
+  b - d ≥ 2
+  2*b - c ≥ 1
+  2*b - c - d ≤ 0
+where
+ b := ↑k
+ c := ↑m
+ d := ↑(j - m)
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:384:43: error: unsolved goals
+n N : ℝ
+k : ℕ
+hk : 2 ≤ k
+a : ℕ → ℝ
+ha0 : a 0 = 0
+j : ℕ
+hj : 2 * k ≤ j
+hb0 : trunc' k a 0 = 0
+hg :
+  ∀ (j : ℕ),
+    2 ≤ j →
+      (coeff j) (Eser n N (trunc' k a)) =
+        2 * (↑j - N) * trunc' k a j + (↑j - 1 - 2 * N) * trunc' k a (j - 1) + kap n N * cub (trunc' k a) j
+e1 : trunc' k a j = 0
+e2 : trunc' k a (j - 1) = 0
+m : ℕ
+hm : 2 ≤ m ∧ m ≤ j
+h : ¬2 * k ≤ m
+⊢ j - m + 1 < k → a (j - m + 1) = 0
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:390:2: error: Type mismatch
+  HasDerivAt.fun_sum fun i x => HasDerivAt.const_mul (a i) (hasDerivAt_pow i w)
+has type
+  HasDerivAt (fun y => ∑ i ∈ Finset.range k, a i * y ^ i) (∑ i ∈ Finset.range k, a i * (↑i * w ^ (i - 1))) w
+but is expected to have type
+  HasDerivAt (fun w => ∑ i ∈ Finset.range k, a i * w ^ i) (∑ i ∈ Finset.range k, a i * (↑i * w ^ (i - 1)) + 1) w
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:397:2: error: unsolved goals
+case right
+k : ℕ
+a : ℕ → ℝ
+w : ℝ
+⊢ False
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:401:96: error: unsolved goals
+n N : ℝ
+k : ℕ
+a : ℕ → ℝ
+w : ℝ
+h1 : Polynomial.eval w (Ppoly k a) = Pv k a w
+h2 : Polynomial.eval w (Polynomial.derivative (Ppoly k a)) = Pd k a w
+⊢ 2 * N = N ∨ (1 + w) * Pv k a w - w = 0
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:406:71: error: unsolved goals
+n N : ℝ
+k : ℕ
+a : ℕ → ℝ
+j : ℕ
+⊢ (Epoly n N k a).coeff j = (Epoly n N k a).coeff (j + 1)
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:431:71: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a + ?b - ?a
+in the target expression
+  |Rj n N a k * w ^ k + ∑ j ∈ Finset.Ico (k + 1) (3 * k), (Epoly n N k a).coeff j * w ^ j - Rj n N a k * w ^ (k + 1)| ≤
+    (∑ j ∈ Finset.Ico (k + 1) (3 * k), |(coeff j) (Eser n N (trunc' k a))|) * w ^ (k + 1)
+
+n N : ℝ
+k : ℕ
+hk : 2 ≤ k
+hN : N ≠ 1
+hNj : ∀ i < k, ↑i ≠ N
+a : ℕ → ℝ
+ha0 : a 0 = 0
+hak : a = echoA n N
+w : ℝ
+hw : 0 < w
+hw1 : w ≤ 1
+hdeg : (Epoly n N k a).natDegree < 3 * k
+hsplit :
+  ∑ j ∈ Finset.range (3 * k), (Epoly n N k a).coeff j * w ^ j =
+    ∑ j ∈ Finset.range k, (Epoly n N k a).coeff j * w ^ j + ∑ j ∈ Finset.Ico k (3 * k), (Epoly n N k a).coeff j * w ^ j
+hlow : ∑ j ∈ Finset.range k, (Epoly n N k a).coeff j * w ^ j = 0
+hk' :
+  ∑ j ∈ Finset.Ico k (3 * k), (Epoly n N k a).coeff j * w ^ j =
+    (Epoly n N k a).coeff k * w ^ k + ∑ j ∈ Finset.Ico (k + 1) (3 * k), (Epoly n N k a).coeff j * w ^ j
+⊢ |Rj n N a k * w ^ k + ∑ j ∈ Finset.Ico (k + 1) (3 * k), (Epoly n N k a).coeff j * w ^ j - Rj n N a k * w ^ (k + 1)| ≤
+    (∑ j ∈ Finset.Ico (k + 1) (3 * k), |(coeff j) (Eser n N (trunc' k a))|) * w ^ (k + 1)
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:453:2: error: unsolved goals
+case right.calc.step
+k : ℕ
+a : ℕ → ℝ
+ha0 : a 0 = 0
+w : ℝ
+hw : 0 < w
+hw1 : w ≤ 1
+⊢ ∑ i ∈ Finset.range k, |a i| * ↑i ≤ ∑ i ∈ Finset.range k, |a i|
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:465:125: error: unsolved goals
+n N c w : ℝ
+k : ℕ
+hc : 0 < c
+hN : 1 < N
+hden : ∀ (j : ℕ), 2 ≤ j → c * ↑j ≤ |N - ↑j|
+hw : 0 < w
+hwρ : w ≤ slowRho n N c / 2
+hρ : 0 < slowRho n N c
+hB : 0 < slowB N
+hcoef : ∀ (j : ℕ), |echoA n N j| * slowRho n N c ^ j ≤ slowB N * slowRho n N c
+hsum : Summable fun i => echoA n N i * w ^ i
+hsplit :
+  ∑ i ∈ Finset.range (k + 1), echoA n N i * w ^ i + ∑' (i : ℕ), echoA n N (i + (k + 1)) * w ^ (i + (k + 1)) =
+    ∑' (i : ℕ), echoA n N i * w ^ i
+e1 : ∑ i ∈ Finset.range (k + 1), echoA n N i * w ^ i = Pv k (echoA n N) w + echoA n N k * w ^ k
+e2 : ev (ser (echoA n N)) w = ∑' (i : ℕ), echoA n N i * w ^ i
+hdiff :
+  ev (ser (echoA n N)) w - Pv k (echoA n N) w - echoA n N k * w ^ k =
+    ∑' (i : ℕ), echoA n N (i + (k + 1)) * w ^ (i + (k + 1))
+C : ℝ := slowB N * slowRho n N c / slowRho n N c ^ (k + 1) * w ^ (k + 1)
+hC : C = slowB N * slowRho n N c / slowRho n N c ^ (k + 1) * w ^ (k + 1)
+hgeo : HasSum (fun i => C * (1 / 2) ^ i) (C * 2)
+hbd : ∀ (i : ℕ), ‖echoA n N (i + (k + 1)) * w ^ (i + (k + 1))‖ ≤ C * (1 / 2) ^ i
+this : |∑' (i : ℕ), echoA n N (i + (k + 1)) * w ^ (i + (k + 1))| ≤ C * 2
+⊢ slowRho n N c * slowRho n N c ^ k * w * w ^ k = slowRho n N c * slowRho n N c ^ k * w ^ 2 * w ^ k
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:528:40: error: Application type mismatch: The argument
+  le_rfl
+has type
+  ?m.247 ≤ ?m.247
+but is expected to have type
+  j + 2 < j + 2
+in the application
+  hint (j + 2) (Decidable.byContradiction fun a => wrong_echoA_cont_le._proof_1_5 j a) le_rfl
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:552:53: error: Type mismatch
+  hτ
+has type
+  |N - ↑K| ≤ 1 / 2
+but is expected to have type
+  |N - ↑K| ≤ 1 / 4
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:599:34: error: Type mismatch
+  hτ
+has type
+  |N - ↑K| ≤ 1 / 2
+but is expected to have type
+  |N - ↑K| ≤ 1 / 4
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:629:17: error: linarith failed to find a contradiction
+n N : ℝ
+K : ℕ
+a x₁ wd Tb Mp Mp' Mres RR : ℝ
+χ : ℝ → ℝ
+hn : 1 < n
+hK : 2 ≤ K
+hNK : N ≠ ↑K
+hτ : |N - ↑K| ≤ 1 / 2
+hNn : n / 2 < N
+hN1 : 1 < N
+hg : ∀ y ∈ Ioc 1 (yc n a x₁), 0 < gg y (χ y)
+hwd : 0 < wd
+hwd1 : wd ≤ 1
+hwdb : wd ≤ yc n a x₁ - 1
+hMp : ∑ i ∈ Finset.range K, |echoA n N i| ≤ Mp
+hMp' : ∑ i ∈ Finset.range K, |echoA n N i| * ↑i ≤ Mp'
+hMres : ∑ j ∈ Finset.Ico (K + 1) (3 * K), |(coeff j) (Eser n N (trunc' K (echoA n N)))| ≤ Mres
+hMp0 : 0 ≤ Mp
+hRR : 0 ≤ RR
+hTb : 0 ≤ Tb
+hN0 : 0 < N
+hn0 : 0 < n
+ε : ℝ := (n - 1) / (2 * (n + 1))
+hT : ∀ w ∈ Ioc 0 wd, (1 - χ (1 + w)) ^ 2 ≤ Tb * w ^ (1 + ε)
+hε : ε = (n - 1) / (2 * (n + 1))
+hε0 : 0 < ε
+hε1 : ε ≤ 1
+hκ0 : 0 ≤ kap n N
+hint : ∀ (j : ℕ), N ≠ ↑j
+hv' : ValidCenter n N a x₁ χ
+ha : 0 < a
+h2a : 2 * a ^ 2 = 1 - n / (2 * N)
+hx₁0 : 0 < x₁
+hρ₁ : x₁ < rho0 n a
+hst₁ :
+  ∀ x ∈ Ioc 0 x₁,
+    x < ev (cS n a) x ∧ 0 < chic n a x ∧ yc n a x * chic n a x < 1 ∧ 0 < gg (yc n a x) (chic n a x) ∧ dyc n a x < 0
+hb₁ : χ (yc n a x₁) = chic n a x₁
+hd₁ : ∀ y ∈ Ioc 1 (yc n a x₁), HasDerivWithinAt χ (fld (2 * N / n - 1) N y (χ y)) (Ioc 1 (yc n a x₁)) y
+hc₁ : ∀ y ∈ Ioc 1 (yc n a x₁), 0 < χ y ∧ y * χ y < 1
+hcone : ∀ y ∈ Ioc 1 (yc n a x₁), 0 < χ y ∧ y * χ y < 1 ∧ 0 < gg y (χ y)
+aK : ℝ := echoA n N K
+haKdef : aK = echoA n N K
+R : ℝ := Rj n N (echoA n N) K
+hR : |R| ≤ RR
+hRdef : R = Rj n N (echoA n N) K
+haK : 2 * (N - ↑K) * aK = R
+hτ0 : N - ↑K ≠ 0
+c0 : ℝ := 2 * RR
+hc0def : c0 = 2 * RR
+c1 : ℝ := RR / 2 * (1 + 4 * |N|)
+hc1def : c1 = RR / 2 * (1 + 4 * |N|)
+hc0 : 0 ≤ c0
+hc1 : 0 ≤ c1
+Φ : ℝ → ℝ := fun w => Pv K (echoA n N) w + theta R N K w
+hΦ : Φ = fun w => Pv K (echoA n N) w + theta R N K w
+Φ' : ℝ → ℝ := fun w => Pd K (echoA n N) w + theta' R N K w
+hΦ' : Φ' = fun w => Pd K (echoA n N) w + theta' R N K w
+hΦd : ∀ w ∈ Ioo 0 wd, HasDerivAt Φ (Φ' w) w
+Eph : ℝ → ℝ := fun w => (w * (w + 2) + kap n N * (w + Φ w) ^ 2) * Φ' w - 2 * N * ((1 + w) * Φ w - w)
+hEph : Eph = fun w => (w * (w + 2) + kap n N * (w + Φ w) ^ 2) * Φ' w - 2 * N * ((1 + w) * Φ w - w)
+hfacts :
+  ∀ w ∈ Ioc 0 wd,
+    1 ≤ w ^ (-(1 / 2)) ∧
+      w * (w ^ (-(1 / 2))) ^ 2 = 1 ∧
+        0 < w ^ (K - 1) ∧
+          w ^ (K - 1) ≤ w ∧
+            w ^ K = w * w ^ (K - 1) ∧
+              w ^ (K + 1) = w ^ 2 * w ^ (K - 1) ∧
+                |theta R N K w| ≤ c0 * (w * w ^ (K - 1)) * w ^ (-(1 / 2)) ∧
+                  |theta' R N K w| ≤ c1 * w ^ (K - 1) * w ^ (-(1 / 2)) ∧ w ^ (K - 1) * w ^ (-(1 / 2)) ≤ 1
+w : ℝ
+hw : w ∈ Ioc 0 wd
+hw0 : 0 < w
+hw1 : w ≤ 1
+hs1 : 1 ≤ w ^ (-(1 / 2))
+hws : w * (w ^ (-(1 / 2))) ^ 2 = 1
+ha0' : 0 < w ^ (K - 1)
+haw : w ^ (K - 1) ≤ w
+hwK : w ^ K = w * w ^ (K - 1)
+hwK1 : w ^ (K + 1) = w ^ 2 * w ^ (K - 1)
+hθ1 : |theta R N K w| ≤ c0 * (w * w ^ (K - 1)) * w ^ (-(1 / 2))
+hθ1' : |theta' R N K w| ≤ c1 * w ^ (K - 1) * w ^ (-(1 / 2))
+hPv : |Pv K (echoA n N) w| ≤ (∑ i ∈ Finset.range K, |echoA n N i|) * w
+hPd : |Pd K (echoA n N) w| ≤ ∑ i ∈ Finset.range K, |echoA n N i| * ↑i
+i : ℕ
+hi : i < K
+this✝ : ↑i < ↑K - 1 / 4
+this : -(1 / 2) ≤ N - ↑K
+h : ↑i = N
+⊢ False
+failed
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:747:103: error: linarith failed to find a contradiction
+n N : ℝ
+K : ℕ
+a x₁ wd Tb Mp Mp' Mres RR : ℝ
+χ : ℝ → ℝ
+hn : 1 < n
+hK : 2 ≤ K
+hNK : N ≠ ↑K
+hτ : |N - ↑K| ≤ 1 / 2
+hNn : n / 2 < N
+hN1 : 1 < N
+hg : ∀ y ∈ Ioc 1 (yc n a x₁), 0 < gg y (χ y)
+hwd : 0 < wd
+hwd1 : wd ≤ 1
+hwdb : wd ≤ yc n a x₁ - 1
+hMp : ∑ i ∈ Finset.range K, |echoA n N i| ≤ Mp
+hMp' : ∑ i ∈ Finset.range K, |echoA n N i| * ↑i ≤ Mp'
+hMres : ∑ j ∈ Finset.Ico (K + 1) (3 * K), |(coeff j) (Eser n N (trunc' K (echoA n N)))| ≤ Mres
+hMp0 : 0 ≤ Mp
+hRR : 0 ≤ RR
+hTb : 0 ≤ Tb
+hN0 : 0 < N
+hn0 : 0 < n
+ε : ℝ := (n - 1) / (2 * (n + 1))
+hT : ∀ w ∈ Ioc 0 wd, (1 - χ (1 + w)) ^ 2 ≤ Tb * w ^ (1 + ε)
+hε : ε = (n - 1) / (2 * (n + 1))
+hε0 : 0 < ε
+hε1 : ε ≤ 1
+hκ0 : 0 ≤ kap n N
+hint : ∀ (j : ℕ), N ≠ ↑j
+hv' : ValidCenter n N a x₁ χ
+ha : 0 < a
+h2a : 2 * a ^ 2 = 1 - n / (2 * N)
+hx₁0 : 0 < x₁
+hρ₁ : x₁ < rho0 n a
+hst₁ :
+  ∀ x ∈ Ioc 0 x₁,
+    x < ev (cS n a) x ∧ 0 < chic n a x ∧ yc n a x * chic n a x < 1 ∧ 0 < gg (yc n a x) (chic n a x) ∧ dyc n a x < 0
+hb₁ : χ (yc n a x₁) = chic n a x₁
+hd₁ : ∀ y ∈ Ioc 1 (yc n a x₁), HasDerivWithinAt χ (fld (2 * N / n - 1) N y (χ y)) (Ioc 1 (yc n a x₁)) y
+hc₁ : ∀ y ∈ Ioc 1 (yc n a x₁), 0 < χ y ∧ y * χ y < 1
+hcone : ∀ y ∈ Ioc 1 (yc n a x₁), 0 < χ y ∧ y * χ y < 1 ∧ 0 < gg y (χ y)
+aK : ℝ := echoA n N K
+haKdef : aK = echoA n N K
+R : ℝ := Rj n N (echoA n N) K
+hR : |R| ≤ RR
+hRdef : R = Rj n N (echoA n N) K
+haK : 2 * (N - ↑K) * aK = R
+hτ0 : N - ↑K ≠ 0
+c0 : ℝ := 2 * RR
+hc0def : c0 = 2 * RR
+c1 : ℝ := RR / 2 * (1 + 4 * |N|)
+hc1def : c1 = RR / 2 * (1 + 4 * |N|)
+hc0 : 0 ≤ c0
+hc1 : 0 ≤ c1
+Φ : ℝ → ℝ := fun w => Pv K (echoA n N) w + theta R N K w
+hΦ : Φ = fun w => Pv K (echoA n N) w + theta R N K w
+Φ' : ℝ → ℝ := fun w => Pd K (echoA n N) w + theta' R N K w
+hΦ' : Φ' = fun w => Pd K (echoA n N) w + theta' R N K w
+hΦd : ∀ w ∈ Ioo 0 wd, HasDerivAt Φ (Φ' w) w
+Eph : ℝ → ℝ := fun w => (w * (w + 2) + kap n N * (w + Φ w) ^ 2) * Φ' w - 2 * N * ((1 + w) * Φ w - w)
+hEph : Eph = fun w => (w * (w + 2) + kap n N * (w + Φ w) ^ 2) * Φ' w - 2 * N * ((1 + w) * Φ w - w)
+hfacts :
+  ∀ w ∈ Ioc 0 wd,
+    1 ≤ w ^ (-(1 / 2)) ∧
+      w * (w ^ (-(1 / 2))) ^ 2 = 1 ∧
+        0 < w ^ (K - 1) ∧
+          w ^ (K - 1) ≤ w ∧
+            w ^ K = w * w ^ (K - 1) ∧
+              w ^ (K + 1) = w ^ 2 * w ^ (K - 1) ∧
+                |theta R N K w| ≤ c0 * (w * w ^ (K - 1)) * w ^ (-(1 / 2)) ∧
+                  |theta' R N K w| ≤ c1 * w ^ (K - 1) * w ^ (-(1 / 2)) ∧ w ^ (K - 1) * w ^ (-(1 / 2)) ≤ 1
+hM5 : ∀ w ∈ Ioc 0 wd, |Eph w| ≤ M5 Mres (kap n N) Mp Mp' c0 c1 N * (w ^ 2 * w ^ (K - 1)) * w ^ (-(1 / 2))
+hκ0' : 0 ≤ 2 * N / n - 1
+hΨe :
+  ∀ w ∈ Ioo 0 wd,
+    (w * (w + 2) + (2 * N / n - 1) * (w + (1 - χ (1 + w))) ^ 2) * -fld (2 * N / n - 1) N (1 + w) (χ (1 + w)) =
+      2 * N * ((1 + w) * (1 - χ (1 + w)) - w)
+hΨpos : ∀ w ∈ Ioo 0 wd, 0 < 1 - χ (1 + w)
+M0 : ℝ := Mp + 2 * RR
+hM0def : M0 = Mp + 2 * RR
+M' : ℝ := Mp' + c1
+hM'def : M' = Mp' + c1
+S : ℝ := 2 * Tb + 2 * M0 ^ 2
+hSdef : S = 2 * Tb + 2 * M0 ^ 2
+Lbd : ℝ :=
+  (N + 2 * N * kap n N * (1 + M0) ^ 2 + kap n N * M' * (2 * (1 + M0) + 1 / 2)) / 2 +
+    (2 * N * kap n N + kap n N * M' / 2) / 2 * S
+hLbd :
+  Lbd =
+    (N + 2 * N * kap n N * (1 + M0) ^ 2 + kap n N * M' * (2 * (1 + M0) + 1 / 2)) / 2 +
+      (2 * N * kap n N + kap n N * M' / 2) / 2 * S
+hM0 : 0 ≤ M0
+hM' : 0 ≤ M'
+hS : 0 ≤ S
+hΦb : ∀ w ∈ Ioc 0 wd, |Φ w| ≤ M0 * w
+hΦ'b : ∀ w ∈ Ioc 0 wd, |Φ' w| ≤ M'
+hHb :
+  ∀ w ∈ Ioo 0 wd,
+    |(2 * N * (1 + w) - (2 * N / n - 1) * (2 * (w + Φ w) + (1 - χ (1 + w) - Φ w)) * Φ' w) /
+            (w * (w + 2) + (2 * N / n - 1) * (w + Φ w + (1 - χ (1 + w) - Φ w)) ^ 2) -
+          N / w| ≤
+      Lbd * w ^ (ε - 1)
+ψc : ℝ → ℝ := fun w => 1 - χ (1 + w)
+hΨd : ∀ w ∈ Ioo 0 wd, HasDerivAt ψc (-fld (2 * N / n - 1) N (1 + w) (χ (1 + w))) w
+hψc : ψc = fun w => 1 - χ (1 + w)
+q : ℝ → ℝ := fun w => (ψc w - Φ w) / w ^ N
+hq : q = fun w => (ψc w - Φ w) / w ^ N
+hfun : ℝ → ℝ :=
+  fun w =>
+    (2 * N * (1 + w) - (2 * N / n - 1) * (2 * (w + Φ w) + (1 - χ (1 + w) - Φ w)) * Φ' w) /
+        (w * (w + 2) + (2 * N / n - 1) * (w + Φ w + (1 - χ (1 + w) - Φ w)) ^ 2) -
+      N / w
+hhfun :
+  hfun = fun w =>
+    (2 * N * (1 + w) - (2 * N / n - 1) * (2 * (w + Φ w) + (1 - χ (1 + w) - Φ w)) * Φ' w) /
+        (w * (w + 2) + (2 * N / n - 1) * (w + Φ w + (1 - χ (1 + w) - Φ w)) ^ 2) -
+      N / w
+ffun : ℝ → ℝ := fun w => -Eph w / ((w * (w + 2) + (2 * N / n - 1) * (w + ψc w) ^ 2) * w ^ N)
+hffun : ffun = fun w => -Eph w / ((w * (w + 2) + (2 * N / n - 1) * (w + ψc w) ^ 2) * w ^ N)
+hqd : ∀ w ∈ Ioo 0 wd, HasDerivAt q (hfun w * q w + ffun w) w
+w : ℝ
+hw : w ∈ Ioo 0 wd
+hw0 : 0 < w
+hwm : w ∈ Ioc 0 wd
+hw1 : w ≤ 1
+hs1 : 1 ≤ w ^ (-(1 / 2))
+hws : w * (w ^ (-(1 / 2))) ^ 2 = 1
+ha0' : 0 < w ^ (K - 1)
+haw : w ^ (K - 1) ≤ w
+hwK : w ^ K = w * w ^ (K - 1)
+hwK1 : w ^ (K + 1) = w ^ 2 * w ^ (K - 1)
+hθ1 : |theta R N K w| ≤ c0 * (w * w ^ (K - 1)) * w ^ (-(1 / 2))
+hθ1' : |theta' R N K w| ≤ c1 * w ^ (K - 1) * w ^ (-(1 / 2))
+has : w ^ (K - 1) * w ^ (-(1 / 2)) ≤ 1
+hE : |Eph w| ≤ M5 Mres (kap n N) Mp Mp' c0 c1 N * (w ^ 2 * w ^ (K - 1)) * w ^ (-(1 / 2))
+hA : 0 < w ^ N
+hD : 2 * w ≤ w * (w + 2) + (2 * N / n - 1) * (w + ψc w) ^ 2
+hτ1 : w ^ N * w ^ (-(N - ↑K)) = w ^ K
+this✝ : -(1 / 2) ≤ N - ↑K
+this : N - ↑K ≤ 1 / 2
+a✝ : -(N - ↑K) < -(1 / 4)
+⊢ False
+failed
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:792:77: error: linarith failed to find a contradiction
+n N : ℝ
+K : ℕ
+a x₁ wd Tb Mp Mp' Mres RR : ℝ
+χ : ℝ → ℝ
+hn : 1 < n
+hK : 2 ≤ K
+hNK : N ≠ ↑K
+hτ : |N - ↑K| ≤ 1 / 2
+hNn : n / 2 < N
+hN1 : 1 < N
+hg : ∀ y ∈ Ioc 1 (yc n a x₁), 0 < gg y (χ y)
+hwd : 0 < wd
+hwd1 : wd ≤ 1
+hwdb : wd ≤ yc n a x₁ - 1
+hMp : ∑ i ∈ Finset.range K, |echoA n N i| ≤ Mp
+hMp' : ∑ i ∈ Finset.range K, |echoA n N i| * ↑i ≤ Mp'
+hMres : ∑ j ∈ Finset.Ico (K + 1) (3 * K), |(coeff j) (Eser n N (trunc' K (echoA n N)))| ≤ Mres
+hMp0 : 0 ≤ Mp
+hRR : 0 ≤ RR
+hTb : 0 ≤ Tb
+hN0 : 0 < N
+hn0 : 0 < n
+ε : ℝ := (n - 1) / (2 * (n + 1))
+hT : ∀ w ∈ Ioc 0 wd, (1 - χ (1 + w)) ^ 2 ≤ Tb * w ^ (1 + ε)
+hε : ε = (n - 1) / (2 * (n + 1))
+hε0 : 0 < ε
+hε1 : ε ≤ 1
+hκ0 : 0 ≤ kap n N
+hint : ∀ (j : ℕ), N ≠ ↑j
+hv' : ValidCenter n N a x₁ χ
+ha : 0 < a
+h2a : 2 * a ^ 2 = 1 - n / (2 * N)
+hx₁0 : 0 < x₁
+hρ₁ : x₁ < rho0 n a
+hst₁ :
+  ∀ x ∈ Ioc 0 x₁,
+    x < ev (cS n a) x ∧ 0 < chic n a x ∧ yc n a x * chic n a x < 1 ∧ 0 < gg (yc n a x) (chic n a x) ∧ dyc n a x < 0
+hb₁ : χ (yc n a x₁) = chic n a x₁
+hd₁ : ∀ y ∈ Ioc 1 (yc n a x₁), HasDerivWithinAt χ (fld (2 * N / n - 1) N y (χ y)) (Ioc 1 (yc n a x₁)) y
+hc₁ : ∀ y ∈ Ioc 1 (yc n a x₁), 0 < χ y ∧ y * χ y < 1
+hcone : ∀ y ∈ Ioc 1 (yc n a x₁), 0 < χ y ∧ y * χ y < 1 ∧ 0 < gg y (χ y)
+aK : ℝ := echoA n N K
+haKdef : aK = echoA n N K
+R : ℝ := Rj n N (echoA n N) K
+hR : |R| ≤ RR
+hRdef : R = Rj n N (echoA n N) K
+haK : 2 * (N - ↑K) * aK = R
+hτ0 : N - ↑K ≠ 0
+c0 : ℝ := 2 * RR
+hc0def : c0 = 2 * RR
+c1 : ℝ := RR / 2 * (1 + 4 * |N|)
+hc1def : c1 = RR / 2 * (1 + 4 * |N|)
+hc0 : 0 ≤ c0
+hc1 : 0 ≤ c1
+Φ : ℝ → ℝ := fun w => Pv K (echoA n N) w + theta R N K w
+hΦ : Φ = fun w => Pv K (echoA n N) w + theta R N K w
+Φ' : ℝ → ℝ := fun w => Pd K (echoA n N) w + theta' R N K w
+hΦ' : Φ' = fun w => Pd K (echoA n N) w + theta' R N K w
+hΦd : ∀ w ∈ Ioo 0 wd, HasDerivAt Φ (Φ' w) w
+Eph : ℝ → ℝ := fun w => (w * (w + 2) + kap n N * (w + Φ w) ^ 2) * Φ' w - 2 * N * ((1 + w) * Φ w - w)
+hEph : Eph = fun w => (w * (w + 2) + kap n N * (w + Φ w) ^ 2) * Φ' w - 2 * N * ((1 + w) * Φ w - w)
+hfacts :
+  ∀ w ∈ Ioc 0 wd,
+    1 ≤ w ^ (-(1 / 2)) ∧
+      w * (w ^ (-(1 / 2))) ^ 2 = 1 ∧
+        0 < w ^ (K - 1) ∧
+          w ^ (K - 1) ≤ w ∧
+            w ^ K = w * w ^ (K - 1) ∧
+              w ^ (K + 1) = w ^ 2 * w ^ (K - 1) ∧
+                |theta R N K w| ≤ c0 * (w * w ^ (K - 1)) * w ^ (-(1 / 2)) ∧
+                  |theta' R N K w| ≤ c1 * w ^ (K - 1) * w ^ (-(1 / 2)) ∧ w ^ (K - 1) * w ^ (-(1 / 2)) ≤ 1
+hM5 : ∀ w ∈ Ioc 0 wd, |Eph w| ≤ M5 Mres (kap n N) Mp Mp' c0 c1 N * (w ^ 2 * w ^ (K - 1)) * w ^ (-(1 / 2))
+hκ0' : 0 ≤ 2 * N / n - 1
+hΨe :
+  ∀ w ∈ Ioo 0 wd,
+    (w * (w + 2) + (2 * N / n - 1) * (w + (1 - χ (1 + w))) ^ 2) * -fld (2 * N / n - 1) N (1 + w) (χ (1 + w)) =
+      2 * N * ((1 + w) * (1 - χ (1 + w)) - w)
+hΨpos : ∀ w ∈ Ioo 0 wd, 0 < 1 - χ (1 + w)
+M0 : ℝ := Mp + 2 * RR
+hM0def : M0 = Mp + 2 * RR
+M' : ℝ := Mp' + c1
+hM'def : M' = Mp' + c1
+S : ℝ := 2 * Tb + 2 * M0 ^ 2
+hSdef : S = 2 * Tb + 2 * M0 ^ 2
+Lbd : ℝ :=
+  (N + 2 * N * kap n N * (1 + M0) ^ 2 + kap n N * M' * (2 * (1 + M0) + 1 / 2)) / 2 +
+    (2 * N * kap n N + kap n N * M' / 2) / 2 * S
+hLbd :
+  Lbd =
+    (N + 2 * N * kap n N * (1 + M0) ^ 2 + kap n N * M' * (2 * (1 + M0) + 1 / 2)) / 2 +
+      (2 * N * kap n N + kap n N * M' / 2) / 2 * S
+hM0 : 0 ≤ M0
+hM' : 0 ≤ M'
+hS : 0 ≤ S
+hΦb : ∀ w ∈ Ioc 0 wd, |Φ w| ≤ M0 * w
+hΦ'b : ∀ w ∈ Ioc 0 wd, |Φ' w| ≤ M'
+hHb :
+  ∀ w ∈ Ioo 0 wd,
+    |(2 * N * (1 + w) - (2 * N / n - 1) * (2 * (w + Φ w) + (1 - χ (1 + w) - Φ w)) * Φ' w) /
+            (w * (w + 2) + (2 * N / n - 1) * (w + Φ w + (1 - χ (1 + w) - Φ w)) ^ 2) -
+          N / w| ≤
+      Lbd * w ^ (ε - 1)
+ψc : ℝ → ℝ := fun w => 1 - χ (1 + w)
+hΨd : ∀ w ∈ Ioo 0 wd, HasDerivAt ψc (-fld (2 * N / n - 1) N (1 + w) (χ (1 + w))) w
+hψc : ψc = fun w => 1 - χ (1 + w)
+q : ℝ → ℝ := fun w => (ψc w - Φ w) / w ^ N
+hq : q = fun w => (ψc w - Φ w) / w ^ N
+hfun : ℝ → ℝ :=
+  fun w =>
+    (2 * N * (1 + w) - (2 * N / n - 1) * (2 * (w + Φ w) + (1 - χ (1 + w) - Φ w)) * Φ' w) /
+        (w * (w + 2) + (2 * N / n - 1) * (w + Φ w + (1 - χ (1 + w) - Φ w)) ^ 2) -
+      N / w
+hhfun :
+  hfun = fun w =>
+    (2 * N * (1 + w) - (2 * N / n - 1) * (2 * (w + Φ w) + (1 - χ (1 + w) - Φ w)) * Φ' w) /
+        (w * (w + 2) + (2 * N / n - 1) * (w + Φ w + (1 - χ (1 + w) - Φ w)) ^ 2) -
+      N / w
+ffun : ℝ → ℝ := fun w => -Eph w / ((w * (w + 2) + (2 * N / n - 1) * (w + ψc w) ^ 2) * w ^ N)
+hffun : ffun = fun w => -Eph w / ((w * (w + 2) + (2 * N / n - 1) * (w + ψc w) ^ 2) * w ^ N)
+hqd : ∀ w ∈ Ioo 0 wd, HasDerivAt q (hfun w * q w + ffun w) w
+hfb : ∀ w ∈ Ioo 0 wd, |ffun w| ≤ M5 Mres (kap n N) Mp Mp' c0 c1 N / 2 * w ^ (-(3 / 4))
+u : ℝ := wd / 2
+hu : u = wd / 2
+hu0 : 0 < u
+hu1 : u ≤ 1
+huwd : u < wd
+humem : u ∈ Ioc 0 wd
+hA : 0 < u ^ N
+hψ1 : |ψc u| ≤ 1
+hΦu : |Φ u| ≤ M0
+hnum : |ψc u - Φ u| ≤ 1 + M0
+this : N - ↑K ≤ 1 / 2
+a✝ : ↑K + 1 / 4 < N
+⊢ False
+failed
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:861:65: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 3
+where
+ b := ↑K
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:861:32: error: unsolved goals
+n N : ℝ
+K j : ℕ
+hKj : K ≤ j + 1
+hj : 2 ≤ j
+a : ℕ → ℝ
+ha0 : a 0 = 0
+hb0 : trunc' K a 0 = 0
+hg :
+  ∀ (j : ℕ),
+    2 ≤ j →
+      (coeff j) (Eser n N (trunc' K a)) =
+        2 * (↑j - N) * trunc' K a j + (↑j - 1 - 2 * N) * trunc' K a (j - 1) + kap n N * cub (trunc' K a) j
+⊢ j < K → a j = 0
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:870:56: error: mod_cast has type
+  1 ≤ K
+but is expected to have type
+  2 ≤ K
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:901:2: error: `fun_prop` was unable to prove `ContinuousAt
+  (fun N =>
+    (1 + ((1 + (Mp + 2 * RR)) * (wd / 2) ^ (-(↑K + 1 / 4))) ^ 2) *
+        Real.exp
+          (2 *
+              (((N + 2 * N * (2 * N / n - 1) * (1 + (Mp + 2 * RR)) ^ 2 +
+                        (2 * N / n - 1) * (Mp' + RR / 2 * (1 + 4 * |N|)) * (2 * (1 + (Mp + 2 * RR)) + 1 / 2)) /
+                      2 +
+                    (2 * N * (2 * N / n - 1) + (2 * N / n - 1) * (Mp' + RR / 2 * (1 + 4 * |N|)) / 2) / 2 *
+                      (2 * Tb + 2 * (Mp + 2 * RR) ^ 2)) /
+                  ((n - 1) / (2 * (n + 1))) *
+                (wd / 2) ^ ((n - 1) / (2 * (n + 1)))) +
+            4 *
+                ((Mres + (1 + (2 * N / n - 1) * (1 + Mp) ^ 2) * (RR / 2 * (1 + 4 * |N|)) + 2 * |N| * (2 * RR) +
+                      2 * (2 * N / n - 1) * (1 + Mp) * (2 * RR) * (Mp' + RR / 2 * (1 + 4 * |N|)) +
+                    (2 * N / n - 1) * (2 * RR) ^ 2 * (Mp' + RR / 2 * (1 + 4 * |N|))) /
+                  2) *
+              (wd / 2) ^ (1 / 4)) +
+      1 / N)
+  N₀`
+
+Issues:
+  Failed to prove necessary assumption `N₀ ≠ 0` when applying theorem `ContinuousAt.div₀`.
+  Failed to prove necessary assumption `(n - 1) / (2 * (n + 1)) ≠ 0` when applying theorem `ContinuousAt.div₀`.
+  Failed to prove necessary assumption `2 ≠ 0` when applying theorem `ContinuousAt.div₀`.
+  Failed to prove necessary assumption `n ≠ 0` when applying theorem `ContinuousAt.div₀`.
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:911:45: error: Application type mismatch: The argument
+  hKn
+has type
+  0 < n / 2
+but is expected to have type
+  n / 2 < ?m.164
+in the application
+  aof_spec hn hKn
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:1019:2: error: Type mismatch
+  h2
+has type
+  Tendsto (fun N => Cc n N * (N - ↑K)) (𝓝[≠] ↑K) (𝓝 (-EchoFreeZero.Rk n K / 2))
+but is expected to have type
+  Tendsto (fun N => Cc n N * (N - ↑K)) (𝓝[≠] ↑K) (𝓝 (EchoFreeZero.Rk n K / 2))
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:1023:52: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 1
+  a ≥ 1
+  a - b ≤ 0
+where
+ a := ↑k₀
+ b := ↑k
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:1024:46: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 1
+  a ≥ 1
+  a - b ≤ 0
+where
+ a := ↑k₀
+ b := ↑k
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:1052:40: error: Application type mismatch: The argument
+  hk1
+has type
+  0 < k₀
+but is expected to have type
+  1 < k₀
+in the application
+  EchoFreeZero.echoFree_zeros h1 h4 hk1
+/home/sprite/outleannode/run/MustFail_leannode_3.lean:1052:76: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.

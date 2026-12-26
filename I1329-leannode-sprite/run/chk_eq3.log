@@ -1,0 +1,17 @@
+a: coefficients to order 14 at a and a + 1e-7 differ by <= 1e-5: OK (max 1.00e-07)
+a: the center series satisfy (c - x) p - (c + x) m = 2 a x to order 14 (beta = a): OK 
+a: x ((n - 1)(b - 1) - p^2 - m^2) + c (p^2 - m^2) = 0 to order 14 (the constraint M = 0): FAIL 
+b: x < c, 0 < chi, y chi < 1, g > 0, dy/dx < 0 for |a - a0| <= 0.02, 0 < x <= 0.01: OK (min g = 0.143)
+b: (y, chi)(x1) moves by <= 1e-1 relative over the box (continuity in a): OK (1.445e-06)
+c: the plane flow to w = 0.05 is Lipschitz in N (change for 1e-3 is <= 2e-3, for 5e-4 about half): OK (d(5e-4) = 8.22e-06, d(1e-3) = 1.64e-05)
+d: r(w) is Cauchy: |r(w) - r(w/2)| shrinks along w = 8e-4, 4e-4, 2e-4, 1e-4 (the rate), N in (2.35, 2.65): OK (last difference / (1 + |C|) <= 2.03e-03)
+d: C(N) on 61 points of (2.35, 2.65) has no jump: the largest step for the mesh h is at most 0.65 of that for 2 h: OK (max step h: 4.093, 2h: 8.061; C from -1.91 to 121.55)
+R_2 = 12.0  (the limit of C(N)(N - 2) should be -6.0 )
+   tau = +0.10: C (N - 2) = -6.5915, -R_2/2 = -6.0000
+   tau = +0.03: C (N - 2) = -6.2238, -R_2/2 = -6.0000
+   tau = +0.01: C (N - 2) = -6.0696, -R_2/2 = -6.0000
+   tau = -0.01: C (N - 2) = -5.8838, -R_2/2 = -6.0000
+   tau = -0.03: C (N - 2) = -5.6681, -R_2/2 = -6.0000
+   tau = -0.10: C (N - 2) = -4.8665, -R_2/2 = -6.0000
+e: C(N)(N - 2) -> -R_2/2 from both sides (|error| < 0.15 at |tau| = 0.01, smaller than at 0.03 and 0.1): OK (errors [0.5915, 0.2238, 0.0696, 0.1162, 0.3319, 1.1335])
+exit 1

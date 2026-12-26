@@ -1,0 +1,76 @@
+/home/sprite/outleannode/run/MustFail_leannode.lean:109:35: error: Application type mismatch: The argument
+  hP (k + 1)
+has type
+  Continuous fun a => (coeff (k + 1)) ((fun a => (st n a (k + 2)).2.2.1) a)
+but is expected to have type
+  Continuous fun a => (coeff (k + 1)) (st n a (k + 1 + 1)).2.2.1 / a
+in the application
+  And.intro (hP (k + 1))
+/home/sprite/outleannode/run/MustFail_leannode.lean:118:31: error: Type mismatch: After simplification, term
+  hx
+ has type
+  |p.2| ≤ 2 * r
+but is expected to have type
+  |p.2| ≤ r
+/home/sprite/outleannode/run/MustFail_leannode.lean:146:4: error: Type mismatch
+  h2
+has type
+  4 * (ρm / 4) ≤ rho0 n a
+but is expected to have type
+  8 * (ρm / 4) ≤ rho0 n a
+/home/sprite/outleannode/run/MustFail_leannode.lean:318:6: error: Type mismatch
+  div_neg_of_neg_of_pos h6
+    (lt_trans
+      (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl (Nat.ble 1 1)))
+      hn)
+has type
+  (ev (d⁄dX (cS n (a, x).1)) (a, x).2 * (a, x).2 - ev (cS n (a, x).1) (a, x).2) / n < 0
+but is expected to have type
+  0 < (ev (d⁄dX (cS n a)) x * x - ev (cS n a) x) / x ^ 2
+/home/sprite/outleannode/run/MustFail_leannode.lean:342:44: error: Application type mismatch: The argument
+  ha
+has type
+  0 < a
+but is expected to have type
+  1 < a
+in the application
+  lt_of_lt_of_le ha
+/home/sprite/outleannode/run/MustFail_leannode.lean:419:4: error: Type mismatch
+  this
+has type
+  |χ y - χ' y| ≤ gronwallBound δ (↑K') (↑K' * (|κ - κ'| + |N - N'|)) (c - y)
+but is expected to have type
+  |χ y - χ' y| ≤ gronwallBound δ (↑K') 0 (c - y)
+/home/sprite/outleannode/run/MustFail_leannode.lean:462:4: error: Type mismatch: After simplification, term
+  this
+ has type
+  |χ y - χ y'| ≤ 2 * N / (a ^ 2 - 1) * |y - y'|
+but is expected to have type
+  |χ y - χ y'| ≤ N / (a ^ 2 - 1) * |y - y'|
+/home/sprite/outleannode/run/MustFail_leannode.lean:506:2: error: 'show' tactic failed, pattern
+  Tendsto (fun N => χ N y0) (𝓝 N0) (𝓝 (χ N0 y0))
+is not definitionally equal to target
+  ContinuousAt (fun N => χ N y0 + 1 / (N - N0)) N0
+/home/sprite/outleannode/run/MustFail_leannode.lean:585:96: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+/home/sprite/outleannode/run/MustFail_leannode.lean:613:29: error: linarith failed to find a contradiction
+case refine_2.h1
+n N₀ : ℝ
+hN1 : 1 < N₀
+hint : ∀ (k : ℕ), N₀ ≠ ↑k + 1000
+j✝ j : ℕ
+ih : ∀ m < j + 2, ContinuousAt (fun N => echoA n N m) N₀
+e : (fun N => echoA n N (j + 2)) = fun N => stepA n N (echoA n N) (j + 2)
+this : N₀ ≠ ↑(j + 2) + 1000
+h : 2 * (N₀ - ↑(j + 2)) = 0
+a✝ : N₀ < ↑(j + 2) + 1000
+⊢ False
+failed
+/home/sprite/outleannode/run/MustFail_leannode.lean:664:19: error: Application type mismatch: The argument
+  a3
+has type
+  slowRho n N₀ c / 2 < slowRho n N c
+but is expected to have type
+  2 * slowRho n N c < slowRho n N₀ c / 2
+in the application
+  And.intro a3

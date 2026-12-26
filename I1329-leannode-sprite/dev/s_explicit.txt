@@ -1,0 +1,88 @@
+theorem s_decay_explicit {n N κ w1 : ℝ} {ψ ψ' : ℝ → ℝ} (hn : 1 < n) (hN : 0 < N) (hκ : κ = 2 * N / n - 1) (hκ0 : 0 ≤ κ)
+    (hw11 : w1 ≤ 1)
+    (hs : ∀ w ∈ Ioc 0 w1, (1 + (n - 1) / (2 * (n + 1))) * ((1 + κ) * w + 2 * κ * Real.sqrt (2 * w)) ≤
+      2 * N * (2 * n + 1) * (n - 1) / (2 * n * (n + 1)))
+    (hd : ∀ w ∈ Ioc 0 w1, HasDerivWithinAt ψ (ψ' w) (Ioc 0 w1) w)
+    (hode : ∀ w ∈ Ioc 0 w1, (w * (w + 2) + κ * (w + ψ w) ^ 2) * ψ' w = 2 * N * ((1 + w) * ψ w - w))
+    (hpos : ∀ w ∈ Ioc 0 w1, 0 < ψ w) (hg : ∀ w ∈ Ioc 0 w1, ψ w ^ 2 < 2 * w) :
+    ∀ w ∈ Ioc 0 w1, ψ w ^ 2 ≤ max (ψ w1 ^ 2 / w1 ^ (1 + (n - 1) / (2 * (n + 1)))) ((4 * n * (n + 1) / ((2 * n + 1) * (n - 1))) ^ 2) *
+      w ^ (1 + (n - 1) / (2 * (n + 1))) := by
+  have hn0 : 0 < n := by linarith
+  have hn1 : 0 < n - 1 := by linarith
+  set ε : ℝ := (n - 1) / (2 * (n + 1)) with hε
+  have hε0 : 0 < ε := by rw [hε]; positivity
+  have hε1 : ε < 1 := by rw [hε, div_lt_one (by positivity)]; linarith
+  set Y : ℝ := 4 * n * (n + 1) / ((2 * n + 1) * (n - 1)) with hY
+  have hY0 : 0 < Y := by rw [hY]; positivity
+  set f : ℝ → ℝ := fun w => ψ w ^ 2 / w ^ (1 + ε) with hf
+  set f' : ℝ → ℝ := fun w =>
+    (2 * ψ w * ψ' w * w ^ (1 + ε) - ψ w ^ 2 * ((1 + ε) * w ^ ε)) / (w ^ (1 + ε)) ^ 2 with hf'
+  have hfd : ∀ w ∈ Ioc 0 w1, HasDerivWithinAt f (f' w) (Ioc 0 w1) w := by
+    intro w hw
+    have hwp : 0 < w := hw.1
+    have h1 := ((hd w hw).pow 2)
+    have h2 := (Real.hasDerivAt_rpow_const (p := 1 + ε) (x := w) (Or.inl hwp.ne')).hasDerivWithinAt (s := Ioc 0 w1)
+    have hA : 0 < w ^ (1 + ε) := Real.rpow_pos_of_pos hwp _
+    have h3 := h1.div h2 hA.ne'
+    refine h3.congr_deriv ?_
+    have : w ^ (1 + ε - 1) = w ^ ε := by congr 1; ring
+    simp only [hf', this, Pi.pow_apply]
+    push_cast
+    ring
+  set T0 : ℝ := max (f w1) (Y ^ 2) with hT0
+  have h1 : f w1 ≤ T0 := le_max_left _ _
+  have hmain : ∀ w ∈ Ioc 0 w1, f w ≤ T0 := by
+    refine barrier_down hfd h1 ?_
+    intro w hw hlt
+    have hwp : 0 < w := hw.1
+    have hwA : 0 < w ^ (1 + ε) := Real.rpow_pos_of_pos hwp _
+    have hψp := hpos w hw
+    -- ψ > Y w
+    have hrp : w ^ (1 + ε) = w * w ^ ε := by rw [Real.rpow_add hwp, Real.rpow_one]
+    have hwε : w ≤ w ^ ε := by
+      have := Real.rpow_le_rpow_of_exponent_ge hwp (hw.2.trans hw11) hε1.le
+      simpa using this
+    have hlt2 : Y ^ 2 < f w := lt_of_le_of_lt (le_max_right _ _) hlt
+    have hlt3 : Y ^ 2 * w ^ (1 + ε) < ψ w ^ 2 := by
+      simp only [hf] at hlt2
+      rwa [lt_div_iff₀ hwA] at hlt2
+    have hψY : Y * w < ψ w := by
+      by_contra hcon
+      push Not at hcon
+      have hsq : ψ w ^ 2 ≤ Y ^ 2 * w ^ 2 := by nlinarith
+      have : Y ^ 2 * w ^ 2 ≤ Y ^ 2 * w ^ (1 + ε) := by
+        rw [hrp]
+        have : w ^ 2 ≤ w * w ^ ε := by nlinarith
+        exact mul_le_mul_of_nonneg_left this (sq_nonneg _)
+      linarith
+    -- the small condition
+    have hψs : ψ w < Real.sqrt (2 * w) := by
+      rw [Real.lt_sqrt hψp.le]; exact hg w hw
+    have hsm : (1 + ε) * ((1 + κ) * w + 2 * κ * ψ w) ≤ 2 * N * (2 * n + 1) * (n - 1) / (2 * n * (n + 1)) := by
+      have h1 := hs w hw
+      have h2 : 2 * κ * ψ w ≤ 2 * κ * Real.sqrt (2 * w) :=
+        mul_le_mul_of_nonneg_left hψs.le (by positivity)
+      have h3 : 0 < 1 + ε := by linarith
+      nlinarith
+    have hineq := decay_ineq hn hN hκ hκ0 hε hY hwp hψY (hg w hw) hsm
+    have hD : 0 < w * (w + 2) + κ * (w + ψ w) ^ 2 := by positivity
+    have hode' := hode w hw
+    have h4 : (1 + ε) * ψ w ≤ 2 * w * ψ' w := by
+      have : (1 + ε) * ψ w * (w * (w + 2) + κ * (w + ψ w) ^ 2) ≤
+          2 * w * ψ' w * (w * (w + 2) + κ * (w + ψ w) ^ 2) := by
+        have := hineq
+        nlinarith
+      exact le_of_mul_le_mul_right this hD
+    simp only [hf']
+    apply div_nonneg _ (by positivity)
+    have e : 2 * ψ w * ψ' w * w ^ (1 + ε) - ψ w ^ 2 * ((1 + ε) * w ^ ε) =
+        ψ w * w ^ ε * (2 * w * ψ' w - (1 + ε) * ψ w) := by rw [hrp]; ring
+    rw [e]
+    have : 0 ≤ 2 * w * ψ' w - (1 + ε) * ψ w := by linarith
+    positivity
+  intro w hw
+  have hwA : 0 < w ^ (1 + ε) := Real.rpow_pos_of_pos hw.1 _
+  have := hmain w hw
+  simp only [hf] at this
+  rw [div_le_iff₀ hwA] at this
+  exact this

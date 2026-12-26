@@ -1,0 +1,21 @@
+68:44: error: No goals to be solved
+87:76: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ Icc x₂ x₁
+but is expected to have type
+  x₂ ≤ x₁
+in the application
+  ⟨hx₂0, hx⟩
+123:5: error: Type mismatch: After simplification, term
+  this
+ has type
+  @HasDerivWithinAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (χ₂ ∘ yc n a)
+    (dyc n a x * fld (2 * N / n - 1) N (yc n a x) (χ₂ (yc n a x))) (Icc x₂ x₁) x
+but is expected to have type
+  @HasDerivWithinAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun x => χ₂ (yc n a x))
+    (dyc n a x * fld (2 * N / n - 1) N (yc n a x) (χ₂ (yc n a x))) (Icc x₂ x₁) x
+147:40: error: invalid 'by' tactic, expected type has not been provided
+[done in 1491.3s, 4 diagnostics]

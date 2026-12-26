@@ -1,0 +1,109 @@
+1136:28: error: Unknown identifier `cS`
+1145:36: error: Unknown identifier `cS`
+
+Note: It is not possible to treat `cS` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+1149:67: error: linarith failed to find a contradiction
+n N a x₁ : ℝ
+hn : 1 < n
+hN : n / 2 < N
+ha : 0 < a
+h2a : 2 * a ^ 2 = 1 - n / (2 * N)
+hx₁ : 0 < x₁
+hρ : x₁ < rho0 n a
+hst :
+  ∀ x ∈ Ioc 0 x₁,
+    x < ev sorry x ∧ 0 < chic n a x ∧ yc n a x * chic n a x < 1 ∧ 0 < gg (yc n a x) (chic n a x) ∧ dyc n a x < 0
+hxc : x₁ < ev sorry x₁
+hχ1 : 0 < chic n a x₁
+hyχ1 : yc n a x₁ * chic n a x₁ < 1
+hg1 : 0 < gg (yc n a x₁) (chic n a x₁)
+a✝ : ev (CentreSeries.cS n a) x₁ ≤ 1 * x₁
+⊢ False
+failed
+1312:41: error: Unknown identifier `center_start_unif`
+1312:10: error: Tactic `rcases` failed: `x✝ : ?m.61` is not an inductive datatype
+1379:25: error: failed to synthesize instance of type class
+  Decidable (∃ C, CenterConstProp n N C)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+1385:7: error: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+1180:39: error: linarith failed to find a contradiction
+n N a x₁ x₂ : ℝ
+χ χ₂ : ℝ → ℝ
+hn : 1 < n
+hN : n / 2 < N
+hx✝ : x₂ ≤ x₁
+ha : 0 < a
+h2a : 2 * a ^ 2 = 1 - n / (2 * N)
+hx₁0 : 0 < x₁
+hρ₁ : x₁ < rho0 n a
+hst₁ :
+  ∀ x ∈ Ioc 0 x₁,
+    x < ev sorry x ∧ 0 < chic n a x ∧ yc n a x * chic n a x < 1 ∧ 0 < gg (yc n a x) (chic n a x) ∧ dyc n a x < 0
+hb₁ : χ (yc n a x₁) = chic n a x₁
+hd₁ : ∀ y ∈ Ioc 1 (yc n a x₁), HasDerivWithinAt χ (fld (2 * N / n - 1) N y (χ y)) (Ioc 1 (yc n a x₁)) y
+hc₁ : ∀ y ∈ Ioc 1 (yc n a x₁), 0 < χ y ∧ y * χ y < 1
+hx₂0 : 0 < x₂
+hρ₂ : x₂ < rho0 n a
+hst₂ :
+  ∀ x ∈ Ioc 0 x₂,
+    x < ev sorry x ∧ 0 < chic n a x ∧ yc n a x * chic n a x < 1 ∧ 0 < gg (yc n a x) (chic n a x) ∧ dyc n a x < 0
+hb₂ : χ₂ (yc n a x₂) = chic n a x₂
+hd₂ : ∀ y ∈ Ioc 1 (yc n a x₂), HasDerivWithinAt χ₂ (fld (2 * N / n - 1) N y (χ₂ y)) (Ioc 1 (yc n a x₂)) y
+hc₂ : ∀ y ∈ Ioc 1 (yc n a x₂), 0 < χ₂ y ∧ y * χ₂ y < 1
+hN0 : 0 < N
+hn0 : 0 < n
+hnN : 0 < n / (2 * N)
+ha2 : 2 * a ^ 2 < 1
+hκ0 : 0 ≤ 2 * N / n - 1
+h1a : 1 - 2 * a ^ 2 = n / (2 * N)
+hNa : Nof n a = N
+hka : kof a = 2 * N / n - 1
+hρ : ∀ x ∈ Ioc 0 x₁, |x| < rho0 n a
+hder :
+  ∀ x ∈ Ioc 0 x₁,
+    HasDerivAt (yc n a) (dyc n a x) x ∧
+      HasDerivAt (chic n a) (fld (2 * N / n - 1) N (yc n a x) (chic n a x) * dyc n a x) x
+x : ℝ
+hx : x ∈ Ioc 0 x₁
+a✝ : ev (CentreSeries.cS n a) x ≤ 1 * x
+⊢ False
+failed
+1197:39: error: Unknown identifier `cS`
+1331:68: error: linarith failed to find a contradiction
+n N a x₁ : ℝ
+χ : ℝ → ℝ
+hn : 1 < n
+hN : n / 2 < N
+hN1 : 1 < N
+hint : ∀ (k : ℕ), N ≠ ↑k
+c : ℝ
+hc : 0 < c
+hgap : ∀ (j : ℕ), c * ↑j ≤ |N - ↑j|
+hden : ∀ (j : ℕ), 2 ≤ j → c * ↑j ≤ |N - ↑j|
+ha : 0 < a
+h2a : 2 * a ^ 2 = 1 - n / (2 * N)
+hx₁0 : 0 < x₁
+hρ₁ : x₁ < rho0 n a
+hst₁ :
+  ∀ x ∈ Ioc 0 x₁,
+    x < ev sorry x ∧ 0 < chic n a x ∧ yc n a x * chic n a x < 1 ∧ 0 < gg (yc n a x) (chic n a x) ∧ dyc n a x < 0
+hb₁ : χ (yc n a x₁) = chic n a x₁
+hd₁ : ∀ y ∈ Ioc 1 (yc n a x₁), HasDerivWithinAt χ (fld (2 * N / n - 1) N y (χ y)) (Ioc 1 (yc n a x₁)) y
+hc₁ : ∀ y ∈ Ioc 1 (yc n a x₁), 0 < χ y ∧ y * χ y < 1
+hN0 : 0 < N
+hκ0 : 0 ≤ 2 * N / n - 1
+hκN : 1 + (2 * N / n - 1) < 2 * N
+hxc : x₁ < ev sorry x₁
+hχ1 : 0 < chic n a x₁
+hyχ1 : yc n a x₁ * chic n a x₁ < 1
+hg1 : 0 < gg (yc n a x₁) (chic n a x₁)
+a✝ : ev (CentreSeries.cS n a) x₁ ≤ 1 * x₁
+⊢ False
+failed
+1404:9: error: `simp` made no progress
+1198:33: error: Unknown identifier `cS`
+1417:53: error: Unknown identifier `center_start_unif`
+1417:10: error: Tactic `rcases` failed: `x✝ : ?m.258` is not an inductive datatype
+1350:9: error: declaration uses `sorry`
+[done in 35.3s, 15 diagnostics]
