@@ -172,3 +172,5 @@ Score F22: split, check, centre and columns about 8 min (forecast 20: met). Chec
 ## F23 (2026-12-26 01:34 UTC): the driver's verify --probe=8 on the first solution, block (50, 41, 40)
 
 Forecast: 25 min, peak under 3 GB; CLOSES, probe passes, exit 0.
+
+Score F23: inverse 143 s and verify 548 s, about 12 min (forecast 25: met), peak 2.34 GB (met); CLOSES, probe passes, exit 0 (met).
