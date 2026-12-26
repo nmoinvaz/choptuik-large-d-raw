@@ -8,3 +8,20 @@ solution 3 D 18.6937 M 33 J 200 a 0.08: Delta 2.595697940295  75 decades  3 step
 solution 3 D 18.6937: Delta 2.595697940295  M step +7.9e-09  J step -6.8e-11  374 s
 solution 3 D 16.8978 M 25 J 160 a 0.08: Delta 2.738163714806  55 decades  5 steps  76 s
 solution 3 D 16.8978 M 33 J 160 a 0.08: Delta 2.738163767315  75 decades  4 steps  128 s
+solution 3 D 16.8978 M 33 J 200 a 0.08: no solve, exit -11, 127 s: ['it 1  |R| 1.04e-04  step 4.71e-06  center 5.29e-16  d omega 2.94e-16  2 eliminations over 75 decades, 39.0 s  A 3.882156208636367  omega 2.294671114756309', 'it 2  |R| 3.27e-19  step 2.09e-20  center 5.14e-30  d omega 3.14e-30  2 eliminations over 75 decades, 46.5 s  A 3.882156208636367  omega 2.294671114756309']
+solution 3 D 16.8978: no node
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_nodes.py", line 55, in <module>
+    run(a[0], float(a[1]), a[2], a[3], [int(v) for v in kw.get("M", "25,33").split(",")], [int(v) for v in kw.get("J", "160,200").split(",")], int(kw.get("nodes", 20)), kw.get("held", "300,50,16").split(","), [int(v) for v in kw.get("part", "0/1").split("/")])
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_nodes.py", line 43, in run
+    t = time.time(); s = W.solve(out, sol, x, W.shape(g, M, J, a)); sec += time.time() - t
+                         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_low.py", line 51, in solve
+    L.write(base + ".in", M, J, a, start["w"], start["Y"], start["Z"]); rc, line, sec = L.solve(base + ".in", base + ".npz", D, EXE)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_n.py", line 26, in write
+    with open(p, "w") as f: f.write(f"{M} {J} {float(a)!r}\n{float(w)!r}\n" + "\n".join(map(repr, x.tolist())) + "\n")
+         ~~~~^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nathan/Source/out-1326n9/raw/I1326-ninth-mm5/newton/nodes/s3a/s3_D16.0961_M25_J160_a0.08.in'
+DONE
