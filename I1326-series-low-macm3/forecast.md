@@ -8,3 +8,4 @@
   Result expected: agreement with main at its solved rows 46 to 30 within 1e-5; passes to D 16 or lower.
 2026-12-26 02:00 scored: the D 10.7..8 forecast failed. D 10.7 and 10 did not pass the J step at J 370/410. Solution 4 walk stopped by t5 (done by t6r).
 2026-12-26 02:00 D 10.7 at J 600 (33, 41, 41 J 640), a 0.08: 25 to 35 min, under 1 GB. Result expected: J step below 1e-8, counts.
+2026-12-26 02:27 D 10.7 scored: counts, J step 6.4e-14, 26 min, 701 MB (forecast 25-35 min, under 1 GB). D 10 at J 500/540: 20 min; J step below 1e-7 expected.
