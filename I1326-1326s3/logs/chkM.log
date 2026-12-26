@@ -2,3 +2,22 @@ start 2026-12-26 03:23:56 chkM
 Waiting for D:/choptuik-raw-1326s3/I1326-1326s3/runs/t5r/D12.npz to exist
 D:/choptuik-raw-1326s3/I1326-1326s3/runs/t5r/D12.npz exists, after 0ms at 03:23 UTC
 D 12, M 48, from D12.npz: Delta 3.3962426433
+    held it 0: |F| 9.44e-04, step 8e-03 times 1, the next 0.00058 of it, Delta 3.3964890273104, 321 s
+harmonics to 13 free, 14 directions held, from Delta 3.3964890273, A 8.080686; gains 4e+14 2e+14 1e+14 4e+13 6e+12 4e+12 5e+12 2e+12 8e+11 2e+11 2e+11 2e+10 9e+09 8e+08 5e+01, 717 s
+  directions taken again at Delta 3.3964892665; gains 8e+15 8e+15 3e+14 3e+14 3e+13 3e+13 7e+12 7e+12 2e+12 2e+12 3e+11 5e+11 2e+10 2e+09 5e+01, 1339 s
+  directions taken again at Delta 3.3964892665; gains 8e+15 8e+15 3e+14 3e+14 3e+13 3e+13 7e+12 7e+12 2e+12 2e+12 3e+11 5e+11 2e+10 2e+09 5e+01, 1963 s
+t5m D 12 exit 1
+Traceback (most recent call last):
+  File "D:\choptuik-1326s3-out\scripts\ksrows.py", line 21, in <module>
+    meta = load_o(path)[1]
+           ~~~~~~^^^^^^
+  File "D:\choptuik-1326s3/hp\octo_corrector.py", line 114, in load_o
+    d = np.load(path)
+  File "C:\Users\nathan\Source\venv-forms-rate\Lib\site-packages\numpy\lib\_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:/choptuik-raw-1326s3/I1326-1326s3/runs/t5m/D12.npz'
+Waiting for D:/choptuik-raw-1326s3/I1326-1326s3/runs/t5a/D14.npz to exist
+D:/choptuik-raw-1326s3/I1326-1326s3/runs/t5a/D14.npz exists, after 0ms at 03:58 UTC
+D 14, M 48, from D14.npz: Delta 3.0603057329
+exit 0 2026-12-26 03:58:51
