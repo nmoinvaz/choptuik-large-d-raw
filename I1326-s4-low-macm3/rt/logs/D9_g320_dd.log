@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/nathan/Source/out-1326s4rt/src-dd/solver/rt/rt_shoot_map.py", line 658, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/out-1326s4rt/src-dd/solver/rt/rt_shoot_map.py", line 636, in main
+    g = Map(pos[0], bits=106 if dd else int(kw.get("bits", 64 if LONG else 53)), kt=int(kw.get("kt", 0)),
+            mutate=kw.get("mutate"), dd=dd)
+  File "/Users/nathan/Source/out-1326s4rt/src-dd/solver/rt/rt_shoot_map.py", line 141, in __init__
+    self.trim(cen), self.trim(hor)
+    ~~~~~~~~~^^^^^
+  File "/Users/nathan/Source/out-1326s4rt/src-dd/solver/rt/rt_shoot_map.py", line 173, in trim
+    e.lo, e.hi = (e.lo, x) if e.s > 0 else (x, e.hi)
+                              ^^^^^^^
+TypeError: '>' not supported between instances of 'DD' and 'int'
+exit 1
+12:38
