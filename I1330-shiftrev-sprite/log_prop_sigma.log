@@ -1,0 +1,9 @@
+mode_shift_review.py prop --mutate=sigma
+2. proposition on series, random polynomial data (exact), sigma = 1/2 in the background, 1/3 in the formulas, orders t^i s^j with i <= 8, j <= 3
+  [ok] gauge: g = (delta c)/c vanishes at s = 0 when a0' = -sigma kappa f 
+  [FAIL] d_s dphi = D dkappa - g D kappa (36 nonzero coefficients)
+  [FAIL] d_s g = 2 sigma kappa dkappa (36 nonzero coefficients)
+  [FAIL] the free constant of a at s = 0 adds C (kappa c, D c) = C (d_t phi, d_t c / c): the shift of t, rate 1 (sigma = 1/2 in the background) 
+  [FAIL] converse step 2: (D f + kappa a, D a + sigma kappa f) solves the linearized equations for any start (f0, a0) continued by the two equations, f not a derivative, g(0) != 0 allowed (72 nonzero coefficients)
+  [ok] the pair is not zero (so the identity is not empty) (36 coefficients)
+4 FAILED (77 s)

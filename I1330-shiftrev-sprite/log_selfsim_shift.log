@@ -1,0 +1,7 @@
+mode_shift_review.py selfsim --mutate=shift
+   self-similar background: kappa = 3/t + ..., c = 1 + ... (monomials t^(-1-2j) s^j); W = t d_t + 2 s d_s
+  [ok] background: W kappa = -kappa and W c = 0 (self-similar) 
+  [ok] test rate 3: W f = -(3 + 1) f, W a = -(3 + 1) a 
+  [FAIL] test rate 3: W delta phi = -(3 + 1) delta phi and W g = -(3 + 1) g: the rate is the test field's plus 2 (6 coefficients)
+  [ok] test rate -1: kappa f has a t^(-1) term at s = 0, so a0 = -sigma int kappa f dt has a logarithm (the gauge integral resonates) 
+1 FAILED (0 s)

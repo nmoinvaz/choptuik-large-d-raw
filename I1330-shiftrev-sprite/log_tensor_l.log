@@ -1,0 +1,14 @@
+mode_shift_review.py tensor --mutate=l
+3. tensor perturbation h_ij = r^2 psi T_ij on ds^2 = -alpha^2 dt^2 + a^2 dr^2 + r^2 gamma_n, first order in eps; T transverse traceless, Delta T = -k2 T
+  [ok] n = 3, torus, k2 = k^2: delta R_(23) = T_23 (-W/2 + psi R^th_th), R^th_th = -Derivative(alpha(t, r), r)/(r*a(t, r)**2*alpha(t, r)) + Derivative(a(t, r), r)/(r*a(t, r)**3) - 2/(r**2*a(t, r)**2) 
+  [ok] n = 3: delta R_tt, rr, tr, tth, rth, vanish 
+  [ok] n = 4, torus, k2 = k^2: delta R_(23) = T_23 (-W/2 + psi R^th_th), R^th_th = -Derivative(alpha(t, r), r)/(r*a(t, r)**2*alpha(t, r)) + Derivative(a(t, r), r)/(r*a(t, r)**3) - 3/(r**2*a(t, r)**2) 
+  [ok] n = 4: delta R_tt, rr, tr, tth, rth, vanish 
+  [ok] n = 5, torus, k2 = k^2: delta R_(23) = T_23 (-W/2 + psi R^th_th), R^th_th = -Derivative(alpha(t, r), r)/(r*a(t, r)**2*alpha(t, r)) + Derivative(a(t, r), r)/(r*a(t, r)**3) - 4/(r**2*a(t, r)**2) 
+  [ok] n = 5: delta R_tt, rr, tr, tth, rth, vanish 
+  [FAIL] n = 3, S^3, l = 2: delta R_ij = r^2 T_ij (-W/2 + psi R^th_th) with L = 4; R^th_th = -Derivative(alpha(t, r), r)/(r*a(t, r)**2*alpha(t, r)) + Derivative(a(t, r), r)/(r*a(t, r)**3) + 2/r**2 - 2/(r**2*a(t, r)**2) [2*psi(t, r)*cos(2*ps), -2*psi(t, r)*sin(th)**2*cos(2*ps), 0, (3 - sin(3*th)/sin(th))*psi(t, r)*sin(ps)*cos(ps)/sin(th), 0, 0]
+  [ok] n = 3, S^3: every other component of delta R vanishes 
+  [ok] fixed l, e -> 0, psi = r^l chi: the equation is chi_s = D^2 chi (the massless test field, l = 0), whatever l 
+  [ok] l = lt * n: the limit is NOT chi_s = D^2 chi limit = -lt**2*chi(t, s)*Derivative(c(t, s), s)/c(t, s) + 2*lt*Derivative(chi(t, s), s) + Derivative(chi(t, s), s) - Derivative(chi(t, s), (t, 2))/c(t, s)**2 + Derivative(c(t, s), t)*Derivative(chi(t, s), t)/c(t, s)**3
+   so the shift by -l holds for l fixed as D -> infinity; for l of order D the equation on chi differs from the test field's.
+1 FAILED (56 s)

@@ -1,0 +1,21 @@
+mode_shift_review.py limit 
+1. Einstein-scalar equations R_mn = k0 d_m phi d_n phi on ds^2 = -c^2 dt^2 + (1 + w/n) dr^2 + r^2 dOmega_n, r^2 = 2 n s, phi = nu P, order 1/n expansion:
+   tt   e^0: -k0*nu**2*Derivative(P(t, s), t)**2 + c(t, s)*Derivative(c(t, s), s)
+        e^1: 2*s*c(t, s)*Derivative(c(t, s), (s, 2)) - c(t, s)*w(t, s)*Derivative(c(t, s), s) + c(t, s)*Derivative(c(t, s), s) - Derivative(w(t, s), (t, 2))/2 + Derivative(c(t, s), t)*Derivative(w(t, s), t)/(2*c(t, s))
+   ts   e^0: -k0*nu**2*Derivative(P(t, s), s)*Derivative(P(t, s), t) + Derivative(w(t, s), t)/(4*s)
+        e^1: -w(t, s)*Derivative(w(t, s), t)/(4*s)
+   ss   e^0: -k0*nu**2*Derivative(P(t, s), s)**2 - Derivative(c(t, s), (s, 2))/c(t, s) + Derivative(w(t, s), s)/(4*s) - Derivative(c(t, s), s)/(2*s*c(t, s)) + Derivative(w(t, s), (t, 2))/(4*s*c(t, s)**2) - Derivative(c(t, s), t)*Derivative(w(t, s), t)/(4*s*c(t, s)**3)
+        e^1: Derivative(c(t, s), s)*Derivative(w(t, s), s)/(2*c(t, s)) - w(t, s)*Derivative(w(t, s), s)/(4*s) - Derivative(w(t, s), t)**2/(8*s*c(t, s)**2)
+   ang  e^0: -2*s*Derivative(c(t, s), s)/c(t, s) + w(t, s)
+        e^1: s*Derivative(w(t, s), s) + 2*s*w(t, s)*Derivative(c(t, s), s)/c(t, s) - w(t, s)**2 - w(t, s)
+   wave e^0: Derivative(P(t, s), s) - Derivative(P(t, s), (t, 2))/c(t, s)**2 + Derivative(P(t, s), t)*Derivative(c(t, s), t)/c(t, s)**3
+        e^1: 2*s*Derivative(P(t, s), (s, 2)) + 2*s*Derivative(P(t, s), s)*Derivative(c(t, s), s)/c(t, s) - w(t, s)*Derivative(P(t, s), s) + Derivative(P(t, s), s) - Derivative(P(t, s), t)*Derivative(w(t, s), t)/(2*c(t, s)**2)
+  [ok] limit of ang at e = 0 is w = 2 s c_s/c 
+  [ok] limit of tt at e = 0 is c c_s = sigma P_t^2, sigma = k0 nu^2 
+  [ok] limit of wave at e = 0 is P_s = D^2 P 
+  [ok] ts at e^0 follows from the other three (constraint propagation) 
+  [ok] ss at e^0 follows from the other three (constraint propagation) 
+  [ok] the 1/n term of the wave equation is 2 s P_ss + P_s (1 + 2 s c_s/c - w) - P_t w_t/(2 c^2), which is 2 s P_ss + P_s - P_t w_t/(2 c^2) on the constraint w = 2 s c_s/c 
+  [ok] linearize first, then e = 0, equals e = 0 then linearize (ang, tt, wave); a formal identity in the 1/n series 
+   Not a theorem about spectra: the e^1 wave term holds P_ss, so the 1/n series is a singular perturbation at the light cone u = O(1/n); see the review note.
+PASS (14 s)
