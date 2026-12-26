@@ -1,0 +1,117 @@
+diff -ru cmt/a/solver/rt/shoot/src/eqs.rs rtgs/bench/src/eqs.rs
+--- cmt/a/solver/rt/shoot/src/eqs.rs	2026-12-26 06:50:11
++++ rtgs/bench/src/eqs.rs	2026-12-26 06:23:46
+@@ -565,6 +565,54 @@
+         let lx = LaneConst::from_f64(x0);
+         let lx2 = LaneConst::new(x2);
+         let (c, aux) = (&mut w.c, &mut w.aux);
++        if std::env::var("TC_OLD").is_ok() {
++        for k in 0..kt {
++            let kf = k as f64;
++            let [e, v] = self.comb::<T>(&dm, &c[W][k], &c[S2][k], &c[S3][k]);
++            aux[10][k] = e;
++            aux[11][k] = v;
++            let r = {
++                let v: [&[Fl<T, B>]; NF + 2] = std::array::from_fn(|i| if i < NF { &c[i][..] } else { &aux[3 + i][..] });
++                quads(&sums(&v, k), &dm.q)
++            };
++            for (i, ri) in r.iter().enumerate() {
++                aux[6 + i][k] = *ri;
++            }
++            // xi R_i, order k
++            let xr = |i: usize| if k > 0 { lx.mul(aux[6 + i][k]) + aux[6 + i][k - 1] } else { lx.mul(aux[6 + i][k]) };
++            let (xr1, xr2, xr3, xr4) = (xr(0), xr(1), xr(2), xr(3));
++            let rk = LaneConst::recip(k as u64 + 1);
++            let wk = c[W][k];
++            c[W][k + 1] = -ix0.mul(rk.mul(wk.mulk(K::from_f64(kf) + n2) + xr1.mul_t(imu).mul_pwr2(0.125)));
++            for i in 0..3 {
++                let (si, di) = (1 + 2 * i, 2 + 2 * i);
++                let ts = self.dt(&c[si][k], i == 2, &rate).mul_t(imu);
++                let td = self.dt(&c[di][k], i == 2, &rate).mul_t(imu);
++                aux[2 * i][k] = c[si][k] + ts;
++                aux[2 * i + 1][k] = c[di][k] + td;
++                let (ls, ld) = (&aux[2 * i], &aux[2 * i + 1]);
++                let mut rhs = lx2.mul(ls[k]) + lx.mul(ld[k]);
++                if k >= 1 {
++                    rhs = rhs + lx.mul(ls[k - 1]).mul_pwr2(2.0) + ld[k - 1] - c1.mul(c[si][k].mulf(kf));
++                }
++                if k >= 2 {
++                    rhs = rhs + ls[k - 2] - c2.mul(c[si][k - 1].mulf(kf - 1.0));
++                }
++                if k >= 3 {
++                    rhs = rhs + c[si][k - 2].mulf(kf - 2.0);
++                }
++                let t = match i {
++                    0 => (wk.mulk(dm.kt2) + c[S2][k]).mul_pwr2(2.0) + xr2.mul_t(imu).mul_pwr2(0.5),
++                    1 => xr3.mul_t(imu).mulk(n2).mul_pwr2(0.5) - wk.mulk(c3),
++                    _ => (c[S4][k] - xr4.mul_t(imu).mul_pwr2(0.5)).mulk(n2),
++                };
++                let s1 = ic0.mul(rk.mul(rhs - t));
++                c[di][k + 1] = lx.mul(s1) + c[si][k] + rk.mul(ts);
++                c[si][k + 1] = s1;
++            }
++        }
++            return;
++        }
+         let drop_w = self.mutate == MUT_WSRC;
+         let mut s = [Fl::<T, B>::zero(); 9];
+         let mut dt = [Fl::<T, B>::zero(); 6];
+diff -ru cmt/a/solver/rt/shoot/src/main.rs rtgs/bench/src/main.rs
+--- cmt/a/solver/rt/shoot/src/main.rs	2026-12-26 06:50:11
++++ rtgs/bench/src/main.rs	2026-12-26 06:22:47
+@@ -1034,23 +1034,7 @@
+ macro_rules! sized {
+     ($m:expr, $($f:ident)::+ ( $($a:expr),* )) => {
+         match $m {
+-            32 => $($f)::+::<4>($($a),*),
+-            48 => $($f)::+::<6>($($a),*),
+-            #[cfg(not(feature = "few-sizes"))]
+-            64 => $($f)::+::<8>($($a),*),
+-            #[cfg(not(feature = "few-sizes"))]
+-            96 => $($f)::+::<12>($($a),*),
+-            #[cfg(any(feature = "all-sizes", feature = "few-sizes"))]
+-            16 => $($f)::+::<2>($($a),*),
+-            #[cfg(any(feature = "all-sizes", feature = "few-sizes"))]
+-            24 => $($f)::+::<3>($($a),*),
+-            #[cfg(feature = "all-sizes")]
+-            40 => $($f)::+::<5>($($a),*),
+-            #[cfg(feature = "all-sizes")]
+-            80 => $($f)::+::<10>($($a),*),
+-            #[cfg(any(feature = "all-sizes", feature = "large-sizes"))]
+             128 => $($f)::+::<16>($($a),*),
+-            #[cfg(any(feature = "all-sizes", feature = "large-sizes"))]
+             192 => $($f)::+::<24>($($a),*),
+             #[cfg(any(feature = "all-sizes", feature = "large-sizes"))]
+             256 => $($f)::+::<32>($($a),*),
+diff -ru cmt/a/solver/rt/shoot/src/strong.rs rtgs/bench/src/strong.rs
+--- cmt/a/solver/rt/shoot/src/strong.rs	2026-12-26 06:50:11
++++ rtgs/bench/src/strong.rs	2026-12-26 06:22:47
+@@ -45,9 +45,26 @@
+ 
+ /// the columns made orthonormal, by Gram-Schmidt twice
+ fn orthonormal<P: Precision<Native>>(v: &mut Vecs<P>) {
+-    for _ in 0..2 {
+-        gram_schmidt::<P>(v);
++    let t0 = std::time::Instant::now();
++    if std::env::var("GS_OLD").is_ok() {
++        for _ in 0..2 {
++            for j in 0..v.len() {
++                let (head, tail) = v.split_at_mut(j + 1);
++                let q = &mut head[j];
++                let s = rsqrt::<P>(dot::<P>(q, q));
++                q.iter_mut().for_each(|x| *x = *x * s);
++                tail.par_iter_mut().for_each(|x| {
++                    let c = dot::<P>(q, x);
++                    add::<P>(x, -c, q);
++                });
++            }
++        }
++    } else {
++        for _ in 0..2 {
++            gram_schmidt::<P>(v);
++        }
+     }
++    eprintln!("orthonormal {} x {}: {:.2} s", v.len(), v.first().map_or(0, |x| x.len()), t0.elapsed().as_secs_f64());
+ }
+ 
+ /// The first half, the second one without it, then the second: each column loses the ones before it one by one in their order, as in a

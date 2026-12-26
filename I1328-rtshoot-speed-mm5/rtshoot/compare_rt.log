@@ -1,0 +1,21 @@
+Sat Dec 26 15:52:42 UTC 2026
+377751f74aa1e47ed974600f57c35b6c863af4555558aa8f26d318fcdc842cff  ../in/3.01.rts
+377751f74aa1e47ed974600f57c35b6c863af4555558aa8f26d318fcdc842cff  new.rts
+377751f74aa1e47ed974600f57c35b6c863af4555558aa8f26d318fcdc842cff  old.rts
+9c68a8a812069fdd613e519c2b3ddb6362d60a6132f08b33d4cae95a888dc1f2  product4.rts
+9c68a8a812069fdd613e519c2b3ddb6362d60a6132f08b33d4cae95a888dc1f2  product8.rts
+old and new: the same bytes
+4 and 8 threads: the same bytes
+-- new against old
+13441 values, 0 differ; largest difference 0.00e+00 at 0 (value -4.415e+00); largest value 1.336e+02
+-- new against product4
+13441 values, 13441 differ; largest difference 2.91e-12 at 570 (value 8.233e+00); largest value 1.336e+02
+-- new against the start (must differ)
+13441 values, 13441 differ; largest difference 2.90e-02 at 6039 (value 6.143e+01); largest value 1.336e+02
+-- resid new
+  phase 8.2e-19; max|F| 1.93e-12; Delta 14.61713488293860057690098603
+  constraint 9.1e-8, top quarter of harmonics 1.2e-8, series ends: centre 2.3e-63, light cone 7.9e-59; constraint at x 0.042
+-- resid product4
+  phase 5.9e-19; max|F| 1.93e-12; Delta 14.61713488293860140696870662
+  constraint 9.1e-8, top quarter of harmonics 1.2e-8, series ends: centre 2.3e-63, light cone 7.9e-59; constraint at x 0.042
+all done

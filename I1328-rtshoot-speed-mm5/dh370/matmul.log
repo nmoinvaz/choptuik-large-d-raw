@@ -1,0 +1,72 @@
+Sat Dec 26 03:43:20 PM UTC 2026
+   Compiling rtshoot v0.1.0 (/home/nathan/Source/out-crates/matmul/shoot)
+    Finished `test` profile [optimized + debuginfo] target(s) in 20m 05s
+     Running unittests src/main.rs (/home/nathan/Source/out-crates/bits/target/debug/build/rtshoot/03461610ca1f7c1d/out/rtshoot-03461610ca1f7c1d)
+
+running 18 tests
+test eqs::tests::constants_of_d_have_the_lanes_precision ... ok
+test stair::tests::the_products_error_is_exact_without_a_fused_multiply_add ... ok
+test eqs::tests::constants_of_d_keep_their_derivative ... ok
+test stair::tests::the_staircase_has_the_whole_matrix_determinant_and_solution ... ok
+test tests::nodes_with_little_growth_stay ... ok
+test tests::predictor_in_eps ... ok
+test tests::smallest_singular_values ... ok
+test tests::the_exchanged_column_solves_for_the_other_unknown ... ok
+test tests::nodes_are_placed_where_the_growth_is_small ... ok
+test tests::the_determinant_changes_sign_where_it_is_zero ... ok
+test tests::a_constraint_is_judged_by_the_harmonics_left_out ... ok
+test tests::derivatives_in_t ... ok
+test stair::tests::a_quadratic_matrix_is_its_interpolant_through_three_rates ... ok
+test tests::a_turn_stays_and_a_blow_up_slides ... ok
+test strong::tests::times_is_the_sum_of_the_columns ... ok
+test strong::tests::gram_schmidt_has_the_loops_bits ... ok
+test eqs::tests::taylor_coefficients_have_the_whole_fields_bits ... ok
+test galerkin::tests::the_basis_and_its_transpose ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running tests/cli.rs (/home/nathan/Source/out-crates/bits/target/debug/build/rtshoot/0b8a978f10a9c5fa/out/cli-0b8a978f10a9c5fa)
+
+running 8 tests
+test a_large_constraint_is_not_solved ... ok
+test a_state_in_w_solves_its_equations ... ok
+test a_solved_state_is_solved ... ok
+test end_nodes_too_far_in_are_named_and_moved ... ok
+test the_growing_rate_at_d_4_is_that_of_48_points ... ok
+test a_scan_with_too_coarse_a_plan_fails ... ok
+test every_harmonic_is_the_plain_solve ... ok
+test a_cut_with_nothing_below_it_is_the_plain_solve ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 32.27s
+
+     Running tests/noise.rs (/home/nathan/Source/out-crates/bits/target/debug/build/rtshoot/5281f711f6c99649/out/noise-5281f711f6c99649)
+
+running 7 tests
+test a_kicked_start_comes_back has been running for over 60 seconds
+test a_wrong_constraint_is_noticed has been running for over 60 seconds
+test an_unresolved_kick_stays has been running for over 60 seconds
+test the_constraint_fixes_the_weak_directions has been running for over 60 seconds
+test the_f64_factors_give_the_same has been running for over 60 seconds
+test the_last_stage_can_take_exact_factors has been running for over 60 seconds
+test the_stages_bring_a_moved_state_back has been running for over 60 seconds
+test the_stages_bring_a_moved_state_back ... ok
+test an_unresolved_kick_stays ... ok
+test a_kicked_start_comes_back ... ok
+test the_constraint_fixes_the_weak_directions ... ok
+test a_wrong_constraint_is_noticed ... ok
+test the_last_stage_can_take_exact_factors ... ok
+test the_f64_factors_give_the_same ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 134.75s
+
+     Running tests/pass.rs (/home/nathan/Source/out-crates/bits/target/debug/build/rtshoot/f0d75e802764931e/out/pass-f0d75e802764931e)
+
+running 2 tests
+test the_constraints_change_along_a_direction_halves_with_the_step ... ok
+test a_stage_that_would_stop_goes_on_with_pass ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 58.92s
+
+rc 0
+Sat Dec 26 04:07:12 PM UTC 2026
+all done

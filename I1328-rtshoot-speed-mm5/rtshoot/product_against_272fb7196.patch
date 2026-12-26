@@ -1,0 +1,84 @@
+diff -ru cmt/b/solver/rt/shoot/src/main.rs rtgs/prodsrc/shoot/src/main.rs
+--- cmt/b/solver/rt/shoot/src/main.rs	2026-12-26 07:08:01
++++ rtgs/prodsrc/shoot/src/main.rs	2026-12-26 07:06:33
+@@ -1034,26 +1034,7 @@
+ macro_rules! sized {
+     ($m:expr, $($f:ident)::+ ( $($a:expr),* )) => {
+         match $m {
+-            32 => $($f)::+::<4>($($a),*),
+-            48 => $($f)::+::<6>($($a),*),
+-            #[cfg(not(feature = "few-sizes"))]
+-            64 => $($f)::+::<8>($($a),*),
+-            #[cfg(not(feature = "few-sizes"))]
+-            96 => $($f)::+::<12>($($a),*),
+-            #[cfg(any(feature = "all-sizes", feature = "few-sizes"))]
+-            16 => $($f)::+::<2>($($a),*),
+-            #[cfg(any(feature = "all-sizes", feature = "few-sizes"))]
+-            24 => $($f)::+::<3>($($a),*),
+-            #[cfg(feature = "all-sizes")]
+-            40 => $($f)::+::<5>($($a),*),
+-            #[cfg(feature = "all-sizes")]
+-            80 => $($f)::+::<10>($($a),*),
+-            #[cfg(any(feature = "all-sizes", feature = "large-sizes"))]
+-            128 => $($f)::+::<16>($($a),*),
+-            #[cfg(any(feature = "all-sizes", feature = "large-sizes"))]
+             192 => $($f)::+::<24>($($a),*),
+-            #[cfg(any(feature = "all-sizes", feature = "large-sizes"))]
+-            256 => $($f)::+::<32>($($a),*),
+             m => Err(format!("M = {m} is not compiled (cargo features large-sizes and all-sizes)")),
+         }
+     };
+diff -ru cmt/b/solver/rt/shoot/src/strong.rs rtgs/prodsrc/shoot/src/strong.rs
+--- cmt/b/solver/rt/shoot/src/strong.rs	2026-12-26 07:08:01
++++ rtgs/prodsrc/shoot/src/strong.rs	2026-12-26 07:06:33
+@@ -46,9 +46,11 @@
+ 
+ /// the columns made orthonormal, by Gram-Schmidt twice
+ fn orthonormal<P: Precision<Native>>(v: &mut Vecs<P>) {
++    let t0 = Instant::now();
+     for _ in 0..2 {
+         gram_schmidt::<P>(v);
+     }
++    eprintln!("orthonormal {} x {}: {:.2} s", v.len(), v.first().map_or(0, |x| x.len()), t0.elapsed().as_secs_f64());
+ }
+ 
+ /// The first half, the second one without it, then the second: each column loses the ones before it one by one in their order, as in a
+@@ -217,11 +219,16 @@
+ /// derivatives of F along the right directions in P, for the values below `exact`, those that E can change. The right ones are corrected so that J takes them into the left ones' span: J on a corrected
+ /// one is known to order E^2, and is formed again for the values below 1e-15, where that counts.
+ fn weak_mixed<P: TransposeSolve<Native>, const B: usize>(g: &Galerkin<P, B>, j: &At<P>, lu: &MixedLu, z: &[&[f64]], (u, v): (&Vecs<P>, &Vecs<P>), cut: f64, exact: f64) -> Result<(Vecs<P>, Vecs<P>, Vec<f64>), String> {
++    let mut clock = Instant::now();
++    let mut lap = |name: &str| { eprintln!("  part {name}: {:.2} s", clock.elapsed().as_secs_f64()); clock = Instant::now(); };
+     let inverse: Vecs<P> = g.solves(lu, u, false).par_iter().map(|x| v.iter().map(|q| dot::<P>(q, x)).collect()).collect();
++    lap("solves");
+     let (left, right, s) = small::<P>(inverse);
++    lap("rotations");
+     let first = s.iter().position(|&s| s > 0.5 / cut).unwrap_or(s.len() - 1);
+     let ascending = |m: &Vecs<P>| m[first..].iter().rev().cloned().collect::<Vecs<P>>();
+     let (mut us, mut vs) = (times::<P>(u, &ascending(&right)), times::<P>(v, &ascending(&left)));
++    lap("times");
+     let mut sv: Vec<f64> = s.iter().rev().map(|s| 1.0 / s).collect();
+     let above = sv.split_off(us.len());
+     let (u0, v0) = (us.clone(), vs.clone());
+@@ -233,16 +240,21 @@
+             break;
+         }
+         let jv = along(&vs[..again])?;
++        lap("along");
+         let d = others(g, j, jv.clone(), &u0, &v0);
++        lap("others");
+         vs.par_iter_mut().zip(&d).for_each(|(q, d)| add::<P>(q, -P::ONE, d));
+         let mut a = on(&us, &jv);
++        lap("on");
+         for (i, &s) in sv.iter().enumerate().skip(again) {
+             let mut e = vec![P::ZERO; us.len()];
+             e[i] = of::<P>(s);
+             a.push(e);
+         }
+         let (left, right, s) = small::<P>(a);
++        lap("rotations");
+         (us, vs, sv) = (times::<P>(&us, &left), times::<P>(&vs, &right), s);
++        lap("times");
+     }
+     sv.extend(above);
+     Ok((vs, us, sv))
