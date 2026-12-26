@@ -60,3 +60,18 @@ Time: 10 min for the field (--from=7), 75 min for the modes. Result: winding 15,
 Score, solutions 8 to 10 (14:50): fastest 5.3518, 5.8561, 6.3576 and 15, 17, 19 growing, as forecast (t5's too). l = 2 on 3, 4, 5 pairs and
 l = 3 on 1, 2, 3 pairs, as forecast. Blocks of 9 and 10 were changed before their runs, to (110,37), (120,41) and (130,45), so that a second state
 could hold them. Time: 28, 43 and 106 min (forecast 35, 55, 80: missed for 10). Largest memory 8.4 GB, as forecast.
+
+## 2026-12-26 15:44 second program on 7, winding only (--near=0,1,2)
+Forecast: winding number 15, so 13 growing modes; done by 17:00 UTC (machine load 37 on 18 cores).
+The list of this run will hold few eigenvalues, so its list-equals-winding line will FAIL by construction.
+
+## 2026-12-26 16:48 rerun of the second program field of solution 7 (--again=7)
+Forecast: exit 0 or a floor near 8e-22; period 1.11925190; done by 17:30 UTC.
+
+## 2026-12-26 16:50 second program on 7: the 66-point grid stopped after 5 h with no output; 6-point batches at Re 3 and Re 5
+Forecast: each batch prints by 17:25 UTC; with them or the 24-point grid most of the 13 growing modes are listed.
+
+## 2026-12-26 17:30 scores, second program on 7
+- Winding only: forecast 15, 13 growing, done by 17:00: held (15, done 16:48).
+- Field rerun: forecast exit 0, done by 17:30: held (exit 0 in 76 s, step 2e-33 at M 41).
+- Grid searches (75 min, then 6-point batches by 17:25): missed. None printed; all stopped at 17:30 (66 points after 5 h, 24 points after 2 h 43, the two batches after 40 min).

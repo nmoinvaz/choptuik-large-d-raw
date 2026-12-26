@@ -17,7 +17,7 @@ operator exits 1.
 | `sN/state2/` | the list of solutions 8 to 10 from a second state (another a or J) |
 | `s7_top105/` | solution 7 at `--top=1.05`: walks 23 = 23, both lists FAIL on the margin to the top side |
 | `mutations/` | the outputs of the mutated and unmutated small runs |
-| `second/` | the second program's fields of solutions 1 and 6, its solves of 1 to 6 and its count on 6 |
+| `second/` | the second program's fields of solutions 1, 6 and 7, its solves of 1 to 7, its count on 6 and its winding count on 7 |
 | `logs/`, `scripts/` | what ran, with exit codes |
 | `forecast.md` | forecasts written before the long runs, and their scores |
 
@@ -34,3 +34,8 @@ program's run without `--near` (its list missed the shift 0).
 Result: solutions 6 and 7 have 11 and 13 growing spherical modes besides the shifts 0 and 1. The second program counts
 11 on solution 6.
 Solutions 8, 9 and 10 have 15, 17 and 19.
+
+The second program on solution 7 (`logs/second7*.log`) counts winding 15, so 13 growing, at J 130, M 25 on
+`second/sol7.npz`, the field of the first solve (step 8e-22, its `FAIL` line in `second7.log`). `second/sol7_again_M41.npz`
+is the rerun at M 41 (step 2e-33), not used by the count. Its grid searches (`second7b.log`, `second7c.log`,
+`second7_re3.log`, `second7_re5.log`) were stopped before they printed any rate.
