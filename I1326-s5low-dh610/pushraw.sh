@@ -5,6 +5,7 @@ T=$1; [ ${#T} -gt 72 ] && { echo "title too long"; exit 2; }
 O=/home/nathan/Source/out-1326s5low; P=/home/nathan/Source/raw-1326s5low-push; F=I1326-s5low-dh610
 cd $P || exit 1
 git fetch -q origin && git checkout -q --detach origin/main || exit 1
+git sparse-checkout add '/*/README.md' || exit 1
 mkdir -p $F/walk $F/step2
 rsync -a $O/forecast.md $O/README.md $O/REPORT.md $O/chain.py $O/chain2.py $O/pad.py $O/pushraw.sh $F/ 2>/dev/null
 rsync -a --exclude '*.in' --exclude '*.part' --exclude '*.rejected' $O/walk/ $F/walk/ --exclude bin
@@ -20,6 +21,8 @@ rsync -a $O/table_*.log $F/ 2>/dev/null
 rsync -a $O/loo_explain.py $O/loo_explain.log $O/loo_order.py $F/ 2>/dev/null
 rsync -a --include '*/' --include '*.jsonl' --include 'solver.log' --include '*.log' --include '*_M41_J170_a0.065.txt' --exclude '*' $O/step2/ $F/step2/
 python3 make_index.py >/dev/null || exit 1
+N=$(git diff --numstat INDEX.md | awk '{print $1+$2}'); N=${N:-0}
+[ "$N" -gt 4 ] && { echo "INDEX.md changes $N lines (more than two rows): not pushed with the folder"; git checkout -q origin/main -- INDEX.md; }
 git add $F INDEX.md
 git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
 DEL=$(git diff --cached --diff-filter=D --name-only); [ -n "$DEL" ] && { echo "refusing deletions: $DEL"; git reset -q --hard origin/main; exit 4; }
