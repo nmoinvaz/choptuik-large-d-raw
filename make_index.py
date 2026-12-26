@@ -8,6 +8,7 @@ imported from the code repository's raw/<name> branches, that branch and its las
 --check: write nothing; exit 1 if INDEX.md differs from what this script writes, or a folder's README.md is missing
 or does not start with "# <folder>: ". --stats: print each folder's files, MB and first and last commit (not part of
 INDEX.md, which would then change on every push).
+Both write and --check exit 1 on a file name Windows cannot store (con.py, aux.txt, a colon): a pull fails there.
 """
 import csv
 import os
@@ -78,11 +79,20 @@ def stats():
         print(f"{n:16s} {len(files):5d} files {mb:8.2f} MB  {dates[-1] if dates else '-'} .. {dates[0] if dates else '-'}")
 
 
+def not_on_windows():
+    """tracked and new files whose path Windows refuses: a reserved device name, a colon, or a dot or space at the end"""
+    bad = re.compile(r'(^|/)(con|prn|aux|nul|com[0-9]|lpt[0-9])(\.[^/]*)?(/|$)|[<>:"|?*\\]|[. ](/|$)', re.I)
+    return [f for f in git("-c", "core.quotePath=false", "ls-files", "-z", "--cached", "--others", "--exclude-standard").split("\0") if bad.search(f)]
+
+
 def main():
     if "--stats" in sys.argv:
         stats()
         return
     txt, bad = index()
+    names = not_on_windows()
+    for f in names:
+        print(f"{f}: Windows cannot store this name, rename it")
     for n in bad:
         print(f"{n}/README.md: missing, or its first line is not '# {n}: <what it holds>'")
     path = os.path.join(ROOT, "INDEX.md")
@@ -90,10 +100,10 @@ def main():
         stale = not os.path.exists(path) or open(path, encoding="utf-8").read() != txt
         if stale:
             print("INDEX.md is stale: run python3 make_index.py")
-        sys.exit(1 if stale or bad else 0)
+        sys.exit(1 if stale or bad or names else 0)
     open(path, "w", encoding="utf-8").write(txt)
     print(f"INDEX.md: {txt.count(chr(10)) - 6} folders" + (f", {len(bad)} without a title line" if bad else ""))
-    sys.exit(1 if bad else 0)
+    sys.exit(1 if bad or names else 0)
 
 
 if __name__ == "__main__":
