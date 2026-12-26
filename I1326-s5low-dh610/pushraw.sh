@@ -7,7 +7,7 @@ cd $P || exit 1
 git fetch -q origin && git checkout -q --detach origin/main || exit 1
 git sparse-checkout add '/*/README.md' || exit 1
 mkdir -p $F/walk $F/step2
-rsync -a $O/forecast.md $O/README.md $O/REPORT.md $O/chain.py $O/chain2.py $O/pad.py $O/pushraw.sh $F/ 2>/dev/null
+rsync -a $O/forecast.md $O/README.md $O/REPORT.md $O/RESUME.md $O/j_rate.log $O/chain.py $O/chain2.py $O/pad.py $O/pushraw.sh $F/ 2>/dev/null
 rsync -a --exclude '*.in' --exclude '*.part' --exclude '*.rejected' $O/walk/ $F/walk/ --exclude bin
 for W in walk49 walk14 walk17 walk12 walk18 walk19 walk20 walk21 walk125 walk08 walk07 check2; do
   [ -d $O/$W ] || continue
