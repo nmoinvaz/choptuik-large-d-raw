@@ -22,3 +22,13 @@ with a held at 0.029 below D 56; the walk was stopped there.
 
 ## F5: M and J ladder at D 56, a = 0.029 (M 25..57, J 210 and 250, 1 thread, 2026-12-26 06:07)
 Forecast: M 41 to 49 moves Delta by 1e-8 to 1e-6; M 49 to 57 below 1e-8; J 250 moves it below 1e-8; 60 to 100 min.
+Score F5 (06:45): wrong. J 210 at a = 0.029 is 6.3e-5 short at D 56 (M 41); the ladder was stopped. t5 then gave solution 9's settings.
+
+## F6: low-D nodes of solution 10 at a = 0.028, M 49/57 (2026-12-26 06:45)
+Forecast: D 78.3027 meets 1.610103149 and D 67.2623 meets 1.714629589 to 1e-6; M step below 1e-6 at D 67, below 1e-7 at D 96;
+J step 210 to 250 below 1e-8 at D 78; 40 to 70 min a node on one thread.
+Score F4 nodes (07:03): D >= 128 done; 12 to 34 min a node; M step 1.2e-9 to 1.4e-8 at D >= 300 (as forecast), 3e-8 at D 187 and
+128 (forecast below 1e-8 at D >= 180: wrong there).
+
+## F7: walk of solution 11, inf to D 56 (M 25 J 210, 1 thread, 2026-12-26 07:03)
+Forecast: about 22 points, 60 to 300 s each, done in 60 to 100 min; every miss below 0.4%; A stays about 4% above solution 10.
