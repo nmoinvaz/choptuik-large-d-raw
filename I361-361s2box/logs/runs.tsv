@@ -45,3 +45,19 @@ point45_errv	2026-12-26 13:04:58	2478	1.69	1	nk_point.py fc/c3_1.json 20002 90 4
 col45	2026-12-26 13:46:51	1864	1.68	0	C:/Users/nathan/Source/out-361s2box/prog2/col_test.py fc/c3_1.json 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=45 --dN=80 --dL=130 --tol=1e-14 --errv=weighted
 curv	2026-12-26 14:18:37	245	0.24	0	C:/Users/nathan/Source/out-361s2box/prog3/curv.py fc/c3_1.json 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=41 --dN=80 --dL=130 --tol=1e-14 --XA=1.315e9 --r=7.55e-14
 point20002_full	2026-12-26 13:25:20	5935	5.55	0	nk_point.py fc/c3_1.json 20002 90 41 --Jc=130 --Mc=121 --rho=1/36 --M2=161 --dN=80 --dL=130 --tol=1e-14 --errv=weighted --save=point/c20002.json
+xsum_pass	2026-12-26 15:06:53	6	0.04	0	nk_box_xsum_check.py --xsum=small
+xsum_tight	2026-12-26 15:06:59	6	0.04	1	nk_box_xsum_check.py --xsum=small --mutate=tight
+plant	2026-12-26 15:08:47	247	0.24	0	C:/Users/nathan/Source/out-361s2box/prog2/plant_join.py planted/j20002 fc/c3_1.json --rho=1/36 --Jc=130 --Mc=121 --M2=161 --dN=80 --dL=130 --xsum=small --ell=3,5,8,12,16,20,25,30,35 --tol=1e-14 --errv=weighted
+jc_pass	2026-12-26 15:12:54	1	0.06	0	nk_box_join_curv.py join 0 1/10000 1 planted/j20002 90 41 3 --rho=1/36 --Jc=130 --Mc=121 --M2=161 --dN=80 --dL=130 --xsum=small --ell=3,5,8,12,16,20,25,30,35 --tol=1e-14 --errv=weighted
+jc_curv	2026-12-26 15:12:54	1	0.06	1	nk_box_join_curv.py join 0 1/10000 1 planted/j20002 90 41 3 --rho=1/36 --Jc=130 --Mc=121 --M2=161 --dN=80 --dL=130 --xsum=small --ell=3,5,8,12,16,20,25,30,35 --tol=1e-14 --errv=weighted --mutate=curv
+jc_center	2026-12-26 15:12:55	1	0.06	1	nk_box_join_curv.py join 0 1/10000 1 planted/j20002 90 41 3 --rho=1/36 --Jc=130 --Mc=121 --M2=161 --dN=80 --dL=130 --xsum=small --ell=3,5,8,12,16,20,25,30,35 --tol=1e-14 --errv=weighted --mutate=center
+jc_inverse0	2026-12-26 15:12:56	1	0.06	1	nk_box_join_curv.py join 0 1/10000 1 planted/j20002 90 41 3 --rho=1/36 --Jc=130 --Mc=121 --M2=161 --dN=80 --dL=130 --xsum=small --ell=3,5,8,12,16,20,25,30,35 --tol=1e-14 --errv=weighted --mutate=inverse0
+jr_s0	2026-12-26 15:13:07	111	0.15	0	nk_box.py sample 0 1/20000 3 memA 20 11 3 0 --Jc=30 --Mc=23 --M2=31 --dN=30 --dL=24
+jr_s2	2026-12-26 15:14:58	114	0.15	0	nk_box.py sample 0 1/20000 3 memA 20 11 3 2 --Jc=30 --Mc=23 --M2=31 --dN=30 --dL=24
+jr_box	2026-12-26 15:16:52	0	0.06	1	nk_box.py join 0 1/20000 3 memA 20 11 3 --Jc=30 --Mc=23 --M2=31 --dN=30 --dL=24
+jr_curv	2026-12-26 15:16:53	1	0.06	1	nk_box_join_curv.py join 0 1/20000 3 memA 20 11 3 --Jc=30 --Mc=23 --M2=31 --dN=30 --dL=24
+jc_pass	2026-12-26 15:17:07	1	0.06	0	nk_box_join_curv.py join 0 1/10000 1 planted/j20002 90 41 3 --rho=1/36 --Jc=130 --Mc=121 --M2=161 --dN=80 --dL=130 --xsum=small --ell=3,5,8,12,16,20,25,30,35 --tol=1e-14 --errv=weighted
+jc_curv	2026-12-26 15:17:08	1	0.06	1	nk_box_join_curv.py join 0 1/10000 1 planted/j20002 90 41 3 --rho=1/36 --Jc=130 --Mc=121 --M2=161 --dN=80 --dL=130 --xsum=small --ell=3,5,8,12,16,20,25,30,35 --tol=1e-14 --errv=weighted --mutate=curv
+jc_center	2026-12-26 15:17:09	1	0.06	1	nk_box_join_curv.py join 0 1/10000 1 planted/j20002 90 41 3 --rho=1/36 --Jc=130 --Mc=121 --M2=161 --dN=80 --dL=130 --xsum=small --ell=3,5,8,12,16,20,25,30,35 --tol=1e-14 --errv=weighted --mutate=center
+jc_inverse0	2026-12-26 15:17:09	1	0.06	1	nk_box_join_curv.py join 0 1/10000 1 planted/j20002 90 41 3 --rho=1/36 --Jc=130 --Mc=121 --M2=161 --dN=80 --dL=130 --xsum=small --ell=3,5,8,12,16,20,25,30,35 --tol=1e-14 --errv=weighted --mutate=inverse0
+jr_curv	2026-12-26 15:17:10	1	0.06	1	nk_box_join_curv.py join 0 1/20000 3 memA 20 11 3 --Jc=30 --Mc=23 --M2=31 --dN=30 --dL=24
