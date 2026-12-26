@@ -14,7 +14,7 @@ kb, ko, kf = map(float, kw.get("kappa", "5,6,16").split(","))
 e = cen.exact(); FY, Fc = ns.upper(e["FY"]), ns.upper(e["Fc"])
 print(f"residual formed ({time.time() - t0:.0f} s)", flush=True)
 for spec in args[1:]:
-    blk, files = spec.split(":"); JB, MB, NB = map(int, blk.split(","))
+    blk, files = spec.split(":", 1); JB, MB, NB = map(int, blk.split(","))
     Vy, Vc = {}, {}
     for f in files.split("+"):
         z = np.load(f); nY = len(z["yj"]); v = z["v"]
