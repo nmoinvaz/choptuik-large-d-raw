@@ -1,0 +1,23 @@
+compare.py mem/old_56.json mem/new_56.json
+31 values compared, 0 differ
+rc 0
+compare.py mem/old_56.json mem/new_56.json --mutate=bit
+31 values compared, 1 differ: record.Y0: 2.5601699925620996e-25 != 2.5601699925621e-25
+rc 1
+compare.py logs/ver_third60.json mem/new_60.json
+31 values compared, 0 differ
+rc 0
+compare.py logs/ver_third60.json mem/new_60.json --mutate=bit
+31 values compared, 1 differ: record.Y0: 8.574296033594424e-23 != 8.574296033594425e-23
+rc 1
+compare.py first/probe.json mem/first_probe.json
+52 values compared, 0 differ
+rc 0
+compare.py first/probe.json mem/first_probe.json --mutate=bit
+52 values compared, 1 differ: record.Y0: 7.275428037661991e-15 != 7.275428037661993e-15
+rc 1
+A, Al of (56,60,31), old then new
+sha256 A.npy afff53d1d4ca974bdb9ac7c504313c2239da4e3fbbc44222e5595ef597ae36b2
+sha256 Al.npy f80c10bfc34a4ec1eb7669af39d4c70643ebe08c31f26fb6f746647c35ad1cff
+sha256 A.npy afff53d1d4ca974bdb9ac7c504313c2239da4e3fbbc44222e5595ef597ae36b2
+sha256 Al.npy f80c10bfc34a4ec1eb7669af39d4c70643ebe08c31f26fb6f746647c35ad1cff

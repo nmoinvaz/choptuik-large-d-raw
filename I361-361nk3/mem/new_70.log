@@ -1,0 +1,64 @@
+# bn: start 2026-12-26 02:48:28 UTC, pid 8632: memrun.py C:/Users/nathan/Source/choptuik-361nk3/solver/inner_conv mem/k_new_70 mem/new_70.json center/third_56.json --blk=70,51,50 --kappa=5,6,16
+  dd: DF formed (541 s, peak 3.76 GB, 02:57:33 UTC)
+mem [DF formed] phase peak commit 4.271 GB, working set 3.761 GB
+  dd: float64 inverse (592 s, peak 3.76 GB, 02:58:24 UTC)
+mem [float64 inverse] phase peak commit 2.972 GB, working set 2.963 GB
+  dd: step 0: largest column of I - A DF 9.533e+03 (812 s, peak 4.62 GB, 03:02:04 UTC)
+mem [step 0: largest column of I - A DF 9.533e+03] phase peak commit 4.850 GB, working set 4.602 GB
+mem [before the solve] phase peak commit 3.405 GB, working set 3.395 GB
+mem [solve (in place)] phase peak commit 3.421 GB, working set 3.413 GB
+  dd: step 1: largest column of I - A DF 1.160e+03 (1065 s, peak 5.00 GB, 03:06:17 UTC)
+mem [step 1: largest column of I - A DF 1.160e+03] phase peak commit 5.231 GB, working set 4.991 GB
+mem [before the solve] phase peak commit 3.782 GB, working set 3.772 GB
+mem [solve (in place)] phase peak commit 3.799 GB, working set 3.789 GB
+  dd: step 2: largest column of I - A DF 9.495e-03 (1354 s, peak 5.00 GB, 03:11:06 UTC)
+mem [step 2: largest column of I - A DF 9.495e-03] phase peak commit 5.231 GB, working set 4.974 GB
+  dd: step 3: largest column of I - A DF 4.807e-07 (1586 s, peak 5.00 GB, 03:14:58 UTC)
+mem [step 3: largest column of I - A DF 4.807e-07] phase peak commit 5.231 GB, working set 4.973 GB
+inverse: n 7314, |A| 5.170e+17, largest column of I - A DF 4.807e-07 ok  (1588 s, peak 5.00 GB)
+mem [end of inverse] phase peak commit 3.503 GB, working set 3.491 GB
+inverse rc 0
+sha256 A.npy 983f337020b079fb8f425bbddaedcd2dc33250ed7c940e5c485622ce6401c40d
+sha256 Al.npy fd7b56cbd3e36d2a09ee4df0d1af2bf808c9bcc6bb5d31b5cf5e6c323097ab38
+  dd: DF formed (307 s, peak 5.00 GB, 03:21:13 UTC)
+mem [DF formed] phase peak commit 5.230 GB, working set 4.708 GB
+  dd: refined inverse read (307 s, peak 5.00 GB, 03:21:13 UTC)
+mem [refined inverse read] phase peak commit 2.645 GB, working set 2.634 GB
+  dd: largest column of I - A DF with A as read 4.807e-07 (530 s, peak 5.00 GB, 03:24:55 UTC)
+mem [largest column of I - A DF with A as read 4.807e-07] phase peak commit 4.952 GB, working set 4.705 GB
+  dd: column norms of I - A DF and their bounds (535 s, peak 5.00 GB, 03:25:01 UTC)
+mem [column norms of I - A DF and their bounds] phase peak commit 3.508 GB, working set 3.495 GB
+  dd: block bounded: rounding part 1.189073e-02 (535 s, peak 5.00 GB, 03:25:01 UTC)
+mem [block bounded: rounding part 1.189073e-02] phase peak commit 3.080 GB, working set 3.068 GB
+  dd: block 1.172911 (1029 s, peak 5.00 GB, 03:33:14 UTC)
+mem [block 1.172911] phase peak commit 2.746 GB, working set 2.734 GB
+  dd: win_Y 65432085448.277168  win_c 36827904031.983795 (1476 s, peak 5.00 GB, 03:40:42 UTC)
+mem [win_Y 65432085448.277168  win_c 36827904031.983795] phase peak commit 2.763 GB, working set 2.752 GB
+  dd: farj_Y 0.529071  farj_c 0.456665  farm_Y 0.714737  farm_c 0.701304  Z 65432085448.277168 (1476 s, peak 5.00 GB, 03:40:42 UTC)
+mem [farj_Y 0.529071  farj_c 0.456665  farm_Y 0.714737  farm_c 0.701304  Z 65432085448.277168] phase peak commit 2.688 GB, working set 2.677 GB
+python-flint 0.9.0, FLINT 3.6.0, block j<=70 |mu|<=51 |nu|<=50 (n = 7314), kappa (5.0, 6.0, 16.0), Jw 130, Mw 1000, mutate None
+  block   1.172911
+  win_Y   65432085448.277168
+  win_c   36827904031.983795
+  farj_Y  0.529071
+  farj_c  0.456665
+  farm_Y  0.714737
+  farm_c  0.701304
+  Z       65432085448.277168
+  Y0 2.1904e-25  |A|op 5.1705e+17
+  the radii polynomial FAILS: Z >= 1 or no radius
+  dd check, representative 0 (complex index 25): |R - R_exact| 2.139e-09, bound 5.774e-04, |R| 1.130e-09
+  dd check, representative 1746 (complex index 3505): |R - R_exact| 5.587e-10, bound 4.321e-03, |R| 4.807e-10
+  dd check, representative 1846 (complex index 3717): |R - R_exact| 7.990e-09, bound 1.466e-03, |R| 4.811e-09
+  dd check, representative 1889 (complex index 3751): |R - R_exact| 2.857e-09, bound 4.387e-04, |R| 7.946e-10
+  dd check, representative 2788 (complex index 5547): |R - R_exact| 1.724e-08, bound 1.088e-02, |R| 7.696e-09
+  dd check, representative 2811 (complex index 5601): |R - R_exact| 1.450e-08, bound 1.189e-02, |R| 2.770e-08
+  dd check, representative 3692 (complex index 7313): |R - R_exact| 3.487e-09, bound 8.848e-05, |R| 2.243e-09
+  dd: |I - A DF| with the float64 inverse 4.807e-07, with A as used 4.807e-07; bound of what it misses 1.189e-02
+  dd: rounding part (largest column) 1.189e-02, max v 5.170e+17, peak 5.00 GB
+  dd check passes (largest difference/bound 3.941e-05)
+Delta: no enclosure, the radii polynomial did not close
+DOES NOT CLOSE
+mem [end of verify] phase peak commit 2.688 GB, working set 2.677 GB
+verify rc 1
+# bn: end 2026-12-26 03:41:54 UTC, wall 3205 s, peak working set 5.00 GB, peak commit 5.23 GB

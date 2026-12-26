@@ -1,0 +1,31 @@
+## fit on n 5188 and 7314
+target n 21115, one matrix 3.567 GB
+inverse: forming DF          n 5188: 3.447 n 7314: 4.271 | per rows x columns 4.85, constant 1.56 GB, largest miss 0.000 GB | at n 21115: 18.5 GB
+inverse: float64 inverse     n 5188: 1.969 n 7314: 2.972 | matrices of n^2 4.72, constant 0.95 GB, largest miss 0.000 GB | at n 21115: 17.8 GB
+inverse: residual            n 5188: 3.524 n 7314: 5.231 | matrices of n^2 8.03, constant 1.80 GB, largest miss 0.000 GB | at n 21115: 30.4 GB
+inverse: solve               n 5188: 2.297 n 7314: 3.799 | matrices of n^2 7.06, constant 0.78 GB, largest miss 0.000 GB | at n 21115: 26.0 GB
+verify: forming DF           n 5188: 3.501 n 7314: 4.374 | per rows x columns 5.44, constant 1.44 GB, largest miss 0.000 GB | at n 21115: 19.6 GB
+verify: after the residual   n 5188: 2.245 n 7314: 3.508 | matrices of n^2 5.94, constant 0.97 GB, largest miss 0.000 GB | at n 21115: 22.2 GB
+verify: residual             n 5188: 3.485 n 7314: 4.952 | matrices of n^2 6.90, constant 2.00 GB, largest miss 0.000 GB | at n 21115: 26.6 GB
+## fit on n 3844, 5188, 7314
+target n 21115, one matrix 3.567 GB
+inverse: forming DF          n 3844: 2.613 n 5188: 3.447 n 7314: 4.271 | per rows x columns 4.55, constant 1.67 GB, largest miss 0.015 GB | at n 21115: 18.0 GB
+inverse: float64 inverse     n 3844: 1.479 n 5188: 1.969 n 7314: 2.972 | matrices of n^2 4.80, constant 0.92 GB, largest miss 0.014 GB | at n 21115: 18.1 GB
+inverse: residual            n 3844: 2.862 n 5188: 3.524 n 7314: 5.231 | matrices of n^2 7.71, constant 1.92 GB, largest miss 0.051 GB | at n 21115: 29.4 GB
+inverse: solve               n 3844: 1.854 n 5188: 2.297 n 7314: 3.799 | matrices of n^2 6.41, constant 1.02 GB, largest miss 0.106 GB | at n 21115: 23.9 GB
+verify: forming DF           n 3844: 2.649 n 5188: 3.501 n 7314: 4.374 | per rows x columns 4.83, constant 1.66 GB, largest miss 0.031 GB | at n 21115: 18.6 GB
+verify: after the residual   n 3844: 1.649 n 5188: 2.245 n 7314: 3.508 | matrices of n^2 5.99, constant 0.95 GB, largest miss 0.008 GB | at n 21115: 22.3 GB
+verify: residual             n 3844: 2.669 n 5188: 3.485 n 7314: 4.952 | matrices of n^2 7.29, constant 1.85 GB, largest miss 0.064 GB | at n 21115: 27.9 GB
+## old driver at (56,60,31)
+mem [DF formed] phase peak commit 3.446 GB, working set 3.158 GB
+mem [float64 inverse] phase peak commit 1.968 GB, working set 1.955 GB
+mem [step 0: largest column of I - A DF 9.632e+03] phase peak commit 3.428 GB, working set 3.313 GB
+mem [before the solve] phase peak commit 2.188 GB, working set 2.174 GB
+mem [solve (np.linalg.solve)] phase peak commit 2.836 GB, working set 2.820 GB
+mem [step 1: largest column of I - A DF 9.957e+02] phase peak commit 3.738 GB, working set 3.614 GB
+mem [before the solve] phase peak commit 2.495 GB, working set 2.480 GB
+mem [solve (np.linalg.solve)] phase peak commit 2.927 GB, working set 2.911 GB
+mem [step 2: largest column of I - A DF 2.548e-02] phase peak commit 3.738 GB, working set 3.633 GB
+mem [step 3: largest column of I - A DF 4.246e-07] phase peak commit 3.738 GB, working set 3.634 GB
+mem [end of inverse] phase peak commit 2.385 GB, working set 2.364 GB
+mem [DF formed] phase peak commit 3.931 GB, working set 3.655 GB

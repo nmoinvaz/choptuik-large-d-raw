@@ -20,3 +20,7 @@ section 5 and use `center/third_56.json`.
   They were run from the output folder, not from here.
 
 The kept inverses are not stored.
+- `mem/`: the in-place solve of `third_361_run.py inverse` and the peaks.  `memrun.py` (inverse then verify in one
+  process, peak per phase), `new_*.log` with `new_*.json` (the new driver at (56,60,31), (60,31,30), (70,51,50)),
+  `old_56.*` (the driver before, `third_361_run_before.py`), `first_*` (the four commands on solution 1),
+  `compare.py`, `memfit.py`, `timefit.py`.  Their outputs: `logs/compare.log`, `logs/memfit.log`, `logs/timefit.log`.

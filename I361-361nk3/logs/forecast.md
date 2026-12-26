@@ -174,3 +174,20 @@ Score F22: split, check, centre and columns about 8 min (forecast 20: met). Chec
 Forecast: 25 min, peak under 3 GB; CLOSES, probe passes, exit 0.
 
 Score F23: inverse 143 s and verify 548 s, about 12 min (forecast 25: met), peak 2.34 GB (met); CLOSES, probe passes, exit 0 (met).
+
+## F24 (2026-12-26 01:54 UTC): the in-place solve, old against new, and the peaks (t5's second task)
+
+Forecast: (56,60,31) records and A, Al equal bit for bit old against new; (60,31,30) new equals logs/ver_third60.json; the first
+solution equals first/probe.json and both controls exit 1. Peak of (101,103,102) under 30 GB for inverse and verify. Chains about
+70 min each, peak under 4 GB each.
+
+Score F24 (first half): (56,60,31) equal bit for bit (A, Al, record), (60,31,30) equals ver_third60.json (met). Chain of two new
+blocks took 53 min (forecast 70: met).
+
+## F25 (2026-12-26 02:48 UTC): memory at (70,51,50), n 7314, through the harness
+
+Forecast: 40 min, peak commit under 6.5 GB; inverse converges.
+
+Score F24: all three comparisons equal, both controls exit 1 (met); peaks at (101,103,102) under 34 GB, but the n^2 fit gives
+30.4 GB for inverse against the forecast's "under 30" (missed by 0.4).
+Score F25: 3205 s (forecast 40 min: missed, 53 min), peak commit 5.23 GB (under 6.5: met), inverse converges (met).
