@@ -17,7 +17,7 @@ operator exits 1.
 | `sN/state2/` | the list of solutions 8 to 10 from a second state (another a or J) |
 | `s7_top105/` | solution 7 at `--top=1.05`: walks 23 = 23, both lists FAIL on the margin to the top side |
 | `mutations/` | the outputs of the mutated and unmutated small runs |
-| `second/` | the second program's fields of solutions 1, 6 and 7, its solves of 1 to 7, its count on 6 and its winding count on 7 |
+| `second/` | the second program's fields of solutions 1 to 7, its solves of 1 to 7, its count on 6 and its winding count on 7 |
 | `logs/`, `scripts/` | what ran, with exit codes |
 | `forecast.md` | forecasts written before the long runs, and their scores |
 
