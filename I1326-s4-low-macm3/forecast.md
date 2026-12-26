@@ -59,3 +59,5 @@ F17 (12:54): D 8 M 57 J 3600 from M 49 J 3600: ends about 15:30, Delta = M 49's 
  F35 (18:11): D 7.5 M 49 J 5000 beside J 5600: within 3 h; J step 5000 to 5600 at M 49 near the M 33 one, -1e-5 to -2e-5.
  F32b (18:38): M 17 step 5000 to 5600 is -8.39e-3 (7.149956890700 -> 7.141567448776), 590 times the M 33 one: F34 wrong (too small). So F35 is withdrawn before the run: J step at M 49 below 1e-6.
  F33 scored 19:39: 2 h 19 min, within; Delta 6.3213, below 6.3222..6.3224; 2.9 GB, within. F31 a 0.072 part: not done after 2 h 39 min, outside 75 min.
+ F31 closed 19:39: a 0.072 stopped on t5's order (useless start, (0.072/0.07)^5000 = 1e61; load keeps 61 powers, the rest zero). F36, before the run: D 7.5 M step 49 to 57 = +4e-8 (2e-8 to 1e-7), from +1.4e-9 at D 8.5 and +7.8e-9 at D 8; M 57 J 5000 within 3.5 h; peak under 3.5 GB.
+ F35 scored 20:46: D 7.5 M 49 J step 5000 to 5600 = +1.04e-6, above the forecast's 1e-6 by 4 %. F37, before the run: M 57 J 5600 - J 5000 is below 3e-7 in size; ends within 3.5 h; peak under 3.5 GB.
