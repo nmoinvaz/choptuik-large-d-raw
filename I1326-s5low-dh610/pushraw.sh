@@ -8,7 +8,7 @@ git fetch -q origin && git checkout -q --detach origin/main || exit 1
 mkdir -p $F/walk $F/step2
 rsync -a $O/forecast.md $O/README.md $O/REPORT.md $O/chain.py $O/chain2.py $O/pad.py $O/pushraw.sh $F/ 2>/dev/null
 rsync -a --exclude '*.in' --exclude '*.part' --exclude '*.rejected' $O/walk/ $F/walk/ --exclude bin
-for W in walk49 walk14 walk17 walk12 walk18 walk19 walk125 walk08 walk07 check2; do
+for W in walk49 walk14 walk17 walk12 walk18 walk19 walk20 walk21 walk125 walk08 walk07 check2; do
   [ -d $O/$W ] || continue
   mkdir -p $F/$W/states
   rsync -a $O/$W/walk.jsonl $O/$W/walk.log $O/$W/solver.log $O/$W/threads $O/$W/jcheck.jsonl $O/$W/jcheck.log $F/$W/ 2>/dev/null
@@ -17,6 +17,7 @@ done
 rsync -a $O/atest/atest.py $O/atest/atest*.log $O/atest/solver.log $F/walk14/ 2>/dev/null
 rsync -a $O/check2/check2.py $O/check2/check2*.log $F/check2/ 2>/dev/null
 rsync -a $O/table_*.log $F/ 2>/dev/null
+rsync -a $O/loo_explain.py $O/loo_explain.log $O/loo_order.py $F/ 2>/dev/null
 rsync -a --include '*/' --include '*.jsonl' --include 'solver.log' --include '*.log' --include '*_M41_J170_a0.065.txt' --exclude '*' $O/step2/ $F/step2/
 python3 make_index.py >/dev/null || exit 1
 git add $F INDEX.md
