@@ -8,7 +8,7 @@ git fetch -q origin && git checkout -q --detach origin/main || exit 1
 mkdir -p $F/walk $F/step2
 rsync -a $O/forecast.md $O/README.md $O/REPORT.md $O/chain.py $O/chain2.py $O/pad.py $O/pushraw.sh $F/ 2>/dev/null
 rsync -a --exclude '*.in' --exclude '*.part' --exclude '*.rejected' $O/walk/ $F/walk/ --exclude bin
-for W in walk49 walk14 walk17 walk12 walk18 walk125 walk08 walk07 check2; do
+for W in walk49 walk14 walk17 walk12 walk18 walk19 walk125 walk08 walk07 check2; do
   [ -d $O/$W ] || continue
   mkdir -p $F/$W/states
   rsync -a $O/$W/walk.jsonl $O/$W/walk.log $O/$W/solver.log $O/$W/threads $O/$W/jcheck.jsonl $O/$W/jcheck.log $F/$W/ 2>/dev/null
