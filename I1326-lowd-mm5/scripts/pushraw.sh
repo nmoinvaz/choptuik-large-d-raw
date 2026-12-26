@@ -10,7 +10,7 @@ cp $A/*.log $F/tests/; cp $B/tc/*.log $B/t73/*.log $F/tests/ 2>/dev/null || true
 cp $B/n9/*.log $F/rt/n9/; for p in $B/n9/[0-9]*.rts; do cp $p $F/rt/n9/; done
 cp $A/*.sh $A/*.py $B/rtw.sh $B/j[1-9].sh $F/scripts/
 if [ -d $B/rtwalk ]; then rsync -a --exclude 'pre_*' --exclude 'from*' $B/rtwalk $F/rt/; fi
-for q in quad cone sigma tau kc deep dh370; do rsync -a --exclude "pre_*" --exclude "x*.rts" $B/$q $F/rt/; done
+for q in quad cone sigma tau kc deep kick dh370; do rsync -a --exclude "pre_*" --exclude "x*.rts" $B/$q $F/rt/; done
 cp $B/lane*.sh $B/rw3*.sh $B/*.log $F/scripts/
 if find $F -size +90M -print | grep .; then exit 1; fi
 python3 make_index.py > /dev/null; n=$(git diff --numstat -- INDEX.md | awk '{print $1+$2}'); [ "${n:-0}" -le 2 ] || { echo "INDEX.md: $n lines change, not pushed"; exit 1; }
