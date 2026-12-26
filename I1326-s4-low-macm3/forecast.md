@@ -62,3 +62,4 @@ F17 (12:54): D 8 M 57 J 3600 from M 49 J 3600: ends about 15:30, Delta = M 49's 
  F31 closed 19:39: a 0.072 stopped on t5's order (useless start, (0.072/0.07)^5000 = 1e61; load keeps 61 powers, the rest zero). F36, before the run: D 7.5 M step 49 to 57 = +4e-8 (2e-8 to 1e-7), from +1.4e-9 at D 8.5 and +7.8e-9 at D 8; M 57 J 5000 within 3.5 h; peak under 3.5 GB.
  F35 scored 20:46: D 7.5 M 49 J step 5000 to 5600 = +1.04e-6, above the forecast's 1e-6 by 4 %. F37, before the run: M 57 J 5600 - J 5000 is below 3e-7 in size; ends within 3.5 h; peak under 3.5 GB.
  F36 scored 22:29: D 7.5 M step 49 to 57 at J 5000 = -1.155e-6 (6.321290236185 - 6.321291391240), forecast +4e-8: wrong in sign and size. M 57 J 5000 took 10173 s (within 3.5 h), 3.3 GB.
+ F38 (22:30), before the run: D 7.5 M step 57 to 65 at J 5000 = -2e-8 (size 5e-9 to 1e-7); M 65 J 5000 from the M 57 J 5000 state ends within 3.5 h; peak under 4.5 GB.
