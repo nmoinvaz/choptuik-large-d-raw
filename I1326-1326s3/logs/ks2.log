@@ -1,0 +1,18 @@
+start 2026-12-25 23:42:08 ks2
+D 14.2032 M 48 first node 0.1 kc [400, 490] center moved 6.891e-36 horizon moved 0.0 exit 0 runs/D14.2032/D14.2032_M48_k23.npz
+D 14.2032 M 48 first node 0.1 kc [400, 490] center moved 1.688e-40 horizon moved 0.0 exit 0 runs/D14.2032/D14.2032_M48_k21.npz
+D 14.0157 M 48 first node 0.1 kc [400, 490] center moved 1.91e-38 horizon moved 0.0 exit 0 runs/lift_D14.0157/D14.0157_h17.npz
+D 14.0157 M 32 first node 0.1 kc [330, 420] center moved 0.0 horizon moved 2.346e-38 exit 0 runs/wtail32/D14.0157.npz
+D 14.0157 M 32 first node 0.1 kc [330, 420] center moved 6.932e-39 horizon moved 4.127e-33 exit 0 runs/chk15/D14.0157.npz
+D 13.0 M 32 first node 0.1 kc [330, 420] center moved 5.519e-52 horizon moved 2.698e-37 exit 0 runs/wtail32/D13.npz
+Traceback (most recent call last):
+  File "D:\choptuik-1326s3-out\scripts\ksrows.py", line 21, in <module>
+    meta = load_o(path)[1]
+           ~~~~~~^^^^^^
+  File "D:\choptuik-1326s3/hp\octo_corrector.py", line 114, in load_o
+    d = np.load(path)
+  File "C:\Users\nathan\Source\venv-forms-rate\Lib\site-packages\numpy\lib\_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:/choptuik-raw-1326s3/I1326-1326s3/runs/wtail32/D12.5.npz'
+exit 1 2026-12-25 23:44:49
