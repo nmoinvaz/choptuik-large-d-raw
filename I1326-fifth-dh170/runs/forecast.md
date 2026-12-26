@@ -106,3 +106,12 @@ Forecast: steps 0.5 to 1 (misses 1e-8 to 2e-7), 8 to 10 points at 1000 to 1600 s
 was 2.127 +- 0.005 and the walk gave 2.1258: below the fit by 1.4e-3, so the curve at D 30 is expected 2.29 +- 0.01). The center
 series radius at D 30 (the fourth's falls from 0.157 at D 22 against 0.15): the fifth's radius at D 35 is above 0.15 (center
 rows move 0.0 at x = 0.15); if the check moves above 1e-24 below D 33, the first node goes to 0.1 (fourth_low_node.py).
+
+## F8 scored 2026-12-26 00:30
+Walk stopped at D 34.5 (Delta 2.1396255627, miss -5.6e-7 over the floor 5e-7; 1665 s, forecast 1000 to 1600). Cause in numbers: the
+five nearest states were D 35, 35.0625, 35.625, 36, 36.75; the first two are 0.0625 apart and the weights became
+[33.2, -36.6, 7.3, -3.2, 0.25] (sum of sizes 80.6), so the seeds' 1e-8 scatter gives 8.1e-7. Not a jump (the one-degree-less miss
+is -3.2e-7). Change: only states 0.5 or more apart in the guess (D 35.0625 and 35.625 left out), floor 2e-6.
+48-point check, try 1 (D 46 from the 32-point state resampled to 48, sixth_grid.py kf 5, 4 threads, Jacobian 260 s): Delta went
+1.9025152465 to 1.9025124400 in 19 steps and then stood still for 66 more at |F| 8.0e-7 (stored 48-point 1.9025119659, 4.7e-7 away): not
+converged. Stopped at 85 steps (1 h). Try 2: D 38 the same way.

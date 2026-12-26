@@ -5,8 +5,8 @@
 cd $O
 echo "stage 3 start $(date -u '+%F %T')"
 for to in 34 33 32 31 30; do
-  $PY -u $W/hp/fourth_low_walk.py walk5b --states "$O/again2/D4[5-9].npz,$O/walk5b/D*.npz" --sol 5 --to $to --h 0.5 --hmax 1 --threads 2 \
-    --floor 5e-7 --scatter 1e-8 --up 1e-8 --down 1e-7 --allow_unraw >> walk5b.log 2>&1
+  $PY -u $W/hp/fourth_low_walk.py walk5b --states "$O/walk5b/D34*.npz,$O/walk5b/D35.npz,$O/walk5b/D36.npz,$O/walk5b/D36.75.npz,$O/walk5b/D37.5.npz,$O/walk5b/D38.npz,$O/walk5b/D38.5.npz,$O/walk5b/D39.npz,$O/walk5b/D39.5.npz,$O/walk5b/D4*.npz,$O/again2/D4[5-9].npz" --sol 5 --to $to --h 0.5 --hmax 1 --threads 2 \
+    --floor 2e-6 --scatter 1e-8 --up 1e-8 --down 1e-7 --allow_unraw >> walk5b.log 2>&1
   rc=$?
   echo "walk to $to exit $rc $(date -u '+%F %T')"
   [ $rc = 0 ] || exit $rc
