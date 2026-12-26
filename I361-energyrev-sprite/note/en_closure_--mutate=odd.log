@@ -1,0 +1,28 @@
+  [ok] k = 1, base S: P_k(c f) = c P_k f + a_(k,k-1) P_(k-1) f + ..., a_(k,k-1) = (-1)^(k-1) k c' a_k-1 = Derivative(c(x), x)
+  [ok] k = 1, base S, c even analytic (1 + c2 x^2 + ...): every a_(k,i) is a polynomial in x, n (no pole at x = 0) 
+  [ok] k = 1, base V: P_k(c f) = c P_k f + a_(k,k-1) P_(k-1) f + ..., a_(k,k-1) = (-1)^k k c' a_k-1 = -Derivative(c(x), x)
+  [ok] k = 1, base V, c even analytic (1 + c2 x^2 + ...): every a_(k,i) is a polynomial in x, n (no pole at x = 0) 
+  [ok] k = 1: odd analytic multiplier a = x (1 + ...): P^S_k (a g) = sum a_i P^V_i g with a_i analytic, a_k = (-1)^k a 
+  [ok] k = 1: P^S_k(-d*(c Psi)) = -c P^V_(k+1) Psi + (-1)^k (k+1) c' P^V_k Psi + lower coefficients -c(x), -2*Derivative(c(x), x)
+  [ok] k = 1: P^V_k(d(c Pi)) = c P^S_(k+1) Pi + (-1)^k (k+1) c' P^S_k Pi + lower coefficients c(x), -2*Derivative(c(x), x)
+  [ok] k = 2, base S: P_k(c f) = c P_k f + a_(k,k-1) P_(k-1) f + ..., a_(k,k-1) = (-1)^(k-1) k c' a_k-1 = -2*Derivative(c(x), x)
+  [FAIL] k = 2, base S, c even analytic (1 + c2 x^2 + ...): every a_(k,i) is a polynomial in x, n (no pole at x = 0) 
+  [ok] k = 2, base V: P_k(c f) = c P_k f + a_(k,k-1) P_(k-1) f + ..., a_(k,k-1) = (-1)^k k c' a_k-1 = 2*Derivative(c(x), x)
+  [FAIL] k = 2, base V, c even analytic (1 + c2 x^2 + ...): every a_(k,i) is a polynomial in x, n (no pole at x = 0) 
+  [ok] k = 2: odd analytic multiplier a = x (1 + ...): P^S_k (a g) = sum a_i P^V_i g with a_i analytic, a_k = (-1)^k a 
+  [ok] k = 2: P^S_k(-d*(c Psi)) = -c P^V_(k+1) Psi + (-1)^k (k+1) c' P^V_k Psi + lower coefficients -c(x), 3*Derivative(c(x), x)
+  [ok] k = 2: P^V_k(d(c Pi)) = c P^S_(k+1) Pi + (-1)^k (k+1) c' P^S_k Pi + lower coefficients c(x), 3*Derivative(c(x), x)
+  [ok] k = 3, base S: P_k(c f) = c P_k f + a_(k,k-1) P_(k-1) f + ..., a_(k,k-1) = (-1)^(k-1) k c' a_k-1 = 3*Derivative(c(x), x)
+  [FAIL] k = 3, base S, c even analytic (1 + c2 x^2 + ...): every a_(k,i) is a polynomial in x, n (no pole at x = 0) 
+  [ok] k = 3, base V: P_k(c f) = c P_k f + a_(k,k-1) P_(k-1) f + ..., a_(k,k-1) = (-1)^k k c' a_k-1 = -3*Derivative(c(x), x)
+  [FAIL] k = 3, base V, c even analytic (1 + c2 x^2 + ...): every a_(k,i) is a polynomial in x, n (no pole at x = 0) 
+  [ok] k = 3: odd analytic multiplier a = x (1 + ...): P^S_k (a g) = sum a_i P^V_i g with a_i analytic, a_k = (-1)^k a 
+  [ok] k = 3: P^S_k(-d*(c Psi)) = -c P^V_(k+1) Psi + (-1)^k (k+1) c' P^V_k Psi + lower coefficients -c(x), -4*Derivative(c(x), x)
+  [ok] k = 3: P^V_k(d(c Pi)) = c P^S_(k+1) Pi + (-1)^k (k+1) c' P^S_k Pi + lower coefficients c(x), -4*Derivative(c(x), x)
+  [ok] k = 4, base S: P_k(c f) = c P_k f + a_(k,k-1) P_(k-1) f + ..., a_(k,k-1) = (-1)^(k-1) k c' a_k-1 = -4*Derivative(c(x), x)
+  [FAIL] k = 4, base S, c even analytic (1 + c2 x^2 + ...): every a_(k,i) is a polynomial in x, n (no pole at x = 0) 
+  [ok] k = 4, base V: P_k(c f) = c P_k f + a_(k,k-1) P_(k-1) f + ..., a_(k,k-1) = (-1)^k k c' a_k-1 = 4*Derivative(c(x), x)
+  [FAIL] k = 4, base V, c even analytic (1 + c2 x^2 + ...): every a_(k,i) is a polynomial in x, n (no pole at x = 0) 
+  [ok] k = 4: odd analytic multiplier a = x (1 + ...): P^S_k (a g) = sum a_i P^V_i g with a_i analytic, a_k = (-1)^k a 
+  [ok] k = 4: P^S_k(-d*(c Psi)) = -c P^V_(k+1) Psi + (-1)^k (k+1) c' P^V_k Psi + lower coefficients -c(x), 5*Derivative(c(x), x)
+  [ok] k = 4: P^V_k(d(c Pi)) = c P^S_(k+1) Pi + (-1)^k (k+1) c' P^S_k Pi + lower coefficients c(x), 5*Derivative(c(x), x)

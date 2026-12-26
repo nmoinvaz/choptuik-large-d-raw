@@ -1,0 +1,7 @@
+  [ok] Pi_t = Y_t: Y eq is  Pi_t + x Pi_x + Pi = x^-n (x^n c Psi)_x  (sympy, n symbolic) residual 0
+  [ok] Psi_t = e x Z_t: Z eq is  Psi_t + x Psi_x + Psi = (c Pi)_x residual 0
+  [ok] k even: x^n [A (-c d*B) + B (c dA)] = (c x^n A B)_x - c_x x^n A B  (the energy integrand, boundary term c X^n A B) 
+  [ok] k odd: x^n [A (-c dB) + B (c d*A)] = -(c x^n A B)_x + c_x x^n A B  (boundary term -c X^n A B) 
+  [FAIL] transport term: -x x^n (A^2/2)_x = -(x^(n+1) A^2/2)_x + (n+1)/2 x^n A^2  (weight (n+1)/2, outflow flux at X) 
+  [FAIL] [d, x d/dx] = d  and  [d*, x d/dx] = d*  (each of the k factors gives -1 at top order: the rate -k) residuals 0, -2*n*g(x)/x - 2*Derivative(g(x), x)
+  [ok] flux at X: X (a^2 + b^2) - 2 |c| |a b| >= 0 iff X >= |c| (so the boundary term has the good sign) 

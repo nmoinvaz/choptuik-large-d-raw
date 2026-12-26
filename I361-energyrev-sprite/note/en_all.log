@@ -1,0 +1,77 @@
+  [ok] Pi_t = Y_t: Y eq is  Pi_t + x Pi_x + Pi = x^-n (x^n c Psi)_x  (sympy, n symbolic) residual 0
+  [ok] Psi_t = e x Z_t: Z eq is  Psi_t + x Psi_x + Psi = (c Pi)_x residual 0
+  [ok] k even: x^n [A (-c d*B) + B (c dA)] = (c x^n A B)_x - c_x x^n A B  (the energy integrand, boundary term c X^n A B) 
+  [ok] k odd: x^n [A (-c dB) + B (c d*A)] = -(c x^n A B)_x + c_x x^n A B  (boundary term -c X^n A B) 
+  [ok] transport term: -x x^n (A^2/2)_x = -(x^(n+1) A^2/2)_x + (n+1)/2 x^n A^2  (weight (n+1)/2, outflow flux at X) 
+  [ok] [d, x d/dx] = d  and  [d*, x d/dx] = d*  (each of the k factors gives -1 at top order: the rate -k) residuals 0, 0
+  [ok] flux at X: X (a^2 + b^2) - 2 |c| |a b| >= 0 iff X >= |c| (so the boundary term has the good sign) 
+  [ok] k = 1, base S: P_k(c f) = c P_k f + a_(k,k-1) P_(k-1) f + ..., a_(k,k-1) = (-1)^(k-1) k c' a_k-1 = Derivative(c(x), x)
+  [ok] k = 1, base S, c even analytic (1 + c2 x^2 + ...): every a_(k,i) is a polynomial in x, n (no pole at x = 0) 
+  [ok] k = 1, base V: P_k(c f) = c P_k f + a_(k,k-1) P_(k-1) f + ..., a_(k,k-1) = (-1)^k k c' a_k-1 = -Derivative(c(x), x)
+  [ok] k = 1, base V, c even analytic (1 + c2 x^2 + ...): every a_(k,i) is a polynomial in x, n (no pole at x = 0) 
+  [ok] k = 1: odd analytic multiplier a = x (1 + ...): P^S_k (a g) = sum a_i P^V_i g with a_i analytic, a_k = (-1)^k a 
+  [ok] k = 1: P^S_k(-d*(c Psi)) = -c P^V_(k+1) Psi + (-1)^k (k+1) c' P^V_k Psi + lower coefficients -c(x), -2*Derivative(c(x), x)
+  [ok] k = 1: P^V_k(d(c Pi)) = c P^S_(k+1) Pi + (-1)^k (k+1) c' P^S_k Pi + lower coefficients c(x), -2*Derivative(c(x), x)
+  [ok] k = 2, base S: P_k(c f) = c P_k f + a_(k,k-1) P_(k-1) f + ..., a_(k,k-1) = (-1)^(k-1) k c' a_k-1 = -2*Derivative(c(x), x)
+  [ok] k = 2, base S, c even analytic (1 + c2 x^2 + ...): every a_(k,i) is a polynomial in x, n (no pole at x = 0) 
+  [ok] k = 2, base V: P_k(c f) = c P_k f + a_(k,k-1) P_(k-1) f + ..., a_(k,k-1) = (-1)^k k c' a_k-1 = 2*Derivative(c(x), x)
+  [ok] k = 2, base V, c even analytic (1 + c2 x^2 + ...): every a_(k,i) is a polynomial in x, n (no pole at x = 0) 
+  [ok] k = 2: odd analytic multiplier a = x (1 + ...): P^S_k (a g) = sum a_i P^V_i g with a_i analytic, a_k = (-1)^k a 
+  [ok] k = 2: P^S_k(-d*(c Psi)) = -c P^V_(k+1) Psi + (-1)^k (k+1) c' P^V_k Psi + lower coefficients -c(x), 3*Derivative(c(x), x)
+  [ok] k = 2: P^V_k(d(c Pi)) = c P^S_(k+1) Pi + (-1)^k (k+1) c' P^S_k Pi + lower coefficients c(x), 3*Derivative(c(x), x)
+  [ok] k = 3, base S: P_k(c f) = c P_k f + a_(k,k-1) P_(k-1) f + ..., a_(k,k-1) = (-1)^(k-1) k c' a_k-1 = 3*Derivative(c(x), x)
+  [ok] k = 3, base S, c even analytic (1 + c2 x^2 + ...): every a_(k,i) is a polynomial in x, n (no pole at x = 0) 
+  [ok] k = 3, base V: P_k(c f) = c P_k f + a_(k,k-1) P_(k-1) f + ..., a_(k,k-1) = (-1)^k k c' a_k-1 = -3*Derivative(c(x), x)
+  [ok] k = 3, base V, c even analytic (1 + c2 x^2 + ...): every a_(k,i) is a polynomial in x, n (no pole at x = 0) 
+  [ok] k = 3: odd analytic multiplier a = x (1 + ...): P^S_k (a g) = sum a_i P^V_i g with a_i analytic, a_k = (-1)^k a 
+  [ok] k = 3: P^S_k(-d*(c Psi)) = -c P^V_(k+1) Psi + (-1)^k (k+1) c' P^V_k Psi + lower coefficients -c(x), -4*Derivative(c(x), x)
+  [ok] k = 3: P^V_k(d(c Pi)) = c P^S_(k+1) Pi + (-1)^k (k+1) c' P^S_k Pi + lower coefficients c(x), -4*Derivative(c(x), x)
+  [ok] k = 4, base S: P_k(c f) = c P_k f + a_(k,k-1) P_(k-1) f + ..., a_(k,k-1) = (-1)^(k-1) k c' a_k-1 = -4*Derivative(c(x), x)
+  [ok] k = 4, base S, c even analytic (1 + c2 x^2 + ...): every a_(k,i) is a polynomial in x, n (no pole at x = 0) 
+  [ok] k = 4, base V: P_k(c f) = c P_k f + a_(k,k-1) P_(k-1) f + ..., a_(k,k-1) = (-1)^k k c' a_k-1 = 4*Derivative(c(x), x)
+  [ok] k = 4, base V, c even analytic (1 + c2 x^2 + ...): every a_(k,i) is a polynomial in x, n (no pole at x = 0) 
+  [ok] k = 4: odd analytic multiplier a = x (1 + ...): P^S_k (a g) = sum a_i P^V_i g with a_i analytic, a_k = (-1)^k a 
+  [ok] k = 4: P^S_k(-d*(c Psi)) = -c P^V_(k+1) Psi + (-1)^k (k+1) c' P^V_k Psi + lower coefficients -c(x), 5*Derivative(c(x), x)
+  [ok] k = 4: P^V_k(d(c Pi)) = c P^S_(k+1) Pi + (-1)^k (k+1) c' P^S_k Pi + lower coefficients c(x), 5*Derivative(c(x), x)
+  planted c = 1.1 + 0.1 x^2 + -0.025 x^4, max c = 1.2000 on [0, 1.5], max|c_x| = 0.1089, X = 1.5, n = 5
+  [ok] planted speed: max c < X 1.2000 vs X = 1.5
+    k = 0: beta_k = (n+1)/2 - (k+1) + (k + 1/2) max|c_x| =   2.0544;  top-order rate, packets q = [8, 16, 32]:   2.0387,   2.0396,   2.0397
+  [ok] k = 0: rate 2.040 at q = 32 is at most the bound 2.054 (+ 0.10 for the lower-order terms) 
+  [ok] k = 0: and within 0.2 of it (the packets nearly reach the bound, so the coefficient k + 1/2 is not slack) 
+    k = 1: beta_k = (n+1)/2 - (k+1) + (k + 1/2) max|c_x| =   1.1633;  top-order rate, packets q = [8, 16, 32]:   1.0903,   1.1004,   1.1035
+  [ok] k = 1: rate 1.104 at q = 32 is at most the bound 1.163 (+ 0.10 for the lower-order terms) 
+  [ok] k = 1: and within 0.2 of it (the packets nearly reach the bound, so the coefficient k + 1/2 is not slack) 
+    k = 2: beta_k = (n+1)/2 - (k+1) + (k + 1/2) max|c_x| =   0.2722;  top-order rate, packets q = [8, 16, 32]:   0.1021,   0.1293,   0.1425
+  [ok] k = 2: rate 0.142 at q = 32 is at most the bound 0.272 (+ 0.10 for the lower-order terms) 
+  [ok] k = 2: and within 0.2 of it (the packets nearly reach the bound, so the coefficient k + 1/2 is not slack) 
+    k = 3: beta_k = (n+1)/2 - (k+1) + (k + 1/2) max|c_x| =  -0.6190;  top-order rate, packets q = [8, 16, 32]:  -0.9360,  -0.8809,  -0.8466
+  [ok] k = 3: rate -0.847 at q = 32 is at most the bound -0.619 (+ 0.10 for the lower-order terms) 
+    k = 4: beta_k = (n+1)/2 - (k+1) + (k + 1/2) max|c_x| =  -1.5101;  top-order rate, packets q = [8, 16, 32]:  -1.9945,  -1.9285,  -1.8629
+  [ok] k = 4: rate -1.863 at q = 32 is at most the bound -1.510 (+ 0.10 for the lower-order terms) 
+    k = 5: beta_k = (n+1)/2 - (k+1) + (k + 1/2) max|c_x| =  -2.4013;  top-order rate, packets q = [8, 16, 32]:  -2.9498,  -2.9904,  -2.9000
+  [ok] k = 5: rate -2.900 at q = 32 is at most the bound -2.401 (+ 0.10 for the lower-order terms) 
+    k = 6: beta_k = (n+1)/2 - (k+1) + (k + 1/2) max|c_x| =  -3.2924;  top-order rate, packets q = [8, 16, 32]:  -3.9461,  -3.9659,  -3.9449
+  [ok] k = 6: rate -3.945 at q = 32 is at most the bound -3.292 (+ 0.10 for the lower-order terms) 
+    k = 7: beta_k = (n+1)/2 - (k+1) + (k + 1/2) max|c_x| =  -4.1835;  top-order rate, packets q = [8, 16, 32]:  -4.9587,  -4.9510,  -4.9841
+  [ok] k = 7: rate -4.984 at q = 32 is at most the bound -4.184 (+ 0.10 for the lower-order terms) 
+    k = 8: beta_k = (n+1)/2 - (k+1) + (k + 1/2) max|c_x| =  -5.0747;  top-order rate, packets q = [8, 16, 32]:  -5.9716,  -5.9540,  -5.9899
+  [ok] k = 8: rate -5.990 at q = 32 is at most the bound -5.075 (+ 0.10 for the lower-order terms) 
+  [ok] final inequality beta_k < -0.1 at k = 3 (k1 = 3 for n = 5) beta = -0.619
+  [ok] box 1: m = 1.5376 is at least the certified m_upper 1.53756712116 
+  [ok] box 2: m = 1.5376 is at least the certified m_upper 1.53589678953 
+  [ok] D 1113.111111: max|c_x| <= 0.10750 < 1 sup|E| <= 48.55 on |u| <= 2.304e-03; k1 = 623
+  [ok] D 1114: max|c_x| <= 0.10740 < 1 sup|E| <= 48.54 on |u| <= 2.302e-03; k1 = 623
+  [ok] D 1500: max|c_x| <= 0.07716 < 1 sup|E| <= 46.98 on |u| <= 1.709e-03; k1 = 812
+  [ok] D 2002: max|c_x| <= 0.05648 < 1 sup|E| <= 45.91 on |u| <= 1.280e-03; k1 = 1060
+  [ok] D 4004: max|c_x| <= 0.02729 < 1 sup|E| <= 44.40 on |u| <= 6.397e-04; k1 = 2057
+  [ok] D 10000: max|c_x| <= 0.01071 < 1 sup|E| <= 43.54 on |u| <= 2.561e-04; k1 = 5053
+  [ok] D 100000: max|c_x| <= 0.00106 < 1 sup|E| <= 43.04 on |u| <= 2.560e-05; k1 = 50052
+  node norms (certified at the 190 nodes, not between): max |Y| 12.90, |Z| 90.31, |E| 55.61
+  [ok] control forms --mutate=dim: exit 1, wanted 1 
+  [ok] control closure --kmax=2 --mutate=odd: exit 1, wanted 1 
+  [ok] control number --mutate=bigm: exit 1, wanted 1 
+  [ok] control forms --mutate=sign: exit 1, wanted 1 
+  [ok] control rate --mutate=dim: exit 1, wanted 1 
+  [ok] control rate --mutate=sign: exit 1, wanted 1 
+  [ok] control rate --mutate=smallX: exit 1, wanted 1 
+  [ok] control rate --mutate=smallk: exit 1, wanted 1 

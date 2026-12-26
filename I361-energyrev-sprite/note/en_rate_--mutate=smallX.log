@@ -1,0 +1,24 @@
+  planted c = 1.1 + 0.1 x^2 + -0.025 x^4, max c = 1.2000 on [0, 1.5], max|c_x| = 0.1089, X = 1.1, n = 5
+  [FAIL] planted speed: max c < X 1.2000 vs X = 1.1
+    k = 0: beta_k = (n+1)/2 - (k+1) + (k + 1/2) max|c_x| =   2.0544;  top-order rate, packets q = [8, 16, 32]:   0.8386,   0.9026,   0.9137
+  [ok] k = 0: rate 0.914 at q = 32 is at most the bound 2.054 (+ 0.10 for the lower-order terms) 
+  [FAIL] k = 0: and within 0.2 of it (the packets nearly reach the bound, so the coefficient k + 1/2 is not slack) 
+    k = 1: beta_k = (n+1)/2 - (k+1) + (k + 1/2) max|c_x| =   1.1633;  top-order rate, packets q = [8, 16, 32]:   1.1089,   1.1105,   1.1062
+  [ok] k = 1: rate 1.106 at q = 32 is at most the bound 1.163 (+ 0.10 for the lower-order terms) 
+  [ok] k = 1: and within 0.2 of it (the packets nearly reach the bound, so the coefficient k + 1/2 is not slack) 
+    k = 2: beta_k = (n+1)/2 - (k+1) + (k + 1/2) max|c_x| =   0.2722;  top-order rate, packets q = [8, 16, 32]:  -2.8220,  -2.6455,  -2.6529
+  [ok] k = 2: rate -2.653 at q = 32 is at most the bound 0.272 (+ 0.10 for the lower-order terms) 
+  [FAIL] k = 2: and within 0.2 of it (the packets nearly reach the bound, so the coefficient k + 1/2 is not slack) 
+    k = 3: beta_k = (n+1)/2 - (k+1) + (k + 1/2) max|c_x| =  -0.6190;  top-order rate, packets q = [8, 16, 32]:  -0.8287,  -0.7830,  -0.7898
+  [ok] k = 3: rate -0.790 at q = 32 is at most the bound -0.619 (+ 0.10 for the lower-order terms) 
+    k = 4: beta_k = (n+1)/2 - (k+1) + (k + 1/2) max|c_x| =  -1.5101;  top-order rate, packets q = [8, 16, 32]:  -6.1625,  -8.7726,  -7.8591
+  [ok] k = 4: rate -7.859 at q = 32 is at most the bound -1.510 (+ 0.10 for the lower-order terms) 
+    k = 5: beta_k = (n+1)/2 - (k+1) + (k + 1/2) max|c_x| =  -2.4013;  top-order rate, packets q = [8, 16, 32]:  -3.6518,  -3.4133,  -3.0578
+  [ok] k = 5: rate -3.058 at q = 32 is at most the bound -2.401 (+ 0.10 for the lower-order terms) 
+    k = 6: beta_k = (n+1)/2 - (k+1) + (k + 1/2) max|c_x| =  -3.2924;  top-order rate, packets q = [8, 16, 32]:  -9.3398, -16.0352, -15.8257
+  [ok] k = 6: rate -15.826 at q = 32 is at most the bound -3.292 (+ 0.10 for the lower-order terms) 
+    k = 7: beta_k = (n+1)/2 - (k+1) + (k + 1/2) max|c_x| =  -4.1835;  top-order rate, packets q = [8, 16, 32]: -21.2195,  -8.2994,  -5.0134
+  [ok] k = 7: rate -5.013 at q = 32 is at most the bound -4.184 (+ 0.10 for the lower-order terms) 
+    k = 8: beta_k = (n+1)/2 - (k+1) + (k + 1/2) max|c_x| =  -5.0747;  top-order rate, packets q = [8, 16, 32]:  -6.4822, -12.6669, -26.4831
+  [ok] k = 8: rate -26.483 at q = 32 is at most the bound -5.075 (+ 0.10 for the lower-order terms) 
+  [ok] final inequality beta_k < -0.1 at k = 3 (k1 = 3 for n = 5) beta = -0.619

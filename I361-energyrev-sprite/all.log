@@ -1,0 +1,114 @@
+  [ok] linearized Y eq (solver form, perturbing Y, Z and c) = Pi eq with the hc Psi_b term (sympy, n symbolic) residual 0
+  [ok] linearized Z eq times e x = Psi eq with the hc Pi_b term residual 0
+  [ok] hc_x = e x (hc E + c hE), so hc = c g with g_x = e x hE, g = I hE, I f = e int_0^x y f dy 
+  [ok] linearized E eq: (1 + e1 (x d_x + 2)) hE = S1 + R1 hE, S1 = (1 + e1 u E)(Pi hPi + Psi hPsi), R1 = e1 u (P - 2E) residual 0
+  [ok] H x^(2j) = x^(2j) / (1 + e1 (2j+2)) = (n-1)/(n+1+2j) x^(2j) and H f = (n-1) int_0^1 t^n f(tx) dt (n - 1)/(2*j + n + 1)
+  [ok] box 1 (D inf..2002): sup|c| <= 1.53756712116 < X = 1.6: X - c >= 0.0624 > 0, both speeds X +- c outward at every phase 
+  [ok] box 2 (D 2002..10026/13): sup|c| <= 1.53589678953 < X = 1.6: X - c >= 0.0641 > 0, both speeds X +- c outward at every phase 
+  [ok] c(0) = 1 (g(0) = 0), so at x = 0 the speeds are +-1 and the parity (Pi even, Psi odd) is the reflection 
+  [ok] k = 1: P_k(-(x f_x + f)) = -(x d/dx + k + 1) P_k f for Pi 
+  [ok] k = 1: P_k(-(x f_x + f)) = -(x d/dx + k + 1) P_k f for Psi 
+  [ok] k = 1: local coupling: Pi eq -c P_(k+1) Psi + (-1)^k (k+1) c' P_k Psi; Psi eq +c P_(k+1) Pi + (-1)^k (k+1) c' P_k Pi 
+  [ok] k = 1: non-local top order: Pi eq: + c e x Psi_b P_k hE;  Psi eq: (-1)^k c e x Pi_b P_k hE;  no P_(k+1) hE 
+  [ok] k = 1: g = I hE (g' = e x hE) enters only as P_0 g: no P_i g with i >= 1, so no P_k g term at top order 
+      k = 1: coefficient of P_(k-1) hE in the Pi eq: (n*Sb(x)*c(x) + 2*x*Sb(x)*Derivative(c(x), x) + 2*x*c(x)*Derivative(Sb(x), x) + Sb(x)*c(x))/n
+  [ok] k = 2: P_k(-(x f_x + f)) = -(x d/dx + k + 1) P_k f for Pi 
+  [ok] k = 2: P_k(-(x f_x + f)) = -(x d/dx + k + 1) P_k f for Psi 
+  [ok] k = 2: local coupling: Pi eq -c P_(k+1) Psi + (-1)^k (k+1) c' P_k Psi; Psi eq +c P_(k+1) Pi + (-1)^k (k+1) c' P_k Pi 
+  [ok] k = 2: non-local top order: Pi eq: + c e x Psi_b P_k hE;  Psi eq: (-1)^k c e x Pi_b P_k hE;  no P_(k+1) hE 
+  [ok] k = 2: g = I hE (g' = e x hE) enters only as P_0 g: no P_i g with i >= 1, so no P_k g term at top order 
+      k = 2: coefficient of P_(k-1) hE in the Pi eq: (-n*Sb(x)*c(x) - 3*x*Sb(x)*Derivative(c(x), x) - 3*x*c(x)*Derivative(Sb(x), x) - 2*Sb(x)*c(x))/n
+  [ok] k = 3: P_k(-(x f_x + f)) = -(x d/dx + k + 1) P_k f for Pi 
+  [ok] k = 3: P_k(-(x f_x + f)) = -(x d/dx + k + 1) P_k f for Psi 
+  [ok] k = 3: local coupling: Pi eq -c P_(k+1) Psi + (-1)^k (k+1) c' P_k Psi; Psi eq +c P_(k+1) Pi + (-1)^k (k+1) c' P_k Pi 
+  [ok] k = 3: non-local top order: Pi eq: + c e x Psi_b P_k hE;  Psi eq: (-1)^k c e x Pi_b P_k hE;  no P_(k+1) hE 
+  [ok] k = 3: g = I hE (g' = e x hE) enters only as P_0 g: no P_i g with i >= 1, so no P_k g term at top order 
+      k = 3: coefficient of P_(k-1) hE in the Pi eq: (n*Sb(x)*c(x) + 4*x*Sb(x)*Derivative(c(x), x) + 4*x*c(x)*Derivative(Sb(x), x) + 3*Sb(x)*c(x))/n
+  [ok] P_k H f = (n-1) int_0^1 t^(n+k) (P_k f)(tx) dt on x^(2j), j <= 5, k <= 4, n symbolic (S start) 
+  [ok] ||P_k H f|| <= q_k ||P_k f||, q_k = (n-1)/((n+1)/2 + k), exact norms of 120 random polynomials largest ratio to the bound 0.7593
+  [ok] P_l(I' f) = int s^(1+l) (P_l f)(sx) ds for I' f = int_0^1 s f(sx) ds (dilation), l <= 3 
+  [ok] the note's identity P_l(I f) = int s^(1+l)(P_l f)(sx) ds is false for I f = e x^2 I' f (it drops e x^2 and its commutators): top order only 
+  [ok] d(I f) = e x f exactly, so P_l(I f) = P_(l-1)(e x f) for l >= 1 
+  [ok] I is unbounded on level 0 of L2(x^n dx) (n = 5, f_eps = x^-2.5 on [eps, X]): ||I f_eps|| / ||f_eps|| grows as eps -> 0 1.26, 16.27, 166.76
+      but P_l(I f) = P_(l-1)(e x f) for l >= 1, so ||P_l I f|| <= eX ||f||_(l-1)-ish: only level 0 of g = I hE needs Lemma P (decay of hE at 0)
+  [ok] Lemma P, V-type: g(x)^2 <= x^-(n-1) ||d*g||^2 / (n+1) at 40 points, 48 random polynomials, n = 5, 6, 20, 1111 largest ratio to the bound 1.0000
+  [ok] Lemma P, S-type: (f(x) - f(X))^2 <= x^-(n-1) ||df||^2 / (n-1) largest ratio 0.5328
+  [ok] Hardy, S-type: int (f - f(X))^2 x^(n-2) <= 4/(n-1)^2 int f'^2 x^n (the near-0 step of the compactness for type S) largest ratio 0.4988
+  [ok] ||d*g||^2 = ||g'||^2 + n ||g/x||^2 + n X^(n-1) g(X)^2 exactly (so ||g/x|| <= n^(-1/2) ||d*g||, the Hardy step of the compactness) identity defect 0.0e+00, n||g/x||^2/||d*g||^2 up to 0.1767
+      specials (4 packets, 3 smooth bumps): rate/|L|^2 0.8816 .. 1.0030; bound beta_k + C_nl = 1.1971 + 0.8221; least slack of the principal part 0.1460; of the total 0.2925
+  [ok] n = 5, k = 1, 50 states: principal rate = beta-form + boundary + (-1)^k (2k+1) int c_x A B, exactly (largest difference 0.0e+00) 
+  [ok] n = 5, k = 1: principal rate <= beta_k |Lambda_k|^2 (boundary term <= 0): least slack 0.1460, mean rate/|L|^2 -8.8302, beta 1.1971 
+  [ok] n = 5, k = 1: |<Lambda_k, N_top>| <= C_nl |Lambda_k|^2 with q_k |a||b| / (1 - q_k sup|R1|), C_nl = 0.8221: least slack 0.0289 
+      ||rest|| / ||W||_(k-1) by degree (largest over states): 3: 0.972, 4: 2.76, 5: 1.13, 6: 1.82, 24: 1.27, 28: 0.801, 36: 0.62, 40: 2.03, 44: 2.02, 56: 1.53
+  [ok] n = 5, k = 1: the remainder after principal and top-order non-local terms is lower order: ||rest||/||W||_(k-1) does not grow with the degree 
+  [ok] n = 5, k = 1: total: rate <= (beta_k + C_nl)|Lambda_k|^2 + ||rest|| |Lambda_k|: least slack 0.2925 
+      specials (4 packets, 3 smooth bumps): rate/|L|^2 -0.0914 .. 0.0023; bound beta_k + C_nl = 0.3285 + 0.6310; least slack of the principal part 0.3278; of the total 0.4553
+  [ok] n = 5, k = 2, 50 states: principal rate = beta-form + boundary + (-1)^k (2k+1) int c_x A B, exactly (largest difference 0.0e+00) 
+  [ok] n = 5, k = 2: principal rate <= beta_k |Lambda_k|^2 (boundary term <= 0): least slack 0.3278, mean rate/|L|^2 -9.9060, beta 0.3285 
+  [ok] n = 5, k = 2: |<Lambda_k, N_top>| <= C_nl |Lambda_k|^2 with q_k |a||b| / (1 - q_k sup|R1|), C_nl = 0.6310: least slack 0.0221 
+      ||rest|| / ||W||_(k-1) by degree (largest over states): 3: 3.5, 4: 3.08, 5: 2.68, 6: 2.33, 24: 0.852, 28: 0.631, 36: 1.04, 40: 1.53, 44: 4.26, 56: 0.98
+  [ok] n = 5, k = 2: the remainder after principal and top-order non-local terms is lower order: ||rest||/||W||_(k-1) does not grow with the degree 
+  [ok] n = 5, k = 2: total: rate <= (beta_k + C_nl)|Lambda_k|^2 + ||rest|| |Lambda_k|: least slack 0.4553 
+      specials (4 packets, 3 smooth bumps): rate/|L|^2 1.4284 .. 1.5044; bound beta_k + C_nl = 1.6809 + 0.3335; least slack of the principal part 0.1169; of the total 0.6260
+  [ok] n = 6, k = 1, 50 states: principal rate = beta-form + boundary + (-1)^k (2k+1) int c_x A B, exactly (largest difference 0.0e+00) 
+  [ok] n = 6, k = 1: principal rate <= beta_k |Lambda_k|^2 (boundary term <= 0): least slack 0.1169, mean rate/|L|^2 -9.9429, beta 1.6809 
+  [ok] n = 6, k = 1: |<Lambda_k, N_top>| <= C_nl |Lambda_k|^2 with q_k |a||b| / (1 - q_k sup|R1|), C_nl = 0.3335: least slack 0.0909 
+      ||rest|| / ||W||_(k-1) by degree (largest over states): 3: 4.23, 4: 0.944, 5: 1.72, 6: 1.75, 24: 0.884, 28: 0.519, 36: 1.19, 40: 3.26, 44: 1.36, 56: 1.1
+  [ok] n = 6, k = 1: the remainder after principal and top-order non-local terms is lower order: ||rest||/||W||_(k-1) does not grow with the degree 
+  [ok] n = 6, k = 1: total: rate <= (beta_k + C_nl)|Lambda_k|^2 + ||rest|| |Lambda_k|: least slack 0.6260 
+      specials (4 packets, 3 smooth bumps): rate/|L|^2 0.4412 .. 0.5028; bound beta_k + C_nl = 0.8015 + 0.2681; least slack of the principal part 0.3013; of the total 0.6790
+  [ok] n = 6, k = 2, 50 states: principal rate = beta-form + boundary + (-1)^k (2k+1) int c_x A B, exactly (largest difference 0.0e+00) 
+  [ok] n = 6, k = 2: principal rate <= beta_k |Lambda_k|^2 (boundary term <= 0): least slack 0.3013, mean rate/|L|^2 -8.1103, beta 0.8015 
+  [ok] n = 6, k = 2: |<Lambda_k, N_top>| <= C_nl |Lambda_k|^2 with q_k |a||b| / (1 - q_k sup|R1|), C_nl = 0.2681: least slack 0.0748 
+      ||rest|| / ||W||_(k-1) by degree (largest over states): 3: 3.5, 4: 6.32, 5: 2.22, 6: 2.19, 24: 0.889, 28: 1.1, 36: 0.54, 40: 2.37, 44: 1.44, 56: 0.837
+  [ok] n = 6, k = 2: the remainder after principal and top-order non-local terms is lower order: ||rest||/||W||_(k-1) does not grow with the degree 
+  [ok] n = 6, k = 2: total: rate <= (beta_k + C_nl)|Lambda_k|^2 + ||rest|| |Lambda_k|: least slack 0.6790 
+      specials (4 packets, 3 smooth bumps): rate/|L|^2 8.4948 .. 8.5165; bound beta_k + C_nl = 8.6971 + 0.4606; least slack of the principal part 0.1748; of the total 0.4686
+  [ok] n = 20, k = 1, 50 states: principal rate = beta-form + boundary + (-1)^k (2k+1) int c_x A B, exactly (largest difference 0.0e+00) 
+  [ok] n = 20, k = 1: principal rate <= beta_k |Lambda_k|^2 (boundary term <= 0): least slack 0.1748, mean rate/|L|^2 -6.8254, beta 8.6971 
+  [ok] n = 20, k = 1: |<Lambda_k, N_top>| <= C_nl |Lambda_k|^2 with q_k |a||b| / (1 - q_k sup|R1|), C_nl = 0.4606: least slack 0.0092 
+      ||rest|| / ||W||_(k-1) by degree (largest over states): 3: 2.99, 4: 3.01, 5: 2.4, 6: 2.05, 24: 2.26, 28: 1.48, 36: 2.04, 40: 7.45, 44: 0.534, 56: 8.1
+  [ok] n = 20, k = 1: the remainder after principal and top-order non-local terms is lower order: ||rest||/||W||_(k-1) does not grow with the degree 
+  [ok] n = 20, k = 1: total: rate <= (beta_k + C_nl)|Lambda_k|^2 + ||rest|| |Lambda_k|: least slack 0.4686 
+      specials (4 packets, 3 smooth bumps): rate/|L|^2 7.4885 .. 7.5492; bound beta_k + C_nl = 7.8285 + 0.4225; least slack of the principal part 0.3757; of the total 0.6282
+  [ok] n = 20, k = 2, 50 states: principal rate = beta-form + boundary + (-1)^k (2k+1) int c_x A B, exactly (largest difference 0.0e+00) 
+  [ok] n = 20, k = 2: principal rate <= beta_k |Lambda_k|^2 (boundary term <= 0): least slack 0.3757, mean rate/|L|^2 -7.9018, beta 7.8285 
+  [ok] n = 20, k = 2: |<Lambda_k, N_top>| <= C_nl |Lambda_k|^2 with q_k |a||b| / (1 - q_k sup|R1|), C_nl = 0.4225: least slack 0.0082 
+      ||rest|| / ||W||_(k-1) by degree (largest over states): 3: 2.96, 4: 3.01, 5: 6.6, 6: 3.11, 24: 2.16, 28: 1.84, 36: 1.22, 40: 6.58, 44: 2.01, 56: 6.26
+  [ok] n = 20, k = 2: the remainder after principal and top-order non-local terms is lower order: ||rest||/||W||_(k-1) does not grow with the degree 
+  [ok] n = 20, k = 2: total: rate <= (beta_k + C_nl)|Lambda_k|^2 + ||rest|| |Lambda_k|: least slack 0.6282 
+  [ok] m = 1.5376 >= m_upper of boxes 1 and 2 (own read) 1.53756712116, 1.53589678953
+  [ok] the boxes cover e in [0, 13/10000], i.e. every D >= 771.2, so D >= 10018/9 (e <= 9/10000) 
+   D           own Schwarz-Pick sup|E|   own m_x      note's sup|E|/m_x   Caratheodory sup|E| (Re g <= A, circle s')   
+   1113.1111111111       48.389 (102.3 by Caratheodory)   0.10714      48.550 / 0.10750
+  [ok] D 1113.1111111111: own sup|E| <= note's sup|E| (the note's bound is the weaker one) and both give m_x < 1 
+  [ok] D 1113.1111111111: the extremal g = 2 A u/(rho + u) (Re g < A, g(0) = 0) has |E| = 2|g'(-s)| = 48.389, equal to my bound 48.389 (it is attained, so Re g <= A alone gives no better) 
+              1114       48.384 (102.3 by Caratheodory)   0.10704      48.545 / 0.10740
+  [ok] D 1114: own sup|E| <= note's sup|E| (the note's bound is the weaker one) and both give m_x < 1 
+  [ok] D 1114: the extremal g = 2 A u/(rho + u) (Re g < A, g(0) = 0) has |E| = 2|g'(-s)| = 48.384, equal to my bound 48.384 (it is attained, so Re g <= A alone gives no better) 
+              2002       45.866 (94.7 by Caratheodory)   0.05642      45.913 / 0.05648
+  [ok] D 2002: own sup|E| <= note's sup|E| (the note's bound is the weaker one) and both give m_x < 1 
+  [ok] D 2002: the extremal g = 2 A u/(rho + u) (Re g < A, g(0) = 0) has |E| = 2|g'(-s)| = 45.866, equal to my bound 45.866 (it is attained, so Re g <= A alone gives no better) 
+             10000       43.535 (87.6 by Caratheodory)   0.01071      43.537 / 0.01071
+  [ok] D 10000: own sup|E| <= note's sup|E| (the note's bound is the weaker one) and both give m_x < 1 
+  [ok] D 10000: the extremal g = 2 A u/(rho + u) (Re g < A, g(0) = 0) has |E| = 2|g'(-s)| = 43.535, equal to my bound 43.535 (it is attained, so Re g <= A alone gives no better) 
+  [ok] m_x(e) is increasing in e (s = eX^2 enters through (rho^2 - s^2)(rho - s)^2 and the factor e): worst case at the smallest D 
+      D 1113.1111111111: k1 = 624 with the author's C_nl = 0.92
+      D 2002: k1 = 1061 with the author's C_nl = 0.55
+   corrected top-order non-local constant: a = (sup|c e x Psi_b|, sup|c e x Pi_b|) only (section level of this review), with the note's nodes' norms
+      D 1113.1111111111: corrected C_nl = 0.3668 (a = 2.88e-04, 2.86e-02); k1 = 623
+      D 2002: corrected C_nl = 0.2041 (a = 8.89e-05, 1.59e-02); k1 = 1060
+  [ok] with the exact top-order coefficient, k1 is within 1 of the note's (1113.11: 624, 2002: 1061): the J terms of a1, a2 are immaterial for k1 
+  [ok] control system --mutate=hc: exit 1, wanted 1 
+  [ok] control system --mutate=sign: exit 1, wanted 1 
+  [ok] control speeds --mutate=smallX: exit 1, wanted 1 
+  [ok] control level --kmax=2 --mutate=coef: exit 1, wanted 1 
+  [ok] control level --kmax=2 --mutate=top: exit 1, wanted 1 
+  [ok] control hlevels --mutate=q: exit 1, wanted 1 
+  [ok] control lemmap --mutate=const: exit 1, wanted 1 
+  [ok] control energy --n=5 --k=1 --states=8 --mutate=sign: exit 1, wanted 1 
+  [ok] control energy --n=5 --k=1 --states=8 --mutate=coef: exit 1, wanted 1 
+  [ok] control energy --n=5 --k=1 --states=8 --mutate=beta: exit 1, wanted 1 
+  [ok] control energy --n=5 --k=1 --states=8 --mutate=noflux: exit 1, wanted 1 
+  [ok] control number --mutate=bigm: exit 1, wanted 1 
+ALL EXIT 0
