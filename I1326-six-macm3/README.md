@@ -14,3 +14,12 @@ Code: solver/inner_conv/six_*.py and ladder_newton_n.cpp on branch wip/i1326-six
 - Solves before 2026-12-26 02:04:46 UTC used the build with the older stop rule (branch wip/i1326-series-low), later ones
   e6704cab8 (wip/i1326-newton-stop). step_again.py gave stored states one more step with the new build:
   step_again_run2.log, step_again_M17.log.
+
+## Below D 46
+
+- states/: also one state for each of the 9 rows of kind low (D 42 to 22).  Those rows are points, not nodes of a polynomial.
+- low_run_a.log (D 34 to 26) and low_run_b.log (D 24, 22 and the M step at D 31): the two values of a at each D from 34 down.
+  Their differences are in solver/inner_conv/data/low_six_a.csv.
+- Superseded runs, kept for the record: low_run_a003.log (a = 0.03 below D 34, whose J step did not converge: D 31 and 28),
+  low_run_a006.log (a = 0.06 at D 34 diverges), low_run_step001.log (a second a 0.01 below, itself unconverged at D 31).
+- step_again_run2.log ends with its --mutate control ("1 states ... 2.18e-10, 1 fail"), which fails as it should.

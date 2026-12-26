@@ -28,3 +28,13 @@ D 40, 42, 38, 34, 31, 28, 26, 24, 22 at M 41, J 250 and 290, a 0.03; M 49 at D 4
 Forecast: D 40 Delta within 1e-5 of the grid value 2.0460082, not the older 2.0460365.
 6 min a point at D 40, 60 min for the nine; J rises by 40 once or twice before D 22.
 M step at D 40 below 1e-8, J step at D 40 below 1e-9.
+Score at D 40 (2026-12-26 03:17 UTC, logs/run3.log): MISSED. Delta 2.05211713552063 is neither grid value (6e-3 above). M step -4.0e-9
+and J step 8.0e-13 as forecast. 570 s for the point with its M step, 314 s without, not 6 min.
+
+## F6 (written before the run): D 34 to 22 with two a at each D
+About 5 min per D and 35 min for the six D (two a, each J 170 and 210; a J 250 at some; M 49 at D 34, 26, 22). The a kept rises from
+0.05 to 0.06 or 0.07 by D 22. The two a differ by less than 1e-9 at J 210 down to D 26. M steps stay below 1e-7 down to D 28.
+
+## F7 (written before the run, 05:35): D 24 and 22 at M 49, J from 250, and the M step at D 31
+D 26's M step was 2.2e-7, so these are at M 49.  D 24 about 40 min, D 22 about 60 min (with M 57), D 31 4 min.  D 24 needs J 370,
+D 22 J 450; the a kept is 0.058 and 0.060.  Delta near 2.71 at D 24.
