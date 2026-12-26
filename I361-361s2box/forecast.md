@@ -36,3 +36,4 @@ Forecast: 100 to 140 min, peak under 8 GB, block and next below 0.75, R about 4e
 13:47 score of point45_errv: 41 min (forecast 35 to 45), but block and next are cut-dominated at M2 = 45, so no measure. col45: low-harmonic columns, forecast 10 to 25 min, next at mu 1 0.66 to 0.70.
 15:05 score of point20002_full: closes (forecast right), 5934 s (forecast 1.2 to 2 h: right), peak 5.55 GB, Z 0.6614 (forecast 0.66 to 0.72: right), R 3.77e-17 (right).
 point20002_shift: forecast 1.5 to 1.8 h, DOES NOT CLOSE, exit 1, R far above 1e-16.
+16:46 score of point20002_shift: does not close, exit 1 (forecast right), 6103 s (forecast 1.5 to 1.8 h: right), peak 5.56 GB, Z 0.6615, R 2.94 (far above 1e-16: right).
