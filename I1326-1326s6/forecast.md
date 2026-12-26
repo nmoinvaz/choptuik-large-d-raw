@@ -35,3 +35,8 @@ Pilot (two points): P1 = D 82 on M 32 from D 63, 68, 74. P2 = D 74 on M 48 from 
 
 - D 63 with the last node 0.8 added: Delta moves by less than 1e-7 from 1.7192818723319; 1 h at 1 thread.
 - D 120 on 48 points: Delta within 5e-5 of the 32-point 1.4557179; 2 to 3 h at 2 threads.
+
+Scores (01:45 UTC 26 Dec):
+- D 63 node 0.8: not scored as forecast. The first step left Delta unchanged, then the solve could not form ds/dt (gain 2e33).
+- D 120 on 48 points: Delta 1.4557170125, 8.9e-7 from the 32-point value, hit. Time about 3 h, at the top of the range.
+- Grid rows below D 58: forecast "64 points soon". Not run. 48-point comparisons there differ by 1.2e-3 to 1.3e-3.
