@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1331rates/solver/rt/rt_shoot_modes.py", line 577, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/choptuik-1331rates/solver/rt/rt_shoot_modes.py", line 554, in main
+    zeros(pos[1], pos[2], [float(v) for v in kw.get("im", "-0.02,0.52").split(",")], kw.get("out"), float(kw.get("cut", 1e-9)))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1331rates/solver/rt/rt_shoot_modes.py", line 406, in zeros
+    n, cols, pts = np.fromfile(path, "<u8", 3)
+                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'bey/a_e20b32.bin'
