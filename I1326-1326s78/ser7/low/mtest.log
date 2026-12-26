@@ -1,0 +1,9 @@
+   D 45.05 M 33 J 210: it 0  |R| 3.09e-03  step 4.09e-16  center 4.09e-16  d omega -1.00e-04  5 eliminations over 91 decades, 56.5 s  A 5.530695183486770  omega 3.170266065733440
+solved to |R| 2.38e-19
+no convergence, nothing written  58 s, exit 1
+   D 45.05 M 41 J 210: 4 steps; solved to |R| 2.10e-29  274 s, exit 0
+Traceback (most recent call last):
+  File "/home/nathan/Source/out-1326s78/ser/mtest.py", line 10, in <module>
+    r = N.solve(src, f"{F}/chk_M{M}_J{J}_D{D}.npz", D, M, J, 1e-4); print("MTEST", D, M, J, f"{r[0]:.9f}", "vs M33 J210", f"{r[0]-base[0]:+.2e}", f"{r[2]:.0f}s", flush=True)
+                                                                                                                                  ~~~~^^^
+TypeError: 'NoneType' object is not subscriptable
