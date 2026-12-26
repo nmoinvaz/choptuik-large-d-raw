@@ -1,0 +1,49 @@
+== saddle  17:43:07
+lam^-2: residue 8, 2/t^2 - lam/2 gives 8
+lam^-3: residue -40, 2/t^2 - lam/2 gives -40
+lam^-4: residue 224, 2/t^2 - lam/2 gives 224
+lam^-5: residue -1344, 2/t^2 - lam/2 gives -1344
+lam^-6: residue 8448, 2/t^2 - lam/2 gives 8448
+60 orders, 0 differ: PASS
+exit 0
+== saddle --mutate=residue  17:43:07
+lam^-3: residue -40, 2/t^2 - lam/2 gives -40
+lam^-4: residue 224, 2/t^2 - lam/2 gives 224
+lam^-5: residue -1344, 2/t^2 - lam/2 gives -1344
+lam^-6: residue 8448, 2/t^2 - lam/2 gives 8448
+lam^-7: residue -54911, 2/t^2 - lam/2 gives -54912
+60 orders, 1 differ: FAIL
+exit 1
+== fit  17:43:07
+smallest at t^25 (2.80892300355e-8), then growing to -0.000295780438457 at t^61
+every power free: the coefficients of t^0, t^2, t^4, t^6 are at most 1.8e-28 (0 wanted)
+number 3, not in the fit: best with 26 terms, 2j off by 2.2e-14
+number 5, not in the fit: best with 30 terms, 2j off by 3.7e-19
+number 10, not in the fit: best with 31 terms, 2j off by 3.8e-27
+PASS
+exit 0
+== fit --mutate=even  17:43:09
+only 0 numbers are the same in the two fits: odd powers alone do not describe the rates
+FAIL
+exit 1
+== parity  17:43:09
+at r = infinity -0.5 pi; share of 1/r^k at r = 100: 1: 0.13, 2: 3.9e-29, 3: 0.0013, 4: 5.0e-26, 5: 3.2e-5, 6: 2.1e-23, 7: 9.1e-7
+PASS
+exit 0
+== parity --mutate=axis  17:43:21
+at r = infinity -0.4196470406822113562437929 pi; share of 1/r^k at r = 100: 1: 0.13, 2: 0.002, 3: 0.0013, 4: 7.8e-5, 5: 2.8e-5, 6: 3.0e-6, 7: 7.0e-7
+FAIL
+exit 1
+== check  17:43:33
+number 64: Phi/pi is 2.4e-47 from 63
+number 100: Phi/pi is 1.1e-46 from 99
+number 200: Phi/pi is 4.1e-46 from 199
+PASS
+exit 0
+== check --mutate=tip  17:43:37
+number 64: Phi/pi is 1.3e-07 from 63
+number 100: Phi/pi is 3.0e-08 from 99
+number 200: Phi/pi is 2.5e-09 from 199
+FAIL
+exit 1
+done 17:43:41

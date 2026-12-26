@@ -1,0 +1,11 @@
+r = 8.0: f_c done, f_c(-0.6) = 3.669671e-03-1.085217e-19j
+r = 8.0: f_1 done, f_1(-0.6) = 3.669671e-03-3.060739e-57j
+r =   8.0: |f_c - f_1| =   -19.0 (log10), r*x = -1.882250994, r*(-sum beta t^k / 2) = -0.889227824, gamma_1/pi estimate -1.8822510  DIFFERENT
+Traceback (most recent call last):
+  File "/home/sprite/wformularev/solver/newmath/no_echo_formula_review.py", line 308, in <module>
+    if cmd == "phase": sys.exit(part_phase())
+                                ~~~~~~~~~~^^
+  File "/home/sprite/wformularev/solver/newmath/no_echo_formula_review.py", line 196, in part_phase
+    print(f"extrapolated r*x at r -> infinity from the last two (in 1/r^2): {rows[-1][1] + (rows[-1][1] - rows[-2][1]) * (1 / rs[-1]**2) / (1 / rs[-2]**2 - 1 / rs[-1]**2):.7f}  vs -beta_1 = -0.9102722")
+                                                                                                          ~~~~^^^^
+IndexError: list index out of range
