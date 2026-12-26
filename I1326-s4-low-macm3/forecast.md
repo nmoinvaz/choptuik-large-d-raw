@@ -54,3 +54,7 @@ F17 (12:54): D 8 M 57 J 3600 from M 49 J 3600: ends about 15:30, Delta = M 49's 
  F29 scored 16:50: 68 min, within; J step +5.2e-11, within; peak 2.4 GB.
  F30 scored 17:19: 96 min, within; M step 7.8e-9, within; peak 3.2 GB.
  F32 (17:19): D 7.5 M 33 J 6300 from J 5600: within 75 min; step from 5600 within +-6e-6. F33: D 7.5 M 49 J 5600: within 2.5 h; Delta 6.3222 to 6.3224; peak under 3 GB.
+ F32 scored 18:09: 50 min, within; step -1.60e-5, outside +-6e-6.
+ F34 (18:10): D 7.5 M 17 a 0.07 J 5000 and 5600: each within 30 min; step 5000 to 5600 between -1e-5 and -2e-5 (the drift comes back).
+ F35 (18:11): D 7.5 M 49 J 5000 beside J 5600: within 3 h; J step 5000 to 5600 at M 49 near the M 33 one, -1e-5 to -2e-5.
+ F32b (18:38): M 17 step 5000 to 5600 is -8.39e-3 (7.149956890700 -> 7.141567448776), 590 times the M 33 one: F34 wrong (too small). So F35 is withdrawn before the run: J step at M 49 below 1e-6.
