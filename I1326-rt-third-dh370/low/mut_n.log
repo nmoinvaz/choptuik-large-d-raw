@@ -1,0 +1,27 @@
+/home/nathan/Source/choptuik-1326rt3/solver/rt/rt_shoot_map.py:78: RuntimeWarning: overflow encountered in cast
+  f64 = lambda a: np.asarray(a, dtype=float)
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1326rt3/solver/rt/rt_shoot_map.py", line 637, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/choptuik-1326rt3/solver/rt/rt_shoot_map.py", line 616, in main
+    g = Map(pos[0], bits=int(kw.get("bits", 64 if LONG else 53)), kt=int(kw.get("kt", 0)), mutate=kw.get("mutate"))
+  File "/home/nathan/Source/choptuik-1326rt3/solver/rt/rt_shoot_map.py", line 125, in __init__
+    hor = self.horizon(z[-1 - 2 * M:-1 - M], z[-1 - M:-1], nodes[-1], meta["ks"])
+  File "/home/nathan/Source/choptuik-1326rt3/solver/rt/rt_shoot_map.py", line 236, in horizon
+    p[k] = self.solver(self.Do, om, kappa)(rhs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/nathan/Source/choptuik-1326rt3/solver/rt/rt_shoot_map.py", line 206, in solve
+    f = self.A.arr(sl.lu_solve(lu, f64(r)))
+                   ~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/nathan/Source/venv-1326k/lib/python3.14/site-packages/scipy/linalg/_decomp_lu.py", line 189, in lu_solve
+    return _lu_solve(lu, piv, b, trans=trans, overwrite_b=overwrite_b,
+                     check_finite=check_finite)
+  File "/home/nathan/Source/venv-1326k/lib/python3.14/site-packages/scipy/_lib/_util.py", line 1138, in wrapper
+    return f(*arrays, *other_args, **kwargs)
+  File "/home/nathan/Source/venv-1326k/lib/python3.14/site-packages/scipy/linalg/_decomp_lu.py", line 196, in _lu_solve
+    b1 = asarray_chkfinite(b)
+  File "/home/nathan/Source/venv-1326k/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 685, in asarray_chkfinite
+    raise ValueError(
+        "array must not contain infs or NaNs")
+ValueError: array must not contain infs or NaNs

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1326rt3/solver/rt/rt_shoot_map.py", line 584, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/choptuik-1326rt3/solver/rt/rt_shoot_map.py", line 563, in main
+    g = Map(pos[0], bits=int(kw.get("bits", 64 if LONG else 53)), kt=int(kw.get("kt", 0)), mutate=kw.get("mutate"))
+  File "/home/nathan/Source/choptuik-1326rt3/solver/rt/rt_shoot_map.py", line 111, in __init__
+    assert len(z) == 4 * M * (K + 1) + 1, "not a form A state on lines of constant x"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: not a form A state on lines of constant x

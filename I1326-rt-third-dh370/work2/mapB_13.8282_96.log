@@ -1,0 +1,15 @@
+gridA_13.8282.npz: D 13.8282 M 48 Delta 3.0845260545194617; lam 0.4752278362782916 mu 0.1166488469756191; steps 133 fields, 275 w^-, 170 w^+; 5.7 s
+/home/nathan/Source/choptuik-1326rt3/solver/rt/rt_shoot_map.py:402: RuntimeWarning: invalid value encountered in log
+  self.tab = X, 2 * f64(self.th)[:, None] - np.log(W / 2) / float(self.mu), (P - Q) / W
+/home/nathan/Source/choptuik-1326rt3/solver/rt/rt_shoot_map.py:348: RuntimeWarning: invalid value encountered in cast
+  k = np.rint(f64(d) / np.pi).astype(int)
+/home/nathan/Source/choptuik-1326rt3/solver/rt/rt_shoot_map.py:384: RuntimeWarning: invalid value encountered in log
+  t, xi = 2 * th - A.log(W / 2) / self.mu, (p - m) / W
+/home/nathan/Source/choptuik-1326rt3/solver/rt/rt_shoot_map.py:471: RuntimeWarning: invalid value encountered in sqrt
+  H = z * mu * a * W / (x * A.sqrt(-wpx * wmx))
+  matching of our nodes 1.5e+04; light-ray equations 1.4e-08 on the grid, 1.2e-01 between its angles; inversion 2.7e-16; Delta by RT's formula minus ours -1.7e+00; FAIL; 545.0 s
+  st96_13.8282.rts: M 96, harmonics to 48 kept, floor of the rest nan
+
+real	9m5.179s
+user	8m28.048s
+sys	0m0.437s
