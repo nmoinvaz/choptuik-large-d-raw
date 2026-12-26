@@ -65,3 +65,4 @@ F17 (12:54): D 8 M 57 J 3600 from M 49 J 3600: ends about 15:30, Delta = M 49's 
  F38 (22:30), before the run: D 7.5 M step 57 to 65 at J 5000 = -2e-8 (size 5e-9 to 1e-7); M 65 J 5000 from the M 57 J 5000 state ends within 3.5 h; peak under 4.5 GB.
  F37 scored 23:22: D 7.5 M 57 J 5600 - J 5000 = +2.312e-06, forecast below 3e-7 in size: outside. 9366 s.
  F37 also: peak 3.9 GB, forecast under 3.5 GB: outside.
+ F38 not scored: M 65 J 5000 stopped on t5's order after 53 minutes, no value (D 7.5 is decided by the J step).
