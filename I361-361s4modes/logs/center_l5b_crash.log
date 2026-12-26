@@ -1,0 +1,26 @@
+# 2026-12-25 21:33:04 UTC: center_ladder.py states/n5_M49_J130.txt center/l5.json --rho=1/70 --Jb=130 --Mb=31
+state states/n5_M49_J130.txt: M 49 J 130 a 0.024188513637824045 omega 5.115715842550937; powers of v kept to 130
+u-series to power 130 at rho 1/70: the sums of harmonic 1 lose at most 37 digits
+largest |Y_j| rho^j: 0:5.4e+00 10:1.4e-02 20:2.4e-04 30:5.6e-06 40:1.5e-07 50:4.1e-09 60:1.2e-10 70:3.7e-12 80:9.6e-14 90:1.8e-15 100:2.7e-17 110:3.2e-19 120:3.2e-21 130:2.9e-23
+iterate 0: largest |F| 1.967e-06 (inside the block 1.2e-11), omega 5.115715842550937, Y_(0,1) 5.439356121497868  (164 s)
+Traceback (most recent call last):
+  File "<string>", line 11, in <module>
+    script = sys.argv[1]; sys.argv = sys.argv[1:]; sys.path.insert(0, os.path.dirname(script)); runpy.run_path(script, run_name="__main__")
+                                                                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:/Users/nathan/Source/choptuik-361s4modes/solver/inner_conv/center_ladder.py", line 276, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:/Users/nathan/Source/choptuik-361s4modes/solver/inner_conv/center_ladder.py", line 231, in main
+    lu = linearization(C, rho, Jb, Mb, tj)
+  File "C:/Users/nathan/Source/choptuik-361s4modes/solver/inner_conv/center_ladder.py", line 138, in linearization
+    L, jr, mu = S.hill(S.lam_nu(F, Jb, 2 * Mb + 4), om, Jb, Mb)
+                       ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users/nathan/Source/choptuik-361s4modes/solver/inner_conv\mode_second.py", line 171, in lam_nu
+    if jp <= J and mutate != "drop": Lam[1, 0, j, jp] += F["c"][j + 1 - jp, sl] * (2 * (j + 1) / rho)
+                                                         ~~~~~~^^^^^^^^^^^^^^^^
+IndexError: index 131 is out of bounds for axis 0 with size 131
+# peak_gb 0.42
+# exit 1

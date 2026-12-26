@@ -1,0 +1,22 @@
+# 2026-12-26 00:02:13 UTC: mode_second.py center/l4.json spectrum --prec=dd --lu=block --J=100 --M=35 --tj=0.7 --no_walk --also=2.139273+1.126087j,2.720351+2.227643j,3.290424+3.345052j,0.499+1.608j --shifts=0.55+0.8j,0.55+2.4j,0.55+4j --inner=2 --max_lu=8 --step_tol=1e-18 --out=res/s4_J100_M35
+fields in 192-bit fixed point to power 102 in 128 s
+block entries in 322 s
+block assembled in 13 s: N = 3636, complex order 7272
+  +0.000000+0.000000i -> -0.000000000000492-0.000000000000000i  moved 4.9e-13  step 4.6e-19  residual 1.9e-24  condition 6.2e+14  2 LU, 55 s
+  +1.000000+0.000000i -> +1.000000000000157-0.000000000000000i  moved 1.6e-13  step 6.7e-19  residual 1.1e-30  condition 1.9e+14  2 LU, 41 s
+  +2.000000+0.000000i -> +1.999999999999970-0.000000000000000i  moved 3.0e-14  step 4.4e-19  residual 3.1e-22  condition 4.2e+13  1 LU, 30 s
+errors of the modes 0, 1, 2: 4.92e-13, 1.57e-13, 2.97e-14
+  +2.139273+1.126087i -> +2.139273101757173+1.126086628984373i  moved 3.8e-07  step 4.3e-19  residual 7.0e-23  condition 1.7e+13  1 LU, 30 s
+  +2.720351+2.227643i -> +2.720351076398497+2.227643482713809i  moved 4.9e-07  step 6.5e-19  residual 1.1e-30  condition 1.5e+12  2 LU, 29 s
+  +3.290424+3.345052i -> +3.290424166064021+3.345052406659022i  moved 4.4e-07  step 2.2e-16  residual 1.6e-29  condition 5.9e+10  2 LU, 28 s
+  +0.499000+1.608000i -> -1.165524471740996+1.947743781303874i  moved 1.7e+00  step 3.1e-02  residual 4.9e-03  condition 9.4e+15  8 LU, 78 s  NOT CONVERGED
+  +0.550000+0.800000i -> +1.000000000000157-0.000000000000000i  moved 9.2e-01  step 4.5e-19  residual 1.1e-30  condition 6.2e+15  4 LU, 246 s
+  shift +0.550+0.800i: nearest reached at distance 0.918
+  +0.550000+2.400000i -> -1.104565465982912+3.545398567367875i  moved 2.0e+00  step 2.1e-02  residual 1.3e-03  condition 5.0e+15  8 LU, 250 s  NOT CONVERGED
+  shift +0.550+2.400i: nearest reached at distance 2.012  NOT CONVERGED
+  +0.550000+4.000000i -> -0.843146096896707+4.486240615906637i  moved 1.5e+00  step 1.9e-03  residual 1.2e-05  condition 3.5e+14  8 LU, 261 s  NOT CONVERGED
+  shift +0.550+4.000i: nearest reached at distance 1.476  NOT CONVERGED
+no walk: 10 distinct converged eigenvalues with Re >= -0.1 were reached, a list and not a count; total 1518 s
+PASS spectrum_J100_M35_dd
+# peak_gb 3.78
+# exit 0

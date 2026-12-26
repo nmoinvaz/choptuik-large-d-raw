@@ -1,0 +1,9 @@
+mode_hlu.py check	0	PASS: largest difference over its limit 3.2e-02
+mode_hlu.py check --mutate=fill	1	FAIL: largest difference over its limit 4.5e+12 (mutation fill)
+mode_hlu.py check --mutate=pivot	1	FAIL: largest difference over its limit 3.7e+11 (mutation pivot)
+mode_dd.py walk --lu=block	0	PASS
+mode_dd.py walk --lu=block --mutate=coarse	1	FAIL
+mode_dd.py walk	0	PASS
+mode_dd.py walk --mutate=coarse	1	FAIL
+mode_dd.py banded	0	PASS: largest difference from the full product 0.0e+00
+mode_dd.py banded --mutate=short	1	FAIL: largest difference from the full product 9.0e+00
