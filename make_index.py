@@ -2,6 +2,7 @@
 """Writes INDEX.md: one row per task folder, from the first line of the folder's README.md ("# <folder>: <what it
 holds>"), the machine (the folder's -win / -mac suffix, else its README's "Machine:" line) and, for the folders
 imported from the code repository's raw/<name> branches, that branch and its last commit here (IMPORTS.csv). The rows change only when a folder is added or its title changes, so two machines rarely edit it at once.
+A folder that git tracks but whose README.md a sparse checkout left out keeps its row.
 
     python3 make_index.py [--check] [--stats]
 
@@ -25,8 +26,14 @@ def git(*a):
 
 def folders():
     key = lambda n: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", n)]  # noqa: E731
-    return sorted((n for n in os.listdir(ROOT) if os.path.isdir(os.path.join(ROOT, n)) and not n.startswith(".")),
-                  key=key)
+    disk = {n for n in os.listdir(ROOT) if os.path.isdir(os.path.join(ROOT, n)) and not n.startswith(".") and n != "__pycache__"}
+    return sorted(disk | not_on_disk(), key=key)
+
+
+def not_on_disk():
+    """the folders whose README.md git tracks but a sparse checkout left out"""
+    readmes = [f for f in git("-c", "core.quotePath=false", "ls-files", "-z", "--", ":(glob)*/README.md").split("\0") if f]
+    return {f.split("/")[0] for f in readmes if not os.path.exists(os.path.join(ROOT, f))}
 
 
 def title(name):
@@ -57,8 +64,14 @@ def source(name):
 
 
 def index():
-    rows, bad = [], []
+    path = os.path.join(ROOT, "INDEX.md")
+    text = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+    old = {m.group(1): m.group(0) for m in re.finditer(r"^\| \[([^\]]+)\]\(.*$", text, re.M)}
+    rows, bad, absent = [], [], not_on_disk()
     for n in folders():
+        if n in absent and n in old:
+            rows.append(old[n])
+            continue
         t = title(n)
         if t is None:
             bad.append(n)
