@@ -1,0 +1,68 @@
+== A. D = infinity (modes: proof/A_all_modes_second.md; Delta: second_solution_limit.csv, solutions_all_D.csv)
+solution | Delta | modes (lam) | growth over one echo exp(Re lam Delta) | phase per echo of the pair, rad
+1 | 1.643894 | 2.000000 | 26.78 | 0.000
+2 | 1.496023 | 2.000000 | 19.93 | 0.000
+2 | 1.496023 | 2.206976 +- 1.187382i | 27.16 | 1.776
+
+== B. finite D, solution 1 (Delta: solutions_all_D.csv; gamma: gamma_all.csv; lam = 1/gamma)
+D | Delta | gamma | lam | exp(lam Delta) | echoes at 1e-16 | echoes at 1e-32
+4.0 | 3.445452 | 0.373961 | 2.67408 | 10030.72 | 3.75 | 7.75
+8.0 | 2.711790 | 0.446716 | 2.23856 | 432.90 | 5.69 | 11.76
+11.0 | 2.449629 | 0.458756 | 2.17981 | 208.46 | 6.47 | 13.37
+19.019201 | 2.134260 | 0.472692 | 2.11554 | 91.39 | 7.65 | 15.81
+20.043653 | 2.111140 | 0.473754 | 2.11080 | 86.16 | 7.75 | 16.02
+27.042175 | 1.997744 | 0.479156 | 2.08700 | 64.67 | 8.28 | 17.12
+35.024756 | 1.921381 | 0.483033 | 2.07025 | 53.40 | 8.68 | 17.94
+51.027023 | 1.837845 | 0.487581 | 2.05094 | 43.35 | 9.16 | 18.94
+250 | 1.684955 | 0.497092 | 2.01170 | 29.65 | 10.19 | 21.06
+1000 | 1.654241 | 0.499250 | 2.00300 | 27.48 | 10.42 | 21.54
+
+== C. second way for the control's D 20.043653 (other files: delta_dd.csv, local gamma_dd.jsonl)
+Delta 2.111140292614 against 2.111140292614; gamma 0.473754065146 against 0.473754065146
+verdict number, growth over one echo of solution 1 at D 20.043653: 86.15901237 (second way 86.15901237)
+window for the control's added amplitude a0: truncation seed < a0 < 1.16e-03 after one echo
+
+== D. finite D, solution 2: Delta from solutions_all_D.csv; modes only at D 50, 55, 65, 80 (second_solution_low_modes.csv)
+D | Delta | real rate | pair Re | pair Im | how | exp(pair Re Delta) | echoes at 1e-16 | at 1e-32 | pair phase per echo, rad
+50 | 1.824699 | 1.94108 | 2.24115 | 0.72503 | roots only | 59.71 | 8.45 | 17.45 | 1.323
+55 | 1.795258 | 1.95126 | 2.23685 | 0.76369 | count | 55.46 | 8.60 | 17.78 | 1.371
+65 | 1.749886 | 1.96464 | 2.23100 | 0.82408 | count | 49.60 | 8.85 | 18.28 | 1.442
+80 | 1.702946 | 1.97559 | 2.22560 | 0.88770 | roots only | 44.26 | 9.11 | 18.83 | 1.512
+inf | 1.496023 | 2.00000 | 2.20698 | 1.18738 | spectrum, M 45 | 27.16 | 10.46 | 21.62 | 1.776
+quadratic in 1/(D-2) through D 50, 80, inf: misses at the held-out D 55, 65: +2.1e-04, +1.7e-04
+extrapolated (assumed, not computed) pair Re and echo counts below D 50; Delta from the series nodes:
+20.4744 | 2.295734 | pair Re 2.3379 | exp 214.3 | echoes at 1e-16 6.44 | at 1e-32 13.30
+23.8003 | 2.182610 | pair Re 2.3091 | exp 154.4 | echoes at 1e-16 6.85 | at 1e-32 14.16
+28.5071 | 2.069037 | pair Re 2.2838 | exp 112.8 | echoes at 1e-16 7.31 | at 1e-32 15.11
+35.4278 | 1.957782 | pair Re 2.2624 | exp 83.9 | echoes at 1e-16 7.80 | at 1e-32 16.12
+46.1451 | 1.851731 | pair Re 2.2451 | exp 63.9 | echoes at 1e-16 8.31 | at 1e-32 17.17
+solution 2 at the control's D 20.043653: Delta 2.3132803 (hp/delta_nodes.py, the polynomial through its series nodes), pair Re 2.3427 (extrapolated), exp 225.7, echoes 6.37 at 1e-16, 13.17 at 1e-32
+
+== E. cells needed (assumed: truncation error (10/cells)^2, cells counted across the interior L = T* - t at the end of the window; 1e-5 is 1% of the largest amplitude 1e-3 that stays linear; cost 3.8 s x (L0/dx/1000)^2 in dd)
+solution | D | echoes N | growth over N | cells across L at the end | L0/dx at the start | dd run time, s
+1 | 20.043653 | 1 | 86 | 3162 | 2.61e+04 | 2591
+1 | 20.043653 | 1.5 | 800 | 3162 | 7.5e+04 | 21397
+1 | 20.043653 | 2 | 7423 | 3162 | 2.16e+05 | 176689
+2 (extrapolated rate) | 20.4744 | 1 | 214 | 3162 | 3.14e+04 | 3748
+2 (extrapolated rate) | 20.4744 | 1.5 | 3137 | 3162 | 9.9e+04 | 37227
+2 (extrapolated rate) | 20.4744 | 2 | 45917 | 3162 | 3.12e+05 | 369728
+echoes a fixed grid resolves (assumed: 200 cells across L at the last echo), solution 1 at D 20.043653
+L0/dx 1000: 0.76 echoes
+L0/dx 10000: 1.85 echoes
+L0/dx 100000: 2.94 echoes
+
+== F. echo count against the prefactor C of the mode (eps -> C eps), solution 1 at D inf, eps 1e-16
+C 0.001: 12.61
+C 1: 10.51
+C 1000: 8.40
+
+== G. float64 evolution, l = 1, dx 6e-4 (bisect_n2_l1_dx0.0006.jsonl): 39 runs, median 11.4 s, max 21.6 s (Mac)
+map check Hp_combo: NONZERO 2*C(tau, x)*P(tau, x)*exp(tau)/x
+FAIL: map check Hp_combo
+map check Hm_combo: 0
+map check a_constraint: 0
+map check g_tr: 0
+map check g_tt_plus_a2c2: 0
+map check g_rr_minus_a2: 0
+
+exit 1
