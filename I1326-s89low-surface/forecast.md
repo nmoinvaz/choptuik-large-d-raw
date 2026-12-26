@@ -30,3 +30,10 @@ below the rounding floor cost most of the time.
 
 ## Walks on t5's rules, written 2026-12-26 12:05 UTC
 9 reaches D 29, 27, 25 by 13:05 and 8 reaches D 28, 25 by 13:00, all rows with four misses below 1e-6 (60%).
+
+Scored 2026-12-26 14:40 UTC.  By 13:05: 9 had D 29 only and 8 had D 31 only: wrong.  The rows came in: 9 D 27 at 13:37, 8 D 28 and 26.41 at 13:41, 8 D 25 at 14:07,
+9 D 25 at 14:23 (leave-one-out 1.1e-6, waits for a point below).
+
+## D 24, written 2026-12-26 14:40 UTC
+No lead-in, a capped, J raised.  8 at D 24 (M 57/65, J 560 to 660, a 0.0509): Delta 2.98831 within 1e-4, a row that counts by 15:25 (65%).
+9 at D 24 (M 65/73, J 660 to 760, a 0.0499): Delta 3.12479 within 1e-4, a row that counts by 15:50 (60%).
