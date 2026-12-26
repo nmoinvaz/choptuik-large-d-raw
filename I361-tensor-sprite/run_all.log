@@ -1,0 +1,53 @@
+exit 0 : mode_tensor.py eqs
+  [ok] every angular component gives -W/2 + psi R^th_th with the same coefficient 1 (coefficients ['1'])
+  [ok] the covariant form equals the self-similar form T1 at (t, r) = (-0.7, 0.4) (difference 0.0e+00 of 2.34)
+  [ok] R_T1 + x^l * B(chi) = 0 (residual 0)
+PASS
+exit 1 : mode_tensor.py eqs --mutate=angular
+  [FAIL] every angular component gives -W/2 + psi R^th_th with the same coefficient 1 (coefficients ['(-r*a(t, r)*Derivative(alpha(t, r), r) + r*alpha(t, r)*Derivative(a(t, r), r) + 4*a(t, r)**3*alpha(t, r) - 2*a(t, r)*alpha(t, r)
+  [ok] the covariant form equals the self-similar form T1 at (t, r) = (-0.7, 0.4) (difference 0.0e+00 of 8.44)
+  [FAIL] R_T1 + x^l * B(chi) = 0 (residual l*n**(l/2 - 1)*(n + xi**2*E(tau, xi) - 1)*c(tau, xi)*chi(tau, xi)/xi**2)
+2 FAILED
+exit 1 : mode_tensor.py eqs --only=2 --mutate=coord
+  [FAIL] the covariant form equals the self-similar form T1 at (t, r) = (-0.7, 0.4) (difference 6.9e-01 of 2.34)
+1 FAILED
+exit 0 : mode_tensor.py flat
+  [ok] flat, l 3, D inf: rightmost real lam [-3. -4. -5.], the ten -l - k found to 0.0e+00
+  [ok] flat, l 3, D 200: rightmost real lam [-3. -4. -5.], the ten -l - k found to 0.0e+00
+  [ok] flat, l 3, D 200: psi = r^l (t^2 + b r^2) of the flat wave equation has b = 0.0048780488 (sympy); the eigenvector for lam = -l - 2 gives 0.0048780488
+PASS
+exit 1 : mode_tensor.py flat --mutate=angular
+  [FAIL] flat, l 2, D 200: rightmost real lam [-0.02030248 -1.02030248 -2.02030248], the ten -l - k found to 2.0e-02
+  [ok] flat, l 3, D inf: rightmost real lam [-0. -1. -2.], the ten -l - k found to 0.0e+00
+  [FAIL] flat, l 3, D 200: rightmost real lam [-0.04567469 -1.04567469 -2.04567469], the ten -l - k found to 4.6e-02
+2 FAILED
+exit 1 : mode_tensor.py flat --mutate=parity
+  [FAIL] flat, l 2, D 200: rightmost real lam -, the ten -l - k found to inf
+  [FAIL] flat, l 3, D inf: rightmost real lam -, the ten -l - k found to inf
+  [FAIL] flat, l 3, D 200: rightmost real lam -, the ten -l - k found to inf
+4 FAILED
+exit 0 : mode_tensor.py zero /home/sprite/outtensor/states/first_inf.npz
+  [ok] l = 0, J 46, M 17, odd: |Mat v|/|v| = 2.3e-05 for v from Y; lam nearest 0: -8.68e-12+5.50e-12j; angle to its eigenvector: 1 - cos = 5.8e-14
+exit 0 : mode_tensor.py zero /home/sprite/outtensor/states/first_200.npz
+  [ok] l = 0, J 46, M 17, odd: |Mat v|/|v| = 2.4e-05 for v from Y; lam nearest 0: 2.45e-12-2.73e-11j; angle to its eigenvector: 1 - cos = 6.7e-14
+exit 1 : mode_tensor.py zero /home/sprite/outtensor/states/second_inf.npz
+  [FAIL] l = 0, J 46, M 21, odd: |Mat v|/|v| = 1.9e-03 for v from Y; lam nearest 0: -4.26e-08+4.08e-10j; angle to its eigenvector: 1 - cos = 1.3e-10
+exit 1 : mode_tensor.py zero /home/sprite/outtensor/states/first_inf.npz --mutate=parity
+  [FAIL] l = 0, J 46, M 17, even: |Mat v|/|v| = 0.0e+00 for v from Y; lam nearest 0: -0.00e+00-0.00e+00j; angle to its eigenvector: 1 - cos = 1.0e+00
+exit 0 : mode_tensor.py resid 2 200 --states=/home/sprite/outtensor/states --J=30 --M=11
+[   13 s] first D 200 l 2 even: eigenvalue -2.000000275+0.000000003j; |R_T1| / (size of its terms) at 4 points of the disc, at most 3.0e-11
+exit 0 : mode_tensor.py resid 10 200 --states=/home/sprite/outtensor/states --J=30 --M=11 --lam=-10
+[    1 s] first D 200 l 10 even: eigenvalue -10.000010690+0.000000006j; |R_T1| / (size of its terms) at 4 points of the disc, at most 1.6e-10
+exit 0 : mode_tensor.py resid 3 1114 --states=/home/sprite/outtensor/states --J=30 --M=11 --lam=-3
+[    1 s] first D 1114 l 3 even: eigenvalue -3.000000004-0.000000001j; |R_T1| / (size of its terms) at 4 points of the disc, at most 1.7e-12
+exit 0 : mode_tensor.py resid 2 200 --states=/home/sprite/outtensor/states --J=30 --M=11 --parity=odd --lam=-2.0085
+[    2 s] first D 200 l 2 odd: eigenvalue -2.008527386+0.000000000j; |R_T1| / (size of its terms) at 4 points of the disc, at most 1.4e-07
+exit 1 : mode_tensor.py resid 2 200 --states=/home/sprite/outtensor/states --J=30 --M=11 --mutate=angular
+[    1 s] first D 200 l 2 even: eigenvalue -2.025277540+0.000000415j; |R_T1| / (size of its terms) at 4 points of the disc, at most 9.9e-01
+exit 0 : mode_tensor.py count 0 inf --states=/home/sprite/outtensor/states --parity=odd --want=1
+[   19 s] first D inf l 0 odd: winding of det(1 - K) on Re lam -0.1 .. 8.0, Im -3.299 .. 4.346: +1.0000; eigenvalues of the block in it: 2, poles of K in it: 1
+exit 1 : mode_tensor.py count 0 inf --states=/home/sprite/outtensor/states --parity=odd --want=2
+[   18 s] first D inf l 0 odd: winding of det(1 - K) on Re lam -0.1 .. 8.0, Im -3.299 .. 4.346: +1.0000; eigenvalues of the block in it: 2, poles of K in it: 1  FAIL
+  background: the Z equation's residual is 1.4e-05 of the largest |Z| at harmonics up to 9, 3.7e+00 at all (the state has harmonics up to 17 only)
+  [ok] l = 0, J 46, M 21, odd: |Mat v|/|v| = 1.9e-03 for v from Y; lam nearest 0: -4.26e-08+4.08e-10j; angle to its eigenvector: 1 - cos = 1.3e-10
+exit 0 : zero second --tol=1e-6
