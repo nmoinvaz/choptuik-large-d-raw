@@ -1,0 +1,16 @@
+Point.curvature and slope taken from 1dde7ce1c by git (sha256 with LF ends a17507fca38755d620e76ffad189a7077d0854e6b95e96a7cf5263cdac2da29f); on disk, and in the tag, unchanged: nk_box.py a9d27153bcfc, nk_point.py 84a1e3ccc6b6, nk_fixed.py d3f3b95bd18e
+== join with the second derivative's bound of Cauchy's estimate
+near columns: at the nodes 0.6900, on the box 0.7739 (ellipse 35, degree 3, eps 1.4e-03, factor 1.015); high powers 0.6700; high harmonics 0.6100; tau 3.5e-02
+X'F: at the nodes 3.80e-17, on the box 7.12e-17 (ellipse 35, degree 11, eps 6.1e-19, factor 1.247)
+Z 0.7739; |X'F''| <= 1.32e+13; r 6.30e-16: R + (Z - 1) r + C r^2/2 = -6.86e-17, Z + C r = 0.7822
+Delta at D = 10002: [1.495313495963779 +/- 5.94e-16]; at D = infinity: [1.496259358908854 +/- 3.61e-16]
+CLOSES: every real D from 10002 to infinity, one solution within 6.3e-16 of the center polynomial (degree 8), 27 nodes, J 90, M 41, rho 1/36
+== join with the second derivative's bound of 1dde7ce1c's estimate
+near columns: at the nodes 0.6900, on the box 0.7739 (ellipse 35, degree 3, eps 1.4e-03, factor 1.015); high powers 0.6700; high harmonics 0.6100; tau 3.5e-02
+X'F: at the nodes 3.80e-17, on the box 7.12e-17 (ellipse 35, degree 11, eps 6.1e-19, factor 1.247)
+Z 0.7739; |X'F''| <= 1.96e+12; r 6.30e-16: R + (Z - 1) r + C r^2/2 = -7.08e-17, Z + C r = 0.7752
+Delta at D = 10002: [1.495313495963779 +/- 5.94e-16]; at D = infinity: [1.496259358908854 +/- 3.61e-16]
+CLOSES: every real D from 10002 to infinity, one solution within 6.3e-16 of the center polynomial (degree 8), 27 nodes, J 90, M 41, rho 1/36
+== Cauchy's C 1.317e+13: CLOSES; 1dde7ce1c's C 1.962e+12: CLOSES
+PASS: the second difference of the majorant is 0.991 of the new C at 27 calls, 1 allowed
+exit 0

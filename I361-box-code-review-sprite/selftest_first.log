@@ -1,0 +1,39 @@
+check                                                       exit wanted  decisive line
+A.1 rows, e = 0                                                0      0  PASS: 0 arrays have a nonzero row below j0 - 1
+A.1 rows, e = 1e-4                                             0      0  PASS: 0 arrays have a nonzero row below j0 - 1
+A.1 rows, --cut=9 --chain=1                                    0      0  PASS: 0 arrays have a nonzero row below j0 - 1
+A.1 rows, --mutate=low                                         1      1  FAIL: 18 arrays have a nonzero row below j0 - 1
+A.3 compare, D = inf                                           0      0  PASS
+A.3 compare, D = 10002                                         0      0  PASS
+A.3 compare, --mutate=ulp                                      1      1  FAIL
+A.3 compare, D = inf, J 14, M 9 (the w column: 1 ulp)          0      0  PASS
+A nk_point_rows_check --old, D = inf, J 14, M 9: its finding     1      1  FAIL
+A.2 moduli, 80 bits                                            0      0  PASS
+A.2 moduli, --mutate=round                                     1      1  FAIL
+A nk_point_rows_check, D = inf                                 0      0  PASS
+A nk_point_rows_check, --old                                   0      0  PASS
+A nk_point_rows_check, --mutate=low                            1      1  FAIL
+B.5 series                                                     0      0  PASS
+B.5 series, --mutate=series                                    1      1  FAIL
+B.5 series, --mutate=slope                                     1      1  FAIL
+B.6 diffs                                                      0      0  PASS: the largest second difference is 0.0138 of the bound
+B.6 diffs, --mutate=low                                        1      1  FAIL: the largest second difference is 13.8480 of the bound
+B.6 diffs, --mutate=class                                      1      1  FAIL: the largest second difference is 0.0138 of the bound
+B.6 diffs, positive fields                                     0      0  PASS: the largest second difference is 0.0696 of the bound
+C.7 syntax trees, 1b30b671c and 1dde7ce1c                      0      0  PASS
+C.7 syntax trees, b58842676 and 1dde7ce1c                      1      1  FAIL
+C.9 reflection of X' (tensordot), n + 1 = 1933                 0      0  PASS
+C.9 reflection, --mutate=asym                                  1      1  FAIL
+C.8 planted box, fault None: plant                             0      0  planted 27 samples in /home/sprite/outcurvrev/work/bcr/box_plain, tag 89f9449b30f9470e, fault None
+C.8 planted box, fault None: nk_box_join_curv                  0      0  == Cauchy's C 1.317e+13: CLOSES; 1dde7ce1c's C 1.962e+12: CLOSES
+C.8 planted box, fault z: plant                                0      0  planted 27 samples in /home/sprite/outcurvrev/work/bcr/box_z, tag 89f9449b30f9470e, fault z
+C.8 planted box, fault z: nk_box_join_curv                     1      1  == Cauchy's C 1.317e+13: DOES NOT CLOSE; 1dde7ce1c's C 1.962e+12: DOES NOT CLOSE
+C.8 planted box, fault C: plant                                0      0  planted 27 samples in /home/sprite/outcurvrev/work/bcr/box_C, tag 89f9449b30f9470e, fault C
+C.8 planted box, fault C: nk_box_join_curv                     1      1  == Cauchy's C inf: DOES NOT CLOSE; 1dde7ce1c's C inf: DOES NOT CLOSE
+C.8 planted box, fault tag: plant                              0      0  planted 27 samples in /home/sprite/outcurvrev/work/bcr/box_tag, tag 89f9449b30f9470e, fault tag
+C.8 planted box, fault tag: nk_box_join_curv                   1      1  == Cauchy's C nan: DOES NOT CLOSE; 1dde7ce1c's C nan: DOES NOT CLOSE
+C.8 planted box, fault None --mutate=curv: plant               0      0  planted 27 samples in /home/sprite/outcurvrev/work/bcr/box_plain, tag 89f9449b30f9470e, fault None
+C.8 planted box, fault None --mutate=curv: nk_box_join_curv     1      1  == Cauchy's C 1.317e+13: CLOSES; 1dde7ce1c's C 9.808e+11: CLOSES
+C.9 xsym on a symmetric X.npy                                  1      0  FAIL
+C.9 xsym with one entry changed by an ulp                      1      1  FAIL
+FAIL

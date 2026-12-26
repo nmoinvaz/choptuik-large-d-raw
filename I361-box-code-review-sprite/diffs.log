@@ -1,0 +1,31 @@
+   pairs of single modes, class YY: largest 2.8442e+00, the series' own bound for the class 1.4885e+02, 52.33 times it
+   pairs of single modes, class ww: largest 4.7240e+00, the series' own bound for the class 2.1236e+01, 4.50 times it
+   pairs of single modes, class Yw: largest 3.6225e+00, the series' own bound for the class 8.3749e+01, 23.12 times it
+e 0 r 1e-16: largest |D^2 K(h, k)| of 101 pairs 4.7240e+00; Point.curvature with XA 0.2316: 3.4113e+02 (t 0.020), 72.2 times it
+e 0 r 0.05: largest |D^2 K(h, k)| of 101 pairs 4.8340e+00; Point.curvature with XA 0.2316: 5.4881e+02 (t 0.424), 113.5 times it
+e 0 r 0.2: largest |D^2 K(h, k)| of 101 pairs 5.3158e+00; Point.curvature with XA 0.2316: 9.5682e+02 (t 0.846), 180.0 times it
+   pairs of single modes, class ww: largest 4.7260e+00, the series' own bound for the class 2.1518e+01, 4.55 times it
+   pairs of single modes, class Yw: largest 3.6229e+00, the series' own bound for the class 8.5480e+01, 23.59 times it
+   pairs of single modes, class YY: largest 2.8445e+00, the series' own bound for the class 1.5590e+02, 54.81 times it
+e 0.0001 r 1e-16: largest |D^2 K(h, k)| of 101 pairs 4.7260e+00; Point.curvature with XA 0.2316: 3.5224e+02 (t 0.020), 74.5 times it
+e 0.0001 r 0.05: largest |D^2 K(h, k)| of 101 pairs 4.8072e+00; Point.curvature with XA 0.2316: 5.7540e+02 (t 0.424), 119.7 times it
+e 0.0001 r 0.2: largest |D^2 K(h, k)| of 101 pairs 4.7363e+00; Point.curvature with XA 0.2316: 1.0347e+03 (t 0.846), 218.5 times it
+PASS: the largest second difference is 0.0138 of the bound
+nice -n 10 ~/venv/bin/python box_code_review.py ${=A} --e=0,1e-4 2>&1  152.78s user 0.42s system 96% cpu 2:38.56 total
+tail -14  0.00s user 0.00s system 0% cpu 2:38.56 total
+exit 0
+e 0 r 0.05: largest |D^2 K(h, k)| of 101 pairs 4.8340e+00; Point.curvature with XA 0.2316: 5.4881e-01 (t 0.424), 0.1 times it
+e 0 r 0.2: largest |D^2 K(h, k)| of 101 pairs 5.3158e+00; Point.curvature with XA 0.2316: 9.5682e-01 (t 0.846), 0.2 times it
+FAIL: the largest second difference is 13.8480 of the bound
+mutate low exit 1
+e 0 r 0.05: largest |D^2 K(h, k)| of 101 pairs 4.8340e+00; Point.curvature with XA 0.2316: 5.4881e+02 (t 0.424), 113.5 times it
+e 0 r 0.2: largest |D^2 K(h, k)| of 101 pairs 5.3158e+00; Point.curvature with XA 0.2316: 9.5682e+02 (t 0.846), 180.0 times it
+FAIL: the largest second difference is 0.0138 of the bound
+mutate class exit 1
+SERIES
+   t 2.0: grow gives None
+FAIL
+mutate series exit 1
+   t 2.0: grow gives None
+FAIL
+mutate slope exit 1
