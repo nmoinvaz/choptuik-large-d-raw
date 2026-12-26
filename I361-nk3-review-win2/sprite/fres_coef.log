@@ -1,0 +1,18 @@
+P1 17 s
+Y2 35 s
+Y2c 134 s
+Z 135 s
+F_Y row 0 135 s
+F_Y row 50 142 s
+F_Y row 100 159 s
+F_Y row 150 186 s
+F_Y row 200 216 s
+F_Y row 250 246 s
+F_Y row 300 275 s
+F_Y row 350 300 s
+F_Y row 400 315 s
+F_c 321 s
+|F_Y| l1 1.3073e-20 (block rows 2.8008e-34), |F_c| l1 1.3223e-23 (block rows 6.3638e-55); outside part of Y0 1.328483e-20
+the record's Y0 1.6957e-25; its outside part may not exceed 1.6957e-25 (nor the limit 3.216e-24): FAIL
+the block rows (weighted, v not applied) 2.801e-34 against what is left of the record's Y0, -1.328e-20: FAIL (a necessary condition when every v_r >= 1; the sum with v is `y0`)
+exit 1

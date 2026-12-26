@@ -1,0 +1,18 @@
+norms: |c| 1.54099626 |Y| 19.67951243 |Z| 175.163991 |P| 18.076247 |Y^2| 247.415506; profiles Y->c 0.675063 c->c 0.608149; omega 4.535617972171
+  farj_Y: mine 0.529070666  record 0.529070668  ok
+  farj_c: mine 0.456665339  record 0.456665340  ok
+  farm_Y: mine 0.714737438  record 0.714737438  ok
+  farm_c: mine 0.701303635  record 0.701303636  ok
+  [far j ] Jw >= JB + 2: rows reached (>= j0 - 1, >= j0 + 1 for c rows) lie outside the block, weights 1 and kappa_f: 130 vs 103 ok
+  [far j ] kappa on the rows reached is kappa_f: p >= Jw + 2 > JB: 132 vs 102 ok
+  [far mu] Mw + 1 - 2 hw(c) > MB (Y rows reached are outside the block): 739 vs 103 ok
+  [far mu] Mw + 1 - 2 hw(c) > 0 (the divisor of farm_Y): 739 vs 0 ok
+  [far mu] Mw - 1 - hw(P) > NB (c rows reached by a Y column are outside the block, so the profile is the same for every |mu0| > Mw): 737 vs 102 ok
+  [far mu] Mw + 1 - hw(Z) > MB and Mw + 1 - hw(Y) - hw(c) > MB (c column, Y rows): 739 vs 103 ok
+  [far mu] Mw - 1 - hw(Y^2) > NB (c rows reached by a c column): 737 vs 102 ok
+  [window] Jw >= JB (the window covers every column between the block and the far classes): 130 vs 101 ok
+  [window] grid rows R = Jw + 2 Jc + 4 >= (Jw + Jc) + Jc - 1 (corr's assertion): 436 vs 431 ok
+  [window] grid harmonics Mg = Mw + 4 Mc + 4 >= (Mw + 2 Mc) + Mc (corr's assertion): 1528 vs 1393 ok
+  [block ] ME = MB + hw(c) covers the harmonics of the inner products of a block column and row (nk_second.Block): 234 vs 234 ok
+settings: all conditions hold
+exit 0
