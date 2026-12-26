@@ -6,12 +6,12 @@ mkdir -p $F/start $F/controls $F/logs
 cp -u $O/start/n1[01].txt $F/start/
 cp -u $O/run/ctl_* $F/controls/ 2>/dev/null || true
 cp -u $O/logs/*.log $F/logs/
-cp -u $O/forecast.md $O/env.sh $O/cpu_time.py $O/cmp_states.py $O/pad.py $O/jtest.py $O/achain.py $O/sync_raw.sh $F/
+cp -u $O/forecast.md $O/env.sh $O/cpu_time.py $O/cmp_states.py $O/pad.py $O/jtest.py $O/achain.py $O/ddcheck.py $O/sync_raw.sh $F/
 for d in $O/run/*/; do
   n=$(basename $d); mkdir -p $F/$n
   for f in "$d"*.csv "$d"*.log "$d"*.rejected; do [ -f "$f" ] && cp -u "$f" $F/$n/; done
   case $n in
-    nodes*) for f in "$d"*_M49_J210_a*.txt "$d"*_M49_J250_a*.txt "$d"*_M57_J*.txt; do [ -f "$f" ] && cp -u "$f" $F/$n/; done ;;
+    nodes*) for f in "$d"*_M49_J210_a*.txt "$d"*_M49_J250_a*.txt "$d"*_M57_J*.txt "$d"*_M65_J*.txt; do [ -f "$f" ] && cp -u "$f" $F/$n/; done ;;
     *) for f in "$d"*.txt; do [ -f "$f" ] && cp -u "$f" $F/$n/; done; [ -d "$d"jshort ] && { mkdir -p $F/$n/jshort; cp -u "$d"jshort/*.txt $F/$n/jshort/; } ;;
   esac
 done

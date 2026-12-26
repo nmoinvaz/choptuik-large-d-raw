@@ -58,3 +58,12 @@ Score F13: better than forecast (J 300 to 350 -1.5e-10, 350 to 400 0.0); 4 min.
 
 ## F14: solution 11's nodes at D <= 74, M 57/65, J 300/350, a = 0.030 from D 67 down (2026-12-26 09:01)
 Forecast: M step (57 to 65) below 1e-7, J step below 1e-8, three jobs done by 09:45 UTC; the check passes its 1e-8 with held-out misses near 1e-8.
+
+## F15: solution 11 at D 56, M 73 J 300 (2026-12-26 09:35)
+Forecast: it moves Delta by about 3e-10 from the M 65 value 1.891335047134 (J 300); 6 min.
+Score F15 (09:46): wrong size: M 65 to 73 is +2.2e-9, not 3e-10. Still below 1e-8.
+Score F14 (09:49): M step 7e-8 and J step below 2e-9 as forecast; done 09:46; held-out misses 1e-10 to 5.7e-9, as forecast or better. Not forecast: three nodes refused by the walk test, the walk at M 25 being 6e-3 off.
+
+## F16: solution 11 at D 96.5449, M 65 J 250 (2026-12-26 09:49)
+Forecast: it moves Delta by about 4e-10 from the M 57 node; 5 min.
+Score F16 (09:58): wrong size: M 57 to 65 at D 96.5449 is -1.4e-9, not 4e-10. Still below 1e-8.
