@@ -1,0 +1,16 @@
+solution 9 D inf M 33 J 130 a 0.028: Delta 1.037424549508  152 decades  5 steps  65 s
+solution 9 D inf M 41 J 130 a 0.028: Delta 1.037424502982  152 decades  4 steps  91 s
+solution 9 D inf M 41 J 170 a 0.028: Delta 1.037424502982  226 decades  3 steps  104 s
+solution 9 D inf: Delta 1.037424502982  M step -4.7e-08  J step -5.2e-40  261 s
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_nodes.py", line 55, in <module>
+    run(a[0], float(a[1]), a[2], a[3], [int(v) for v in kw.get("M", "25,33").split(",")], [int(v) for v in kw.get("J", "160,200").split(",")], int(kw.get("nodes", 20)), kw.get("held", "300,50,16").split(","), [int(v) for v in kw.get("part", "0/1").split("/")])
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_nodes.py", line 39, in run
+    x = W.x_of(D); near = sorted(sorted(known, key=lambda u: abs(u - x))[:4]); g = W.guess([(u, W.load(known[u])) for u in near], x)
+                                                                                   ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_low.py", line 46, in guess
+    return {**last[-1][1], **{k: sum(ci * s[k] for ci, (_, s) in zip(c, last)) for k in ("w", "Y", "Z")}}
+                                 ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: operands could not be broadcast together with shapes (211,13) (131,9) 
+DONE

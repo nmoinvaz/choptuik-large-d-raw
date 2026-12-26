@@ -1,0 +1,23 @@
+solution 5 D 46 M 33 J 130 a 0.065: Delta 1.902517984250  75 decades  6 steps  126 s
+solution 5 D 46 M 41 J 130 a 0.065: Delta 1.902502440452  113 decades  5 steps  170 s
+solution 5 D 46 M 41 J 170 a 0.065: Delta 1.902511969617  150 decades  4 steps  226 s
+solution 5 D 46: Delta 1.902511969617  M step -1.6e-05  J step +9.5e-06  522 s
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_nodes.py", line 55, in <module>
+    run(a[0], float(a[1]), a[2], a[3], [int(v) for v in kw.get("M", "25,33").split(",")], [int(v) for v in kw.get("J", "160,200").split(",")], int(kw.get("nodes", 20)), kw.get("held", "300,50,16").split(","), [int(v) for v in kw.get("part", "0/1").split("/")])
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_nodes.py", line 39, in run
+    x = W.x_of(D); near = sorted(sorted(known, key=lambda u: abs(u - x))[:4]); g = W.guess([(u, W.load(known[u])) for u in near], x)
+  File "/Users/nathan/Source/choptuik-1326n9/solver/inner_conv/ladder_low.py", line 23, in x_of
+    return 0.0 if D == "inf" else 1 / (float(D) - 2)
+                                       ~~~~~^^^
+ValueError: could not convert string to float: ''
+DONE
+solution 5 D 46 M 49 J 170 a 0.065: Delta 1.902511969623  151 decades  5 steps  423 s
+solution 5 D 46: M 41 to 49 step +6.07e-12
+DONE
+solution 4 D 38.9488 M 41 J 200 a 0.07: Delta 1.986494465789  151 decades  5 steps  582 s
+solution 4 D 38.9488: M 33 to 41 step -3.99e-11
+solution 4 D 45.6005 M 41 J 170 a 0.07: Delta 1.883688730474  150 decades  5 steps  190 s
+solution 4 D 45.6005: M 33 to 41 step -5.11e-11
+DONE
