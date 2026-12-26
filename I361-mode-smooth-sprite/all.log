@@ -1,0 +1,67 @@
+  [ok] R = Y - sqrt(e u) Z obeys R_t + (2u + 2cs) R_u = -(1 + 2 s c_u) R + c Z (sympy) residual 0
+  [ok] D 2002: residual of the x-form on the state's fields at 40 points largest 7.78e-09 of terms up to 2.47e+01
+  [ok] analytic spectrum of T: A q^j (j <= 30), by the matrix on polynomials largest relative difference 0.0e+00
+  [ok] k0 = least k with A q^k < threshold, by hand k0 4, A q^k0 0.0697, A q^(k0-1) 0.1549
+  [ok] |x|^s, s = 4.5, is an eigenfunction of T with eigenvalue A q^s = 0.0468 and lies in C^4 (its 4-th derivative is 0 at 0) residual 1.4e-17
+  [ok] lemma at k = 4: no eigenvalue above the threshold 0.1 on C^k that is not an analytic one (needs A q^k < threshold) A q^(k+1/2) = 0.0468
+  [ok] eigenvalues above the threshold on E and on F agree, with multiplicity (E = polynomials dense in C^k) E 4 (even only: False), F 4
+  [ok] N = 3: (1/r d/dr)^0 [(f(t+r) - f(t-r))/r] solves the radial wave equation (sympy) 
+  [ok] N = 3: phi(t, 0) = 2^(m+1) m!/(2m+1)! f^(1)(t) 
+  [ok] N = 3: data with (r - 1)^sigma have the exponent sigma - 0 at r = 1 (leading coefficient sigma(sigma-1)...) 1
+      exponent at the center: sigma - 1; data: sigma - 0; loss 1 = (N - 1)/2 derivatives
+  [ok] N = 5: (1/r d/dr)^1 [(f(t+r) - f(t-r))/r] solves the radial wave equation (sympy) 
+  [ok] N = 5: phi(t, 0) = 2^(m+1) m!/(2m+1)! f^(3)(t) 
+  [ok] N = 5: data with (r - 1)^sigma have the exponent sigma - 1 at r = 1 (leading coefficient sigma(sigma-1)...) sigma
+      exponent at the center: sigma - 3; data: sigma - 1; loss 2 = (N - 1)/2 derivatives
+  [ok] N = 7: (1/r d/dr)^2 [(f(t+r) - f(t-r))/r] solves the radial wave equation (sympy) 
+  [ok] N = 7: phi(t, 0) = 2^(m+1) m!/(2m+1)! f^(5)(t) 
+  [ok] N = 7: data with (r - 1)^sigma have the exponent sigma - 2 at r = 1 (leading coefficient sigma(sigma-1)...) sigma*(sigma - 1)
+      exponent at the center: sigma - 5; data: sigma - 2; loss 3 = (N - 1)/2 derivatives
+  [ok] N = 9: (1/r d/dr)^3 [(f(t+r) - f(t-r))/r] solves the radial wave equation (sympy) 
+  [ok] N = 9: phi(t, 0) = 2^(m+1) m!/(2m+1)! f^(7)(t) 
+  [ok] N = 9: data with (r - 1)^sigma have the exponent sigma - 3 at r = 1 (leading coefficient sigma(sigma-1)...) sigma*(sigma**2 - 3*sigma + 2)
+      exponent at the center: sigma - 7; data: sigma - 3; loss 4 = (N - 1)/2 derivatives
+  [ok] D 200: the cone orbit is 2 pi periodic and half-period periodic 
+  [ok] D 200: amplitude exponent <alpha> = n/2 - lambda_g 98.034898783 against 98.034898783
+  [ok] D 200: slope of the backward flow at the cone over half a period, exp(-lambda_g pi/omega) flow 0.441328357 (spread 2.2e-09), formula 0.441328356
+  [ok] D 200: backward flow contracts everywhere on [-X, X], X = 1.6 largest slope 0.445368, exp(-(1 - max c_x) pi/omega) = 0.462465
+  [ok] D 200: k0 = floor((n/2 + 0.1)/lambda_g) puts the cone's essential radius under exp(-0.1 pi/omega), and k0 - 1 does not k0 102, log radius -0.344 against -0.085
+  [ok] D 200: every ray leaves through +-X (c(e X^2, theta) < X), and u(X) = e X^2 is inside the series max c(e X^2) 1.07858, e X^2 = 0.0129
+  [ok] D 200, r = 0.02124 (R = 2.051): e sup|c|^2 / r < 1, backward flow enters the disc, contracts it over half a period e sup|c|^2/r 0.2996, min Re(conj(x)(x + c))/R^2 0.4526, max |psi(x)|/R 0.7208
+  [ok] D 1000: the cone orbit is 2 pi periodic and half-period periodic 
+  [ok] D 1000: amplitude exponent <alpha> = n/2 - lambda_g 498.007325004 against 498.007325004
+  [ok] D 1000: slope of the backward flow at the cone over half a period, exp(-lambda_g pi/omega) flow 0.439964269 (spread 6.7e-09), formula 0.439964267
+  [ok] D 1000: backward flow contracts everywhere on [-X, X], X = 1.6 largest slope 0.441095, exp(-(1 - max c_x) pi/omega) = 0.444809
+  [ok] D 1000: k0 = floor((n/2 + 0.1)/lambda_g) puts the cone's essential radius under exp(-0.1 pi/omega), and k0 - 1 does not k0 502, log radius -0.261 against -0.083
+  [ok] D 1000: every ray leaves through +-X (c(e X^2, theta) < X), and u(X) = e X^2 is inside the series max c(e X^2) 1.01674, e X^2 = 0.00257
+  [ok] D 1000, r = 0.004209 (R = 2.049): e sup|c|^2 / r < 1, backward flow enters the disc, contracts it over half a period e sup|c|^2/r 0.2512, min Re(conj(x)(x + c))/R^2 0.4988, max |psi(x)|/R 0.7148
+  [ok] D 1000, r = 0.008417 (R = 2.898): e sup|c|^2 / r < 1, backward flow enters the disc, contracts it over half a period e sup|c|^2/r 0.1319, min Re(conj(x)(x + c))/R^2 0.6368, max |psi(x)|/R 0.6350
+  [ok] D 1000, r = 0.01683 (R = 4.099): e sup|c|^2 / r < 1, backward flow enters the disc, contracts it over half a period e sup|c|^2/r 0.0720, min Re(conj(x)(x + c))/R^2 0.7317, max |psi(x)|/R 0.5790
+  [ok] D 2002: the cone orbit is 2 pi periodic and half-period periodic 
+  [ok] D 2002: amplitude exponent <alpha> = n/2 - lambda_g 999.003681595 against 999.003681595
+  [ok] D 2002: slope of the backward flow at the cone over half a period, exp(-lambda_g pi/omega) flow 0.439771955 (spread 4.4e-09), formula 0.439771955
+  [ok] D 2002: backward flow contracts everywhere on [-X, X], X = 1.6 largest slope 0.440359, exp(-(1 - max c_x) pi/omega) = 0.442232
+  [ok] D 2002: k0 = floor((n/2 + 0.1)/lambda_g) puts the cone's essential radius under exp(-0.1 pi/omega), and k0 - 1 does not k0 1003, log radius -0.250 against -0.082
+  [ok] D 2002: every ray leaves through +-X (c(e X^2, theta) < X), and u(X) = e X^2 is inside the series max c(e X^2) 1.00843, e X^2 = 0.00128
+  [ok] D 2002, r = 0.0021 (R = 2.049): e sup|c|^2 / r < 1, backward flow enters the disc, contracts it over half a period e sup|c|^2/r 0.2447, min Re(conj(x)(x + c))/R^2 0.5053, max |psi(x)|/R 0.7139
+  [ok] D 2002, r = 0.0042 (R = 2.898): e sup|c|^2 / r < 1, backward flow enters the disc, contracts it over half a period e sup|c|^2/r 0.1256, min Re(conj(x)(x + c))/R^2 0.6456, max |psi(x)|/R 0.6340
+  [ok] D 2002, r = 0.0084 (R = 4.099): e sup|c|^2 / r < 1, backward flow enters the disc, contracts it over half a period e sup|c|^2/r 0.0660, min Re(conj(x)(x + c))/R^2 0.7432, max |psi(x)|/R 0.5778
+  [ok] D 10000: the cone orbit is 2 pi periodic and half-period periodic 
+  [ok] D 10000: amplitude exponent <alpha> = n/2 - lambda_g 4998.000740730 against 4998.000740731
+  [ok] D 10000: slope of the backward flow at the cone over half a period, exp(-lambda_g pi/omega) flow 0.439614854 (spread 7.8e-09), formula 0.439614853
+  [ok] D 10000: backward flow contracts everywhere on [-X, X], X = 1.6 largest slope 0.439736, exp(-(1 - max c_x) pi/omega) = 0.440114
+  [ok] D 10000: k0 = floor((n/2 + 0.1)/lambda_g) puts the cone's essential radius under exp(-0.1 pi/omega), and k0 - 1 does not k0 5002, log radius -0.242 against -0.082
+  [ok] D 10000: every ray leaves through +-X (c(e X^2, theta) < X), and u(X) = e X^2 is inside the series max c(e X^2) 1.00170, e X^2 = 0.000256
+  [ok] D 10000, r = 0.0004201 (R = 2.049): e sup|c|^2 / r < 1, backward flow enters the disc, contracts it over half a period e sup|c|^2/r 0.2394, min Re(conj(x)(x + c))/R^2 0.5107, max |psi(x)|/R 0.7132
+  [ok] D 10000, r = 0.0008402 (R = 2.898): e sup|c|^2 / r < 1, backward flow enters the disc, contracts it over half a period e sup|c|^2/r 0.1204, min Re(conj(x)(x + c))/R^2 0.6531, max |psi(x)|/R 0.6332
+  [ok] D 10000, r = 0.00168 (R = 4.099): e sup|c|^2 / r < 1, backward flow enters the disc, contracts it over half a period e sup|c|^2/r 0.0608, min Re(conj(x)(x + c))/R^2 0.7533, max |psi(x)|/R 0.5766
+wrote data/mode_smooth.csv
+wrote data/mode_smooth_disc.csv
+  [ok] control transport st_17_46_2002.npz --mutate=sign: exit 1, wanted 1 
+  [ok] control cone st_17_46_1000.npz --mutate=slope: exit 1, wanted 1 
+  [ok] control disc st_17_46_2002.npz --mutate=small: exit 1, wanted 1 
+  [ok] control lemma --mutate=smallk: exit 1, wanted 1 
+  [ok] control center --mutate=dim: exit 1, wanted 1 
+  [ok] control lemma --mutate=nodense: exit 1, wanted 1 
+  [ok] control lemma: exit 0, wanted 0 
+exit 0

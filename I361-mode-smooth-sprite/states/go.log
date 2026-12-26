@@ -1,0 +1,10 @@
+D 200 M 17 J 46 rho 0.05: |R| 9e-16 step 8e-13  Delta 1.6950887524618  A 2.7314477006  w/w0 0.9697980401  radius 0.0737  tail 1e-08 2e-04  6 s
+Traceback (most recent call last):
+  File "/home/sprite/wmodesmooth/solver/inner_conv/conv.py", line 196, in <module>
+    M, J, rho, D = v.split(":"); t = Conv(int(M), int(J), float(rho), inv(D)); x = t.lift(s, x); s = t; t0 = time.time(); x, r, st = s.newton(x); print(line(s, x, r, st, kw.get("name"), t0), flush=True)
+    ^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 4, got 1)
+D 1000 M 17 J 46 rho 0.05: |R| 8e-16 step 9e-13  Delta 1.6542408541456  A 2.7216967716  w/w0 0.9937451042  radius 0.0727  tail 2e-08 2e-04  6 s
+D 2002 M 17 J 46 rho 0.05: |R| 2e-15 step 2e-13  Delta 1.6490691453817  A 2.7204526452  w/w0 0.9968616262  radius 0.0725  tail 2e-08 2e-04  3 s
+D 10000 M 17 J 46 rho 0.05: |R| 2e-15 step 8e-11  Delta 1.6449309897501  A 2.7194555032  w/w0 0.9993694327  radius 0.0724  tail 3e-08 2e-04  2 s
+done
