@@ -1,0 +1,334 @@
+version 17 diagnostics 19 (partial)
+error 3066:2: Tactic `apply` failed: could not unify the type of `norm_cdir`
+  ‖cdir‖ = √2
+with the goal
+  ‖cdir‖ = √2 ∧ 0 = 1
+
+⊢ ‖cdir‖ = √2 ∧ 0 = 1
+
+error 3072:2: Tactic `apply` failed: could not unify the conclusion of `cd_of_partials`
+  HasDerivAt ?f (?D ?ω₀) ?ω₀
+with the goal
+  HasDerivAt f (-D ω₀) ω₀
+
+Note: The full type of `cd_of_partials` is
+  ∀ (f D : ℂ → ℂ) (ω₀ : ℂ),
+    ContinuousAt D ω₀ →
+      (∀ᶠ (ω : ℂ) in 𝓝 ω₀, HasDerivAt (fun t => f (ω + ↑t)) (D ω) 0) →
+        (∀ᶠ (ω : ℂ) in 𝓝 ω₀, HasDerivAt (fun t => f (ω + ↑t * cdir)) (cdir * D ω) 0) → HasDerivAt f (D ω₀) ω₀
+
+f D : ℂ → ℂ
+ω₀ : ℂ
+hD : ContinuousAt D ω₀
+h1 : ∀ᶠ (ω : ℂ) in 𝓝 ω₀, HasDerivAt (fun t => f (ω + ↑t)) (D ω) 0
+h2 : ∀ᶠ (ω : ℂ) in 𝓝 ω₀, HasDerivAt (fun t => f (ω + ↑t * cdir)) (cdir * D ω) 0
+⊢ HasDerivAt f (-D ω₀) ω₀
+
+error 3078:2: Tactic `apply` failed: could not unify the conclusion of `@glue_bd_upper`
+  Reflection.bd ?f ?z ?w = 0
+with the goal
+  Reflection.bd f z w = 0 ∧ 0 = 1
+
+Note: The full type of `@glue_bd_upper` is
+  ∀ {U : Set ℂ},
+    IsOpen U →
+      ∀ (y₀ : ℝ) {f : ℂ → ℂ},
+        ContinuousOn f U →
+          DifferentiableOn ℂ f (U ∩ {z | y₀ < z.im}) →
+            ∀ {z w : ℂ}, z.Rectangle w ⊆ U → y₀ ≤ z.im → y₀ ≤ w.im → Reflection.bd f z w = 0
+
+U : Set ℂ
+hU : IsOpen U
+y₀ : ℝ
+f : ℂ → ℂ
+hc : ContinuousOn f U
+hd : DifferentiableOn ℂ f (U ∩ {z | y₀ < z.im})
+z w : ℂ
+hR : z.Rectangle w ⊆ U
+hz : y₀ ≤ z.im
+hw : y₀ ≤ w.im
+⊢ Reflection.bd f z w = 0 ∧ 0 = 1
+
+error 3084:2: Tactic `apply` failed: could not unify the conclusion of `@glue_bd_lower`
+  Reflection.bd ?f ?z ?w = 0
+with the goal
+  Reflection.bd f z w = 0 ∧ 0 = 1
+
+Note: The full type of `@glue_bd_lower` is
+  ∀ {U : Set ℂ},
+    IsOpen U →
+      ∀ (y₀ : ℝ) {f : ℂ → ℂ},
+        ContinuousOn f U →
+          DifferentiableOn ℂ f (U ∩ {z | z.im < y₀}) →
+            ∀ {z w : ℂ}, z.Rectangle w ⊆ U → z.im ≤ y₀ → w.im ≤ y₀ → Reflection.bd f z w = 0
+
+U : Set ℂ
+hU : IsOpen U
+y₀ : ℝ
+f : ℂ → ℂ
+hc : ContinuousOn f U
+hd : DifferentiableOn ℂ f (U ∩ {z | z.im < y₀})
+z w : ℂ
+hR : z.Rectangle w ⊆ U
+hz : z.im ≤ y₀
+hw : w.im ≤ y₀
+⊢ Reflection.bd f z w = 0 ∧ 0 = 1
+
+error 3089:2: Tactic `apply` failed: could not unify the conclusion of `@glue_horizontal`
+  DifferentiableWithinAt ℂ ?f ?U ?x
+with the goal
+  DifferentiableOn ℂ f U ∧ 0 = 1
+
+Note: The full type of `@glue_horizontal` is
+  ∀ {U : Set ℂ},
+    IsOpen U →
+      ∀ (y₀ : ℝ) {f : ℂ → ℂ},
+        ContinuousOn f U →
+          DifferentiableOn ℂ f (U ∩ {z | z.im < y₀}) →
+            DifferentiableOn ℂ f (U ∩ {z | y₀ < z.im}) → DifferentiableOn ℂ f U
+
+U : Set ℂ
+hU : IsOpen U
+y₀ : ℝ
+f : ℂ → ℂ
+hc : ContinuousOn f U
+hd1 : DifferentiableOn ℂ f (U ∩ {z | z.im < y₀})
+hd2 : DifferentiableOn ℂ f (U ∩ {z | y₀ < z.im})
+⊢ DifferentiableOn ℂ f U ∧ 0 = 1
+
+error 3093:2: Tactic `apply` failed: could not unify the conclusion of `ray_re`
+  (ray ?s ?σ).re = ?s + ?σ
+with the goal
+  (ray s σ).re = s + σ ∧ 0 = 1
+
+Note: The full type of `ray_re` is
+  ∀ (s σ : ℝ), (ray s σ).re = s + σ
+
+s σ : ℝ
+⊢ (ray s σ).re = s + σ ∧ 0 = 1
+
+error 3097:2: Tactic `apply` failed: could not unify the conclusion of `ray_im`
+  (ray ?s ?σ).im = ?σ
+with the goal
+  (ray s σ).im = σ ∧ 0 = 1
+
+Note: The full type of `ray_im` is
+  ∀ (s σ : ℝ), (ray s σ).im = σ
+
+s σ : ℝ
+⊢ (ray s σ).im = σ ∧ 0 = 1
+
+error 3101:2: Tactic `apply` failed: could not unify the conclusion of `ray_self`
+  ray (Complex.re ?ω - Complex.im ?ω) (Complex.im ?ω) = ?ω
+with the goal
+  ray (ω.re - ω.im) ω.im = ω ∧ 0 = 1
+
+Note: The full type of `ray_self` is
+  ∀ (ω : ℂ), ray (ω.re - ω.im) ω.im = ω
+
+ω : ℂ
+⊢ ray (ω.re - ω.im) ω.im = ω ∧ 0 = 1
+
+error 3105:2: Tactic `apply` failed: could not unify the conclusion of `ray_R`
+  ray ?s ?R = ↑(?s + ?R) + ↑?R * Complex.I
+with the goal
+  ray s R = ↑(s + R) + ↑R * Complex.I ∧ 0 = 1
+
+Note: The full type of `ray_R` is
+  ∀ (s R : ℝ), ray s R = ↑(s + R) + ↑R * Complex.I
+
+s R : ℝ
+⊢ ray s R = ↑(s + R) + ↑R * Complex.I ∧ 0 = 1
+
+error 3110:2: Tactic `apply` failed: could not unify the conclusion of `Kd_hasDerivAt`
+  HasDerivAt (Kd ?G ?R) (-?G (↑?ξ + ↑?R * Complex.I)) ?ξ
+with the goal
+  HasDerivAt (Kd G R) (G (↑ξ + ↑R * Complex.I)) ξ
+
+Note: The full type of `Kd_hasDerivAt` is
+  ∀ (G : ℂ → ℂ) (R : ℝ),
+    (Continuous fun σ => G (↑σ + ↑R * Complex.I)) →
+      (∀ (ξ : ℝ), IntegrableOn (fun σ => G (↑σ + ↑R * Complex.I)) (Ioi ξ) volume) →
+        ∀ (ξ : ℝ), HasDerivAt (Kd G R) (-G (↑ξ + ↑R * Complex.I)) ξ
+
+G : ℂ → ℂ
+R : ℝ
+hc : Continuous fun σ => G (↑σ + ↑R * Complex.I)
+hint : ∀ (ξ : ℝ), IntegrableOn (fun σ => G (↑σ + ↑R * Complex.I)) (Ioi ξ) volume
+ξ : ℝ
+⊢ HasDerivAt (Kd G R) (G (↑ξ + ↑R * Complex.I)) ξ
+
+error 3114:2: Tactic `apply` failed: could not unify the conclusion of `continuous_ray`
+  Continuous (ray ?s)
+with the goal
+  Continuous (ray s) ∧ 0 = 1
+
+Note: The full type of `continuous_ray` is
+  ∀ (s : ℝ), Continuous (ray s)
+
+s : ℝ
+⊢ Continuous (ray s) ∧ 0 = 1
+
+error 3118:2: Tactic `apply` failed: could not unify the conclusion of `hasDerivAt_ray_σ`
+  HasDerivAt (ray ?s) cdir ?σ
+with the goal
+  HasDerivAt (ray s) cdir σ ∧ 0 = 1
+
+Note: The full type of `hasDerivAt_ray_σ` is
+  ∀ (s σ : ℝ), HasDerivAt (ray s) cdir σ
+
+s σ : ℝ
+⊢ HasDerivAt (ray s) cdir σ ∧ 0 = 1
+
+error 3122:2: Tactic `apply` failed: could not unify the conclusion of `hasDerivAt_ray_s`
+  HasDerivAt (fun t => ray (?s + t) ?σ) 1 ?t
+with the goal
+  HasDerivAt (fun t => ray (s + t) σ) 1 t ∧ 0 = 1
+
+Note: The full type of `hasDerivAt_ray_s` is
+  ∀ (s σ t : ℝ), HasDerivAt (fun t => ray (s + t) σ) 1 t
+
+s σ t : ℝ
+⊢ HasDerivAt (fun t => ray (s + t) σ) 1 t ∧ 0 = 1
+
+error 3127:2: Tactic `apply` failed: could not unify the conclusion of `Jd_dirc`
+  HasDerivAt (fun t => Jd ?G ?R (?ω + ↑t * cdir)) (-(cdir * ?G ?ω)) 0
+with the goal
+  HasDerivAt (fun t => Jd G R (ω + ↑t * cdir)) (cdir * G ω) 0
+
+Note: The full type of `Jd_dirc` is
+  ∀ (G : ℂ → ℂ) (R : ℝ) (ω : ℂ) (V : Set ℂ),
+    IsOpen V →
+      DifferentiableOn ℂ G V →
+        (∀ σ ∈ Icc ω.im R, ray (ω.re - ω.im) σ ∈ V) →
+          ω.im ≤ R → HasDerivAt (fun t => Jd G R (ω + ↑t * cdir)) (-(cdir * G ω)) 0
+
+G : ℂ → ℂ
+R : ℝ
+ω : ℂ
+V : Set ℂ
+hV : IsOpen V
+hG : DifferentiableOn ℂ G V
+hseg : ∀ σ ∈ Icc ω.im R, ray (ω.re - ω.im) σ ∈ V
+hy : ω.im ≤ R
+⊢ HasDerivAt (fun t => Jd G R (ω + ↑t * cdir)) (cdir * G ω) 0
+
+error 3132:2: Tactic `apply` failed: could not unify the conclusion of `Jd_dir1`
+  HasDerivAt (fun t => Jd ?G ?R (?ω + ↑t)) (?G (ray (Complex.re ?ω - Complex.im ?ω) ?R) - ?G ?ω) 0
+with the goal
+  HasDerivAt (fun t => Jd G R (ω + ↑t)) (G (ray (ω.re - ω.im) R) + G ω) 0
+
+Note: The full type of `Jd_dir1` is
+  ∀ (G : ℂ → ℂ) (R : ℝ) (ω : ℂ) (V : Set ℂ),
+    IsOpen V →
+      DifferentiableOn ℂ G V →
+        (∀ σ ∈ Icc ω.im R, ray (ω.re - ω.im) σ ∈ V) →
+          ω.im ≤ R → HasDerivAt (fun t => Jd G R (ω + ↑t)) (G (ray (ω.re - ω.im) R) - G ω) 0
+
+G : ℂ → ℂ
+R : ℝ
+ω : ℂ
+V : Set ℂ
+hV : IsOpen V
+hG : DifferentiableOn ℂ G V
+hseg : ∀ σ ∈ Icc ω.im R, ray (ω.re - ω.im) σ ∈ V
+hy : ω.im ≤ R
+⊢ HasDerivAt (fun t => Jd G R (ω + ↑t)) (G (ray (ω.re - ω.im) R) + G ω) 0
+
+error 3139:2: Tactic `apply` failed: could not unify the conclusion of `Hd_dir_one`
+  HasDerivAt (fun t => Hd ?G ?R (?ω + ↑t)) (-?G ?ω) 0
+with the goal
+  HasDerivAt (fun t => Hd G R (ω + ↑t)) (G ω) 0
+
+Note: The full type of `Hd_dir_one` is
+  ∀ (G : ℂ → ℂ) (R : ℝ) (ω : ℂ) (V : Set ℂ),
+    IsOpen V →
+      DifferentiableOn ℂ G V →
+        (∀ σ ∈ Icc ω.im R, ray (ω.re - ω.im) σ ∈ V) →
+          ω.im ≤ R →
+            (Continuous fun σ => G (↑σ + ↑R * Complex.I)) →
+              (∀ (ξ : ℝ), IntegrableOn (fun σ => G (↑σ + ↑R * Complex.I)) (Ioi ξ) volume) →
+                HasDerivAt (fun t => Hd G R (ω + ↑t)) (-G ω) 0
+
+G : ℂ → ℂ
+R : ℝ
+ω : ℂ
+V : Set ℂ
+hV : IsOpen V
+hG : DifferentiableOn ℂ G V
+hseg : ∀ σ ∈ Icc ω.im R, ray (ω.re - ω.im) σ ∈ V
+hy : ω.im ≤ R
+hlc : Continuous fun σ => G (↑σ + ↑R * Complex.I)
+hlint : ∀ (ξ : ℝ), IntegrableOn (fun σ => G (↑σ + ↑R * Complex.I)) (Ioi ξ) volume
+⊢ HasDerivAt (fun t => Hd G R (ω + ↑t)) (G ω) 0
+
+error 3144:2: Tactic `apply` failed: could not unify the conclusion of `Hd_dir_c`
+  HasDerivAt (fun t => Hd ?G ?R (?ω + ↑t * cdir)) (-(cdir * ?G ?ω)) 0
+with the goal
+  HasDerivAt (fun t => Hd G R (ω + ↑t * cdir)) (-G ω) 0
+
+Note: The full type of `Hd_dir_c` is
+  ∀ (G : ℂ → ℂ) (R : ℝ) (ω : ℂ) (V : Set ℂ),
+    IsOpen V →
+      DifferentiableOn ℂ G V →
+        (∀ σ ∈ Icc ω.im R, ray (ω.re - ω.im) σ ∈ V) →
+          ω.im ≤ R → HasDerivAt (fun t => Hd G R (ω + ↑t * cdir)) (-(cdir * G ω)) 0
+
+G : ℂ → ℂ
+R : ℝ
+ω : ℂ
+V : Set ℂ
+hV : IsOpen V
+hG : DifferentiableOn ℂ G V
+hseg : ∀ σ ∈ Icc ω.im R, ray (ω.re - ω.im) σ ∈ V
+hy : ω.im ≤ R
+⊢ HasDerivAt (fun t => Hd G R (ω + ↑t * cdir)) (-G ω) 0
+
+error 3152:2: Tactic `apply` failed: could not unify the conclusion of `diag_hasDerivAt`
+  ∀ ω ∈ ?O, HasDerivAt (Hd ?G ?R) (-?G ω) ω
+with the goal
+  ∀ ω ∈ O, HasDerivAt (Hd G R) (G ω) ω
+
+Note: The full type of `diag_hasDerivAt` is
+  ∀ (G : ℂ → ℂ) (R : ℝ) (V O : Set ℂ),
+    IsOpen V →
+      IsOpen O →
+        DifferentiableOn ℂ G V →
+          (∀ ω ∈ O, ω.im ≤ R) →
+            (∀ ω ∈ O, ∀ σ ∈ Icc ω.im R, ray (ω.re - ω.im) σ ∈ V) →
+              (Continuous fun σ => G (↑σ + ↑R * Complex.I)) →
+                (∀ (ξ : ℝ), IntegrableOn (fun σ => G (↑σ + ↑R * Complex.I)) (Ioi ξ) volume) →
+                  ∀ ω ∈ O, HasDerivAt (Hd G R) (-G ω) ω
+
+G : ℂ → ℂ
+R : ℝ
+V O : Set ℂ
+hV : IsOpen V
+hO : IsOpen O
+hG : DifferentiableOn ℂ G V
+hOR : ∀ ω ∈ O, ω.im ≤ R
+hseg : ∀ ω ∈ O, ∀ σ ∈ Icc ω.im R, ray (ω.re - ω.im) σ ∈ V
+hlc : Continuous fun σ => G (↑σ + ↑R * Complex.I)
+hlint : ∀ (ξ : ℝ), IntegrableOn (fun σ => G (↑σ + ↑R * Complex.I)) (Ioi ξ) volume
+⊢ ∀ ω ∈ O, HasDerivAt (Hd G R) (G ω) ω
+
+error 3160:2: Tactic `apply` failed: could not unify the conclusion of `boundary_ode`
+  ∀ (x : ℝ), ?a < x → x < ?b → HasDerivAt (fun t => ?f (↑t + ↑?y₀ * Complex.I)) (?Φ (↑x + ↑?y₀ * Complex.I)) x
+with the goal
+  ∀ (x : ℝ), a < x → x < b → HasDerivAt (fun t => f (↑t + ↑y₀ * Complex.I)) (-Φ (↑x + ↑y₀ * Complex.I)) x
+
+Note: The full type of `boundary_ode` is
+  ∀ (f Φ : ℂ → ℂ) (y₀ δ a b : ℝ),
+    0 < δ →
+      ContinuousOn f {z | y₀ ≤ z.im ∧ z.im ≤ y₀ + δ ∧ a ≤ z.re ∧ z.re ≤ b} →
+        ContinuousOn Φ {z | y₀ ≤ z.im ∧ z.im ≤ y₀ + δ ∧ a ≤ z.re ∧ z.re ≤ b} →
+          (∀ (z : ℂ), y₀ < z.im → z.im ≤ y₀ + δ → a < z.re → z.re < b → HasDerivAt f (Φ z) z) →
+            ∀ (x : ℝ), a < x → x < b → HasDerivAt (fun t => f (↑t + ↑y₀ * Complex.I)) (Φ (↑x + ↑y₀ * Complex.I)) x
+
+f Φ : ℂ → ℂ
+y₀ δ a b : ℝ
+hδ : 0 < δ
+hfc : ContinuousOn f {z | y₀ ≤ z.im ∧ z.im ≤ y₀ + δ ∧ a ≤ z.re ∧ z.re ≤ b}
+hΦc : ContinuousOn Φ {z | y₀ ≤ z.im ∧ z.im ≤ y₀ + δ ∧ a ≤ z.re ∧ z.re ≤ b}
+hd : ∀ (z : ℂ), y₀ < z.im → z.im ≤ y₀ + δ → a < z.re → z.re < b → HasDerivAt f (Φ z) z
+⊢ ∀ (x : ℝ), a < x → x < b → HasDerivAt (fun t => f (↑t + ↑y₀ * Complex.I)) (-Φ (↑x + ↑y₀ * Complex.I)) x

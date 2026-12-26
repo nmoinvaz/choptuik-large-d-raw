@@ -1,0 +1,1420 @@
+review/MustFail_leandiag_3.lean:24:2: error: Tactic `apply` failed: could not unify the conclusion of `pathPt_re`
+  (pathPt ?R ?ω ?t).re = Complex.re ?ω + max ?t 0
+with the goal
+  (pathPt R ω t).re = ω.re + max t 0 ∧ 0 = 1
+
+Note: The full type of `pathPt_re` is
+  ∀ (R : ℝ) (ω : ℂ) (t : ℝ), (pathPt R ω t).re = ω.re + max t 0
+
+R : ℝ
+ω : ℂ
+t : ℝ
+⊢ (pathPt R ω t).re = ω.re + max t 0 ∧ 0 = 1
+review/MustFail_leandiag_3.lean:28:2: error: Tactic `apply` failed: could not unify the conclusion of `integral_exp_neg_le_one`
+  ∫ (t : ℝ) in 0..?u, rexp (-t) ≤ 1
+with the goal
+  ∫ (t : ℝ) in 0..u, rexp (-t) ≤ 1 ∧ 0 = 1
+
+Note: The full type of `integral_exp_neg_le_one` is
+  ∀ (u : ℝ), 0 ≤ u → ∫ (t : ℝ) in 0..u, rexp (-t) ≤ 1
+
+u : ℝ
+_hu : 0 ≤ u
+⊢ ∫ (t : ℝ) in 0..u, rexp (-t) ≤ 1 ∧ 0 = 1
+review/MustFail_leandiag_3.lean:38:2: error: Tactic `apply` failed: could not unify the conclusion of `diag_decay`
+  ∀ (ω : ↑(OmD ?R ?m ?l)), (↑ω).re ≤ -2 * ?R → |(↑ω).im| ≤ |(↑ω).re| → ‖?e ω‖ ≤ 200 / min ‖↑ω‖ ?D₀
+with the goal
+  ∀ (ω : ↑(OmD R m l)), (↑ω).re ≤ -2 * R → |(↑ω).im| ≤ |(↑ω).re| → ‖e ω‖ ≤ 100 / min ‖↑ω‖ D₀
+
+Note: The full type of `diag_decay` is
+  ∀ (R m l : ℝ),
+    128 ≤ R →
+      ∀ (hW : DiagInv R (OmD R m l)) (a1 a2 a3 : ℂ → ℂ),
+        ContinuousOn a1 (OmD R m l) →
+          ContinuousOn a2 (OmD R m l) →
+            ContinuousOn a3 (OmD R m l) →
+              (∀ ω ∈ OmD R m l, ‖a1 ω‖ ≤ 1 / 32) →
+                (∀ ω ∈ OmD R m l, ‖a2 ω‖ ≤ 1 / 32) →
+                  (∀ ω ∈ OmD R m l, ‖a3 ω‖ ≤ 1 / 32) →
+                    ∀ (D₀ : ℝ),
+                      128 ≤ D₀ →
+                        (∀ s ∈ OmD R m l,
+                            s.re ≤ -R →
+                              ‖a1 s‖ ≤ 4 / min (-s.re) D₀ ∧ ‖a2 s‖ ≤ 4 / min (-s.re) D₀ ∧ ‖a3 s‖ ≤ 4 / min (-s.re) D₀) →
+                          ∀ (e : ↑(OmD R m l) →ᵇ ℂ),
+                            ‖e‖ ≤ 1 / 2 →
+                              (∀ (ω : ↑(OmD R m l)), e ω = TopD R (OmD R m l) hW a1 a2 a3 (⇑e) ω) →
+                                ∀ (ω : ↑(OmD R m l)),
+                                  (↑ω).re ≤ -2 * R → |(↑ω).im| ≤ |(↑ω).re| → ‖e ω‖ ≤ 200 / min ‖↑ω‖ D₀
+
+R m l : ℝ
+hR : 128 ≤ R
+hW : DiagInv R (OmD R m l)
+a1 a2 a3 : ℂ → ℂ
+h1 : ContinuousOn a1 (OmD R m l)
+h2 : ContinuousOn a2 (OmD R m l)
+h3 : ContinuousOn a3 (OmD R m l)
+hb1 : ∀ ω ∈ OmD R m l, ‖a1 ω‖ ≤ 1 / 32
+hb2 : ∀ ω ∈ OmD R m l, ‖a2 ω‖ ≤ 1 / 32
+hb3 : ∀ ω ∈ OmD R m l, ‖a3 ω‖ ≤ 1 / 32
+D₀ : ℝ
+hD₀ : 128 ≤ D₀
+hA :
+  ∀ s ∈ OmD R m l, s.re ≤ -R → ‖a1 s‖ ≤ 4 / min (-s.re) D₀ ∧ ‖a2 s‖ ≤ 4 / min (-s.re) D₀ ∧ ‖a3 s‖ ≤ 4 / min (-s.re) D₀
+e : ↑(OmD R m l) →ᵇ ℂ
+hn : ‖e‖ ≤ 1 / 2
+hf : ∀ (ω : ↑(OmD R m l)), e ω = TopD R (OmD R m l) hW a1 a2 a3 (⇑e) ω
+⊢ ∀ (ω : ↑(OmD R m l)), (↑ω).re ≤ -2 * R → |(↑ω).im| ≤ |(↑ω).re| → ‖e ω‖ ≤ 100 / min ‖↑ω‖ D₀
+review/MustFail_leandiag_3.lean:42:2: error: Tactic `apply` failed: could not unify the conclusion of `OmD_subset_closure`
+  ?a ∈ ?t
+with the goal
+  OmD R m l ⊆ closure (OiD R m l) ∧ 0 = 1
+
+Note: The full type of `OmD_subset_closure` is
+  ∀ (R m l : ℝ), 0 < R → R < l → 0 < m → OmD R m l ⊆ closure (OiD R m l)
+
+R m l : ℝ
+hR : 0 < R
+hRl : R < l
+hm : 0 < m
+⊢ OmD R m l ⊆ closure (OiD R m l) ∧ 0 = 1
+review/MustFail_leandiag_3.lean:46:2: error: Tactic `apply` failed: could not unify the conclusion of `tauR_line`
+  tauR ?R ?ω = 0
+with the goal
+  tauR R ω = 0 ∧ 0 = 1
+
+Note: The full type of `tauR_line` is
+  ∀ (R : ℝ) {ω : ℂ}, ω.im = R → tauR R ω = 0
+
+R : ℝ
+ω : ℂ
+h : ω.im = R
+⊢ tauR R ω = 0 ∧ 0 = 1
+review/MustFail_leandiag_3.lean:50:2: error: Tactic `apply` failed: could not unify the conclusion of `UhorD_inv`
+  ?z + ↑?t ∈ UhorD ?R ?l
+with the goal
+  (∀ z ∈ UhorD R l, ∀ (t : ℝ), 0 ≤ t → z + ↑t ∈ UhorD R l) ∧ 0 = 1
+
+Note: The full type of `UhorD_inv` is
+  ∀ (R l : ℝ), ∀ z ∈ UhorD R l, ∀ (t : ℝ), 0 ≤ t → z + ↑t ∈ UhorD R l
+
+R l : ℝ
+⊢ (∀ z ∈ UhorD R l, ∀ (t : ℝ), 0 ≤ t → z + ↑t ∈ UhorD R l) ∧ 0 = 1
+review/MustFail_leandiag_3.lean:54:2: error: Tactic `apply` failed: could not unify the conclusion of `ray_path`
+  ray (Complex.re ?ω - Complex.im ?ω) (Complex.im ?ω + ?t) = ?ω + ↑?t * cdir
+with the goal
+  ray (ω.re - ω.im) (ω.im + t) = ω + ↑t * cdir ∧ 0 = 1
+
+Note: The full type of `ray_path` is
+  ∀ (ω : ℂ) (t : ℝ), ray (ω.re - ω.im) (ω.im + t) = ω + ↑t * cdir
+
+ω : ℂ
+t : ℝ
+⊢ ray (ω.re - ω.im) (ω.im + t) = ω + ↑t * cdir ∧ 0 = 1
+review/MustFail_leandiag_3.lean:64:2: error: Tactic `apply` failed: could not unify the conclusion of `diag_unique`
+  ?e' ?ω = extW (OmD ?R ?m ?l) ⇑?e ?ω
+with the goal
+  (∀ ω ∈ OmD R m l, e' ω = extW (OmD R m l) (⇑e) ω) ∧ 0 = 1
+
+Note: The full type of `diag_unique` is
+  ∀ (R m l : ℝ),
+    0 < R →
+      R < l →
+        0 < m →
+          ∀ (hW : DiagInv R (OmD R m l)) (a1 a2 a3 : ℂ → ℂ),
+            ContinuousOn a1 (OmD R m l) →
+              ContinuousOn a2 (OmD R m l) →
+                ContinuousOn a3 (OmD R m l) →
+                  (∀ ω ∈ OmD R m l, ‖a1 ω‖ ≤ 1 / 32) →
+                    (∀ ω ∈ OmD R m l, ‖a2 ω‖ ≤ 1 / 32) →
+                      (∀ ω ∈ OmD R m l, ‖a3 ω‖ ≤ 1 / 32) →
+                        ∀ (e : ↑(OmD R m l) →ᵇ ℂ),
+                          ‖e‖ ≤ 1 / 2 →
+                            (∀ (ω : ↑(OmD R m l)), e ω = TopD R (OmD R m l) hW a1 a2 a3 (⇑e) ω) →
+                              ∀ (e' : ℂ → ℂ),
+                                ContinuousOn e' (OmD R m l) →
+                                  (∀ ω ∈ OmD R m l, ‖e' ω‖ ≤ 1 / 2) →
+                                    (∀ ω ∈ OiD R m l, HasDerivAt e' (e' ω + bfun (a1 ω) (a2 ω) (a3 ω) (e' ω)) ω) →
+                                      ∀ ω ∈ OmD R m l, e' ω = extW (OmD R m l) (⇑e) ω
+
+R m l : ℝ
+hR : 0 < R
+hRl : R < l
+hm : 0 < m
+hW : DiagInv R (OmD R m l)
+a1 a2 a3 : ℂ → ℂ
+h1 : ContinuousOn a1 (OmD R m l)
+h2 : ContinuousOn a2 (OmD R m l)
+h3 : ContinuousOn a3 (OmD R m l)
+hb1 : ∀ ω ∈ OmD R m l, ‖a1 ω‖ ≤ 1 / 32
+hb2 : ∀ ω ∈ OmD R m l, ‖a2 ω‖ ≤ 1 / 32
+hb3 : ∀ ω ∈ OmD R m l, ‖a3 ω‖ ≤ 1 / 32
+e : ↑(OmD R m l) →ᵇ ℂ
+hn : ‖e‖ ≤ 1 / 2
+hf : ∀ (ω : ↑(OmD R m l)), e ω = TopD R (OmD R m l) hW a1 a2 a3 (⇑e) ω
+e' : ℂ → ℂ
+hc' : ContinuousOn e' (OmD R m l)
+hb' : ∀ ω ∈ OmD R m l, ‖e' ω‖ ≤ 1 / 2
+hd' : ∀ ω ∈ OiD R m l, HasDerivAt e' (e' ω + bfun (a1 ω) (a2 ω) (a3 ω) (e' ω)) ω
+⊢ (∀ ω ∈ OmD R m l, e' ω = extW (OmD R m l) (⇑e) ω) ∧ 0 = 1
+review/MustFail_leandiag_3.lean:68:2: error: Tactic `apply` failed: could not unify the conclusion of `OmD_conj`
+  ?ω ∈ OmD ?R (?L * π) (?M * π) ↔ (starRingEnd ℂ) ?ω ∈ OcD ?R ?M ?L
+with the goal
+  ω ∈ OmD R (L * π) (M * π) ↔ ω ∈ OcD R M L
+
+Note: The full type of `OmD_conj` is
+  ∀ (R M L : ℝ) (ω : ℂ), ω ∈ OmD R (L * π) (M * π) ↔ (starRingEnd ℂ) ω ∈ OcD R M L
+
+R M L : ℝ
+ω : ℂ
+⊢ ω ∈ OmD R (L * π) (M * π) ↔ ω ∈ OcD R M L
+review/MustFail_leandiag_3.lean:72:2: error: Tactic `apply` failed: could not unify the conclusion of `OiD_conj`
+  ?ω ∈ OiD ?R (?L * π) (?M * π) ↔ (starRingEnd ℂ) ?ω ∈ OiC ?R ?M ?L
+with the goal
+  (ω ∈ OiD R (L * π) (M * π) ↔ (starRingEnd ℂ) ω ∈ OiC R M L) ∧ 0 = 1
+
+Note: The full type of `OiD_conj` is
+  ∀ (R M L : ℝ) (ω : ℂ), ω ∈ OiD R (L * π) (M * π) ↔ (starRingEnd ℂ) ω ∈ OiC R M L
+
+R M L : ℝ
+ω : ℂ
+⊢ (ω ∈ OiD R (L * π) (M * π) ↔ (starRingEnd ℂ) ω ∈ OiC R M L) ∧ 0 = 1
+review/MustFail_leandiag_3.lean:76:2: error: Tactic `apply` failed: could not unify the conclusion of `OcD_isClosed`
+  IsClosed (OcD ?R ?M ?L)
+with the goal
+  IsClosed (OcD R M L) ∧ 0 = 1
+
+Note: The full type of `OcD_isClosed` is
+  ∀ (R M L : ℝ), IsClosed (OcD R M L)
+
+R M L : ℝ
+⊢ IsClosed (OcD R M L) ∧ 0 = 1
+review/MustFail_leandiag_3.lean:80:2: error: Tactic `apply` failed: could not unify the conclusion of `OcD_re_le`
+  ?ω ∈ Yst ?M ?L
+with the goal
+  ω ∈ Yst M L ∧ 0 = 1
+
+Note: The full type of `OcD_re_le` is
+  ∀ (R M L : ℝ), 0 < R → ∀ {ω : ℂ}, ω ∈ OcD R M L → ω.re ≤ -R → ω ∈ Yst M L
+
+R M L : ℝ
+hR : 0 < R
+ω : ℂ
+hω : ω ∈ OcD R M L
+hre : ω.re ≤ -R
+⊢ ω ∈ Yst M L ∧ 0 = 1
+review/MustFail_leandiag_3.lean:84:2: error: Tactic `apply` failed: could not unify the conclusion of `OcD_re_ge`
+  ?ω ∈ Ylo ?M
+with the goal
+  ω ∈ Ylo M ∧ 0 = 1
+
+Note: The full type of `OcD_re_ge` is
+  ∀ (R M L : ℝ), 0 < R → ∀ {ω : ℂ}, ω ∈ OcD R M L → -R ≤ ω.re → ω ∈ Ylo M
+
+R M L : ℝ
+hR : 0 < R
+ω : ℂ
+hω : ω ∈ OcD R M L
+hre : -R ≤ ω.re
+⊢ ω ∈ Ylo M ∧ 0 = 1
+review/MustFail_leandiag_3.lean:88:2: error: Tactic `apply` failed: could not unify the conclusion of `ZcR_continuousOn`
+  ?U ∈ map (ZcR ?M ?L ?R) (𝓝[OcD ?R ?M ?L] ?x)
+with the goal
+  ContinuousOn (ZcR M L R) (OcD R M L) ∧ 0 = 1
+
+Note: The full type of `ZcR_continuousOn` is
+  ∀ (M L R : ℝ), 0 < M → 0 < L → 0 < R → ContinuousOn (ZcR M L R) (OcD R M L)
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 0 < R
+⊢ ContinuousOn (ZcR M L R) (OcD R M L) ∧ 0 = 1
+review/MustFail_leandiag_3.lean:92:2: error: Tactic `apply` failed: could not unify the conclusion of `Zst_ne_one`
+  False
+with the goal
+  Zst M L ω - 1 ≠ 0 ∧ 0 = 1
+
+Note: The full type of `Zst_ne_one` is
+  ∀ (M L : ℝ), 0 < M → 0 < L → ∀ {ω : ℂ}, ω ∈ Yst M L → Zst M L ω - 1 ≠ 0
+
+M L : ℝ
+hM : 0 < M
+hL : 0 < L
+ω : ℂ
+hω : ω ∈ Yst M L
+⊢ Zst M L ω - 1 ≠ 0 ∧ 0 = 1
+review/MustFail_leandiag_3.lean:96:2: error: Tactic `apply` failed: could not unify the conclusion of `ZcR_ne_one`
+  False
+with the goal
+  ZcR M L R ω - 1 ≠ 0 ∧ 0 = 1
+
+Note: The full type of `ZcR_ne_one` is
+  ∀ (M L R : ℝ), 0 < M → 0 < L → 0 < R → ∀ {ω : ℂ}, ω ∈ OcD R M L → ZcR M L R ω - 1 ≠ 0
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 0 < R
+ω : ℂ
+hω : ω ∈ OcD R M L
+⊢ ZcR M L R ω - 1 ≠ 0 ∧ 0 = 1
+review/MustFail_leandiag_3.lean:100:2: error: Tactic `apply` failed: could not unify the conclusion of `approach_re`
+  (approach ?w ?σ ?C ?k).re = Complex.re ?w
+with the goal
+  (approach w σ C k).re = w.re ∧ 0 = 1
+
+Note: The full type of `approach_re` is
+  ∀ (w : ℂ) (σ C : ℝ) (k : ℕ), (approach w σ C k).re = w.re
+
+w : ℂ
+σ C : ℝ
+k : ℕ
+⊢ (approach w σ C k).re = w.re ∧ 0 = 1
+review/MustFail_leandiag_3.lean:110:2: error: Tactic `apply` failed: could not unify the conclusion of `st_ai_bound_d`
+  ‖aOne ?M ?L (Zst ?M ?L ?ω)‖ ≤ 4 / min (-Complex.re ?ω) ((?M + ?L) * π / 2) ∧
+    ‖aTwo ?M ?L (Zst ?M ?L ?ω)‖ ≤ 4 / min (-Complex.re ?ω) ((?M + ?L) * π / 2) ∧
+      ‖aThree ?L (Zst ?M ?L ?ω)‖ ≤ 4 / min (-Complex.re ?ω) ((?M + ?L) * π / 2)
+with the goal
+  (∀ ω ∈ S,
+      ‖aOne M L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2) ∧
+        ‖aTwo M L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2) ∧
+          ‖aThree L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2)) ∧
+    0 = 1
+
+Note: The full type of `st_ai_bound_d` is
+  ∀ (M L R : ℝ),
+    0 < M →
+      0 < L →
+        0 < R →
+          R < M * π →
+            R < L * π →
+              ∀ (S : Set ℂ),
+                (∀ ω ∈ S, ω ∈ Yst M L) →
+                  (∀ ω ∈ S, ω.re < 0) →
+                    (∀ ω ∈ S, ω.im = -(M * π) → ∀ (k : ℕ), approach ω 1 R k ∈ S) →
+                      (∀ ω ∈ S, ω.im = L * π → ∀ (k : ℕ), approach ω (-1) R k ∈ S) →
+                        ∀ ω ∈ S,
+                          ‖aOne M L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2) ∧
+                            ‖aTwo M L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2) ∧
+                              ‖aThree L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2)
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 0 < R
+hRM : R < M * π
+hRL : R < L * π
+S : Set ℂ
+hSY : ∀ ω ∈ S, ω ∈ Yst M L
+hSre : ∀ ω ∈ S, ω.re < 0
+hbot : ∀ ω ∈ S, ω.im = -(M * π) → ∀ (k : ℕ), approach ω 1 R k ∈ S
+htop : ∀ ω ∈ S, ω.im = L * π → ∀ (k : ℕ), approach ω (-1) R k ∈ S
+⊢ (∀ ω ∈ S,
+      ‖aOne M L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2) ∧
+        ‖aTwo M L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2) ∧
+          ‖aThree L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2)) ∧
+    0 = 1
+review/MustFail_leandiag_3.lean:116:2: error: Tactic `apply` failed: could not unify the conclusion of `st_ai_bound_cone`
+  ‖aOne ?M ?L (Zst ?M ?L ?ω)‖ ≤ 4 / min (-Complex.re ?ω) ((?M + ?L) * π / 2) ∧
+    ‖aTwo ?M ?L (Zst ?M ?L ?ω)‖ ≤ 4 / min (-Complex.re ?ω) ((?M + ?L) * π / 2) ∧
+      ‖aThree ?L (Zst ?M ?L ?ω)‖ ≤ 4 / min (-Complex.re ?ω) ((?M + ?L) * π / 2)
+with the goal
+  (∀ ω ∈ OcD R M L,
+      ω.re ≤ -R →
+        ‖aOne M L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2) ∧
+          ‖aTwo M L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2) ∧
+            ‖aThree L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2)) ∧
+    0 = 1
+
+Note: The full type of `st_ai_bound_cone` is
+  ∀ (M L R : ℝ),
+    0 < M →
+      0 < L →
+        128 ≤ R →
+          R ≤ L →
+            R ≤ M →
+              ∀ ω ∈ OcD R M L,
+                ω.re ≤ -R →
+                  ‖aOne M L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2) ∧
+                    ‖aTwo M L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2) ∧
+                      ‖aThree L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2)
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 128 ≤ R
+hRL : R ≤ L
+hRM : R ≤ M
+⊢ (∀ ω ∈ OcD R M L,
+      ω.re ≤ -R →
+        ‖aOne M L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2) ∧
+          ‖aTwo M L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2) ∧
+            ‖aThree L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2)) ∧
+    0 = 1
+review/MustFail_leandiag_3.lean:121:2: error: Tactic `apply` failed: could not unify the conclusion of `ZcR_ai_bound`
+  ∀ ω ∈ OcD ?R ?M ?L,
+    ‖aOne ?M ?L (ZcR ?M ?L ?R ω)‖ ≤ 1 / 32 ∧
+      ‖aTwo ?M ?L (ZcR ?M ?L ?R ω)‖ ≤ 1 / 32 ∧ ‖aThree ?L (ZcR ?M ?L ?R ω)‖ ≤ 1 / 32
+with the goal
+  ∀ ω ∈ OcD R M L,
+    ‖aOne M L (ZcR M L R ω)‖ ≤ 1 / 64 ∧ ‖aTwo M L (ZcR M L R ω)‖ ≤ 1 / 64 ∧ ‖aThree L (ZcR M L R ω)‖ ≤ 1 / 64
+
+Note: The full type of `ZcR_ai_bound` is
+  ∀ (M L R : ℝ),
+    0 < M →
+      0 < L →
+        128 ≤ R →
+          R ≤ L →
+            R ≤ M →
+              ∀ ω ∈ OcD R M L,
+                ‖aOne M L (ZcR M L R ω)‖ ≤ 1 / 32 ∧
+                  ‖aTwo M L (ZcR M L R ω)‖ ≤ 1 / 32 ∧ ‖aThree L (ZcR M L R ω)‖ ≤ 1 / 32
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 128 ≤ R
+hRL : R ≤ L
+hRM : R ≤ M
+⊢ ∀ ω ∈ OcD R M L,
+    ‖aOne M L (ZcR M L R ω)‖ ≤ 1 / 64 ∧ ‖aTwo M L (ZcR M L R ω)‖ ≤ 1 / 64 ∧ ‖aThree L (ZcR M L R ω)‖ ≤ 1 / 64
+review/MustFail_leandiag_3.lean:125:2: error: Tactic `apply` failed: could not unify the conclusion of `OiC_isOpen`
+  OiC ?R ?M ?L ∈
+    (fun x =>
+        comap (Prod.mk x)
+          {
+              uniformity :=
+                ⨅ r,
+                  ⨅ (_ : r > 0),
+                    𝓟
+                      {x |
+                        (fun x y =>
+                              { toFun := Norm.norm, map_zero' := Complex.norm_map_zero',
+                                    add_le' := Complex.norm_add_le', neg' := Complex.norm_neg',
+                                    eq_zero_of_map_eq_zero' :=
+                                      Complex.instNormedAddCommGroup._proof_1 }.toAddGroupSeminorm
+                                (-x + y))
+                            x.1 x.2 <
+                          r},
+              refl := ⋯, symm := ⋯, comp := ⋯ }.uniformity)
+      ?a
+with the goal
+  IsOpen (OiC R M L) ∧ 0 = 1
+
+Note: The full type of `OiC_isOpen` is
+  ∀ (R M L : ℝ), IsOpen (OiC R M L)
+
+R M L : ℝ
+⊢ IsOpen (OiC R M L) ∧ 0 = 1
+review/MustFail_leandiag_3.lean:129:2: error: Tactic `apply` failed: could not unify the conclusion of `OiC_subset`
+  ?a ∈ OcD ?R ?M ?L
+with the goal
+  OiC R M L ⊆ OcD R M L ∧ 0 = 1
+
+Note: The full type of `OiC_subset` is
+  ∀ (R M L : ℝ), OiC R M L ⊆ OcD R M L
+
+R M L : ℝ
+⊢ OiC R M L ⊆ OcD R M L ∧ 0 = 1
+review/MustFail_leandiag_3.lean:133:2: error: Tactic `apply` failed: could not unify the conclusion of `OiC_strip`
+  ?ω ∈ stripSet ?M ?L
+with the goal
+  ω ∈ stripSet M L ∧ 0 = 1
+
+Note: The full type of `OiC_strip` is
+  ∀ (R M L : ℝ), 0 < R → ∀ {ω : ℂ}, ω ∈ OiC R M L → ω ∈ stripSet M L
+
+R M L : ℝ
+hR : 0 < R
+ω : ℂ
+hω : ω ∈ OiC R M L
+⊢ ω ∈ stripSet M L ∧ 0 = 1
+review/MustFail_leandiag_3.lean:137:2: error: Tactic `apply` failed: could not unify the conclusion of `OiC_Yst`
+  ?ω ∈ Yst ?M ?L
+with the goal
+  ω ∈ Yst M L ∧ 0 = 1
+
+Note: The full type of `OiC_Yst` is
+  ∀ (R M L : ℝ), 0 < R → ∀ {ω : ℂ}, ω ∈ OiC R M L → ω ∈ Yst M L
+
+R M L : ℝ
+hR : 0 < R
+ω : ℂ
+hω : ω ∈ OiC R M L
+⊢ ω ∈ Yst M L ∧ 0 = 1
+review/MustFail_leandiag_3.lean:142:2: error: Tactic `apply` failed: could not unify the conclusion of `aC_continuousOn`
+  ContinuousOn (aC1 ?M ?L ?R) (OmD ?R (?L * π) (?M * π)) ∧
+    ContinuousOn (aC2 ?M ?L ?R) (OmD ?R (?L * π) (?M * π)) ∧ ContinuousOn (aC3 ?M ?L ?R) (OmD ?R (?L * π) (?M * π))
+with the goal
+  (ContinuousOn (aC1 M L R) (OmD R (L * π) (M * π)) ∧
+      ContinuousOn (aC2 M L R) (OmD R (L * π) (M * π)) ∧ ContinuousOn (aC3 M L R) (OmD R (L * π) (M * π))) ∧
+    0 = 1
+
+Note: The full type of `aC_continuousOn` is
+  ∀ (M L R : ℝ),
+    0 < M →
+      0 < L →
+        0 < R →
+          ContinuousOn (aC1 M L R) (OmD R (L * π) (M * π)) ∧
+            ContinuousOn (aC2 M L R) (OmD R (L * π) (M * π)) ∧ ContinuousOn (aC3 M L R) (OmD R (L * π) (M * π))
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 0 < R
+⊢ (ContinuousOn (aC1 M L R) (OmD R (L * π) (M * π)) ∧
+      ContinuousOn (aC2 M L R) (OmD R (L * π) (M * π)) ∧ ContinuousOn (aC3 M L R) (OmD R (L * π) (M * π))) ∧
+    0 = 1
+review/MustFail_leandiag_3.lean:146:2: error: Tactic `apply` failed: could not unify the conclusion of `aC_bound`
+  ∀ ω ∈ OmD ?R (?L * π) (?M * π), ‖aC1 ?M ?L ?R ω‖ ≤ 1 / 32 ∧ ‖aC2 ?M ?L ?R ω‖ ≤ 1 / 32 ∧ ‖aC3 ?M ?L ?R ω‖ ≤ 1 / 32
+with the goal
+  ∀ ω ∈ OmD R (L * π) (M * π), ‖aC1 M L R ω‖ ≤ 1 / 64 ∧ ‖aC2 M L R ω‖ ≤ 1 / 64 ∧ ‖aC3 M L R ω‖ ≤ 1 / 64
+
+Note: The full type of `aC_bound` is
+  ∀ (M L R : ℝ),
+    0 < M →
+      0 < L →
+        128 ≤ R →
+          R ≤ L →
+            R ≤ M →
+              ∀ ω ∈ OmD R (L * π) (M * π), ‖aC1 M L R ω‖ ≤ 1 / 32 ∧ ‖aC2 M L R ω‖ ≤ 1 / 32 ∧ ‖aC3 M L R ω‖ ≤ 1 / 32
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 128 ≤ R
+hRL : R ≤ L
+hRM : R ≤ M
+⊢ ∀ ω ∈ OmD R (L * π) (M * π), ‖aC1 M L R ω‖ ≤ 1 / 64 ∧ ‖aC2 M L R ω‖ ≤ 1 / 64 ∧ ‖aC3 M L R ω‖ ≤ 1 / 64
+review/MustFail_leandiag_3.lean:150:2: error: Tactic `apply` failed: could not unify the conclusion of `ZcR_eq_Zst`
+  ZcR ?M ?L ?R ?ω = Zst ?M ?L ?ω
+with the goal
+  ZcR M L R ω = Zst M L ω ∧ 0 = 1
+
+Note: The full type of `ZcR_eq_Zst` is
+  ∀ (M L R : ℝ), 0 < M → 0 < L → 0 < R → ∀ {ω : ℂ}, ω ∈ OiC R M L → ZcR M L R ω = Zst M L ω
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 0 < R
+ω : ℂ
+hω : ω ∈ OiC R M L
+⊢ ZcR M L R ω = Zst M L ω ∧ 0 = 1
+review/MustFail_leandiag_3.lean:156:2: error: Tactic `apply` failed: could not unify the conclusion of `aC_differentiableOn`
+  DifferentiableOn ℂ (aC1 ?M ?L ?R) (OiD ?R (?L * π) (?M * π)) ∧
+    DifferentiableOn ℂ (aC2 ?M ?L ?R) (OiD ?R (?L * π) (?M * π)) ∧
+      DifferentiableOn ℂ (aC3 ?M ?L ?R) (OiD ?R (?L * π) (?M * π))
+with the goal
+  (DifferentiableOn ℂ (aC1 M L R) (OiD R (L * π) (M * π)) ∧
+      DifferentiableOn ℂ (aC2 M L R) (OiD R (L * π) (M * π)) ∧ DifferentiableOn ℂ (aC3 M L R) (OiD R (L * π) (M * π))) ∧
+    0 = 1
+
+Note: The full type of `aC_differentiableOn` is
+  ∀ (M L R : ℝ),
+    0 < M →
+      0 < L →
+        0 < R →
+          DifferentiableOn ℂ (aC1 M L R) (OiD R (L * π) (M * π)) ∧
+            DifferentiableOn ℂ (aC2 M L R) (OiD R (L * π) (M * π)) ∧
+              DifferentiableOn ℂ (aC3 M L R) (OiD R (L * π) (M * π))
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 0 < R
+⊢ (DifferentiableOn ℂ (aC1 M L R) (OiD R (L * π) (M * π)) ∧
+      DifferentiableOn ℂ (aC2 M L R) (OiD R (L * π) (M * π)) ∧ DifferentiableOn ℂ (aC3 M L R) (OiD R (L * π) (M * π))) ∧
+    0 = 1
+review/MustFail_leandiag_3.lean:161:2: error: Tactic `apply` failed: could not unify the conclusion of `aC_real`
+  (aC1 ?M ?L ?R ?ω).im = 0 ∧ (aC2 ?M ?L ?R ?ω).im = 0 ∧ (aC3 ?M ?L ?R ?ω).im = 0
+with the goal
+  ((aC1 M L R ω).im = 0 ∧ (aC2 M L R ω).im = 0 ∧ (aC3 M L R ω).im = 0) ∧ 0 = 1
+
+Note: The full type of `aC_real` is
+  ∀ (M L R : ℝ),
+    0 < M →
+      0 < L →
+        0 < R →
+          ∀ {ω : ℂ},
+            ω ∈ OmD R (L * π) (M * π) →
+              ω.im = M * π → (aC1 M L R ω).im = 0 ∧ (aC2 M L R ω).im = 0 ∧ (aC3 M L R ω).im = 0
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 0 < R
+ω : ℂ
+hω : ω ∈ OmD R (L * π) (M * π)
+him : ω.im = M * π
+⊢ ((aC1 M L R ω).im = 0 ∧ (aC2 M L R ω).im = 0 ∧ (aC3 M L R ω).im = 0) ∧ 0 = 1
+review/MustFail_leandiag_3.lean:173:2: error: Tactic `apply` failed: could not unify the conclusion of `cone_solution_data`
+  ∃ (hW : DiagInv ?R (OmD ?R (?L * π) (?M * π))),
+    ∃ e,
+      ‖e‖ ≤ 1 / 2 ∧
+        (∀ (ω : ↑(OmD ?R (?L * π) (?M * π))),
+            e ω = TopD ?R (OmD ?R (?L * π) (?M * π)) hW (aC1 ?M ?L ?R) (aC2 ?M ?L ?R) (aC3 ?M ?L ?R) (⇑e) ω) ∧
+          (∀ (e' : ↑(OmD ?R (?L * π) (?M * π)) →ᵇ ℂ),
+              ‖e'‖ ≤ 1 / 2 →
+                (∀ (ω : ↑(OmD ?R (?L * π) (?M * π))),
+                    e' ω = TopD ?R (OmD ?R (?L * π) (?M * π)) hW (aC1 ?M ?L ?R) (aC2 ?M ?L ?R) (aC3 ?M ?L ?R) (⇑e') ω) →
+                  e' = e) ∧
+            DifferentiableOn ℂ (extW (OmD ?R (?L * π) (?M * π)) ⇑e) (OiD ?R (?L * π) (?M * π)) ∧
+              (∀ ω ∈ OiD ?R (?L * π) (?M * π),
+                  HasDerivAt (extW (OmD ?R (?L * π) (?M * π)) ⇑e)
+                    (extW (OmD ?R (?L * π) (?M * π)) (⇑e) ω +
+                      bfun (aC1 ?M ?L ?R ω) (aC2 ?M ?L ?R ω) (aC3 ?M ?L ?R ω) (extW (OmD ?R (?L * π) (?M * π)) (⇑e) ω))
+                    ω) ∧
+                ∀ (ω : ↑(OmD ?R (?L * π) (?M * π))), (↑ω).im = ?M * π → (e ω).im = 0
+with the goal
+  ∃ (hW : DiagInv R (OmD R (L * π) (M * π))),
+    ∃ e,
+      ‖e‖ ≤ 1 / 4 ∧
+        (∀ (ω : ↑(OmD R (L * π) (M * π))),
+            e ω = TopD R (OmD R (L * π) (M * π)) hW (aC1 M L R) (aC2 M L R) (aC3 M L R) (⇑e) ω) ∧
+          (∀ (e' : ↑(OmD R (L * π) (M * π)) →ᵇ ℂ),
+              ‖e'‖ ≤ 1 / 2 →
+                (∀ (ω : ↑(OmD R (L * π) (M * π))),
+                    e' ω = TopD R (OmD R (L * π) (M * π)) hW (aC1 M L R) (aC2 M L R) (aC3 M L R) (⇑e') ω) →
+                  e' = e) ∧
+            DifferentiableOn ℂ (extW (OmD R (L * π) (M * π)) ⇑e) (OiD R (L * π) (M * π)) ∧
+              (∀ ω ∈ OiD R (L * π) (M * π),
+                  HasDerivAt (extW (OmD R (L * π) (M * π)) ⇑e)
+                    (extW (OmD R (L * π) (M * π)) (⇑e) ω +
+                      bfun (aC1 M L R ω) (aC2 M L R ω) (aC3 M L R ω) (extW (OmD R (L * π) (M * π)) (⇑e) ω))
+                    ω) ∧
+                ∀ (ω : ↑(OmD R (L * π) (M * π))), (↑ω).im = M * π → (e ω).im = 0
+
+Note: The full type of `cone_solution_data` is
+  ∀ (M L R : ℝ),
+    0 < M →
+      0 < L →
+        128 ≤ R →
+          R ≤ L →
+            R ≤ M →
+              ∃ (hW : DiagInv R (OmD R (L * π) (M * π))),
+                ∃ e,
+                  ‖e‖ ≤ 1 / 2 ∧
+                    (∀ (ω : ↑(OmD R (L * π) (M * π))),
+                        e ω = TopD R (OmD R (L * π) (M * π)) hW (aC1 M L R) (aC2 M L R) (aC3 M L R) (⇑e) ω) ∧
+                      (∀ (e' : ↑(OmD R (L * π) (M * π)) →ᵇ ℂ),
+                          ‖e'‖ ≤ 1 / 2 →
+                            (∀ (ω : ↑(OmD R (L * π) (M * π))),
+                                e' ω = TopD R (OmD R (L * π) (M * π)) hW (aC1 M L R) (aC2 M L R) (aC3 M L R) (⇑e') ω) →
+                              e' = e) ∧
+                        DifferentiableOn ℂ (extW (OmD R (L * π) (M * π)) ⇑e) (OiD R (L * π) (M * π)) ∧
+                          (∀ ω ∈ OiD R (L * π) (M * π),
+                              HasDerivAt (extW (OmD R (L * π) (M * π)) ⇑e)
+                                (extW (OmD R (L * π) (M * π)) (⇑e) ω +
+                                  bfun (aC1 M L R ω) (aC2 M L R ω) (aC3 M L R ω) (extW (OmD R (L * π) (M * π)) (⇑e) ω))
+                                ω) ∧
+                            ∀ (ω : ↑(OmD R (L * π) (M * π))), (↑ω).im = M * π → (e ω).im = 0
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 128 ≤ R
+hRL : R ≤ L
+hRM : R ≤ M
+⊢ ∃ (hW : DiagInv R (OmD R (L * π) (M * π))),
+    ∃ e,
+      ‖e‖ ≤ 1 / 4 ∧
+        (∀ (ω : ↑(OmD R (L * π) (M * π))),
+            e ω = TopD R (OmD R (L * π) (M * π)) hW (aC1 M L R) (aC2 M L R) (aC3 M L R) (⇑e) ω) ∧
+          (∀ (e' : ↑(OmD R (L * π) (M * π)) →ᵇ ℂ),
+              ‖e'‖ ≤ 1 / 2 →
+                (∀ (ω : ↑(OmD R (L * π) (M * π))),
+                    e' ω = TopD R (OmD R (L * π) (M * π)) hW (aC1 M L R) (aC2 M L R) (aC3 M L R) (⇑e') ω) →
+                  e' = e) ∧
+            DifferentiableOn ℂ (extW (OmD R (L * π) (M * π)) ⇑e) (OiD R (L * π) (M * π)) ∧
+              (∀ ω ∈ OiD R (L * π) (M * π),
+                  HasDerivAt (extW (OmD R (L * π) (M * π)) ⇑e)
+                    (extW (OmD R (L * π) (M * π)) (⇑e) ω +
+                      bfun (aC1 M L R ω) (aC2 M L R ω) (aC3 M L R ω) (extW (OmD R (L * π) (M * π)) (⇑e) ω))
+                    ω) ∧
+                ∀ (ω : ↑(OmD R (L * π) (M * π))), (↑ω).im = M * π → (e ω).im = 0
+review/MustFail_leandiag_3.lean:177:2: error: Tactic `apply` failed: could not unify the conclusion of `OmD_isClosed`
+  IsClosed (OmD ?R ?m ?l)
+with the goal
+  IsClosed (OmD R m l) ∧ 0 = 1
+
+Note: The full type of `OmD_isClosed` is
+  ∀ (R m l : ℝ), IsClosed (OmD R m l)
+
+R m l : ℝ
+⊢ IsClosed (OmD R m l) ∧ 0 = 1
+review/MustFail_leandiag_3.lean:181:2: error: Tactic `apply` failed: could not unify the conclusion of `Om_re_le`
+  ?ω ∈ Yst ?M ?L
+with the goal
+  ω ∈ Yst M L ∧ 0 = 1
+
+Note: The full type of `Om_re_le` is
+  ∀ (R M L : ℝ), 0 < R → ∀ {ω : ℂ}, ω ∈ OmD R (M * π) (L * π) → ω.re ≤ -R → ω ∈ Yst M L
+
+R M L : ℝ
+hR : 0 < R
+ω : ℂ
+hω : ω ∈ OmD R (M * π) (L * π)
+hre : ω.re ≤ -R
+⊢ ω ∈ Yst M L ∧ 0 = 1
+review/MustFail_leandiag_3.lean:185:2: error: Tactic `apply` failed: could not unify the conclusion of `Om_re_ge`
+  ?ω ∈ Yup ?L
+with the goal
+  ω ∈ Yup L ∧ 0 = 1
+
+Note: The full type of `Om_re_ge` is
+  ∀ (R M L : ℝ), 0 < R → ∀ {ω : ℂ}, ω ∈ OmD R (M * π) (L * π) → -R ≤ ω.re → ω ∈ Yup L
+
+R M L : ℝ
+hR : 0 < R
+ω : ℂ
+hω : ω ∈ OmD R (M * π) (L * π)
+hre : -R ≤ ω.re
+⊢ ω ∈ Yup L ∧ 0 = 1
+review/MustFail_leandiag_3.lean:189:2: error: Tactic `apply` failed: could not unify the conclusion of `Z1R_continuousOn`
+  ?U ∈ map (Z1R ?M ?L ?R) (𝓝[OmD ?R (?M * π) (?L * π)] ?x)
+with the goal
+  ContinuousOn (Z1R M L R) (OmD R (M * π) (L * π)) ∧ 0 = 1
+
+Note: The full type of `Z1R_continuousOn` is
+  ∀ (M L R : ℝ), 0 < M → 0 < L → 0 < R → ContinuousOn (Z1R M L R) (OmD R (M * π) (L * π))
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 0 < R
+⊢ ContinuousOn (Z1R M L R) (OmD R (M * π) (L * π)) ∧ 0 = 1
+review/MustFail_leandiag_3.lean:194:2: error: Tactic `apply` failed: could not unify the conclusion of `Z1R_ne_one`
+  False
+with the goal
+  Z1R M L R ω - 1 ≠ 0 ∧ 0 = 1
+
+Note: The full type of `Z1R_ne_one` is
+  ∀ (M L R : ℝ), 0 < M → 0 < L → 0 < R → ∀ {ω : ℂ}, ω ∈ OmD R (M * π) (L * π) → Z1R M L R ω - 1 ≠ 0
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 0 < R
+ω : ℂ
+hω : ω ∈ OmD R (M * π) (L * π)
+⊢ Z1R M L R ω - 1 ≠ 0 ∧ 0 = 1
+review/MustFail_leandiag_3.lean:200:2: error: Tactic `apply` failed: could not unify the conclusion of `st_ai_bound_om`
+  ‖aOne ?M ?L (Zst ?M ?L ?ω)‖ ≤ 4 / min (-Complex.re ?ω) ((?M + ?L) * π / 2) ∧
+    ‖aTwo ?M ?L (Zst ?M ?L ?ω)‖ ≤ 4 / min (-Complex.re ?ω) ((?M + ?L) * π / 2) ∧
+      ‖aThree ?L (Zst ?M ?L ?ω)‖ ≤ 4 / min (-Complex.re ?ω) ((?M + ?L) * π / 2)
+with the goal
+  (∀ ω ∈ OmD R (M * π) (L * π),
+      ω.re ≤ -R →
+        ‖aOne M L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2) ∧
+          ‖aTwo M L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2) ∧
+            ‖aThree L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2)) ∧
+    0 = 1
+
+Note: The full type of `st_ai_bound_om` is
+  ∀ (M L R : ℝ),
+    0 < M →
+      0 < L →
+        128 ≤ R →
+          R ≤ L →
+            R ≤ M →
+              ∀ ω ∈ OmD R (M * π) (L * π),
+                ω.re ≤ -R →
+                  ‖aOne M L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2) ∧
+                    ‖aTwo M L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2) ∧
+                      ‖aThree L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2)
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 128 ≤ R
+hRL : R ≤ L
+hRM : R ≤ M
+⊢ (∀ ω ∈ OmD R (M * π) (L * π),
+      ω.re ≤ -R →
+        ‖aOne M L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2) ∧
+          ‖aTwo M L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2) ∧
+            ‖aThree L (Zst M L ω)‖ ≤ 4 / min (-ω.re) ((M + L) * π / 2)) ∧
+    0 = 1
+review/MustFail_leandiag_3.lean:205:2: error: Tactic `apply` failed: could not unify the conclusion of `Z1R_ai_bound`
+  ‖aOne ?M ?L (Z1R ?M ?L ?R ?ω)‖ ≤ 1 / 32 ∧
+    ‖aTwo ?M ?L (Z1R ?M ?L ?R ?ω)‖ ≤ 1 / 32 ∧ ‖aThree ?L (Z1R ?M ?L ?R ?ω)‖ ≤ 1 / 32
+with the goal
+  (∀ ω ∈ OmD R (M * π) (L * π),
+      ‖aOne M L (Z1R M L R ω)‖ ≤ 1 / 32 ∧ ‖aTwo M L (Z1R M L R ω)‖ ≤ 1 / 32 ∧ ‖aThree L (Z1R M L R ω)‖ ≤ 1 / 32) ∧
+    0 = 1
+
+Note: The full type of `Z1R_ai_bound` is
+  ∀ (M L R : ℝ),
+    0 < M →
+      0 < L →
+        128 ≤ R →
+          R ≤ L →
+            R ≤ M →
+              ∀ ω ∈ OmD R (M * π) (L * π),
+                ‖aOne M L (Z1R M L R ω)‖ ≤ 1 / 32 ∧
+                  ‖aTwo M L (Z1R M L R ω)‖ ≤ 1 / 32 ∧ ‖aThree L (Z1R M L R ω)‖ ≤ 1 / 32
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 128 ≤ R
+hRL : R ≤ L
+hRM : R ≤ M
+⊢ (∀ ω ∈ OmD R (M * π) (L * π),
+      ‖aOne M L (Z1R M L R ω)‖ ≤ 1 / 32 ∧ ‖aTwo M L (Z1R M L R ω)‖ ≤ 1 / 32 ∧ ‖aThree L (Z1R M L R ω)‖ ≤ 1 / 32) ∧
+    0 = 1
+review/MustFail_leandiag_3.lean:209:2: error: Tactic `apply` failed: could not unify the conclusion of `OiD_strip`
+  ?ω ∈ stripSet ?M ?L
+with the goal
+  ω ∈ stripSet M L ∧ 0 = 1
+
+Note: The full type of `OiD_strip` is
+  ∀ (R M L : ℝ), 0 < R → ∀ {ω : ℂ}, ω ∈ OiD R (M * π) (L * π) → ω ∈ stripSet M L
+
+R M L : ℝ
+hR : 0 < R
+ω : ℂ
+hω : ω ∈ OiD R (M * π) (L * π)
+⊢ ω ∈ stripSet M L ∧ 0 = 1
+review/MustFail_leandiag_3.lean:214:2: error: Tactic `apply` failed: could not unify the conclusion of `Z1R_eq_Zst`
+  Z1R ?M ?L ?R ?ω = Zst ?M ?L ?ω
+with the goal
+  Z1R M L R ω = Zst M L ω ∧ 0 = 1
+
+Note: The full type of `Z1R_eq_Zst` is
+  ∀ (M L R : ℝ), 0 < M → 0 < L → 0 < R → ∀ {ω : ℂ}, ω ∈ OiD R (M * π) (L * π) → Z1R M L R ω = Zst M L ω
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 0 < R
+ω : ℂ
+hω : ω ∈ OiD R (M * π) (L * π)
+⊢ Z1R M L R ω = Zst M L ω ∧ 0 = 1
+review/MustFail_leandiag_3.lean:220:2: error: Tactic `apply` failed: could not unify the conclusion of `a1_continuousOn`
+  ContinuousOn (fun ω => aOne ?M ?L (Z1R ?M ?L ?R ω)) (OmD ?R (?M * π) (?L * π)) ∧
+    ContinuousOn (fun ω => aTwo ?M ?L (Z1R ?M ?L ?R ω)) (OmD ?R (?M * π) (?L * π)) ∧
+      ContinuousOn (fun ω => aThree ?L (Z1R ?M ?L ?R ω)) (OmD ?R (?M * π) (?L * π))
+with the goal
+  (ContinuousOn (fun ω => aOne M L (Z1R M L R ω)) (OmD R (M * π) (L * π)) ∧
+      ContinuousOn (fun ω => aTwo M L (Z1R M L R ω)) (OmD R (M * π) (L * π)) ∧
+        ContinuousOn (fun ω => aThree L (Z1R M L R ω)) (OmD R (M * π) (L * π))) ∧
+    0 = 1
+
+Note: The full type of `a1_continuousOn` is
+  ∀ (M L R : ℝ),
+    0 < M →
+      0 < L →
+        0 < R →
+          ContinuousOn (fun ω => aOne M L (Z1R M L R ω)) (OmD R (M * π) (L * π)) ∧
+            ContinuousOn (fun ω => aTwo M L (Z1R M L R ω)) (OmD R (M * π) (L * π)) ∧
+              ContinuousOn (fun ω => aThree L (Z1R M L R ω)) (OmD R (M * π) (L * π))
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 0 < R
+⊢ (ContinuousOn (fun ω => aOne M L (Z1R M L R ω)) (OmD R (M * π) (L * π)) ∧
+      ContinuousOn (fun ω => aTwo M L (Z1R M L R ω)) (OmD R (M * π) (L * π)) ∧
+        ContinuousOn (fun ω => aThree L (Z1R M L R ω)) (OmD R (M * π) (L * π))) ∧
+    0 = 1
+review/MustFail_leandiag_3.lean:226:2: error: Tactic `apply` failed: could not unify the conclusion of `a1_differentiableOn`
+  DifferentiableOn ℂ (fun ω => aOne ?M ?L (Z1R ?M ?L ?R ω)) (OiD ?R (?M * π) (?L * π)) ∧
+    DifferentiableOn ℂ (fun ω => aTwo ?M ?L (Z1R ?M ?L ?R ω)) (OiD ?R (?M * π) (?L * π)) ∧
+      DifferentiableOn ℂ (fun ω => aThree ?L (Z1R ?M ?L ?R ω)) (OiD ?R (?M * π) (?L * π))
+with the goal
+  (DifferentiableOn ℂ (fun ω => aOne M L (Z1R M L R ω)) (OiD R (M * π) (L * π)) ∧
+      DifferentiableOn ℂ (fun ω => aTwo M L (Z1R M L R ω)) (OiD R (M * π) (L * π)) ∧
+        DifferentiableOn ℂ (fun ω => aThree L (Z1R M L R ω)) (OiD R (M * π) (L * π))) ∧
+    0 = 1
+
+Note: The full type of `a1_differentiableOn` is
+  ∀ (M L R : ℝ),
+    0 < M →
+      0 < L →
+        0 < R →
+          DifferentiableOn ℂ (fun ω => aOne M L (Z1R M L R ω)) (OiD R (M * π) (L * π)) ∧
+            DifferentiableOn ℂ (fun ω => aTwo M L (Z1R M L R ω)) (OiD R (M * π) (L * π)) ∧
+              DifferentiableOn ℂ (fun ω => aThree L (Z1R M L R ω)) (OiD R (M * π) (L * π))
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 0 < R
+⊢ (DifferentiableOn ℂ (fun ω => aOne M L (Z1R M L R ω)) (OiD R (M * π) (L * π)) ∧
+      DifferentiableOn ℂ (fun ω => aTwo M L (Z1R M L R ω)) (OiD R (M * π) (L * π)) ∧
+        DifferentiableOn ℂ (fun ω => aThree L (Z1R M L R ω)) (OiD R (M * π) (L * π))) ∧
+    0 = 1
+review/MustFail_leandiag_3.lean:231:2: error: Tactic `apply` failed: could not unify the conclusion of `a1_real`
+  (aOne ?M ?L (Z1R ?M ?L ?R ?ω)).im = 0 ∧ (aTwo ?M ?L (Z1R ?M ?L ?R ?ω)).im = 0 ∧ (aThree ?L (Z1R ?M ?L ?R ?ω)).im = 0
+with the goal
+  ((aOne M L (Z1R M L R ω)).im = 0 ∧ (aTwo M L (Z1R M L R ω)).im = 0 ∧ (aThree L (Z1R M L R ω)).im = 0) ∧ 0 = 1
+
+Note: The full type of `a1_real` is
+  ∀ (M L R : ℝ),
+    0 < M →
+      0 < L →
+        0 < R →
+          ∀ {ω : ℂ},
+            ω ∈ OmD R (M * π) (L * π) →
+              ω.im = L * π →
+                (aOne M L (Z1R M L R ω)).im = 0 ∧ (aTwo M L (Z1R M L R ω)).im = 0 ∧ (aThree L (Z1R M L R ω)).im = 0
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 0 < R
+ω : ℂ
+hω : ω ∈ OmD R (M * π) (L * π)
+him : ω.im = L * π
+⊢ ((aOne M L (Z1R M L R ω)).im = 0 ∧ (aTwo M L (Z1R M L R ω)).im = 0 ∧ (aThree L (Z1R M L R ω)).im = 0) ∧ 0 = 1
+review/MustFail_leandiag_3.lean:251:2: error: Tactic `apply` failed: could not unify the conclusion of `f1_solution_data`
+  ∃ (hW : DiagInv ?R (OmD ?R (?M * π) (?L * π))),
+    ∃ e,
+      ‖e‖ ≤ 1 / 2 ∧
+        (∀ (ω : ↑(OmD ?R (?M * π) (?L * π))),
+            e ω =
+              TopD ?R (OmD ?R (?M * π) (?L * π)) hW (fun z => aOne ?M ?L (Z1R ?M ?L ?R z))
+                (fun z => aTwo ?M ?L (Z1R ?M ?L ?R z)) (fun z => aThree ?L (Z1R ?M ?L ?R z)) (⇑e) ω) ∧
+          (∀ (e' : ↑(OmD ?R (?M * π) (?L * π)) →ᵇ ℂ),
+              ‖e'‖ ≤ 1 / 2 →
+                (∀ (ω : ↑(OmD ?R (?M * π) (?L * π))),
+                    e' ω =
+                      TopD ?R (OmD ?R (?M * π) (?L * π)) hW (fun z => aOne ?M ?L (Z1R ?M ?L ?R z))
+                        (fun z => aTwo ?M ?L (Z1R ?M ?L ?R z)) (fun z => aThree ?L (Z1R ?M ?L ?R z)) (⇑e') ω) →
+                  e' = e) ∧
+            DifferentiableOn ℂ (extW (OmD ?R (?M * π) (?L * π)) ⇑e) (OiD ?R (?M * π) (?L * π)) ∧
+              (∀ ω ∈ OiD ?R (?M * π) (?L * π),
+                  HasDerivAt (extW (OmD ?R (?M * π) (?L * π)) ⇑e)
+                    (extW (OmD ?R (?M * π) (?L * π)) (⇑e) ω +
+                      bfun (aOne ?M ?L (Z1R ?M ?L ?R ω)) (aTwo ?M ?L (Z1R ?M ?L ?R ω)) (aThree ?L (Z1R ?M ?L ?R ω))
+                        (extW (OmD ?R (?M * π) (?L * π)) (⇑e) ω))
+                    ω) ∧
+                (∀ (ω : ↑(OmD ?R (?M * π) (?L * π))), (↑ω).im = ?L * π → (e ω).im = 0) ∧
+                  (∀ (ω : ↑(OmD ?R (?M * π) (?L * π))),
+                      (↑ω).re ≤ -2 * ?R → |(↑ω).im| ≤ |(↑ω).re| → ‖e ω‖ ≤ 200 / min ‖↑ω‖ ((?M + ?L) * π / 2)) ∧
+                    ∀ (e' : ℂ → ℂ),
+                      ContinuousOn e' (OmD ?R (?M * π) (?L * π)) →
+                        (∀ ω ∈ OmD ?R (?M * π) (?L * π), ‖e' ω‖ ≤ 1 / 2) →
+                          (∀ ω ∈ OiD ?R (?M * π) (?L * π),
+                              HasDerivAt e'
+                                (e' ω +
+                                  bfun (aOne ?M ?L (Z1R ?M ?L ?R ω)) (aTwo ?M ?L (Z1R ?M ?L ?R ω))
+                                    (aThree ?L (Z1R ?M ?L ?R ω)) (e' ω))
+                                ω) →
+                            ∀ ω ∈ OmD ?R (?M * π) (?L * π), e' ω = extW (OmD ?R (?M * π) (?L * π)) (⇑e) ω
+with the goal
+  (∃ (hW : DiagInv R (OmD R (M * π) (L * π))),
+      ∃ e,
+        ‖e‖ ≤ 1 / 2 ∧
+          (∀ (ω : ↑(OmD R (M * π) (L * π))),
+              e ω =
+                TopD R (OmD R (M * π) (L * π)) hW (fun z => aOne M L (Z1R M L R z)) (fun z => aTwo M L (Z1R M L R z))
+                  (fun z => aThree L (Z1R M L R z)) (⇑e) ω) ∧
+            (∀ (e' : ↑(OmD R (M * π) (L * π)) →ᵇ ℂ),
+                ‖e'‖ ≤ 1 / 2 →
+                  (∀ (ω : ↑(OmD R (M * π) (L * π))),
+                      e' ω =
+                        TopD R (OmD R (M * π) (L * π)) hW (fun z => aOne M L (Z1R M L R z))
+                          (fun z => aTwo M L (Z1R M L R z)) (fun z => aThree L (Z1R M L R z)) (⇑e') ω) →
+                    e' = e) ∧
+              DifferentiableOn ℂ (extW (OmD R (M * π) (L * π)) ⇑e) (OiD R (M * π) (L * π)) ∧
+                (∀ ω ∈ OiD R (M * π) (L * π),
+                    HasDerivAt (extW (OmD R (M * π) (L * π)) ⇑e)
+                      (extW (OmD R (M * π) (L * π)) (⇑e) ω +
+                        bfun (aOne M L (Z1R M L R ω)) (aTwo M L (Z1R M L R ω)) (aThree L (Z1R M L R ω))
+                          (extW (OmD R (M * π) (L * π)) (⇑e) ω))
+                      ω) ∧
+                  (∀ (ω : ↑(OmD R (M * π) (L * π))), (↑ω).im = L * π → (e ω).im = 0) ∧
+                    (∀ (ω : ↑(OmD R (M * π) (L * π))),
+                        (↑ω).re ≤ -2 * R → |(↑ω).im| ≤ |(↑ω).re| → ‖e ω‖ ≤ 200 / min ‖↑ω‖ ((M + L) * π / 2)) ∧
+                      ∀ (e' : ℂ → ℂ),
+                        ContinuousOn e' (OmD R (M * π) (L * π)) →
+                          (∀ ω ∈ OmD R (M * π) (L * π), ‖e' ω‖ ≤ 1 / 2) →
+                            (∀ ω ∈ OiD R (M * π) (L * π),
+                                HasDerivAt e'
+                                  (e' ω +
+                                    bfun (aOne M L (Z1R M L R ω)) (aTwo M L (Z1R M L R ω)) (aThree L (Z1R M L R ω))
+                                      (e' ω))
+                                  ω) →
+                              ∀ ω ∈ OmD R (M * π) (L * π), e' ω = extW (OmD R (M * π) (L * π)) (⇑e) ω) ∧
+    0 = 1
+
+Note: The full type of `f1_solution_data` is
+  ∀ (M L R : ℝ),
+    0 < M →
+      0 < L →
+        128 ≤ R →
+          R ≤ L →
+            R ≤ M →
+              ∃ (hW : DiagInv R (OmD R (M * π) (L * π))),
+                ∃ e,
+                  ‖e‖ ≤ 1 / 2 ∧
+                    (∀ (ω : ↑(OmD R (M * π) (L * π))),
+                        e ω =
+                          TopD R (OmD R (M * π) (L * π)) hW (fun z => aOne M L (Z1R M L R z))
+                            (fun z => aTwo M L (Z1R M L R z)) (fun z => aThree L (Z1R M L R z)) (⇑e) ω) ∧
+                      (∀ (e' : ↑(OmD R (M * π) (L * π)) →ᵇ ℂ),
+                          ‖e'‖ ≤ 1 / 2 →
+                            (∀ (ω : ↑(OmD R (M * π) (L * π))),
+                                e' ω =
+                                  TopD R (OmD R (M * π) (L * π)) hW (fun z => aOne M L (Z1R M L R z))
+                                    (fun z => aTwo M L (Z1R M L R z)) (fun z => aThree L (Z1R M L R z)) (⇑e') ω) →
+                              e' = e) ∧
+                        DifferentiableOn ℂ (extW (OmD R (M * π) (L * π)) ⇑e) (OiD R (M * π) (L * π)) ∧
+                          (∀ ω ∈ OiD R (M * π) (L * π),
+                              HasDerivAt (extW (OmD R (M * π) (L * π)) ⇑e)
+                                (extW (OmD R (M * π) (L * π)) (⇑e) ω +
+                                  bfun (aOne M L (Z1R M L R ω)) (aTwo M L (Z1R M L R ω)) (aThree L (Z1R M L R ω))
+                                    (extW (OmD R (M * π) (L * π)) (⇑e) ω))
+                                ω) ∧
+                            (∀ (ω : ↑(OmD R (M * π) (L * π))), (↑ω).im = L * π → (e ω).im = 0) ∧
+                              (∀ (ω : ↑(OmD R (M * π) (L * π))),
+                                  (↑ω).re ≤ -2 * R → |(↑ω).im| ≤ |(↑ω).re| → ‖e ω‖ ≤ 200 / min ‖↑ω‖ ((M + L) * π / 2)) ∧
+                                ∀ (e' : ℂ → ℂ),
+                                  ContinuousOn e' (OmD R (M * π) (L * π)) →
+                                    (∀ ω ∈ OmD R (M * π) (L * π), ‖e' ω‖ ≤ 1 / 2) →
+                                      (∀ ω ∈ OiD R (M * π) (L * π),
+                                          HasDerivAt e'
+                                            (e' ω +
+                                              bfun (aOne M L (Z1R M L R ω)) (aTwo M L (Z1R M L R ω))
+                                                (aThree L (Z1R M L R ω)) (e' ω))
+                                            ω) →
+                                        ∀ ω ∈ OmD R (M * π) (L * π), e' ω = extW (OmD R (M * π) (L * π)) (⇑e) ω
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 128 ≤ R
+hRL : R ≤ L
+hRM : R ≤ M
+⊢ (∃ (hW : DiagInv R (OmD R (M * π) (L * π))),
+      ∃ e,
+        ‖e‖ ≤ 1 / 2 ∧
+          (∀ (ω : ↑(OmD R (M * π) (L * π))),
+              e ω =
+                TopD R (OmD R (M * π) (L * π)) hW (fun z => aOne M L (Z1R M L R z)) (fun z => aTwo M L (Z1R M L R z))
+                  (fun z => aThree L (Z1R M L R z)) (⇑e) ω) ∧
+            (∀ (e' : ↑(OmD R (M * π) (L * π)) →ᵇ ℂ),
+                ‖e'‖ ≤ 1 / 2 →
+                  (∀ (ω : ↑(OmD R (M * π) (L * π))),
+                      e' ω =
+                        TopD R (OmD R (M * π) (L * π)) hW (fun z => aOne M L (Z1R M L R z))
+                          (fun z => aTwo M L (Z1R M L R z)) (fun z => aThree L (Z1R M L R z)) (⇑e') ω) →
+                    e' = e) ∧
+              DifferentiableOn ℂ (extW (OmD R (M * π) (L * π)) ⇑e) (OiD R (M * π) (L * π)) ∧
+                (∀ ω ∈ OiD R (M * π) (L * π),
+                    HasDerivAt (extW (OmD R (M * π) (L * π)) ⇑e)
+                      (extW (OmD R (M * π) (L * π)) (⇑e) ω +
+                        bfun (aOne M L (Z1R M L R ω)) (aTwo M L (Z1R M L R ω)) (aThree L (Z1R M L R ω))
+                          (extW (OmD R (M * π) (L * π)) (⇑e) ω))
+                      ω) ∧
+                  (∀ (ω : ↑(OmD R (M * π) (L * π))), (↑ω).im = L * π → (e ω).im = 0) ∧
+                    (∀ (ω : ↑(OmD R (M * π) (L * π))),
+                        (↑ω).re ≤ -2 * R → |(↑ω).im| ≤ |(↑ω).re| → ‖e ω‖ ≤ 200 / min ‖↑ω‖ ((M + L) * π / 2)) ∧
+                      ∀ (e' : ℂ → ℂ),
+                        ContinuousOn e' (OmD R (M * π) (L * π)) →
+                          (∀ ω ∈ OmD R (M * π) (L * π), ‖e' ω‖ ≤ 1 / 2) →
+                            (∀ ω ∈ OiD R (M * π) (L * π),
+                                HasDerivAt e'
+                                  (e' ω +
+                                    bfun (aOne M L (Z1R M L R ω)) (aTwo M L (Z1R M L R ω)) (aThree L (Z1R M L R ω))
+                                      (e' ω))
+                                  ω) →
+                              ∀ ω ∈ OmD R (M * π) (L * π), e' ω = extW (OmD R (M * π) (L * π)) (⇑e) ω) ∧
+    0 = 1
+review/MustFail_leandiag_3.lean:270:2: error: Tactic `apply` failed: could not unify the conclusion of `cone_solution`
+  ∃ E,
+    ContinuousOn E (OcD ?R ?M ?L) ∧
+      (∀ ω ∈ OcD ?R ?M ?L, ‖E ω‖ ≤ 1 / 2) ∧
+        DifferentiableOn ℂ E (OiC ?R ?M ?L) ∧
+          (∀ ω ∈ OiC ?R ?M ?L,
+              HasDerivAt E
+                (E ω +
+                  bfun (aOne ?M ?L (ZcR ?M ?L ?R ω)) (aTwo ?M ?L (ZcR ?M ?L ?R ω)) (aThree ?L (ZcR ?M ?L ?R ω)) (E ω))
+                ω) ∧
+            (∀ ω ∈ OcD ?R ?M ?L, ω.im = -(?M * π) → (E ω).im = 0) ∧
+              (∀ x < -(?L * π) - 2 * ?R,
+                  HasDerivAt (fun t => E (↑t + ↑(?L * π) * Complex.I))
+                    (E (↑x + ↑(?L * π) * Complex.I) +
+                      bfun (aOne ?M ?L (ZcR ?M ?L ?R (↑x + ↑(?L * π) * Complex.I)))
+                        (aTwo ?M ?L (ZcR ?M ?L ?R (↑x + ↑(?L * π) * Complex.I)))
+                        (aThree ?L (ZcR ?M ?L ?R (↑x + ↑(?L * π) * Complex.I))) (E (↑x + ↑(?L * π) * Complex.I)))
+                    x) ∧
+                (∀ ω ∈ OcD ?R ?M ?L, ω.re ≤ -2 * ?R → |ω.im| ≤ |ω.re| → ‖E ω‖ ≤ 200 / min ‖ω‖ ((?M + ?L) * π / 2)) ∧
+                  ∀ (E' : ℂ → ℂ),
+                    ContinuousOn E' (OcD ?R ?M ?L) →
+                      (∀ ω ∈ OcD ?R ?M ?L, ‖E' ω‖ ≤ 1 / 2) →
+                        (∀ ω ∈ OiC ?R ?M ?L,
+                            HasDerivAt E'
+                              (E' ω +
+                                bfun (aOne ?M ?L (ZcR ?M ?L ?R ω)) (aTwo ?M ?L (ZcR ?M ?L ?R ω))
+                                  (aThree ?L (ZcR ?M ?L ?R ω)) (E' ω))
+                              ω) →
+                          ∀ ω ∈ OcD ?R ?M ?L, E' ω = E ω
+with the goal
+  ∃ E,
+    ContinuousOn E (OcD R M L) ∧
+      (∀ ω ∈ OcD R M L, ‖E ω‖ ≤ 1 / 4) ∧
+        DifferentiableOn ℂ E (OiC R M L) ∧
+          (∀ ω ∈ OiC R M L,
+              HasDerivAt E (E ω + bfun (aOne M L (ZcR M L R ω)) (aTwo M L (ZcR M L R ω)) (aThree L (ZcR M L R ω)) (E ω))
+                ω) ∧
+            (∀ ω ∈ OcD R M L, ω.im = -(M * π) → (E ω).im = 0) ∧
+              (∀ x < -(L * π) - 2 * R,
+                  HasDerivAt (fun t => E (↑t + ↑(L * π) * Complex.I))
+                    (E (↑x + ↑(L * π) * Complex.I) +
+                      bfun (aOne M L (ZcR M L R (↑x + ↑(L * π) * Complex.I)))
+                        (aTwo M L (ZcR M L R (↑x + ↑(L * π) * Complex.I)))
+                        (aThree L (ZcR M L R (↑x + ↑(L * π) * Complex.I))) (E (↑x + ↑(L * π) * Complex.I)))
+                    x) ∧
+                (∀ ω ∈ OcD R M L, ω.re ≤ -2 * R → |ω.im| ≤ |ω.re| → ‖E ω‖ ≤ 200 / min ‖ω‖ ((M + L) * π / 2)) ∧
+                  ∀ (E' : ℂ → ℂ),
+                    ContinuousOn E' (OcD R M L) →
+                      (∀ ω ∈ OcD R M L, ‖E' ω‖ ≤ 1 / 2) →
+                        (∀ ω ∈ OiC R M L,
+                            HasDerivAt E'
+                              (E' ω +
+                                bfun (aOne M L (ZcR M L R ω)) (aTwo M L (ZcR M L R ω)) (aThree L (ZcR M L R ω)) (E' ω))
+                              ω) →
+                          ∀ ω ∈ OcD R M L, E' ω = E ω
+
+Note: The full type of `cone_solution` is
+  ∀ (M L R : ℝ),
+    0 < M →
+      0 < L →
+        128 ≤ R →
+          R ≤ L →
+            R ≤ M →
+              ∃ E,
+                ContinuousOn E (OcD R M L) ∧
+                  (∀ ω ∈ OcD R M L, ‖E ω‖ ≤ 1 / 2) ∧
+                    DifferentiableOn ℂ E (OiC R M L) ∧
+                      (∀ ω ∈ OiC R M L,
+                          HasDerivAt E
+                            (E ω +
+                              bfun (aOne M L (ZcR M L R ω)) (aTwo M L (ZcR M L R ω)) (aThree L (ZcR M L R ω)) (E ω))
+                            ω) ∧
+                        (∀ ω ∈ OcD R M L, ω.im = -(M * π) → (E ω).im = 0) ∧
+                          (∀ x < -(L * π) - 2 * R,
+                              HasDerivAt (fun t => E (↑t + ↑(L * π) * Complex.I))
+                                (E (↑x + ↑(L * π) * Complex.I) +
+                                  bfun (aOne M L (ZcR M L R (↑x + ↑(L * π) * Complex.I)))
+                                    (aTwo M L (ZcR M L R (↑x + ↑(L * π) * Complex.I)))
+                                    (aThree L (ZcR M L R (↑x + ↑(L * π) * Complex.I))) (E (↑x + ↑(L * π) * Complex.I)))
+                                x) ∧
+                            (∀ ω ∈ OcD R M L,
+                                ω.re ≤ -2 * R → |ω.im| ≤ |ω.re| → ‖E ω‖ ≤ 200 / min ‖ω‖ ((M + L) * π / 2)) ∧
+                              ∀ (E' : ℂ → ℂ),
+                                ContinuousOn E' (OcD R M L) →
+                                  (∀ ω ∈ OcD R M L, ‖E' ω‖ ≤ 1 / 2) →
+                                    (∀ ω ∈ OiC R M L,
+                                        HasDerivAt E'
+                                          (E' ω +
+                                            bfun (aOne M L (ZcR M L R ω)) (aTwo M L (ZcR M L R ω))
+                                              (aThree L (ZcR M L R ω)) (E' ω))
+                                          ω) →
+                                      ∀ ω ∈ OcD R M L, E' ω = E ω
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 128 ≤ R
+hRL : R ≤ L
+hRM : R ≤ M
+⊢ ∃ E,
+    ContinuousOn E (OcD R M L) ∧
+      (∀ ω ∈ OcD R M L, ‖E ω‖ ≤ 1 / 4) ∧
+        DifferentiableOn ℂ E (OiC R M L) ∧
+          (∀ ω ∈ OiC R M L,
+              HasDerivAt E (E ω + bfun (aOne M L (ZcR M L R ω)) (aTwo M L (ZcR M L R ω)) (aThree L (ZcR M L R ω)) (E ω))
+                ω) ∧
+            (∀ ω ∈ OcD R M L, ω.im = -(M * π) → (E ω).im = 0) ∧
+              (∀ x < -(L * π) - 2 * R,
+                  HasDerivAt (fun t => E (↑t + ↑(L * π) * Complex.I))
+                    (E (↑x + ↑(L * π) * Complex.I) +
+                      bfun (aOne M L (ZcR M L R (↑x + ↑(L * π) * Complex.I)))
+                        (aTwo M L (ZcR M L R (↑x + ↑(L * π) * Complex.I)))
+                        (aThree L (ZcR M L R (↑x + ↑(L * π) * Complex.I))) (E (↑x + ↑(L * π) * Complex.I)))
+                    x) ∧
+                (∀ ω ∈ OcD R M L, ω.re ≤ -2 * R → |ω.im| ≤ |ω.re| → ‖E ω‖ ≤ 200 / min ‖ω‖ ((M + L) * π / 2)) ∧
+                  ∀ (E' : ℂ → ℂ),
+                    ContinuousOn E' (OcD R M L) →
+                      (∀ ω ∈ OcD R M L, ‖E' ω‖ ≤ 1 / 2) →
+                        (∀ ω ∈ OiC R M L,
+                            HasDerivAt E'
+                              (E' ω +
+                                bfun (aOne M L (ZcR M L R ω)) (aTwo M L (ZcR M L R ω)) (aThree L (ZcR M L R ω)) (E' ω))
+                              ω) →
+                          ∀ ω ∈ OcD R M L, E' ω = E ω
+review/MustFail_leandiag_3.lean:275:2: error: Tactic `apply` failed: could not unify the conclusion of `phi_lip`
+  ‖?z + bfun ?A1 ?A2 ?A3 ?z - (?z' + bfun ?A1 ?A2 ?A3 ?z')‖ ≤ 79 / 64 * ‖?z - ?z'‖
+with the goal
+  ‖z + bfun A1 A2 A3 z - (z' + bfun A1 A2 A3 z')‖ ≤ 79 / 64 * ‖z - z'‖ ∧ 0 = 1
+
+Note: The full type of `phi_lip` is
+  ∀ (A1 A2 A3 z z' : ℂ),
+    ‖A1‖ ≤ 1 / 32 →
+      ‖A2‖ ≤ 1 / 32 →
+        ‖A3‖ ≤ 1 / 32 →
+          ‖z‖ ≤ 1 / 2 → ‖z'‖ ≤ 1 / 2 → ‖z + bfun A1 A2 A3 z - (z' + bfun A1 A2 A3 z')‖ ≤ 79 / 64 * ‖z - z'‖
+
+A1 A2 A3 z z' : ℂ
+a1 : ‖A1‖ ≤ 1 / 32
+a2 : ‖A2‖ ≤ 1 / 32
+a3 : ‖A3‖ ≤ 1 / 32
+hz : ‖z‖ ≤ 1 / 2
+hz' : ‖z'‖ ≤ 1 / 2
+⊢ ‖z + bfun A1 A2 A3 z - (z' + bfun A1 A2 A3 z')‖ ≤ 79 / 64 * ‖z - z'‖ ∧ 0 = 1
+review/MustFail_leandiag_3.lean:289:2: error: Tactic `apply` failed: could not unify the conclusion of `top_real_spread`
+  Complex.im (?E (↑?x + ↑(?L * π) * Complex.I)) = 0
+with the goal
+  (∀ x ∈ Ioo α β, (E (↑x + ↑(L * π) * Complex.I)).im = 0) ∧ 0 = 1
+
+Note: The full type of `top_real_spread` is
+  ∀ (M L R : ℝ),
+    0 < M →
+      0 < L →
+        128 ≤ R →
+          R ≤ L →
+            R ≤ M →
+              ∀ (E : ℂ → ℂ),
+                (∀ ω ∈ OcD R M L, ‖E ω‖ ≤ 1 / 2) →
+                  (∀ x < -(L * π) - 2 * R,
+                      HasDerivAt (fun t => E (↑t + ↑(L * π) * Complex.I))
+                        (E (↑x + ↑(L * π) * Complex.I) +
+                          bfun (aOne M L (ZcR M L R (↑x + ↑(L * π) * Complex.I)))
+                            (aTwo M L (ZcR M L R (↑x + ↑(L * π) * Complex.I)))
+                            (aThree L (ZcR M L R (↑x + ↑(L * π) * Complex.I))) (E (↑x + ↑(L * π) * Complex.I)))
+                        x) →
+                    ∀ {α β x₁ : ℝ},
+                      β ≤ -(L * π) - 2 * R →
+                        x₁ ∈ Ioo α β →
+                          (E (↑x₁ + ↑(L * π) * Complex.I)).im = 0 →
+                            ∀ x ∈ Ioo α β, (E (↑x + ↑(L * π) * Complex.I)).im = 0
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 128 ≤ R
+hRL : R ≤ L
+hRM : R ≤ M
+E : ℂ → ℂ
+hEb : ∀ ω ∈ OcD R M L, ‖E ω‖ ≤ 1 / 2
+hode :
+  ∀ x < -(L * π) - 2 * R,
+    HasDerivAt (fun t => E (↑t + ↑(L * π) * Complex.I))
+      (E (↑x + ↑(L * π) * Complex.I) +
+        bfun (aOne M L (ZcR M L R (↑x + ↑(L * π) * Complex.I))) (aTwo M L (ZcR M L R (↑x + ↑(L * π) * Complex.I)))
+          (aThree L (ZcR M L R (↑x + ↑(L * π) * Complex.I))) (E (↑x + ↑(L * π) * Complex.I)))
+      x
+α β x₁ : ℝ
+hβ : β ≤ -(L * π) - 2 * R
+hx₁ : x₁ ∈ Ioo α β
+h0 : (E (↑x₁ + ↑(L * π) * Complex.I)).im = 0
+⊢ (∀ x ∈ Ioo α β, (E (↑x + ↑(L * π) * Complex.I)).im = 0) ∧ 0 = 1
+review/MustFail_leandiag_3.lean:301:2: error: Tactic `apply` failed: could not unify the conclusion of `step3_closed`
+  ∃ E,
+    ContinuousOn E (OcD ?R ?M ?L) ∧
+      (∀ ω ∈ OcD ?R ?M ?L, ‖E ω‖ ≤ 1 / 2) ∧
+        DifferentiableOn ℂ E (OiC ?R ?M ?L) ∧
+          (∀ ω ∈ OiC ?R ?M ?L,
+              HasDerivAt E
+                (E ω +
+                  bfun (aOne ?M ?L (ZcR ?M ?L ?R ω)) (aTwo ?M ?L (ZcR ?M ?L ?R ω)) (aThree ?L (ZcR ?M ?L ?R ω)) (E ω))
+                ω) ∧
+            (∀ ω ∈ OcD ?R ?M ?L, ω.im = -(?M * π) → (E ω).im = 0) ∧
+              ∀ {ρ : ℝ},
+                0 < ρ →
+                  ρ ≤ coneRadius ?M ?L (?L * π + 4 * ?R + 1) →
+                    ((∃ h,
+                        DifferentiableOn ℂ h (ball (↑(-(?L / ?M))) ρ) ∧
+                          ∀ w ∈ ball (↑(-(?L / ?M))) ρ, 0 < w.im → h w = E (omegaML ?M ?L w)) ↔
+                      (E (↑(-(?L * π + 4 * ?R)) + ↑(?L * π) * Complex.I)).im = 0)
+with the goal
+  ∃ E,
+    ContinuousOn E (OcD R M L) ∧
+      (∀ ω ∈ OcD R M L, ‖E ω‖ ≤ 1 / 2) ∧
+        DifferentiableOn ℂ E (OiC R M L) ∧
+          (∀ ω ∈ OiC R M L,
+              HasDerivAt E (E ω + bfun (aOne M L (ZcR M L R ω)) (aTwo M L (ZcR M L R ω)) (aThree L (ZcR M L R ω)) (E ω))
+                ω) ∧
+            (∀ ω ∈ OcD R M L, ω.im = -(M * π) → (E ω).im = 0) ∧
+              ∀ {ρ : ℝ},
+                0 < ρ →
+                  ρ ≤ coneRadius M L (L * π + 4 * R + 1) →
+                    ((∃ h,
+                        DifferentiableOn ℂ h (ball (↑(-(L / M))) ρ) ∧
+                          ∀ w ∈ ball (↑(-(L / M))) ρ, 0 < w.im → h w = E (omegaML M L w)) ↔
+                      (E (↑(-(L * π + 4 * R)) + ↑(L * π) * Complex.I)).re = 0)
+
+Note: The full type of `step3_closed` is
+  ∀ (M L R : ℝ),
+    0 < M →
+      0 < L →
+        128 ≤ R →
+          R ≤ L →
+            R ≤ M →
+              ∃ E,
+                ContinuousOn E (OcD R M L) ∧
+                  (∀ ω ∈ OcD R M L, ‖E ω‖ ≤ 1 / 2) ∧
+                    DifferentiableOn ℂ E (OiC R M L) ∧
+                      (∀ ω ∈ OiC R M L,
+                          HasDerivAt E
+                            (E ω +
+                              bfun (aOne M L (ZcR M L R ω)) (aTwo M L (ZcR M L R ω)) (aThree L (ZcR M L R ω)) (E ω))
+                            ω) ∧
+                        (∀ ω ∈ OcD R M L, ω.im = -(M * π) → (E ω).im = 0) ∧
+                          ∀ {ρ : ℝ},
+                            0 < ρ →
+                              ρ ≤ coneRadius M L (L * π + 4 * R + 1) →
+                                ((∃ h,
+                                    DifferentiableOn ℂ h (ball (↑(-(L / M))) ρ) ∧
+                                      ∀ w ∈ ball (↑(-(L / M))) ρ, 0 < w.im → h w = E (omegaML M L w)) ↔
+                                  (E (↑(-(L * π + 4 * R)) + ↑(L * π) * Complex.I)).im = 0)
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 128 ≤ R
+hRL : R ≤ L
+hRM : R ≤ M
+⊢ ∃ E,
+    ContinuousOn E (OcD R M L) ∧
+      (∀ ω ∈ OcD R M L, ‖E ω‖ ≤ 1 / 2) ∧
+        DifferentiableOn ℂ E (OiC R M L) ∧
+          (∀ ω ∈ OiC R M L,
+              HasDerivAt E (E ω + bfun (aOne M L (ZcR M L R ω)) (aTwo M L (ZcR M L R ω)) (aThree L (ZcR M L R ω)) (E ω))
+                ω) ∧
+            (∀ ω ∈ OcD R M L, ω.im = -(M * π) → (E ω).im = 0) ∧
+              ∀ {ρ : ℝ},
+                0 < ρ →
+                  ρ ≤ coneRadius M L (L * π + 4 * R + 1) →
+                    ((∃ h,
+                        DifferentiableOn ℂ h (ball (↑(-(L / M))) ρ) ∧
+                          ∀ w ∈ ball (↑(-(L / M))) ρ, 0 < w.im → h w = E (omegaML M L w)) ↔
+                      (E (↑(-(L * π + 4 * R)) + ↑(L * π) * Complex.I)).re = 0)
+review/MustFail_leandiag_3.lean:308:2: error: Tactic `apply` failed: could not unify the conclusion of `step3_difference`
+  Complex.im (?E (↑(-(?L * π + 4 * ?R)) + ↑(?L * π) * Complex.I)) = 0 ↔
+    (?E (↑(-(?L * π + 4 * ?R)) + ↑(?L * π) * Complex.I) -
+          extW (Wup ?R ?L) (⇑?e₁) (↑(-(?L * π + 4 * ?R)) + ↑(?L * π) * Complex.I)).im =
+      0
+with the goal
+  ((E (↑(-(L * π + 4 * R)) + ↑(L * π) * Complex.I)).im = 0 ↔
+      (E (↑(-(L * π + 4 * R)) + ↑(L * π) * Complex.I) -
+            extW (Wup R L) (⇑e₁) (↑(-(L * π + 4 * R)) + ↑(L * π) * Complex.I)).im =
+        0) ∧
+    0 = 1
+
+Note: The full type of `step3_difference` is
+  ∀ (L R : ℝ),
+    128 ≤ R →
+      R ≤ L →
+        ∀ (E : ℂ → ℂ) (e₁ : ↑(Wup R L) →ᵇ ℂ),
+          (∀ (ω : ↑(Wup R L)), (↑ω).im = L * π → (e₁ ω).im = 0) →
+            ((E (↑(-(L * π + 4 * R)) + ↑(L * π) * Complex.I)).im = 0 ↔
+              (E (↑(-(L * π + 4 * R)) + ↑(L * π) * Complex.I) -
+                    extW (Wup R L) (⇑e₁) (↑(-(L * π + 4 * R)) + ↑(L * π) * Complex.I)).im =
+                0)
+
+L R : ℝ
+hR : 128 ≤ R
+hRL : R ≤ L
+E : ℂ → ℂ
+e₁ : ↑(Wup R L) →ᵇ ℂ
+he₁ : ∀ (ω : ↑(Wup R L)), (↑ω).im = L * π → (e₁ ω).im = 0
+⊢ ((E (↑(-(L * π + 4 * R)) + ↑(L * π) * Complex.I)).im = 0 ↔
+      (E (↑(-(L * π + 4 * R)) + ↑(L * π) * Complex.I) -
+            extW (Wup R L) (⇑e₁) (↑(-(L * π + 4 * R)) + ↑(L * π) * Complex.I)).im =
+        0) ∧
+    0 = 1
+review/MustFail_leandiag_3.lean:312:2: error: Tactic `apply` failed: could not unify the conclusion of `Wlo_subset_OcD`
+  ?a ∈ OcD ?R ?M ?L
+with the goal
+  Wlo R M ⊆ OcD R M L ∧ 0 = 1
+
+Note: The full type of `Wlo_subset_OcD` is
+  ∀ (R M L : ℝ), 0 < R → R ≤ M * π → 2 * R ≤ L * π → Wlo R M ⊆ OcD R M L
+
+R M L : ℝ
+hR : 0 < R
+hRM : R ≤ M * π
+hLπ : 2 * R ≤ L * π
+⊢ Wlo R M ⊆ OcD R M L ∧ 0 = 1
+review/MustFail_leandiag_3.lean:317:2: error: Tactic `apply` failed: could not unify the conclusion of `Wlo_interior_subset`
+  ?ω ∈ OiC ?R ?M ?L
+with the goal
+  ω ∈ OiC R M L ∧ 0 = 1
+
+Note: The full type of `Wlo_interior_subset` is
+  ∀ (R M L : ℝ), 0 < R → R ≤ M * π → 0 < L → ∀ {ω : ℂ}, ω ∈ interior (Wlo R M) → ω ∈ OiC R M L
+
+R M L : ℝ
+hR : 0 < R
+hRM : R ≤ M * π
+hL : 0 < L
+ω : ℂ
+hω : ω ∈ interior (Wlo R M)
+⊢ ω ∈ OiC R M L ∧ 0 = 1
+review/MustFail_leandiag_3.lean:327:2: error: Tactic `apply` failed: could not unify the conclusion of `cone_agrees_lower`
+  ∃ e,
+    ‖e‖ ≤ 1 / 2 ∧
+      (∀ (ω : ↑(Wlo ?R ?M)),
+          e ω =
+            Top (Wlo ?R ?M) ⋯ (fun z => aOne ?M ?L (Zlo ?M ?L z)) (fun z => aTwo ?M ?L (Zlo ?M ?L z))
+              (fun z => aThree ?L (Zlo ?M ?L z)) (⇑e) ω) ∧
+        ∀ ω ∈ Wlo ?R ?M, ?E ω = extW (Wlo ?R ?M) (⇑e) ω
+with the goal
+  (∃ e,
+      ‖e‖ ≤ 1 / 2 ∧
+        (∀ (ω : ↑(Wlo R M)),
+            e ω =
+              Top (Wlo R M) ⋯ (fun z => aOne M L (Zlo M L z)) (fun z => aTwo M L (Zlo M L z))
+                (fun z => aThree L (Zlo M L z)) (⇑e) ω) ∧
+          ∀ ω ∈ Wlo R M, E ω = extW (Wlo R M) (⇑e) ω) ∧
+    0 = 1
+
+Note: The full type of `cone_agrees_lower` is
+  ∀ (M L R : ℝ),
+    0 < M →
+      0 < L →
+        128 ≤ R →
+          R ≤ L →
+            R ≤ M →
+              ∀ (E : ℂ → ℂ),
+                ContinuousOn E (OcD R M L) →
+                  (∀ ω ∈ OcD R M L, ‖E ω‖ ≤ 1 / 2) →
+                    (∀ ω ∈ OiC R M L,
+                        HasDerivAt E
+                          (E ω + bfun (aOne M L (ZcR M L R ω)) (aTwo M L (ZcR M L R ω)) (aThree L (ZcR M L R ω)) (E ω))
+                          ω) →
+                      ∃ e,
+                        ‖e‖ ≤ 1 / 2 ∧
+                          (∀ (ω : ↑(Wlo R M)),
+                              e ω =
+                                Top (Wlo R M) ⋯ (fun z => aOne M L (Zlo M L z)) (fun z => aTwo M L (Zlo M L z))
+                                  (fun z => aThree L (Zlo M L z)) (⇑e) ω) ∧
+                            ∀ ω ∈ Wlo R M, E ω = extW (Wlo R M) (⇑e) ω
+
+M L R : ℝ
+hM : 0 < M
+hL : 0 < L
+hR : 128 ≤ R
+hRL : R ≤ L
+hRM : R ≤ M
+E : ℂ → ℂ
+hc : ContinuousOn E (OcD R M L)
+hb : ∀ ω ∈ OcD R M L, ‖E ω‖ ≤ 1 / 2
+hd :
+  ∀ ω ∈ OiC R M L,
+    HasDerivAt E (E ω + bfun (aOne M L (ZcR M L R ω)) (aTwo M L (ZcR M L R ω)) (aThree L (ZcR M L R ω)) (E ω)) ω
+⊢ (∃ e,
+      ‖e‖ ≤ 1 / 2 ∧
+        (∀ (ω : ↑(Wlo R M)),
+            e ω =
+              Top (Wlo R M) ⋯ (fun z => aOne M L (Zlo M L z)) (fun z => aTwo M L (Zlo M L z))
+                (fun z => aThree L (Zlo M L z)) (⇑e) ω) ∧
+          ∀ ω ∈ Wlo R M, E ω = extW (Wlo R M) (⇑e) ω) ∧
+    0 = 1

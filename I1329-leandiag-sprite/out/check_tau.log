@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/sprite/wleandiag/lean/review/check_leandiag.py", line 260, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/wleandiag/lean/review/check_leandiag.py", line 215, in main
+    e, diffs = solve(g)
+               ~~~~~^^^
+  File "/home/sprite/wleandiag/lean/review/check_leandiag.py", line 135, in solve
+    en = grid.apply(e)
+  File "/home/sprite/wleandiag/lean/review/check_leandiag.py", line 109, in apply
+    b = bfun(self.A[0][ii, kk], self.A[1][ii, kk], self.A[2][ii, kk], e[ii, kk])
+             ~~~~~~~~~^^^^^^^^
+IndexError: index 85 is out of bounds for axis 0 with size 85

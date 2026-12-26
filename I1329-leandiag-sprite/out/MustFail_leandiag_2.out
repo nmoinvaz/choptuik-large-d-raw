@@ -1,0 +1,1103 @@
+review/MustFail_leandiag_2.lean:24:2: error: Tactic `apply` failed: could not unify the conclusion of `tauR_continuous`
+  Continuous (tauR ?R)
+with the goal
+  Continuous (tauR R) ∧ 0 = 1
+
+Note: The full type of `tauR_continuous` is
+  ∀ (R : ℝ), Continuous (tauR R)
+
+R : ℝ
+⊢ Continuous (tauR R) ∧ 0 = 1
+review/MustFail_leandiag_2.lean:28:2: error: Tactic `apply` failed: could not unify the conclusion of `tauR_nonneg`
+  0 ≤ tauR ?R ?ω
+with the goal
+  0 ≤ tauR R ω ∧ 0 = 1
+
+Note: The full type of `tauR_nonneg` is
+  ∀ (R : ℝ) (ω : ℂ), 0 ≤ tauR R ω
+
+R : ℝ
+ω : ℂ
+⊢ 0 ≤ tauR R ω ∧ 0 = 1
+review/MustFail_leandiag_2.lean:32:2: error: Tactic `apply` failed: could not unify the conclusion of `pathPt_continuous_ω`
+  Continuous fun ω => pathPt ?R ω ?t
+with the goal
+  (Continuous fun ω => pathPt R ω t) ∧ 0 = 1
+
+Note: The full type of `pathPt_continuous_ω` is
+  ∀ (R t : ℝ), Continuous fun ω => pathPt R ω t
+
+R t : ℝ
+⊢ (Continuous fun ω => pathPt R ω t) ∧ 0 = 1
+review/MustFail_leandiag_2.lean:36:2: error: Tactic `apply` failed: could not unify the conclusion of `pathPt_continuous_t`
+  Continuous fun t => pathPt ?R ?ω t
+with the goal
+  (Continuous fun t => pathPt R ω t) ∧ 0 = 1
+
+Note: The full type of `pathPt_continuous_t` is
+  ∀ (R : ℝ) (ω : ℂ), Continuous fun t => pathPt R ω t
+
+R : ℝ
+ω : ℂ
+⊢ (Continuous fun t => pathPt R ω t) ∧ 0 = 1
+review/MustFail_leandiag_2.lean:40:2: error: Tactic `apply` failed: could not unify the conclusion of `pathPt_zero`
+  pathPt ?R ?ω ?t = ?ω + ↑?t
+with the goal
+  pathPt R ω t = ω + ↑t ∧ 0 = 1
+
+Note: The full type of `pathPt_zero` is
+  ∀ (R : ℝ) (ω : ℂ), tauR R ω = 0 → ∀ (t : ℝ), 0 ≤ t → pathPt R ω t = ω + ↑t
+
+R : ℝ
+ω : ℂ
+h : tauR R ω = 0
+t : ℝ
+ht : 0 ≤ t
+⊢ pathPt R ω t = ω + ↑t ∧ 0 = 1
+review/MustFail_leandiag_2.lean:44:2: error: Tactic `apply` failed: could not unify the conclusion of `pathPt_mem`
+  pathPt ?R ↑?ω ?t ∈ ?W
+with the goal
+  pathPt R (↑ω) t ∈ W ∧ 0 = 1
+
+Note: The full type of `pathPt_mem` is
+  ∀ (R : ℝ) (W : Set ℂ), DiagInv R W → ∀ (ω : ↑W) (t : ℝ), pathPt R (↑ω) t ∈ W
+
+R : ℝ
+W : Set ℂ
+hW : DiagInv R W
+ω : ↑W
+t : ℝ
+⊢ pathPt R (↑ω) t ∈ W ∧ 0 = 1
+review/MustFail_leandiag_2.lean:48:2: error: Tactic `apply` failed: could not unify the conclusion of `pathW_continuous_ω`
+  Continuous fun ω => pathW ?R ?W ?hW ω ?t
+with the goal
+  (Continuous fun ω => pathW R W hW ω t) ∧ 0 = 1
+
+Note: The full type of `pathW_continuous_ω` is
+  ∀ (R : ℝ) (W : Set ℂ) (hW : DiagInv R W) (t : ℝ), Continuous fun ω => pathW R W hW ω t
+
+R : ℝ
+W : Set ℂ
+hW : DiagInv R W
+t : ℝ
+⊢ (Continuous fun ω => pathW R W hW ω t) ∧ 0 = 1
+review/MustFail_leandiag_2.lean:52:2: error: Tactic `apply` failed: could not unify the conclusion of `pathW_continuous_t`
+  Continuous fun t => pathW ?R ?W ?hW ?ω t
+with the goal
+  (Continuous fun t => pathW R W hW ω t) ∧ 0 = 1
+
+Note: The full type of `pathW_continuous_t` is
+  ∀ (R : ℝ) (W : Set ℂ) (hW : DiagInv R W) (ω : ↑W), Continuous fun t => pathW R W hW ω t
+
+R : ℝ
+W : Set ℂ
+hW : DiagInv R W
+ω : ↑W
+⊢ (Continuous fun t => pathW R W hW ω t) ∧ 0 = 1
+review/MustFail_leandiag_2.lean:56:2: error: Tactic `apply` failed: could not unify the conclusion of `gph_norm`
+  ‖gph ?τ ?t‖ ≤ √2
+with the goal
+  ‖gph τ t‖ ≤ √2 ∧ 0 = 1
+
+Note: The full type of `gph_norm` is
+  ∀ (τ t : ℝ), ‖gph τ t‖ ≤ √2
+
+τ t : ℝ
+⊢ ‖gph τ t‖ ≤ √2 ∧ 0 = 1
+review/MustFail_leandiag_2.lean:60:2: error: Tactic `apply` failed: could not unify the conclusion of `gph_measurable`
+  MeasurableSet ((fun t => gph ?τ t) ⁻¹' ?t)
+with the goal
+  (Measurable fun t => gph τ t) ∧ 0 = 1
+
+Note: The full type of `gph_measurable` is
+  ∀ (τ : ℝ), Measurable fun t => gph τ t
+
+τ : ℝ
+⊢ (Measurable fun t => gph τ t) ∧ 0 = 1
+review/MustFail_leandiag_2.lean:65:2: error: Tactic `apply` failed: could not unify the conclusion of `@gph_continuousAt`
+  ?U ∈ map (fun x => gph (?τ x) ?t) (𝓝 ?x₀)
+with the goal
+  ContinuousAt (fun x => gph (τ x) t) x₀ ∧ 0 = 1
+
+Note: The full type of `@gph_continuousAt` is
+  ∀ {X : Type ?u.23} [inst : TopologicalSpace X] (τ : X → ℝ) (x₀ : X),
+    ContinuousAt τ x₀ → ∀ (t : ℝ), t ≠ τ x₀ → ContinuousAt (fun x => gph (τ x) t) x₀
+
+X : Type u_1
+inst✝ : TopologicalSpace X
+τ : X → ℝ
+x₀ : X
+hτ : ContinuousAt τ x₀
+t : ℝ
+ht : t ≠ τ x₀
+⊢ ContinuousAt (fun x => gph (τ x) t) x₀ ∧ 0 = 1
+review/MustFail_leandiag_2.lean:73:2: error: Tactic `apply` failed: could not unify the conclusion of `TopD_integrand_measurable`
+  AEStronglyMeasurable
+    (fun t =>
+      ↑(rexp (-t)) *
+        (bfun (?a1 (pathPt ?R (↑?ω) t)) (?a2 (pathPt ?R (↑?ω) t)) (?a3 (pathPt ?R (↑?ω) t))
+            (?u (pathW ?R ?W ?hW ?ω t)) *
+          gph (tauR ?R ↑?ω) t))
+    volume
+with the goal
+  AEStronglyMeasurable
+      (fun t =>
+        ↑(rexp (-t)) *
+          (bfun (a1 (pathPt R (↑ω) t)) (a2 (pathPt R (↑ω) t)) (a3 (pathPt R (↑ω) t)) (u (pathW R W hW ω t)) *
+            gph (tauR R ↑ω) t))
+      volume ∧
+    0 = 1
+
+Note: The full type of `TopD_integrand_measurable` is
+  ∀ (R : ℝ) (W : Set ℂ) (hW : DiagInv R W) (a1 a2 a3 : ℂ → ℂ) (u : ↑W → ℂ),
+    ContinuousOn a1 W →
+      ContinuousOn a2 W →
+        ContinuousOn a3 W →
+          Continuous u →
+            (∀ ω ∈ W, ‖a1 ω‖ ≤ 1 / 32) →
+              (∀ ω ∈ W, ‖a3 ω‖ ≤ 1 / 32) →
+                (∀ (x : ↑W), ‖u x‖ ≤ 1 / 2) →
+                  ∀ (ω : ↑W),
+                    AEStronglyMeasurable
+                      (fun t =>
+                        ↑(rexp (-t)) *
+                          (bfun (a1 (pathPt R (↑ω) t)) (a2 (pathPt R (↑ω) t)) (a3 (pathPt R (↑ω) t))
+                              (u (pathW R W hW ω t)) *
+                            gph (tauR R ↑ω) t))
+                      volume
+
+R : ℝ
+W : Set ℂ
+hW : DiagInv R W
+a1 a2 a3 : ℂ → ℂ
+u : ↑W → ℂ
+h1 : ContinuousOn a1 W
+h2 : ContinuousOn a2 W
+h3 : ContinuousOn a3 W
+hu : Continuous u
+hb1 : ∀ ω ∈ W, ‖a1 ω‖ ≤ 1 / 32
+hb3 : ∀ ω ∈ W, ‖a3 ω‖ ≤ 1 / 32
+hbu : ∀ (x : ↑W), ‖u x‖ ≤ 1 / 2
+ω : ↑W
+⊢ AEStronglyMeasurable
+      (fun t =>
+        ↑(rexp (-t)) *
+          (bfun (a1 (pathPt R (↑ω) t)) (a2 (pathPt R (↑ω) t)) (a3 (pathPt R (↑ω) t)) (u (pathW R W hW ω t)) *
+            gph (tauR R ↑ω) t))
+      volume ∧
+    0 = 1
+review/MustFail_leandiag_2.lean:82:2: error: Tactic `apply` failed: could not unify the conclusion of `TopD_integrable`
+  IntegrableOn
+    (fun t =>
+      ↑(rexp (-t)) *
+        (bfun (?a1 (pathPt ?R (↑?ω) t)) (?a2 (pathPt ?R (↑?ω) t)) (?a3 (pathPt ?R (↑?ω) t))
+            (?u (pathW ?R ?W ?hW ?ω t)) *
+          gph (tauR ?R ↑?ω) t))
+    (Ioi 0) volume
+with the goal
+  IntegrableOn
+      (fun t =>
+        ↑(rexp (-t)) *
+          (bfun (a1 (pathPt R (↑ω) t)) (a2 (pathPt R (↑ω) t)) (a3 (pathPt R (↑ω) t)) (u (pathW R W hW ω t)) *
+            gph (tauR R ↑ω) t))
+      (Ioi 0) volume ∧
+    0 = 1
+
+Note: The full type of `TopD_integrable` is
+  ∀ (R : ℝ) (W : Set ℂ) (hW : DiagInv R W) (a1 a2 a3 : ℂ → ℂ) (u : ↑W → ℂ),
+    ContinuousOn a1 W →
+      ContinuousOn a2 W →
+        ContinuousOn a3 W →
+          Continuous u →
+            (∀ ω ∈ W, ‖a1 ω‖ ≤ 1 / 32) →
+              (∀ ω ∈ W, ‖a2 ω‖ ≤ 1 / 32) →
+                (∀ ω ∈ W, ‖a3 ω‖ ≤ 1 / 32) →
+                  (∀ (x : ↑W), ‖u x‖ ≤ 1 / 2) →
+                    ∀ (ω : ↑W),
+                      IntegrableOn
+                        (fun t =>
+                          ↑(rexp (-t)) *
+                            (bfun (a1 (pathPt R (↑ω) t)) (a2 (pathPt R (↑ω) t)) (a3 (pathPt R (↑ω) t))
+                                (u (pathW R W hW ω t)) *
+                              gph (tauR R ↑ω) t))
+                        (Ioi 0) volume
+
+R : ℝ
+W : Set ℂ
+hW : DiagInv R W
+a1 a2 a3 : ℂ → ℂ
+u : ↑W → ℂ
+h1 : ContinuousOn a1 W
+h2 : ContinuousOn a2 W
+h3 : ContinuousOn a3 W
+hu : Continuous u
+hb1 : ∀ ω ∈ W, ‖a1 ω‖ ≤ 1 / 32
+hb2 : ∀ ω ∈ W, ‖a2 ω‖ ≤ 1 / 32
+hb3 : ∀ ω ∈ W, ‖a3 ω‖ ≤ 1 / 32
+hbu : ∀ (x : ↑W), ‖u x‖ ≤ 1 / 2
+ω : ↑W
+⊢ IntegrableOn
+      (fun t =>
+        ↑(rexp (-t)) *
+          (bfun (a1 (pathPt R (↑ω) t)) (a2 (pathPt R (↑ω) t)) (a3 (pathPt R (↑ω) t)) (u (pathW R W hW ω t)) *
+            gph (tauR R ↑ω) t))
+      (Ioi 0) volume ∧
+    0 = 1
+review/MustFail_leandiag_2.lean:88:2: error: Tactic `apply` failed: could not unify the conclusion of `TopD_bound`
+  ‖TopD ?R ?W ?hW ?a1 ?a2 ?a3 ?u ?ω‖ ≤ 17 / 64 * √2
+with the goal
+  ‖TopD R W hW a1 a2 a3 u ω‖ ≤ 16 / 64 * √2
+
+Note: The full type of `TopD_bound` is
+  ∀ (R : ℝ) (W : Set ℂ) (hW : DiagInv R W) (a1 a2 a3 : ℂ → ℂ) (u : ↑W → ℂ),
+    (∀ ω ∈ W, ‖a1 ω‖ ≤ 1 / 32) →
+      (∀ ω ∈ W, ‖a2 ω‖ ≤ 1 / 32) →
+        (∀ ω ∈ W, ‖a3 ω‖ ≤ 1 / 32) → (∀ (x : ↑W), ‖u x‖ ≤ 1 / 2) → ∀ (ω : ↑W), ‖TopD R W hW a1 a2 a3 u ω‖ ≤ 17 / 64 * √2
+
+R : ℝ
+W : Set ℂ
+hW : DiagInv R W
+a1 a2 a3 : ℂ → ℂ
+u : ↑W → ℂ
+hb1 : ∀ ω ∈ W, ‖a1 ω‖ ≤ 1 / 32
+hb2 : ∀ ω ∈ W, ‖a2 ω‖ ≤ 1 / 32
+hb3 : ∀ ω ∈ W, ‖a3 ω‖ ≤ 1 / 32
+hbu : ∀ (x : ↑W), ‖u x‖ ≤ 1 / 2
+ω : ↑W
+⊢ ‖TopD R W hW a1 a2 a3 u ω‖ ≤ 16 / 64 * √2
+review/MustFail_leandiag_2.lean:96:2: error: Tactic `apply` failed: could not unify the conclusion of `TopD_lip`
+  ‖TopD ?R ?W ?hW ?a1 ?a2 ?a3 ?u ?ω - TopD ?R ?W ?hW ?a1 ?a2 ?a3 ?v ?ω‖ ≤ 15 / 64 * √2 * ?ε
+with the goal
+  ‖TopD R W hW a1 a2 a3 u ω - TopD R W hW a1 a2 a3 v ω‖ ≤ 14 / 64 * √2 * ε
+
+Note: The full type of `TopD_lip` is
+  ∀ (R : ℝ) (W : Set ℂ) (hW : DiagInv R W) (a1 a2 a3 : ℂ → ℂ) (u v : ↑W → ℂ),
+    ContinuousOn a1 W →
+      ContinuousOn a2 W →
+        ContinuousOn a3 W →
+          Continuous u →
+            Continuous v →
+              (∀ ω ∈ W, ‖a1 ω‖ ≤ 1 / 32) →
+                (∀ ω ∈ W, ‖a2 ω‖ ≤ 1 / 32) →
+                  (∀ ω ∈ W, ‖a3 ω‖ ≤ 1 / 32) →
+                    (∀ (x : ↑W), ‖u x‖ ≤ 1 / 2) →
+                      (∀ (x : ↑W), ‖v x‖ ≤ 1 / 2) →
+                        ∀ (ε : ℝ),
+                          0 ≤ ε →
+                            (∀ (x : ↑W), ‖u x - v x‖ ≤ ε) →
+                              ∀ (ω : ↑W), ‖TopD R W hW a1 a2 a3 u ω - TopD R W hW a1 a2 a3 v ω‖ ≤ 15 / 64 * √2 * ε
+
+R : ℝ
+W : Set ℂ
+hW : DiagInv R W
+a1 a2 a3 : ℂ → ℂ
+u v : ↑W → ℂ
+h1 : ContinuousOn a1 W
+h2 : ContinuousOn a2 W
+h3 : ContinuousOn a3 W
+hu : Continuous u
+hv : Continuous v
+hb1 : ∀ ω ∈ W, ‖a1 ω‖ ≤ 1 / 32
+hb2 : ∀ ω ∈ W, ‖a2 ω‖ ≤ 1 / 32
+hb3 : ∀ ω ∈ W, ‖a3 ω‖ ≤ 1 / 32
+hbu : ∀ (x : ↑W), ‖u x‖ ≤ 1 / 2
+hbv : ∀ (x : ↑W), ‖v x‖ ≤ 1 / 2
+ε : ℝ
+hε : 0 ≤ ε
+huv : ∀ (x : ↑W), ‖u x - v x‖ ≤ ε
+ω : ↑W
+⊢ ‖TopD R W hW a1 a2 a3 u ω - TopD R W hW a1 a2 a3 v ω‖ ≤ 14 / 64 * √2 * ε
+review/MustFail_leandiag_2.lean:103:2: error: Tactic `apply` failed: could not unify the conclusion of `TopD_continuous`
+  Continuous (TopD ?R ?W ?hW ?a1 ?a2 ?a3 ?u)
+with the goal
+  Continuous (TopD R W hW a1 a2 a3 u) ∧ 0 = 1
+
+Note: The full type of `TopD_continuous` is
+  ∀ (R : ℝ) (W : Set ℂ) (hW : DiagInv R W) (a1 a2 a3 : ℂ → ℂ) (u : ↑W → ℂ),
+    ContinuousOn a1 W →
+      ContinuousOn a2 W →
+        ContinuousOn a3 W →
+          Continuous u →
+            (∀ ω ∈ W, ‖a1 ω‖ ≤ 1 / 32) →
+              (∀ ω ∈ W, ‖a2 ω‖ ≤ 1 / 32) →
+                (∀ ω ∈ W, ‖a3 ω‖ ≤ 1 / 32) → (∀ (x : ↑W), ‖u x‖ ≤ 1 / 2) → Continuous (TopD R W hW a1 a2 a3 u)
+
+R : ℝ
+W : Set ℂ
+hW : DiagInv R W
+a1 a2 a3 : ℂ → ℂ
+u : ↑W → ℂ
+h1 : ContinuousOn a1 W
+h2 : ContinuousOn a2 W
+h3 : ContinuousOn a3 W
+hu : Continuous u
+hb1 : ∀ ω ∈ W, ‖a1 ω‖ ≤ 1 / 32
+hb2 : ∀ ω ∈ W, ‖a2 ω‖ ≤ 1 / 32
+hb3 : ∀ ω ∈ W, ‖a3 ω‖ ≤ 1 / 32
+hbu : ∀ (x : ↑W), ‖u x‖ ≤ 1 / 2
+⊢ Continuous (TopD R W hW a1 a2 a3 u) ∧ 0 = 1
+review/MustFail_leandiag_2.lean:112:2: error: Tactic `apply` failed: could not unify the conclusion of `diag_fixed`
+  ∃ e,
+    ‖e‖ ≤ 1 / 2 ∧
+      (∀ (ω : ↑?W), e ω = TopD ?R ?W ?hW ?a1 ?a2 ?a3 (⇑e) ω) ∧
+        (∀ (e' : ↑?W →ᵇ ℂ), ‖e'‖ ≤ 1 / 2 → (∀ (ω : ↑?W), e' ω = TopD ?R ?W ?hW ?a1 ?a2 ?a3 (⇑e') ω) → e' = e) ∧
+          ∃ s,
+            s 0 = 0 ∧
+              (∀ (k : ℕ), ‖s k‖ ≤ 1 / 2) ∧
+                (∀ (k : ℕ) (ω : ↑?W), (s (k + 1)) ω = TopD ?R ?W ?hW ?a1 ?a2 ?a3 (⇑(s k)) ω) ∧ Tendsto s atTop (𝓝 e)
+with the goal
+  ∃ e,
+    ‖e‖ ≤ 1 / 4 ∧
+      (∀ (ω : ↑W), e ω = TopD R W hW a1 a2 a3 (⇑e) ω) ∧
+        (∀ (e' : ↑W →ᵇ ℂ), ‖e'‖ ≤ 1 / 2 → (∀ (ω : ↑W), e' ω = TopD R W hW a1 a2 a3 (⇑e') ω) → e' = e) ∧
+          ∃ s,
+            s 0 = 0 ∧
+              (∀ (k : ℕ), ‖s k‖ ≤ 1 / 2) ∧
+                (∀ (k : ℕ) (ω : ↑W), (s (k + 1)) ω = TopD R W hW a1 a2 a3 (⇑(s k)) ω) ∧ Tendsto s atTop (𝓝 e)
+
+Note: The full type of `diag_fixed` is
+  ∀ (R : ℝ) (W : Set ℂ) (hW : DiagInv R W) (a1 a2 a3 : ℂ → ℂ),
+    ContinuousOn a1 W →
+      ContinuousOn a2 W →
+        ContinuousOn a3 W →
+          (∀ ω ∈ W, ‖a1 ω‖ ≤ 1 / 32) →
+            (∀ ω ∈ W, ‖a2 ω‖ ≤ 1 / 32) →
+              (∀ ω ∈ W, ‖a3 ω‖ ≤ 1 / 32) →
+                ∃ e,
+                  ‖e‖ ≤ 1 / 2 ∧
+                    (∀ (ω : ↑W), e ω = TopD R W hW a1 a2 a3 (⇑e) ω) ∧
+                      (∀ (e' : ↑W →ᵇ ℂ), ‖e'‖ ≤ 1 / 2 → (∀ (ω : ↑W), e' ω = TopD R W hW a1 a2 a3 (⇑e') ω) → e' = e) ∧
+                        ∃ s,
+                          s 0 = 0 ∧
+                            (∀ (k : ℕ), ‖s k‖ ≤ 1 / 2) ∧
+                              (∀ (k : ℕ) (ω : ↑W), (s (k + 1)) ω = TopD R W hW a1 a2 a3 (⇑(s k)) ω) ∧
+                                Tendsto s atTop (𝓝 e)
+
+R : ℝ
+W : Set ℂ
+hW : DiagInv R W
+a1 a2 a3 : ℂ → ℂ
+h1 : ContinuousOn a1 W
+h2 : ContinuousOn a2 W
+h3 : ContinuousOn a3 W
+hb1 : ∀ ω ∈ W, ‖a1 ω‖ ≤ 1 / 32
+hb2 : ∀ ω ∈ W, ‖a2 ω‖ ≤ 1 / 32
+hb3 : ∀ ω ∈ W, ‖a3 ω‖ ≤ 1 / 32
+⊢ ∃ e,
+    ‖e‖ ≤ 1 / 4 ∧
+      (∀ (ω : ↑W), e ω = TopD R W hW a1 a2 a3 (⇑e) ω) ∧
+        (∀ (e' : ↑W →ᵇ ℂ), ‖e'‖ ≤ 1 / 2 → (∀ (ω : ↑W), e' ω = TopD R W hW a1 a2 a3 (⇑e') ω) → e' = e) ∧
+          ∃ s,
+            s 0 = 0 ∧
+              (∀ (k : ℕ), ‖s k‖ ≤ 1 / 2) ∧
+                (∀ (k : ℕ) (ω : ↑W), (s (k + 1)) ω = TopD R W hW a1 a2 a3 (⇑(s k)) ω) ∧ Tendsto s atTop (𝓝 e)
+review/MustFail_leandiag_2.lean:121:2: error: Tactic `apply` failed: could not unify the conclusion of `diag_real`
+  ∀ (ω : ↑?W), (↑ω).im = ?c → (?e ω).im = 0
+with the goal
+  ∀ (ω : ↑W), (↑ω).im = c → (e ω).re = 0
+
+Note: The full type of `diag_real` is
+  ∀ (R : ℝ) (W : Set ℂ) (hW : DiagInv R W) (a1 a2 a3 : ℂ → ℂ),
+    ContinuousOn a1 W →
+      ContinuousOn a2 W →
+        ContinuousOn a3 W →
+          (∀ ω ∈ W, ‖a1 ω‖ ≤ 1 / 32) →
+            (∀ ω ∈ W, ‖a2 ω‖ ≤ 1 / 32) →
+              (∀ ω ∈ W, ‖a3 ω‖ ≤ 1 / 32) →
+                ∀ (c : ℝ),
+                  (∀ ω ∈ W, ω.im = c → tauR R ω = 0) →
+                    (∀ ω ∈ W, ω.im = c → (a1 ω).im = 0) →
+                      (∀ ω ∈ W, ω.im = c → (a2 ω).im = 0) →
+                        (∀ ω ∈ W, ω.im = c → (a3 ω).im = 0) →
+                          ∀ (e : ↑W →ᵇ ℂ),
+                            ‖e‖ ≤ 1 / 2 →
+                              (∀ (ω : ↑W), e ω = TopD R W hW a1 a2 a3 (⇑e) ω) → ∀ (ω : ↑W), (↑ω).im = c → (e ω).im = 0
+
+R : ℝ
+W : Set ℂ
+hW : DiagInv R W
+a1 a2 a3 : ℂ → ℂ
+h1 : ContinuousOn a1 W
+h2 : ContinuousOn a2 W
+h3 : ContinuousOn a3 W
+hb1 : ∀ ω ∈ W, ‖a1 ω‖ ≤ 1 / 32
+hb2 : ∀ ω ∈ W, ‖a2 ω‖ ≤ 1 / 32
+hb3 : ∀ ω ∈ W, ‖a3 ω‖ ≤ 1 / 32
+c : ℝ
+hτ : ∀ ω ∈ W, ω.im = c → tauR R ω = 0
+hr1 : ∀ ω ∈ W, ω.im = c → (a1 ω).im = 0
+hr2 : ∀ ω ∈ W, ω.im = c → (a2 ω).im = 0
+hr3 : ∀ ω ∈ W, ω.im = c → (a3 ω).im = 0
+e : ↑W →ᵇ ℂ
+hn : ‖e‖ ≤ 1 / 2
+hfix : ∀ (ω : ↑W), e ω = TopD R W hW a1 a2 a3 (⇑e) ω
+⊢ ∀ (ω : ↑W), (↑ω).im = c → (e ω).re = 0
+review/MustFail_leandiag_2.lean:125:2: error: Tactic `apply` failed: could not unify the conclusion of `OiD_isOpen`
+  OiD ?R ?m ?l ∈
+    (fun x =>
+        comap (Prod.mk x)
+          {
+              uniformity :=
+                ⨅ r,
+                  ⨅ (_ : r > 0),
+                    𝓟
+                      {x |
+                        (fun x y =>
+                              { toFun := Norm.norm, map_zero' := Complex.norm_map_zero',
+                                    add_le' := Complex.norm_add_le', neg' := Complex.norm_neg',
+                                    eq_zero_of_map_eq_zero' :=
+                                      Complex.instNormedAddCommGroup._proof_1 }.toAddGroupSeminorm
+                                (-x + y))
+                            x.1 x.2 <
+                          r},
+              refl := ⋯, symm := ⋯, comp := ⋯ }.uniformity)
+      ?a
+with the goal
+  IsOpen (OiD R m l) ∧ 0 = 1
+
+Note: The full type of `OiD_isOpen` is
+  ∀ (R m l : ℝ), IsOpen (OiD R m l)
+
+R m l : ℝ
+⊢ IsOpen (OiD R m l) ∧ 0 = 1
+review/MustFail_leandiag_2.lean:129:2: error: Tactic `apply` failed: could not unify the conclusion of `UhorD_isOpen`
+  UhorD ?R ?l ∈
+    (fun x =>
+        comap (Prod.mk x)
+          {
+              uniformity :=
+                ⨅ r,
+                  ⨅ (_ : r > 0),
+                    𝓟
+                      {x |
+                        (fun x y =>
+                              { toFun := Norm.norm, map_zero' := Complex.norm_map_zero',
+                                    add_le' := Complex.norm_add_le', neg' := Complex.norm_neg',
+                                    eq_zero_of_map_eq_zero' :=
+                                      Complex.instNormedAddCommGroup._proof_1 }.toAddGroupSeminorm
+                                (-x + y))
+                            x.1 x.2 <
+                          r},
+              refl := ⋯, symm := ⋯, comp := ⋯ }.uniformity)
+      ?a
+with the goal
+  IsOpen (UhorD R l) ∧ 0 = 1
+
+Note: The full type of `UhorD_isOpen` is
+  ∀ (R l : ℝ), IsOpen (UhorD R l)
+
+R l : ℝ
+⊢ IsOpen (UhorD R l) ∧ 0 = 1
+review/MustFail_leandiag_2.lean:133:2: error: Tactic `apply` failed: could not unify the conclusion of `OcdD_isOpen`
+  OcdD ?R ?m ∈
+    (fun x =>
+        comap (Prod.mk x)
+          {
+              uniformity :=
+                ⨅ r,
+                  ⨅ (_ : r > 0),
+                    𝓟
+                      {x |
+                        (fun x y =>
+                              { toFun := Norm.norm, map_zero' := Complex.norm_map_zero',
+                                    add_le' := Complex.norm_add_le', neg' := Complex.norm_neg',
+                                    eq_zero_of_map_eq_zero' :=
+                                      Complex.instNormedAddCommGroup._proof_1 }.toAddGroupSeminorm
+                                (-x + y))
+                            x.1 x.2 <
+                          r},
+              refl := ⋯, symm := ⋯, comp := ⋯ }.uniformity)
+      ?a
+with the goal
+  IsOpen (OcdD R m) ∧ 0 = 1
+
+Note: The full type of `OcdD_isOpen` is
+  ∀ (R m : ℝ), IsOpen (OcdD R m)
+
+R m : ℝ
+⊢ IsOpen (OcdD R m) ∧ 0 = 1
+review/MustFail_leandiag_2.lean:137:2: error: Tactic `apply` failed: could not unify the conclusion of `OiD_subset`
+  ?a ∈ OmD ?R ?m ?l
+with the goal
+  OiD R m l ⊆ OmD R m l ∧ 0 = 1
+
+Note: The full type of `OiD_subset` is
+  ∀ (R m l : ℝ), OiD R m l ⊆ OmD R m l
+
+R m l : ℝ
+⊢ OiD R m l ⊆ OmD R m l ∧ 0 = 1
+review/MustFail_leandiag_2.lean:141:2: error: Tactic `apply` failed: could not unify the conclusion of `UhorD_subset`
+  ?a ∈ OiD ?R ?m ?l
+with the goal
+  UhorD R l ⊆ OiD R m l ∧ 0 = 1
+
+Note: The full type of `UhorD_subset` is
+  ∀ (R m l : ℝ), 0 ≤ m → UhorD R l ⊆ OiD R m l
+
+R m l : ℝ
+hm : 0 ≤ m
+⊢ UhorD R l ⊆ OiD R m l ∧ 0 = 1
+review/MustFail_leandiag_2.lean:145:2: error: Tactic `apply` failed: could not unify the conclusion of `OcdD_subset`
+  ?a ∈ OiD ?R ?m ?l
+with the goal
+  OcdD R m ⊆ OiD R m l ∧ 0 = 1
+
+Note: The full type of `OcdD_subset` is
+  ∀ (R m l : ℝ), R ≤ l → OcdD R m ⊆ OiD R m l
+
+R m l : ℝ
+hRl : R ≤ l
+⊢ OcdD R m ⊆ OiD R m l ∧ 0 = 1
+review/MustFail_leandiag_2.lean:149:2: error: Tactic `apply` failed: could not unify the conclusion of `OiD_cases`
+  ?ω ∈ UhorD ?R ?l ∨ ?ω ∈ OcdD ?R ?m ∨ Complex.im ?ω = ?R ∧ Complex.re ?ω - Complex.im ?ω < -2 * ?R
+with the goal
+  (ω ∈ UhorD R l ∨ ω ∈ OcdD R m ∨ ω.im = R ∧ ω.re - ω.im < -2 * R) ∧ 0 = 1
+
+Note: The full type of `OiD_cases` is
+  ∀ (R m l : ℝ),
+    0 < R → R < l → ∀ {ω : ℂ}, ω ∈ OiD R m l → ω ∈ UhorD R l ∨ ω ∈ OcdD R m ∨ ω.im = R ∧ ω.re - ω.im < -2 * R
+
+R m l : ℝ
+hR : 0 < R
+_hRl : R < l
+ω : ℂ
+hω : ω ∈ OiD R m l
+⊢ (ω ∈ UhorD R l ∨ ω ∈ OcdD R m ∨ ω.im = R ∧ ω.re - ω.im < -2 * R) ∧ 0 = 1
+review/MustFail_leandiag_2.lean:154:2: error: Tactic `apply` failed: could not unify the conclusion of `tauR_cases`
+  tauR ?R ?ω = 0 ∧ (?R ≤ Complex.im ?ω ∨ 0 ≤ Complex.im ?ω ∧ ?R ≤ Complex.re ?ω) ∨
+    Complex.im ?ω < ?R ∧ Complex.re ?ω - Complex.im ?ω ≤ -2 * ?R ∧ tauR ?R ?ω = ?R - Complex.im ?ω
+with the goal
+  (tauR R ω = 0 ∧ (R ≤ ω.im ∨ 0 ≤ ω.im ∧ R ≤ ω.re) ∨ ω.im < R ∧ ω.re - ω.im ≤ -2 * R ∧ tauR R ω = R - ω.im) ∧ 0 = 1
+
+Note: The full type of `tauR_cases` is
+  ∀ (R : ℝ),
+    0 < R →
+      ∀ (m l : ℝ) {ω : ℂ},
+        ω ∈ OmD R m l →
+          tauR R ω = 0 ∧ (R ≤ ω.im ∨ 0 ≤ ω.im ∧ R ≤ ω.re) ∨ ω.im < R ∧ ω.re - ω.im ≤ -2 * R ∧ tauR R ω = R - ω.im
+
+R : ℝ
+hR : 0 < R
+m l : ℝ
+ω : ℂ
+hω : ω ∈ OmD R m l
+⊢ (tauR R ω = 0 ∧ (R ≤ ω.im ∨ 0 ≤ ω.im ∧ R ≤ ω.re) ∨ ω.im < R ∧ ω.re - ω.im ≤ -2 * R ∧ tauR R ω = R - ω.im) ∧ 0 = 1
+review/MustFail_leandiag_2.lean:158:24: error: Tactic `assumption` failed
+
+case hRl
+R m l : ℝ
+hR : 0 < R
+hRl : R ≤ l + 1
+hm : 0 ≤ m
+⊢ R ≤ l
+review/MustFail_leandiag_2.lean:162:2: error: Tactic `apply` failed: could not unify the conclusion of `integral_Ioi_shift`
+  ∫ (x : ℝ) in Ioi ?a, ?f (x + ?d) = ∫ (x : ℝ) in Ioi (?a + ?d), ?f x
+with the goal
+  ∫ (x : ℝ) in Ioi a, f (x + d) = ∫ (x : ℝ) in Ioi (a + d), f x ∧ 0 = 1
+
+Note: The full type of `integral_Ioi_shift` is
+  ∀ (f : ℝ → ℂ) (a d : ℝ), ∫ (x : ℝ) in Ioi a, f (x + d) = ∫ (x : ℝ) in Ioi (a + d), f x
+
+f : ℝ → ℂ
+a d : ℝ
+⊢ ∫ (x : ℝ) in Ioi a, f (x + d) = ∫ (x : ℝ) in Ioi (a + d), f x ∧ 0 = 1
+review/MustFail_leandiag_2.lean:168:2: error: Tactic `apply` failed: could not unify the conclusion of `TopD_eq_horizontal`
+  TopD ?R ?W ?hW ?a1 ?a2 ?a3 ?u ⟨?ω, ?hω⟩ =
+    -∫ (t : ℝ) in Ioi 0, ↑(rexp (-t)) * bfun (?a1 (?ω + ↑t)) (?a2 (?ω + ↑t)) (?a3 (?ω + ↑t)) (extW ?W ?u (?ω + ↑t))
+with the goal
+  TopD R W hW a1 a2 a3 u ⟨ω, hω⟩ =
+      -∫ (t : ℝ) in Ioi 0, ↑(rexp (-t)) * bfun (a1 (ω + ↑t)) (a2 (ω + ↑t)) (a3 (ω + ↑t)) (extW W u (ω + ↑t)) ∧
+    0 = 1
+
+Note: The full type of `TopD_eq_horizontal` is
+  ∀ (R : ℝ) (W : Set ℂ) (hW : DiagInv R W) (a1 a2 a3 : ℂ → ℂ) (u : ↑W → ℂ) (ω : ℂ) (hω : ω ∈ W),
+    tauR R ω = 0 →
+      TopD R W hW a1 a2 a3 u ⟨ω, hω⟩ =
+        -∫ (t : ℝ) in Ioi 0, ↑(rexp (-t)) * bfun (a1 (ω + ↑t)) (a2 (ω + ↑t)) (a3 (ω + ↑t)) (extW W u (ω + ↑t))
+
+R : ℝ
+W : Set ℂ
+hW : DiagInv R W
+a1 a2 a3 : ℂ → ℂ
+u : ↑W → ℂ
+ω : ℂ
+hω : ω ∈ W
+hτ : tauR R ω = 0
+⊢ TopD R W hW a1 a2 a3 u ⟨ω, hω⟩ =
+      -∫ (t : ℝ) in Ioi 0, ↑(rexp (-t)) * bfun (a1 (ω + ↑t)) (a2 (ω + ↑t)) (a3 (ω + ↑t)) (extW W u (ω + ↑t)) ∧
+    0 = 1
+review/MustFail_leandiag_2.lean:172:2: error: Tactic `apply` failed: could not unify the conclusion of `exp_neg_cdir`
+  Complex.exp (-(↑?t * cdir)) = ↑(rexp (-?t)) * Complex.exp (↑(-?t) * Complex.I)
+with the goal
+  Complex.exp (-(↑t * cdir)) = ↑(rexp (-t)) * Complex.exp (↑(-t) * Complex.I) ∧ 0 = 1
+
+Note: The full type of `exp_neg_cdir` is
+  ∀ (t : ℝ), Complex.exp (-(↑t * cdir)) = ↑(rexp (-t)) * Complex.exp (↑(-t) * Complex.I)
+
+t : ℝ
+⊢ Complex.exp (-(↑t * cdir)) = ↑(rexp (-t)) * Complex.exp (↑(-t) * Complex.I) ∧ 0 = 1
+review/MustFail_leandiag_2.lean:180:2: error: Tactic `apply` failed: could not unify the conclusion of `TopD_eq_Hd`
+  TopD ?R ?W ?hW ?a1 ?a2 ?a3 ?u ⟨?ω, ?hω⟩ =
+    -(Complex.exp ?ω * Hd (fun z => Complex.exp (-z) * bfun (?a1 z) (?a2 z) (?a3 z) (extW ?W ?u z)) ?R ?ω)
+with the goal
+  TopD R W hW a1 a2 a3 u ⟨ω, hω⟩ =
+      -(Complex.exp ω * Hd (fun z => Complex.exp (-z) * bfun (a1 z) (a2 z) (a3 z) (extW W u z)) R ω) ∧
+    0 = 1
+
+Note: The full type of `TopD_eq_Hd` is
+  ∀ (R : ℝ) (W : Set ℂ) (hW : DiagInv R W) (a1 a2 a3 : ℂ → ℂ) (u : ↑W → ℂ),
+    ContinuousOn a1 W →
+      ContinuousOn a2 W →
+        ContinuousOn a3 W →
+          Continuous u →
+            (∀ ω ∈ W, ‖a1 ω‖ ≤ 1 / 32) →
+              (∀ ω ∈ W, ‖a2 ω‖ ≤ 1 / 32) →
+                (∀ ω ∈ W, ‖a3 ω‖ ≤ 1 / 32) →
+                  (∀ (x : ↑W), ‖u x‖ ≤ 1 / 2) →
+                    ∀ (ω : ℂ) (hω : ω ∈ W),
+                      ω.im ≤ R →
+                        tauR R ω = R - ω.im →
+                          TopD R W hW a1 a2 a3 u ⟨ω, hω⟩ =
+                            -(Complex.exp ω *
+                                Hd (fun z => Complex.exp (-z) * bfun (a1 z) (a2 z) (a3 z) (extW W u z)) R ω)
+
+R : ℝ
+W : Set ℂ
+hW : DiagInv R W
+a1 a2 a3 : ℂ → ℂ
+u : ↑W → ℂ
+h1 : ContinuousOn a1 W
+h2 : ContinuousOn a2 W
+h3 : ContinuousOn a3 W
+hu : Continuous u
+hb1 : ∀ ω ∈ W, ‖a1 ω‖ ≤ 1 / 32
+hb2 : ∀ ω ∈ W, ‖a2 ω‖ ≤ 1 / 32
+hb3 : ∀ ω ∈ W, ‖a3 ω‖ ≤ 1 / 32
+hbu : ∀ (x : ↑W), ‖u x‖ ≤ 1 / 2
+ω : ℂ
+hω : ω ∈ W
+hy : ω.im ≤ R
+hτ : tauR R ω = R - ω.im
+⊢ TopD R W hW a1 a2 a3 u ⟨ω, hω⟩ =
+      -(Complex.exp ω * Hd (fun z => Complex.exp (-z) * bfun (a1 z) (a2 z) (a3 z) (extW W u z)) R ω) ∧
+    0 = 1
+review/MustFail_leandiag_2.lean:184:2: error: Tactic `apply` failed: could not unify the conclusion of `tauR_zero_of_hor`
+  tauR ?R ?ω = 0
+with the goal
+  tauR R ω = 0 ∧ 0 = 1
+
+Note: The full type of `tauR_zero_of_hor` is
+  ∀ (R l : ℝ), 0 < R → ∀ {ω : ℂ}, ω ∈ UhorD R l → tauR R ω = 0
+
+R l : ℝ
+hR : 0 < R
+ω : ℂ
+hω : ω ∈ UhorD R l
+⊢ tauR R ω = 0 ∧ 0 = 1
+review/MustFail_leandiag_2.lean:188:2: error: Tactic `apply` failed: could not unify the conclusion of `extW_of_mem`
+  extW ?W ?u ?z = ?u ⟨?z, ?hz⟩
+with the goal
+  extW W u z = u ⟨z, hz⟩ ∧ 0 = 1
+
+Note: The full type of `extW_of_mem` is
+  ∀ (W : Set ℂ) (u : ↑W → ℂ) (z : ℂ) (hz : z ∈ W), extW W u z = u ⟨z, hz⟩
+
+W : Set ℂ
+u : ↑W → ℂ
+z : ℂ
+hz : z ∈ W
+⊢ extW W u z = u ⟨z, hz⟩ ∧ 0 = 1
+review/MustFail_leandiag_2.lean:192:2: error: Tactic `apply` failed: could not unify the conclusion of `extW_continuousOn`
+  ?U ∈ map (extW ?W ?u) (𝓝[?W] ?x)
+with the goal
+  ContinuousOn (extW W u) W ∧ 0 = 1
+
+Note: The full type of `extW_continuousOn` is
+  ∀ (W : Set ℂ) (u : ↑W → ℂ), Continuous u → ContinuousOn (extW W u) W
+
+W : Set ℂ
+u : ↑W → ℂ
+hu : Continuous u
+⊢ ContinuousOn (extW W u) W ∧ 0 = 1
+review/MustFail_leandiag_2.lean:196:2: error: Tactic `apply` failed: could not unify the conclusion of `extW_norm`
+  ‖extW ?W ?u ?z‖ ≤ ?c
+with the goal
+  ‖extW W u z‖ ≤ c ∧ 0 = 1
+
+Note: The full type of `extW_norm` is
+  ∀ (W : Set ℂ) (u : ↑W → ℂ) (c : ℝ), (∀ (x : ↑W), ‖u x‖ ≤ c) → 0 ≤ c → ∀ (z : ℂ), ‖extW W u z‖ ≤ c
+
+W : Set ℂ
+u : ↑W → ℂ
+c : ℝ
+hbu : ∀ (x : ↑W), ‖u x‖ ≤ c
+hc : 0 ≤ c
+z : ℂ
+⊢ ‖extW W u z‖ ≤ c ∧ 0 = 1
+review/MustFail_leandiag_2.lean:204:2: error: Tactic `apply` failed: could not unify the conclusion of `G_differentiableOn`
+  DifferentiableWithinAt ℂ (fun z => Complex.exp (-z) * bfun (?a1 z) (?a2 z) (?a3 z) (?f z)) (OiD ?R ?m ?l) ?x
+with the goal
+  DifferentiableOn ℂ (fun z => Complex.exp (-z) * bfun (a1 z) (a2 z) (a3 z) (f z)) (OiD R m l) ∧ 0 = 1
+
+Note: The full type of `G_differentiableOn` is
+  ∀ (R m l : ℝ) (a1 a2 a3 : ℂ → ℂ),
+    DifferentiableOn ℂ a1 (OiD R m l) →
+      DifferentiableOn ℂ a2 (OiD R m l) →
+        DifferentiableOn ℂ a3 (OiD R m l) →
+          (∀ ω ∈ OmD R m l, ‖a1 ω‖ ≤ 1 / 32) →
+            (∀ ω ∈ OmD R m l, ‖a3 ω‖ ≤ 1 / 32) →
+              ∀ (f : ℂ → ℂ),
+                DifferentiableOn ℂ f (OiD R m l) →
+                  (∀ z ∈ OiD R m l, ‖f z‖ ≤ 1 / 2) →
+                    DifferentiableOn ℂ (fun z => Complex.exp (-z) * bfun (a1 z) (a2 z) (a3 z) (f z)) (OiD R m l)
+
+R m l : ℝ
+a1 a2 a3 : ℂ → ℂ
+d1 : DifferentiableOn ℂ a1 (OiD R m l)
+d2 : DifferentiableOn ℂ a2 (OiD R m l)
+d3 : DifferentiableOn ℂ a3 (OiD R m l)
+hb1 : ∀ ω ∈ OmD R m l, ‖a1 ω‖ ≤ 1 / 32
+hb3 : ∀ ω ∈ OmD R m l, ‖a3 ω‖ ≤ 1 / 32
+f : ℂ → ℂ
+df : DifferentiableOn ℂ f (OiD R m l)
+hbf : ∀ z ∈ OiD R m l, ‖f z‖ ≤ 1 / 2
+⊢ DifferentiableOn ℂ (fun z => Complex.exp (-z) * bfun (a1 z) (a2 z) (a3 z) (f z)) (OiD R m l) ∧ 0 = 1
+review/MustFail_leandiag_2.lean:208:2: error: Tactic `apply` failed: could not unify the conclusion of `tauR_Ocd`
+  tauR ?R ?ω = ?R - Complex.im ?ω
+with the goal
+  tauR R ω = R - ω.im ∧ 0 = 1
+
+Note: The full type of `tauR_Ocd` is
+  ∀ (R m : ℝ), 0 < R → ∀ {ω : ℂ}, ω ∈ OcdD R m → tauR R ω = R - ω.im
+
+R m : ℝ
+_hR : 0 < R
+ω : ℂ
+hω : ω ∈ OcdD R m
+⊢ tauR R ω = R - ω.im ∧ 0 = 1
+review/MustFail_leandiag_2.lean:213:2: error: Tactic `apply` failed: could not unify the conclusion of `bfun_bound_17`
+  ‖bfun ?a1 ?a2 ?a3 ?e‖ ≤ 17 / 64
+with the goal
+  ‖bfun a1 a2 a3 e‖ ≤ 17 / 64 ∧ 0 = 1
+
+Note: The full type of `bfun_bound_17` is
+  ∀ (a1 a2 a3 e : ℂ), ‖a1‖ ≤ 1 / 32 → ‖a2‖ ≤ 1 / 32 → ‖a3‖ ≤ 1 / 32 → ‖e‖ ≤ 1 / 2 → ‖bfun a1 a2 a3 e‖ ≤ 17 / 64
+
+a1 a2 a3 e : ℂ
+h1 : ‖a1‖ ≤ 1 / 32
+h2 : ‖a2‖ ≤ 1 / 32
+h3 : ‖a3‖ ≤ 1 / 32
+he : ‖e‖ ≤ 1 / 2
+⊢ ‖bfun a1 a2 a3 e‖ ≤ 17 / 64 ∧ 0 = 1
+review/MustFail_leandiag_2.lean:220:2: error: Tactic `apply` failed: could not unify the conclusion of `Bf_continuousOn`
+  ?U ∈ map (fun z => bfun (?a1 z) (?a2 z) (?a3 z) (extW (OmD ?R ?m ?l) ?u z)) (𝓝[OmD ?R ?m ?l] ?x)
+with the goal
+  ContinuousOn (fun z => bfun (a1 z) (a2 z) (a3 z) (extW (OmD R m l) u z)) (OmD R m l) ∧ 0 = 1
+
+Note: The full type of `Bf_continuousOn` is
+  ∀ (R m l : ℝ) (a1 a2 a3 : ℂ → ℂ),
+    ContinuousOn a1 (OmD R m l) →
+      ContinuousOn a2 (OmD R m l) →
+        ContinuousOn a3 (OmD R m l) →
+          (∀ ω ∈ OmD R m l, ‖a1 ω‖ ≤ 1 / 32) →
+            (∀ ω ∈ OmD R m l, ‖a3 ω‖ ≤ 1 / 32) →
+              ∀ (u : ↑(OmD R m l) → ℂ),
+                Continuous u →
+                  (∀ (x : ↑(OmD R m l)), ‖u x‖ ≤ 1 / 2) →
+                    ContinuousOn (fun z => bfun (a1 z) (a2 z) (a3 z) (extW (OmD R m l) u z)) (OmD R m l)
+
+R m l : ℝ
+a1 a2 a3 : ℂ → ℂ
+h1 : ContinuousOn a1 (OmD R m l)
+h2 : ContinuousOn a2 (OmD R m l)
+h3 : ContinuousOn a3 (OmD R m l)
+hb1 : ∀ ω ∈ OmD R m l, ‖a1 ω‖ ≤ 1 / 32
+hb3 : ∀ ω ∈ OmD R m l, ‖a3 ω‖ ≤ 1 / 32
+u : ↑(OmD R m l) → ℂ
+hu : Continuous u
+hbu : ∀ (x : ↑(OmD R m l)), ‖u x‖ ≤ 1 / 2
+⊢ ContinuousOn (fun z => bfun (a1 z) (a2 z) (a3 z) (extW (OmD R m l) u z)) (OmD R m l) ∧ 0 = 1
+review/MustFail_leandiag_2.lean:231:2: error: Tactic `apply` failed: could not unify the conclusion of `G_line`
+  (Continuous fun σ =>
+      (fun z => Complex.exp (-z) * bfun (?a1 z) (?a2 z) (?a3 z) (extW (OmD ?R ?m ?l) ?u z)) (↑σ + ↑?R * Complex.I)) ∧
+    ∀ (ξ : ℝ),
+      IntegrableOn
+        (fun σ =>
+          (fun z => Complex.exp (-z) * bfun (?a1 z) (?a2 z) (?a3 z) (extW (OmD ?R ?m ?l) ?u z)) (↑σ + ↑?R * Complex.I))
+        (Ioi ξ) volume
+with the goal
+  ((Continuous fun σ =>
+        (fun z => Complex.exp (-z) * bfun (a1 z) (a2 z) (a3 z) (extW (OmD R m l) u z)) (↑σ + ↑R * Complex.I)) ∧
+      ∀ (ξ : ℝ),
+        IntegrableOn
+          (fun σ =>
+            (fun z => Complex.exp (-z) * bfun (a1 z) (a2 z) (a3 z) (extW (OmD R m l) u z)) (↑σ + ↑R * Complex.I))
+          (Ioi ξ) volume) ∧
+    0 = 1
+
+Note: The full type of `G_line` is
+  ∀ (R m l : ℝ),
+    0 < R →
+      R < l →
+        0 ≤ m →
+          DiagInv R (OmD R m l) →
+            ∀ (a1 a2 a3 : ℂ → ℂ),
+              ContinuousOn a1 (OmD R m l) →
+                ContinuousOn a2 (OmD R m l) →
+                  ContinuousOn a3 (OmD R m l) →
+                    (∀ ω ∈ OmD R m l, ‖a1 ω‖ ≤ 1 / 32) →
+                      (∀ ω ∈ OmD R m l, ‖a2 ω‖ ≤ 1 / 32) →
+                        (∀ ω ∈ OmD R m l, ‖a3 ω‖ ≤ 1 / 32) →
+                          ∀ (u : ↑(OmD R m l) → ℂ),
+                            Continuous u →
+                              (∀ (x : ↑(OmD R m l)), ‖u x‖ ≤ 1 / 2) →
+                                (Continuous fun σ =>
+                                    (fun z => Complex.exp (-z) * bfun (a1 z) (a2 z) (a3 z) (extW (OmD R m l) u z))
+                                      (↑σ + ↑R * Complex.I)) ∧
+                                  ∀ (ξ : ℝ),
+                                    IntegrableOn
+                                      (fun σ =>
+                                        (fun z => Complex.exp (-z) * bfun (a1 z) (a2 z) (a3 z) (extW (OmD R m l) u z))
+                                          (↑σ + ↑R * Complex.I))
+                                      (Ioi ξ) volume
+
+R m l : ℝ
+hR : 0 < R
+hRl : R < l
+hm : 0 ≤ m
+_hW : DiagInv R (OmD R m l)
+a1 a2 a3 : ℂ → ℂ
+h1 : ContinuousOn a1 (OmD R m l)
+h2 : ContinuousOn a2 (OmD R m l)
+h3 : ContinuousOn a3 (OmD R m l)
+hb1 : ∀ ω ∈ OmD R m l, ‖a1 ω‖ ≤ 1 / 32
+hb2 : ∀ ω ∈ OmD R m l, ‖a2 ω‖ ≤ 1 / 32
+hb3 : ∀ ω ∈ OmD R m l, ‖a3 ω‖ ≤ 1 / 32
+u : ↑(OmD R m l) → ℂ
+hu : Continuous u
+hbu : ∀ (x : ↑(OmD R m l)), ‖u x‖ ≤ 1 / 2
+⊢ ((Continuous fun σ =>
+        (fun z => Complex.exp (-z) * bfun (a1 z) (a2 z) (a3 z) (extW (OmD R m l) u z)) (↑σ + ↑R * Complex.I)) ∧
+      ∀ (ξ : ℝ),
+        IntegrableOn
+          (fun σ =>
+            (fun z => Complex.exp (-z) * bfun (a1 z) (a2 z) (a3 z) (extW (OmD R m l) u z)) (↑σ + ↑R * Complex.I))
+          (Ioi ξ) volume) ∧
+    0 = 1
+review/MustFail_leandiag_2.lean:235:2: error: Tactic `apply` failed: could not unify the conclusion of `extW_TopD_eq`
+  extW ?W (TopD ?R ?W ?hW ?a1 ?a2 ?a3 ?u) ?ω = TopD ?R ?W ?hW ?a1 ?a2 ?a3 ?u ⟨?ω, ?hω⟩
+with the goal
+  extW W (TopD R W hW a1 a2 a3 u) ω = TopD R W hW a1 a2 a3 u ⟨ω, hω⟩ ∧ 0 = 1
+
+Note: The full type of `extW_TopD_eq` is
+  ∀ (R : ℝ) (W : Set ℂ) (hW : DiagInv R W) (a1 a2 a3 : ℂ → ℂ) (u : ↑W → ℂ) {ω : ℂ} (hω : ω ∈ W),
+    extW W (TopD R W hW a1 a2 a3 u) ω = TopD R W hW a1 a2 a3 u ⟨ω, hω⟩
+
+R : ℝ
+W : Set ℂ
+hW : DiagInv R W
+a1 a2 a3 : ℂ → ℂ
+u : ↑W → ℂ
+ω : ℂ
+hω : ω ∈ W
+⊢ extW W (TopD R W hW a1 a2 a3 u) ω = TopD R W hW a1 a2 a3 u ⟨ω, hω⟩ ∧ 0 = 1
+review/MustFail_leandiag_2.lean:245:2: error: Tactic `apply` failed: could not unify the conclusion of `TopD_holo`
+  DifferentiableOn ℂ (extW (OmD ?R ?m ?l) (TopD ?R (OmD ?R ?m ?l) ?hW ?a1 ?a2 ?a3 ?u)) (OiD ?R ?m ?l)
+with the goal
+  DifferentiableOn ℂ ((extW (OmD R m l) fun x => 0) + extW (OmD R m l) (TopD R (OmD R m l) hW a1 a2 a3 u)) (OiD R m l)
+
+Note: The full type of `TopD_holo` is
+  ∀ (R m l : ℝ),
+    0 < R →
+      R < l →
+        0 ≤ m →
+          ∀ (hW : DiagInv R (OmD R m l)) (a1 a2 a3 : ℂ → ℂ),
+            ContinuousOn a1 (OmD R m l) →
+              ContinuousOn a2 (OmD R m l) →
+                ContinuousOn a3 (OmD R m l) →
+                  DifferentiableOn ℂ a1 (OiD R m l) →
+                    DifferentiableOn ℂ a2 (OiD R m l) →
+                      DifferentiableOn ℂ a3 (OiD R m l) →
+                        (∀ ω ∈ OmD R m l, ‖a1 ω‖ ≤ 1 / 32) →
+                          (∀ ω ∈ OmD R m l, ‖a2 ω‖ ≤ 1 / 32) →
+                            (∀ ω ∈ OmD R m l, ‖a3 ω‖ ≤ 1 / 32) →
+                              ∀ (u : ↑(OmD R m l) → ℂ),
+                                Continuous u →
+                                  DifferentiableOn ℂ (extW (OmD R m l) u) (OiD R m l) →
+                                    (∀ (x : ↑(OmD R m l)), ‖u x‖ ≤ 1 / 2) →
+                                      DifferentiableOn ℂ (extW (OmD R m l) (TopD R (OmD R m l) hW a1 a2 a3 u))
+                                        (OiD R m l)
+
+R m l : ℝ
+hR : 0 < R
+hRl : R < l
+hm : 0 ≤ m
+hW : DiagInv R (OmD R m l)
+a1 a2 a3 : ℂ → ℂ
+h1 : ContinuousOn a1 (OmD R m l)
+h2 : ContinuousOn a2 (OmD R m l)
+h3 : ContinuousOn a3 (OmD R m l)
+d1 : DifferentiableOn ℂ a1 (OiD R m l)
+d2 : DifferentiableOn ℂ a2 (OiD R m l)
+d3 : DifferentiableOn ℂ a3 (OiD R m l)
+hb1 : ∀ ω ∈ OmD R m l, ‖a1 ω‖ ≤ 1 / 32
+hb2 : ∀ ω ∈ OmD R m l, ‖a2 ω‖ ≤ 1 / 32
+hb3 : ∀ ω ∈ OmD R m l, ‖a3 ω‖ ≤ 1 / 32
+u : ↑(OmD R m l) → ℂ
+hu : Continuous u
+hdu : DifferentiableOn ℂ (extW (OmD R m l) u) (OiD R m l)
+hbu : ∀ (x : ↑(OmD R m l)), ‖u x‖ ≤ 1 / 2
+⊢ DifferentiableOn ℂ ((extW (OmD R m l) fun x => 0) + extW (OmD R m l) (TopD R (OmD R m l) hW a1 a2 a3 u)) (OiD R m l)
+review/MustFail_leandiag_2.lean:249:2: error: Tactic `apply` failed: could not unify the conclusion of `shift_im`
+  (?ω + ↑?x * Complex.I).im = Complex.im ?ω + ?x
+with the goal
+  (ω + ↑x * Complex.I).im = ω.im + x ∧ 0 = 1
+
+Note: The full type of `shift_im` is
+  ∀ (ω : ℂ) (x : ℝ), (ω + ↑x * Complex.I).im = ω.im + x
+
+ω : ℂ
+x : ℝ
+⊢ (ω + ↑x * Complex.I).im = ω.im + x ∧ 0 = 1
+review/MustFail_leandiag_2.lean:253:2: error: Tactic `apply` failed: could not unify the conclusion of `shift_re`
+  (?ω + ↑?x * Complex.I).re = Complex.re ?ω
+with the goal
+  (ω + ↑x * Complex.I).re = ω.re ∧ 0 = 1
+
+Note: The full type of `shift_re` is
+  ∀ (ω : ℂ) (x : ℝ), (ω + ↑x * Complex.I).re = ω.re
+
+ω : ℂ
+x : ℝ
+⊢ (ω + ↑x * Complex.I).re = ω.re ∧ 0 = 1
+review/MustFail_leandiag_2.lean:265:2: error: Tactic `apply` failed: could not unify the conclusion of `diag_ode`
+  HasDerivAt (extW (OmD ?R ?m ?l) ⇑?e)
+    (extW (OmD ?R ?m ?l) ⇑?e ?ω + bfun (?a1 ?ω) (?a2 ?ω) (?a3 ?ω) (extW (OmD ?R ?m ?l) ⇑?e ?ω)) ?ω
+with the goal
+  (∀ ω ∈ OiD R m l,
+      HasDerivAt (extW (OmD R m l) ⇑e) (extW (OmD R m l) (⇑e) ω + bfun (a1 ω) (a2 ω) (a3 ω) (extW (OmD R m l) (⇑e) ω))
+        ω) ∧
+    0 = 1
+
+Note: The full type of `diag_ode` is
+  ∀ (R m l : ℝ),
+    0 < R →
+      R < l →
+        0 ≤ m →
+          ∀ (hW : DiagInv R (OmD R m l)) (a1 a2 a3 : ℂ → ℂ),
+            ContinuousOn a1 (OmD R m l) →
+              ContinuousOn a2 (OmD R m l) →
+                ContinuousOn a3 (OmD R m l) →
+                  DifferentiableOn ℂ a1 (OiD R m l) →
+                    DifferentiableOn ℂ a2 (OiD R m l) →
+                      DifferentiableOn ℂ a3 (OiD R m l) →
+                        (∀ ω ∈ OmD R m l, ‖a1 ω‖ ≤ 1 / 32) →
+                          (∀ ω ∈ OmD R m l, ‖a2 ω‖ ≤ 1 / 32) →
+                            (∀ ω ∈ OmD R m l, ‖a3 ω‖ ≤ 1 / 32) →
+                              ∀ (e : ↑(OmD R m l) →ᵇ ℂ),
+                                ‖e‖ ≤ 1 / 2 →
+                                  (∀ (ω : ↑(OmD R m l)), e ω = TopD R (OmD R m l) hW a1 a2 a3 (⇑e) ω) →
+                                    DifferentiableOn ℂ (extW (OmD R m l) ⇑e) (OiD R m l) →
+                                      ∀ ω ∈ OiD R m l,
+                                        HasDerivAt (extW (OmD R m l) ⇑e)
+                                          (extW (OmD R m l) (⇑e) ω +
+                                            bfun (a1 ω) (a2 ω) (a3 ω) (extW (OmD R m l) (⇑e) ω))
+                                          ω
+
+R m l : ℝ
+hR : 0 < R
+hRl : R < l
+hm : 0 ≤ m
+hW : DiagInv R (OmD R m l)
+a1 a2 a3 : ℂ → ℂ
+h1 : ContinuousOn a1 (OmD R m l)
+h2 : ContinuousOn a2 (OmD R m l)
+h3 : ContinuousOn a3 (OmD R m l)
+d1 : DifferentiableOn ℂ a1 (OiD R m l)
+d2 : DifferentiableOn ℂ a2 (OiD R m l)
+d3 : DifferentiableOn ℂ a3 (OiD R m l)
+hb1 : ∀ ω ∈ OmD R m l, ‖a1 ω‖ ≤ 1 / 32
+hb2 : ∀ ω ∈ OmD R m l, ‖a2 ω‖ ≤ 1 / 32
+hb3 : ∀ ω ∈ OmD R m l, ‖a3 ω‖ ≤ 1 / 32
+e : ↑(OmD R m l) →ᵇ ℂ
+hn : ‖e‖ ≤ 1 / 2
+hf : ∀ (ω : ↑(OmD R m l)), e ω = TopD R (OmD R m l) hW a1 a2 a3 (⇑e) ω
+hh : DifferentiableOn ℂ (extW (OmD R m l) ⇑e) (OiD R m l)
+⊢ (∀ ω ∈ OiD R m l,
+      HasDerivAt (extW (OmD R m l) ⇑e) (extW (OmD R m l) (⇑e) ω + bfun (a1 ω) (a2 ω) (a3 ω) (extW (OmD R m l) (⇑e) ω))
+        ω) ∧
+    0 = 1
+review/MustFail_leandiag_2.lean:278:2: error: Tactic `apply` failed: could not unify the conclusion of `diag_main`
+  ∃ e,
+    ‖e‖ ≤ 1 / 2 ∧
+      (∀ (ω : ↑(OmD ?R ?m ?l)), e ω = TopD ?R (OmD ?R ?m ?l) ?hW ?a1 ?a2 ?a3 (⇑e) ω) ∧
+        (∀ (e' : ↑(OmD ?R ?m ?l) →ᵇ ℂ),
+            ‖e'‖ ≤ 1 / 2 → (∀ (ω : ↑(OmD ?R ?m ?l)), e' ω = TopD ?R (OmD ?R ?m ?l) ?hW ?a1 ?a2 ?a3 (⇑e') ω) → e' = e) ∧
+          DifferentiableOn ℂ (extW (OmD ?R ?m ?l) ⇑e) (OiD ?R ?m ?l) ∧
+            ∀ ω ∈ OiD ?R ?m ?l,
+              HasDerivAt (extW (OmD ?R ?m ?l) ⇑e)
+                (extW (OmD ?R ?m ?l) (⇑e) ω + bfun (?a1 ω) (?a2 ω) (?a3 ω) (extW (OmD ?R ?m ?l) (⇑e) ω)) ω
+with the goal
+  ∃ e,
+    ‖e‖ ≤ 1 / 4 ∧
+      (∀ (ω : ↑(OmD R m l)), e ω = TopD R (OmD R m l) hW a1 a2 a3 (⇑e) ω) ∧
+        (∀ (e' : ↑(OmD R m l) →ᵇ ℂ),
+            ‖e'‖ ≤ 1 / 2 → (∀ (ω : ↑(OmD R m l)), e' ω = TopD R (OmD R m l) hW a1 a2 a3 (⇑e') ω) → e' = e) ∧
+          DifferentiableOn ℂ (extW (OmD R m l) ⇑e) (OiD R m l) ∧
+            ∀ ω ∈ OiD R m l,
+              HasDerivAt (extW (OmD R m l) ⇑e)
+                (extW (OmD R m l) (⇑e) ω + bfun (a1 ω) (a2 ω) (a3 ω) (extW (OmD R m l) (⇑e) ω)) ω
+
+Note: The full type of `diag_main` is
+  ∀ (R m l : ℝ),
+    0 < R →
+      R < l →
+        0 ≤ m →
+          ∀ (hW : DiagInv R (OmD R m l)) (a1 a2 a3 : ℂ → ℂ),
+            ContinuousOn a1 (OmD R m l) →
+              ContinuousOn a2 (OmD R m l) →
+                ContinuousOn a3 (OmD R m l) →
+                  DifferentiableOn ℂ a1 (OiD R m l) →
+                    DifferentiableOn ℂ a2 (OiD R m l) →
+                      DifferentiableOn ℂ a3 (OiD R m l) →
+                        (∀ ω ∈ OmD R m l, ‖a1 ω‖ ≤ 1 / 32) →
+                          (∀ ω ∈ OmD R m l, ‖a2 ω‖ ≤ 1 / 32) →
+                            (∀ ω ∈ OmD R m l, ‖a3 ω‖ ≤ 1 / 32) →
+                              ∃ e,
+                                ‖e‖ ≤ 1 / 2 ∧
+                                  (∀ (ω : ↑(OmD R m l)), e ω = TopD R (OmD R m l) hW a1 a2 a3 (⇑e) ω) ∧
+                                    (∀ (e' : ↑(OmD R m l) →ᵇ ℂ),
+                                        ‖e'‖ ≤ 1 / 2 →
+                                          (∀ (ω : ↑(OmD R m l)), e' ω = TopD R (OmD R m l) hW a1 a2 a3 (⇑e') ω) →
+                                            e' = e) ∧
+                                      DifferentiableOn ℂ (extW (OmD R m l) ⇑e) (OiD R m l) ∧
+                                        ∀ ω ∈ OiD R m l,
+                                          HasDerivAt (extW (OmD R m l) ⇑e)
+                                            (extW (OmD R m l) (⇑e) ω +
+                                              bfun (a1 ω) (a2 ω) (a3 ω) (extW (OmD R m l) (⇑e) ω))
+                                            ω
+
+R m l : ℝ
+hR : 0 < R
+hRl : R < l
+hm : 0 ≤ m
+hW : DiagInv R (OmD R m l)
+a1 a2 a3 : ℂ → ℂ
+h1 : ContinuousOn a1 (OmD R m l)
+h2 : ContinuousOn a2 (OmD R m l)
+h3 : ContinuousOn a3 (OmD R m l)
+d1 : DifferentiableOn ℂ a1 (OiD R m l)
+d2 : DifferentiableOn ℂ a2 (OiD R m l)
+d3 : DifferentiableOn ℂ a3 (OiD R m l)
+hb1 : ∀ ω ∈ OmD R m l, ‖a1 ω‖ ≤ 1 / 32
+hb2 : ∀ ω ∈ OmD R m l, ‖a2 ω‖ ≤ 1 / 32
+hb3 : ∀ ω ∈ OmD R m l, ‖a3 ω‖ ≤ 1 / 32
+⊢ ∃ e,
+    ‖e‖ ≤ 1 / 4 ∧
+      (∀ (ω : ↑(OmD R m l)), e ω = TopD R (OmD R m l) hW a1 a2 a3 (⇑e) ω) ∧
+        (∀ (e' : ↑(OmD R m l) →ᵇ ℂ),
+            ‖e'‖ ≤ 1 / 2 → (∀ (ω : ↑(OmD R m l)), e' ω = TopD R (OmD R m l) hW a1 a2 a3 (⇑e') ω) → e' = e) ∧
+          DifferentiableOn ℂ (extW (OmD R m l) ⇑e) (OiD R m l) ∧
+            ∀ ω ∈ OiD R m l,
+              HasDerivAt (extW (OmD R m l) ⇑e)
+                (extW (OmD R m l) (⇑e) ω + bfun (a1 ω) (a2 ω) (a3 ω) (extW (OmD R m l) (⇑e) ω)) ω
