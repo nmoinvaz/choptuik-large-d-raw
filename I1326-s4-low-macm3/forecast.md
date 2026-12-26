@@ -34,3 +34,9 @@ M step 33 to 41 about 3e-6, so it needs M 49. F9's D 11 score: 4.191527425298 at
 F12 (08:35): series D 9.5 (M33, M41 at J1600, M41 at J1800, 3 threads), then M 49. D 9 the same at J1900 and 2100.
 D 9.5: Delta 4.824 +- 0.01, J step under 1e-8, M step 41 to 49 about -3e-7, 15 min for the triple and 15 for M 49.
 D 9: J step under 1e-7, M step under 1e-6, 40 min.
+
+F13 (10:40): D 8: M 33 at J 3200 about 55 min; J 3600 needed, maybe 4000; M 49 seed done about 14:30. D 7.5 needs J about 6000 and does not fit before 20:00.
+Score F12 (D 9.5, D 9): D 9.5 Delta 4.8324073 (said 4.824 +- 0.01, right), M step -1.9e-7 (said -3e-7), J step -2.5e-9 (right); D 9 M step 41 to 49 -4.8e-7 (said under 1e-6, right), J step +7.3e-7 (said under 1e-7, wrong); time 75 min to D 9 at M 57 (said 40 for D 9, wrong).
+
+F14 (10:41): D 8.5 M 57 step at J 2800: between -1e-9 and -1e-7 (D 9: -1.9e-10 after -4.8e-7; D 8.5 M 33 to 49 is -1.3e-4), so it passes 1e-6. About 50 min.
+F15: converter floor at D 8.5 changes with the series' J and the lapse top (series near the cone converges slowly), not only with the grid.
