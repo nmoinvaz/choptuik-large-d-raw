@@ -15,7 +15,7 @@ operator exits 1.
 | `sN/walk_J*_M*_p*.jsonl`, `_summary.json` | the points and result of each winding walk |
 | `s7_top105/` | solution 7 at `--top=1.05`: walks 23 = 23, both lists FAIL on the margin to the top side |
 | `mutations/` | the outputs of the mutated and unmutated small runs |
-| `second/` | the second program's own field of solutions 1 to 6 and its counts |
+| `second/` | the second program's fields of solutions 1 and 6, its solves of 1 to 6 and its count on 6 |
 | `logs/`, `scripts/` | what ran, with exit codes |
 | `forecast.md` | forecasts written before the long runs, and their scores |
 
