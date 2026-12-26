@@ -1,0 +1,12 @@
+largest difference in the norm |Y| + |w|: 2.44e-11; with E-hat: 5.7e-11
+rcert 1.31e-14 + difference 5.7e-11 = 5.7004e-11 against rfields 2.0e-14
+FAIL
+rc 0 poly --mutate=shift
+largest difference in the norm |Y| + |w|: 2.49e-19; with E-hat: 1.32e-17
+rcert 1.31e-14 + difference 1.32e-17 = 1.31132e-14 against rfields 2.0e-14
+FAIL
+rc 0 poly --mutate=drop
+largest difference in the norm |Y| + |w|: 1.67e-32; with E-hat: 1.67e-32
+rcert 1.31e-14 + difference 1.67e-32 = 1.31e-14 against rfields 1.31e-14
+FAIL
+rc 0 poly --mutate=bigr

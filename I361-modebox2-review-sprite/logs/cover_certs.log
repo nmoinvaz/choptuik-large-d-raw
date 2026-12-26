@@ -1,0 +1,15 @@
+== --cert=/home/sprite/inmb2a/center/join41.log
+Traceback (most recent call last):
+  File "/home/sprite/wmbox2rev/solver/inner_conv/mode_box_review.py", line 512, in <module>
+    sys.exit(cmd_cover(poly, rest))
+             ~~~~~~~~~^^^^^^^^^^^^
+  File "/home/sprite/wmbox2rev/solver/inner_conv/mode_box_review.py", line 439, in cmd_cover
+    wmax = float(first[1][0] + sum(abs(v) for v in first[1][1:])) + float(cert["radius"])
+                                                                          ~~~~^^^^^^^^^^
+KeyError: 'radius'
+rc 1
+== --cert=/home/sprite/inmb2a/center/nk_box2.json
+Re 1.5: 17 records {'a5d97a611755': 17}, code ['c69e7c2db6dc'], 1 settings, to Im 3.830000, omega up to 3.810141, largest column 0.9491, largest nu 0.4422
+  /home/sprite/inmb2a/center/f2a.npz: box ['1/2000', '9/10000'], radius 2.00e-14 not covered by the certificate
+FAIL
+rc 1

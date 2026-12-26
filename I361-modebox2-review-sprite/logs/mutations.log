@@ -1,0 +1,13 @@
+rc 0 : omega ~/wmbox2rev/solver/inner_conv/data/nk_box1.json ~/wmbox2rev/solver/inner_conv/data/nk_box2.json poly/p.json
+rc 1 : omega ~/wmbox2rev/solver/inner_conv/data/nk_box1.json ~/wmbox2rev/solver/inner_conv/data/nk_box2.json poly/p.json --mutate=shift
+rc 0 : cert ~/inmb2a/center/join41.log /tmp/cert_x.json --lo=1/2000 --hi=9/10000
+rc 0 : kbound ~/inmb2a/center/f2a.npz ~/inmb2a/lines/a_m01_1.jsonl ~/inmb2a/lines/a_p15.jsonl
+rc 1 : kbound ~/inmb2a/center/f2a.npz ~/inmb2a/lines/a_m01_1.jsonl --mutate=low
+rc 1 : kbound ~/inmb2a/center/f2a.npz ~/inmb2a/lines/a_m01_1.jsonl --mutate=w
+rc 0 : fields ~/inmb2a/center/f2a.npz poly/a.json 1/2000 9/10000
+rc 1 : fields ~/inmb2a/center/f2a.npz poly/a.json 1/2000 9/10000 --mutate=shift
+rc 0 : tails ~/inmb2a/center/f2a.npz ~/inmb2a/lines/a_m01_1.jsonl ~/inmb2a/lines/a_m01_2.jsonl ~/inmb2a/lines/a_m01_3.jsonl ~/inmb2a/lines/a_m01_4.jsonl ~/inmb2a/lines/a_m01_5.jsonl ~/inmb2a/lines/a_p15.jsonl --terms=run
+rc 1 : tails ~/inmb2a/center/f2a.npz ~/inmb2a/lines/a_m01_1.jsonl ~/inmb2a/lines/a_m01_2.jsonl ~/inmb2a/lines/a_m01_3.jsonl ~/inmb2a/lines/a_m01_4.jsonl ~/inmb2a/lines/a_m01_5.jsonl ~/inmb2a/lines/a_p15.jsonl --terms=main
+rc 0 : review back poly/a.json --box=1/2000,9/10000
+rc 1 : review back poly/a.json --box=1/2000,9/10000 --mutate=box
+rc 1 : review norms poly/a.json norms_sel.jsonl --box=1/2000,9/10000 --e=7/10000 --J=30 --points=9 --mutate=noE

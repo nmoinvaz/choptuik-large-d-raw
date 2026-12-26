@@ -1,0 +1,16 @@
+review count: x = (e - 0.0007) / 0.0002
+e 0.000500 J 20 M 31 mutate None: rectangle -0.1 .. 90.0 x -3.3101 .. 4.3101: count 3.000000, 157 determinants, smallest log|det| -7.64
+PASS want 3
+rc 0 (e 1/2000 a -0.1 want 3)
+review count: x = (e - 0.0007) / 0.0002
+e 0.000500 J 20 M 31 mutate None: rectangle 1.5 .. 90.0 x -3.3101 .. 4.3101: count 1.000000, 144 determinants, smallest log|det| -9.34
+PASS want 1
+rc 0 (e 1/2000 a 1.5 want 1)
+review count: x = (e - 0.0007) / 0.0002
+e 0.000667 J 20 M 31 mutate noE: rectangle -0.1 .. 90.0 x -3.3062 .. 4.3062: count 1.000000, 152 determinants, smallest log|det| -10.06
+FAIL want 3
+rc 1 (noE, e 1/1500 a -0.1 want 3)
+review count: x = (e - 0.0007) / 0.0002
+e 0.000667 J 20 M 31 mutate None: rectangle -0.1 .. 95.0 x -3.3062 .. 4.3062: count 3.000000, 158 determinants, smallest log|det| -7.68
+PASS want 3
+rc 0 (b 95)

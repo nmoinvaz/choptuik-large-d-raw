@@ -1,0 +1,21 @@
+== kbound 
+R 2e-14, w at the center 3.805379248, w lowest 3.800628282; k - 1 of the run 5.3291e-15, needed 5.2623e-15: run minus needed +6.68e-17 (+1.27% of k - 1)
+if k - 1 were 3.33e-16 smaller (the worst rounding of the two operations): moved_by's fields at most 5.3% larger
+70 pieces: largest column 0.9657, largest `errors` 2.199e-03; largest column + 0.053 errors = 0.965734, increase 6.48e-06 against 1 - column = 0.0343
+with main's + 1e-15: k - 1 is 18.8% larger, so the fields' moved terms are at most that much larger and the columns by at most 4.13e-04
+PASS
+rc 0
+== kbound --mutate=low
+R 2e-14, w at the center 3.805379248, w lowest 3.800628282; k - 1 of the run 4.8850e-15, needed 5.2623e-15: run minus needed -3.77e-16 (-7.17% of k - 1)
+if k - 1 were 3.33e-16 smaller (the worst rounding of the two operations): moved_by's fields at most 15.6% larger
+70 pieces: largest column 0.9657, largest `errors` 2.199e-03; largest column + 0.156 errors = 0.965746, increase 1.90e-05 against 1 - column = 0.0343
+with main's + 1e-15: k - 1 is 20.5% larger, so the fields' moved terms are at most that much larger and the columns by at most 4.50e-04
+FAIL
+rc 1
+== kbound --mutate=w
+R 2e-14, w at the center 5.000000000, w lowest 3.800628282; k - 1 of the run 3.9968e-15, needed 5.2623e-15: run minus needed -1.27e-15 (-24.05% of k - 1)
+if k - 1 were 3.33e-16 smaller (the worst rounding of the two operations): moved_by's fields at most 43.6% larger
+70 pieces: largest column 0.9657, largest `errors` 2.199e-03; largest column + 0.436 errors = 0.965780, increase 5.31e-05 against 1 - column = 0.0343
+with main's + 1e-15: k - 1 is 25.0% larger, so the fields' moved terms are at most that much larger and the columns by at most 5.50e-04
+FAIL
+rc 1

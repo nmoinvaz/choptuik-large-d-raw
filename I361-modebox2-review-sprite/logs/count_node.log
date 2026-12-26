@@ -1,0 +1,29 @@
+review count: x = (e - 0.0007) / 0.0002
+e 0.000667 J 20 M 31 mutate None: rectangle -0.1 .. 90.0 x -3.3062 .. 4.3062: count 3.000000, 158 determinants, smallest log|det| -7.68
+PASS want 3
+rc 0 (e 1/1500 a -0.1 want 3)
+review count: x = (e - 0.0007) / 0.0002
+e 0.000667 J 20 M 31 mutate None: rectangle 1.5 .. 90.0 x -3.3062 .. 4.3062: count 1.000000, 145 determinants, smallest log|det| -9.38
+PASS want 1
+rc 0 (e 1/1500 a 1.5 want 1)
+review count: x = (e - 0.0007) / 0.0002
+e 0.000900 J 20 M 31 mutate None: rectangle -0.1 .. 90.0 x -3.3006 .. 4.3006: count 3.000000, 158 determinants, smallest log|det| -7.75
+PASS want 3
+rc 0 (e 9/10000 a -0.1 want 3)
+review count: x = (e - 0.0007) / 0.0002
+e 0.000900 J 20 M 31 mutate None: rectangle 1.5 .. 90.0 x -3.3006 .. 4.3006: count 1.000000, 145 determinants, smallest log|det| -9.44
+PASS want 1
+rc 0 (e 9/10000 a 1.5 want 1)
+review count: x = (e - 0.0007) / 0.0002
+e 0.000667 J 20 M 31 mutate None: rectangle -0.1 .. 90.0 x -3.3062 .. 4.3062: count 3.000000, 158 determinants, smallest log|det| -7.68
+FAIL want 2
+rc 1 (wrong want 2)
+review node: x = (e - 0.0007) / 0.0002
+e 0.00070 lam (-0.1+0.3j): |K h (mine) - K h (Node)| / |K h| = 1.8e-16
+e 0.00070 lam (1.5+2.9j): |K h (mine) - K h (Node)| / |K h| = 1.8e-16
+e 0.00070 lam (0.4-1.7j): |K h (mine) - K h (Node)| / |K h| = 1.8e-16
+e 0.00090 lam (-0.1+0.3j): |K h (mine) - K h (Node)| / |K h| = 2.1e-16
+e 0.00090 lam (1.5+2.9j): |K h (mine) - K h (Node)| / |K h| = 1.9e-16
+e 0.00090 lam (0.4-1.7j): |K h (mine) - K h (Node)| / |K h| = 1.9e-16
+PASS worst 2.1e-16
+rc 0 node
