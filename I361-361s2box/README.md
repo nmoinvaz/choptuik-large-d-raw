@@ -6,5 +6,8 @@ surface-laptop-4. https://github.com/nmoinvaz/choptuik-large-d/issues/361
 - `forecast.md`: the forecasts and their scores. `logs/`: the run logs.
 - `reach/`: centers solved to 1e-10 at larger e, for `second_box_reach_361.py`.
 - `forecast/`: the centers the forecast used (D = 10002 and the three nodes of the K = 3 box).
+  `forecast/c3_1.json` is the center at D = 20002.
+- `point/c20002.json`: the center `nk_point.py` saved when D = 20002 closed (`logs/point20002_full.log`).
+- `planted/`: a planted box record for `nk_box_join_point.py`. `scripts/`: one-off probes and the job runner.
 
 Code: branch `wip/i361-second-box` of the main repository.
