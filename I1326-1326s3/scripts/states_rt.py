@@ -36,7 +36,7 @@ for name, rel in have.items():
     M = int(m["M"])
     p, th = x[:M], np.pi * np.arange(M) / M
     top = max(n for n in range(1, M, 2) if abs(complex(p @ np.cos(n * th), p @ np.sin(n * th))) * 2 / M > 1e-12)
-    tail = f"tied above {r['tail']}" if r.get("tail") else f"zero above {top}"
+    tail = f"tied {r['kf'] + 2} to {top}, zero above" if r.get("tail") else f"zero above {top}"
     nodes = " ".join(f"{v:g}" for v in m["nodes"])
     steps = sum(len(s) - 1 for s in m["segs"]) if m.get("segs") else "planned"
     rows.append((-float(m["D_str"]), name, f"| {name}.npz | {m['D_str']} | {M} | {r['kf']} | {tail} | {float(r['Delta']):.13f} "
