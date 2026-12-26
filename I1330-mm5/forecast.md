@@ -41,3 +41,7 @@ earlier run.
 Second program (10:56): the run without --near has printed nothing after 40 min. Cause: its search uses five
 shifts of 12 eigenvalues each. A run with --near (the form the repository used for solution 5) is started beside it: forecast
 45 min, winding 13, 13 eigenvalues.
+Ended the run without --near at 11:17 after 61 min with no output (my own process). The run with --near gave the
+13 eigenvalues after 766 s; its winding number is still running.
+11:17: the run without --near did print its list (6 of the 13, FAIL: the shift 0 missed, after 3525 s) just
+before I ended it; its winding was redundant with the other run's. Scored: forecast of 11 growing missed for its list.

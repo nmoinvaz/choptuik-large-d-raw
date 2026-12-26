@@ -1,0 +1,31 @@
+== 2026-12-26 11:14:02 paper_review_phys_modes.py --planted
+ok    strip shifted by 0 omega: 11 zeros, counted 11.0000 (140 points), 11.0000 (156 points), 11.0000 (164 points), 11.0000 (204 points), 11.0000 (388 points)
+ok    strip shifted by 0.1 omega: 11 zeros, counted 11.0000 (148 points), 11.0000 (158 points), 11.0000 (170 points), 11.0000 (204 points), 11.0000 (386 points)
+ok    strip shifted by 0.25 omega: 11 zeros, counted 11.0000 (140 points), 11.0000 (158 points), 11.0000 (164 points), 11.0000 (204 points), 11.0000 (388 points)
+ok    strip shifted by 0.35 omega: 11 zeros, counted 11.0000 (162 points), 11.0000 (172 points), 11.0000 (178 points), 11.0000 (218 points), 11.0000 (398 points)
+ok    strip shifted by 0.37 omega: 11 zeros, counted 11.0000 (152 points), 11.0000 (172 points), 11.0000 (176 points), 11.0000 (214 points), 11.0000 (394 points)
+ok    strip shifted by 0.38 omega: 11 zeros, counted 11.0000 (148 points), 11.0000 (168 points), 11.0000 (170 points), 11.0000 (210 points), 11.0000 (392 points)
+ok    strip shifted by 0.45 omega: 11 zeros, counted 11.0000 (142 points), 11.0000 (160 points), 11.0000 (164 points), 11.0000 (202 points), 11.0000 (388 points)
+0 failures
+exit 0
+== 2026-12-26 11:14:02 paper_review_phys_modes.py --planted --mutate=oldrule
+ok    strip shifted by 0 omega: 11 zeros, counted 11.0000 (124 points), 11.0000 (130 points), 11.0000 (108 points), 11.0000 (150 points), 11.0000 (198 points)
+FAIL  strip shifted by 0.1 omega: 11 zeros, counted 9.0000 (114 points), 10.0000 (129 points), 11.0000 (116 points), 11.0000 (154 points), 11.0000 (199 points)
+FAIL  strip shifted by 0.25 omega: 11 zeros, counted 9.0000 (109 points), 10.0000 (125 points), 11.0000 (112 points), 11.0000 (150 points), 11.0000 (198 points)
+FAIL  strip shifted by 0.35 omega: 11 zeros, counted 9.0000 (122 points), 10.0000 (135 points), 11.0000 (124 points), 11.0000 (159 points), 11.0000 (205 points)
+FAIL  strip shifted by 0.37 omega: 11 zeros, counted 9.0000 (121 points), 10.0000 (134 points), 11.0000 (123 points), 11.0000 (157 points), 11.0000 (203 points)
+FAIL  strip shifted by 0.38 omega: 11 zeros, counted 9.0000 (119 points), 10.0000 (131 points), 11.0000 (122 points), 11.0000 (155 points), 11.0000 (201 points)
+FAIL  strip shifted by 0.45 omega: 11 zeros, counted 9.0000 (113 points), 10.0000 (123 points), 11.0000 (118 points), 11.0000 (149 points), 11.0000 (196 points)
+6 failures
+exit 1
+== 2026-12-26 11:14:03 paper_review_phys_modes.py /Users/nathan/Source/out-1330modes/second --sol=1 --J=60 --M=15
+ok    solution 1, J 60, M 15: 3 eigenvalues: 2.0000000+0.0000000i, 1.0000000+0.0000000i, 0.0000000+0.0000000i  (25 s)
+ok      winding number 3.000000 on -0.1 < Re < 20, 1 growing modes besides the two shifts; 102 points, largest step 1.51 rad  (100 s)
+0 failures
+exit 0
+== 2026-12-26 11:15:43 paper_review_phys_modes.py /Users/nathan/Source/out-1330modes/second --sol=1 --J=60 --M=15 --mutate=half
+FAIL  solution 1, J 60, M 15: 3 eigenvalues: 4.4591176+0.0000000i, 2.0000000+0.0000000i, 0.0000000+0.0000000i  (25 s)
+ok      winding number 3.000000 on -0.1 < Re < 20, 1 growing modes besides the two shifts; 100 points, largest step 1.32 rad  (101 s)
+1 failures
+exit 1
+== 2026-12-26 11:17:25 done mut

@@ -20,5 +20,8 @@ operator exits 1.
 | `forecast.md` | forecasts written before the long runs, and their scores |
 
 The states are those of `I1326-law-mm5/law_states.tar.xz`: `st/n1.txt`, `st/n2.txt`, `e25/n3.txt` to `e25/n7.txt`; each JSON
-records its state's sha256. A block of the first list smaller than the two named in the table may print FAIL: its test-only
-copies at Im +-omega were not yet converged under the criterion of that run.
+records its state's sha256. The `FAIL` lines in `logs/` are those of the mutated runs, of `s7_top105` and of the second
+program's run without `--near` (its list missed the shift 0).
+
+Result: solutions 6 and 7 have 11 and 13 growing spherical modes besides the shifts 0 and 1. The second program counts
+11 on solution 6.
