@@ -1,0 +1,8 @@
+  cut 1e-7 step 0: 38 weak of sigma 3.8e-14 up, next 1.0e-7; |F| 1.5e-8, |dz| 1.4e-4; Delta 2.52788126352899070510028488; 178 s
+    scale 1, then the steps 4.0e-5
+  cut 1e-7 step 1: 42 weak of sigma 5.5e-13 up, next 1.3e-7; |F| 9.8e-7, |dz| 5.3e-5; Delta 2.52788980143586983389226987; 328 s
+    scale 1, then the steps 1.6e-5
+  cut 1e-7 step 2: 43 weak of sigma 2.2e-12 up, next 1.1e-7; |F| 1.3e-6, |dz| 3.9e-5; Delta 2.52788230254871231327736783; 475 s
+    scale 0.5, then the steps 2.2e-5
+Terminated                 nice -n 12 target/quick/rtshoot newton $S $O --prec=q --weak=80 --iter=8 --plan_tol=1e-42 --kt=50 --kc=90 --ks=90 --chord=1e-20 --cut=$C "$@"
+exit 143
