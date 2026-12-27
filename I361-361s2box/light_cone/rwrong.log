@@ -1,0 +1,29 @@
+box s2: float64 selection defect |Y - A(cZ)| of the polynomial at e = 9.375e-05: 1.75e-02 (must be < 1e-9)
+DEFECT TOO LARGE: the polynomial does not solve the equations at this e (another box's?)
+box s2 [8.75e-05, 0.0001] i=7/8: m 1.5382215542 e m^2 2.3661256e-04 rho/(e m^2) 169.2178 |Y(0,1)| >= 2.72029695 a 2.80e-09 eps 9.1e-02 q 0.004 q_ball 0.004 reach 3.26e-15; ok
+box s2: 1 intervals, largest m 1.5382215542, largest e m^2 2.3661256e-04, least |Y(0,1)| 2.72029695; r = 3.262e-15
+FAIL
+Command exited with non-zero status 1
+	Command being timed: "/home/nathan/Source/venv-1326n/bin/python review_cone_range_new.py box --box=s2,0,1/10000,/home/nathan/Source/out-361s2box/tau/f300/poly.json,/home/nathan/Source/out-361s2box/tau/j300/join.log --sub=8 --only=last --only=7 --N=60 --L=40 --procs=1 --noreach --dP=100 --dL=130 --mutate=wrongbox --wrong=/home/nathan/Source/out-361s2box/cone/box1p.poly.json"
+	User time (seconds): 15.41
+	System time (seconds): 0.32
+	Percent of CPU this job got: 87%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:18.08
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 156336
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 97665
+	Voluntary context switches: 22
+	Involuntary context switches: 2410
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

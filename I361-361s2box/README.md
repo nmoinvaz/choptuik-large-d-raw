@@ -30,5 +30,9 @@ Code: branch `wip/i361-second-box` of the main repository.
 - `tau/`: logs of `nk_box_tau.py` for every sample, its controls (`xa.log`, `power.log`, `f300_13_freeze.log`) and the scripts.
 - `logs_dh610/`: the centers (`c?.log`), the inverses (`x?.log`), the polynomial and the scripts that made the samples.
 - `code_join/`: `nk_box.py`, `nk_point.py` and `nk_fixed.py` of commit 1b30b671c.
+- `light_cone/`: the light cone over the box, made on dh610-fedora. `base2`: `cone_range.py`; `rbase`: the second program,
+  `review_cone_range.py`. The others are controls or float comparisons, named by their `--mutate`; `rfloat` and `rfloatnc`
+  stopped at 60 powers and were repeated with 100 as `rf_ok` and `rf_nochange`. `rnotail` passes on purpose: the change is
+  seen by `rf_notail`. The center of the first solution's box (`box1p`) is in the folder of that box.
 
 Result: [proof/A_all_second_box.md](https://github.com/nmoinvaz/choptuik-large-d/blob/main/proof/A_all_second_box.md).

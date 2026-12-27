@@ -1,0 +1,32 @@
+box 1: e in [0, 1/2000], 2 intervals (covering the box: True), r = 3.262e-15 (1.01 times the join log's), N 100, L 64
+  largest m = 1.5498984065; largest e m^2 = 0.0011993781 on [0.00025, 0.0005]; least rho/(e m^2) = 33.3832; least |Y(0,1)| = 2.719205331; largest a = 1.691e-15
+  largest eps (E within eps of E0) 4.43e-01, largest contraction constants: center 0.0228, ball 0.0228; the test passes for every radius up to 3.26e-15; defect of the selection equation at 1 points: 4.30e-12 (must be < 1e-5)
+box s2: e in [0, 1/10000], 2 intervals (covering the box: True), r = 3.262e-15 (1.01 times the join log's), N 100, L 64
+  largest m = 1.54765279693; largest e m^2 = 0.00023930016 on [5e-05, 0.0001]; least rho/(e m^2) = 167.317; least |Y(0,1)| = 2.719205331; largest a = 1.376e-15
+  largest eps (E within eps of E0) 3.65e-01, largest contraction constants: center 0.0045, ball 0.0045; the test passes for every radius up to 3.26e-15; defect of the selection equation at 1 points: 9.38e-03 (must be < 1e-5)
+  BOX s2 FAILS (intervals ok True, cover True, defect 9.38e-03)
+FAIL (rho = 41/1024, every interval needs e m^2 < rho, |Y(0,1)| > 0, E's contraction on the ball, the selection defect small, and the intervals to cover the box)
+Command exited with non-zero status 1
+	Command being timed: "/home/nathan/Source/venv-1326n/bin/python cone_range_new.py run --sub=2 --procs=2 --noreach --defect=1 --csv=/home/nathan/Source/out-361s2box/cone/wb.csv --mutate=wrongbox --box=1,0,1/2000,/home/nathan/Source/out-361s2box/cone/box1p.poly.json,/home/nathan/Source/out-361s2box/tau/j300/join.log --box=s2,0,1/10000,/home/nathan/Source/out-361s2box/tau/f300/poly.json,/home/nathan/Source/out-361s2box/tau/j300/join.log"
+	User time (seconds): 122.50
+	System time (seconds): 0.90
+	Percent of CPU this job got: 130%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:34.24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 185660
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 265356
+	Voluntary context switches: 54
+	Involuntary context switches: 14037
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

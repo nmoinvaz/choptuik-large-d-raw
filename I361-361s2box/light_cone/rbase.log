@@ -1,0 +1,34 @@
+box s2: float64 selection defect |Y - A(cZ)| of the polynomial at e = 6.25e-06: 4.87e-15 (must be < 1e-9)
+box s2 [0, 1.25e-05] i=0/8: m 1.7021001765 e m^2 3.6214313e-05 rho/(e m^2) 767.0387 |Y(0,1)| >= 3.66850872 a 8.40e-09 eps 9.8e-02 q 0.001 q_ball 0.001 reach 6.33e-03; ok
+box s2 [1.25e-05, 2.5e-05] i=1/8: m 1.7019683563 e m^2 7.2417407e-05 rho/(e m^2) 383.5787 |Y(0,1)| >= 3.66850620 a 1.65e-08 eps 9.8e-02 q 0.002 q_ball 0.002 reach 5.67e-03; ok
+box s2 [2.5e-05, 3.75e-05] i=2/8: m 1.7018365532 e m^2 1.0860929e-04 rho/(e m^2) 255.7588 |Y(0,1)| >= 3.66850366 a 2.44e-08 eps 9.9e-02 q 0.004 q_ball 0.004 reach 5.15e-03; ok
+box s2 [3.75e-05, 5e-05] i=3/8: m 1.7017047717 e m^2 1.4478996e-04 rho/(e m^2) 191.8488 |Y(0,1)| >= 3.66850109 a 3.20e-08 eps 9.9e-02 q 0.005 q_ball 0.005 reach 4.74e-03; ok
+box s2 [5e-05, 6.25e-05] i=4/8: m 1.7015736896 e m^2 1.8095956e-04 rho/(e m^2) 153.5027 |Y(0,1)| >= 3.66849850 a 3.94e-08 eps 9.9e-02 q 0.006 q_ball 0.006 reach 4.39e-03; ok
+box s2 [6.25e-05, 7.5e-05] i=5/8: m 1.7014433086 e m^2 2.1711820e-04 rho/(e m^2) 127.9385 |Y(0,1)| >= 3.66849589 a 4.66e-08 eps 9.9e-02 q 0.007 q_ball 0.007 reach 4.10e-03; ok
+box s2 [7.5e-05, 8.75e-05] i=6/8: m 1.7013129441 e m^2 2.5326575e-04 rho/(e m^2) 109.6784 |Y(0,1)| >= 3.66849326 a 5.35e-08 eps 1.0e-01 q 0.009 q_ball 0.009 reach 3.85e-03; ok
+box s2 [8.75e-05, 0.0001] i=7/8: m 1.7011826076 e m^2 2.8940223e-04 rho/(e m^2) 95.9833 |Y(0,1)| >= 3.66849060 a 6.02e-08 eps 1.0e-01 q 0.010 q_ball 0.010 reach 3.63e-03; ok
+box s2: 8 intervals, largest m 1.7021001765, largest e m^2 2.8940223e-04, least |Y(0,1)| 3.66849060; r = 3.262e-15
+PASS
+	Command being timed: "/home/nathan/Source/venv-1326n/bin/python review_cone_range_new.py box --box=s2,0,1/10000,/home/nathan/Source/out-361s2box/tau/f300/poly.json,/home/nathan/Source/out-361s2box/tau/j300/join.log --sub=8 --only=all --N=80 --L=48 --procs=3 --dP=100 --dL=130 --csv=/home/nathan/Source/out-361s2box/cone/rbase.csv"
+	User time (seconds): 252.55
+	System time (seconds): 1.00
+	Percent of CPU this job got: 237%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:46.82
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 223992
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 290107
+	Voluntary context switches: 53
+	Involuntary context switches: 26338
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 48
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
