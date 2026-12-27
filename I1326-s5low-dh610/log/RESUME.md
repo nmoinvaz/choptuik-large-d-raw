@@ -24,3 +24,5 @@ Solve D 9.5 first and stop to compare with the series 5.575708169269 (report the
 New-solver npz states in log/st: D 11 and 10.5 (M 57 N 112), D 10 (M 57 N 112, M 65 N 112/124), D 9.5 (M 57 N 112; M 65 N 112/124 running).
 00:56 UTC: worktree now b4f992ff6 (only log_chain.py differs from 8f52d01e0; log_colloc.py same). Rows made with old solver (log_colloc at 8f52d01e0/f1d087a73 solve): D 10, 10.5, 11, 11.5, 12, 9.5 npz states in log/st.
 01:36 UTC: worktree on 46fa5227e (t5). D 9.5 and D 9 rows made on b4f992ff6 (--harm=13); D 8.5 onward on 46fa5227e.
+02:32 UTC: D 7 on 46fa5227e with PYTHONPATH md-107a-site (multidouble 10.6.0), chainrun2.sh; D 7.5 done on stock multidouble 7.2.0 (factors 31.8 s, 6 passes 266 s at M 109)
+03:40 UTC: D 7 done (M 125, steps -2.7e-8, -2.8e-8). REPORT.md written, raw push next. Stop condition D 7 reached.
