@@ -14,3 +14,5 @@ Results (2026-12-13): both jobs finished, exit 0, every bar passes.
 - `D3.024_M320/`: lam 7.4144272235098604499, gamma 0.13487218497865536431 (`run.jsonl`, `run.log`, `mqr_newton.npz`); sigma was the M 384 lam.
 - gamma(384) - gamma(320) = -2.305e-9 (relative 1.71e-8).
 - `desk/forecast.md` (before job 1), `desk/forecast_M320_update.md` (before job 2), `desk/*.sh` (the scripts run), `build.log`. `stamps*.log` carry `date -u` stamps per log line.
+
+- `rtgam/`: the rates below D 3.003 from the solutions in Reiterer and Trubowitz's variables, with its own README.
