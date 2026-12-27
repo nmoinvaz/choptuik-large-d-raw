@@ -27,3 +27,7 @@ New-solver npz states in log/st: D 11 and 10.5 (M 57 N 112), D 10 (M 57 N 112, M
 02:32 UTC: D 7 on 46fa5227e with PYTHONPATH md-107a-site (multidouble 10.6.0), chainrun2.sh; D 7.5 done on stock multidouble 7.2.0 (factors 31.8 s, 6 passes 266 s at M 109)
 03:40 UTC: D 7 done (M 125, steps -2.7e-8, -2.8e-8). REPORT.md written, raw push next. Stop condition D 7 reached.
 (clock at that line: 03:26 UTC)
+2026-12-27 05:15 UTC D 6.6 row committed 542f82f1d; walk6b waits for 31 GiB available, then 6.25 and 5.95
+slip: used sleep 2 in a Bash call at the stop watcher; no loop
+2026-12-27 11:26 UTC D 6.25 walk6 killed by my own 6 h timeout (exit 124) at M 165 N 339, M step -1.2e-6, layout step +5.5e-5; tries used 2 of 6; restart walk6c.sh D 6.25 with --tries=4 --fill=1.3 from the D 6.25 M165 state
+2026-12-27 13:14 UTC D 6.25 counts by steps (M 181 N 394), process peak 18.1 GB above the 16 cap; committed 18788fb09; D 5.95 not started (t5); raw push, final report next
