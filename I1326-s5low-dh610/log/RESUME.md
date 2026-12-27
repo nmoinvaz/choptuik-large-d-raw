@@ -23,3 +23,4 @@ python3 solver/inner_conv/log_chain.py walk st/p5 9.5,9,8.5,8,7.5,7 STATE.npz,..
 Solve D 9.5 first and stop to compare with the series 5.575708169269 (report the difference); layout step judges the fill (below 1e-6, else --fill=1.4). Cap 05:00 UTC.
 New-solver npz states in log/st: D 11 and 10.5 (M 57 N 112), D 10 (M 57 N 112, M 65 N 112/124), D 9.5 (M 57 N 112; M 65 N 112/124 running).
 00:56 UTC: worktree now b4f992ff6 (only log_chain.py differs from 8f52d01e0; log_colloc.py same). Rows made with old solver (log_colloc at 8f52d01e0/f1d087a73 solve): D 10, 10.5, 11, 11.5, 12, 9.5 npz states in log/st.
+01:36 UTC: worktree on 46fa5227e (t5). D 9.5 and D 9 rows made on b4f992ff6 (--harm=13); D 8.5 onward on 46fa5227e.
