@@ -26,3 +26,4 @@ New-solver npz states in log/st: D 11 and 10.5 (M 57 N 112), D 10 (M 57 N 112, M
 01:36 UTC: worktree on 46fa5227e (t5). D 9.5 and D 9 rows made on b4f992ff6 (--harm=13); D 8.5 onward on 46fa5227e.
 02:32 UTC: D 7 on 46fa5227e with PYTHONPATH md-107a-site (multidouble 10.6.0), chainrun2.sh; D 7.5 done on stock multidouble 7.2.0 (factors 31.8 s, 6 passes 266 s at M 109)
 03:40 UTC: D 7 done (M 125, steps -2.7e-8, -2.8e-8). REPORT.md written, raw push next. Stop condition D 7 reached.
+(clock at that line: 03:26 UTC)
