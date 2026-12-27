@@ -63,12 +63,12 @@ The harmonics law (M = 9.5 periods) is the miss: 14.3 to 15.1 periods are needed
 Scripts: `walk6.sh` (D 6.6, then 6.25), `walk6c.sh` (restart of D 6.25), `check_point.py`, `forecast6.py` / `forecast6.md` (written before the start), `miss_above.py`. Commit 46fa5227e, `--fine`, `--harm=14.5`, multidouble 10.6.0
 (md-107a-site), 8 threads, nice 10. Logs `chain_6.6.log`, `chain_6.25.log` (first walk), `chain_6.25_restart.log`, `walk6.log`. Rows: `hp/data/points_log_s5.csv` on `wip/i1326-s5-log` (542f82f1d, 18788fb09).
 
-| D | Delta | M | N (pieces) | M step | layout step | start off | leave (rate / 1-max uE / 1-mean uE) | last solve s | point s | process peak GB | fill |
+| D | Delta | M | N (pieces) | M step | layout step | start off | leave (rate / 1-max uE / 1-mean uE) | last solve s | point s (`seconds_all`) | process peak GB | fill |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 6.6 | 9.0317520458803 | 149 | 292 (10) | +6.5e-7 | +2.1e-7 | +4.1e-5 | 0.0220 / 0.00077 / 0.360 | 3295 | 6300 | 9.8 | 1.2 |
+| 6.6 | 9.0317520458803 | 149 | 292 (10) | +6.5e-7 | +2.1e-7 | +4.1e-5 | 0.0220 / 0.00077 / 0.360 | 595 | 3295 after the halving to D 6.7947 (the whole walk 6319 s wall) | 9.8 | 1.2 |
 | 6.25 | 9.8186308758830 | 181 | 394 (14) | +5.1e-8 | -4.4e-8 | -3.4e-5 | 0.0159 / 0.00060 / 0.354 | 854 | 6382 (restart) + 21600 (first walk) | 18.1 | 1.3 |
 
-- D 6.6: the M step is 6.5e-7, so 3 x |M step| is 1.9e-6: preliminary (the table in main asks for 3 x |M step| <= 1e-6).
+- D 6.6: the first start also failed (M 125 N 254, start off -3.2e-2, 2116 s); the walk halved to D 6.7947 and then solved D 6.6 (M 125 -> 133 -> 141 -> 149, layout 270 -> 292). The hc status of 10:57 UTC gave 3295 s as the last solve: it is `seconds_all` after the halving, the last solve took 595 s. The M step is 6.5e-7, so 3 x |M step| is 1.9e-6: preliminary (the table in main asks for 3 x |M step| <= 1e-6).
 - D 6.25 exceeds the 16 GB peak cap: 18.1 GB process peak (`/usr/bin/time`), 18.56 GB in the record, at M 181 N 394 (the walk's last two solves, 14 pieces). `check_point.py` reports `FAILS: GB`. Both steps are below 1e-6 and leave is positive, so by t5's count rule it counts; the cap breach is t5's to judge. No process was stopped for memory (rule: guards only refuse a start).
 - D 5.95 not started (t5 stopped it).
 - The D 6.25 start was refused once at 05:15 UTC (22 GB available, below 30), and started at 05:25 UTC by a wait for 31 GiB.
