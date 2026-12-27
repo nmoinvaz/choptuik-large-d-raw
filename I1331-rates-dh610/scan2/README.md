@@ -13,3 +13,8 @@ results from them are in the code repository's `solver/rt/data/rt_modes.csv`.
 - `scan/`: scans and Muller logs (`d12_pol_low_m32.log` is the polished one).
 - `logs/`, `bey/`: logs, Beyn columns and vectors (`fm*`, `fn*` and `r_f*` are the follow in D on polished states).
 - `scripts/`: shell and Python drivers, `forecast.md`, `REPORT.md`, `polish.csv`.
+
+Added 27 Dec after 04:00: `follow_all.py` and `follow_all_results.csv` (the three modes at M 32 up to D 18.058, one script), the polished
+states `q14.9287_M32`, `q16.2684_M32`, `q18.058_M32` and `q14.9287_M48`, `scan/d18.058_pol_m32.log` (real axis, plan flag NOT SETTLED),
+`logs/pair_18.058.out` and `logs/z472_18.058.out` (ellipses at D 18.058), and `scripts/dropped_unconverged_rows.csv` (rows left out of the table).
+`states/q14.9287_M48_p1.rts` is the first, unsolved M 48 polish; `q14.9287_M48.rts` is the second (max|F| 2.7e-22).

@@ -133,9 +133,10 @@ state.
 
 ## 9. Polished states (t5's third message, 01:50 to 04:00 UTC 27 Dec)
 
-The earlier lists in section 8 and the scan work of this stretch (D 12 rate 0.2468, 0.125 and 0.077; the D 13.9241 and 16.2684
-zeros and scans) came from the series-converted states, whose max|F| is 1e-9 to 1e-10. Those lists are withdrawn. Their rows
-are in `withdrawn_unpolished_rows.csv` and their logs stay in the raw folder, marked as unpolished in its README.
+The earlier lists in section 8 and the scan work of this stretch (D 12 rate 0.2468, 0.125 and 0.077; the D 13.9241 and
+16.2684 zeros and scans) came from the series-converted states, whose max|F| is 1e-9 to 1e-10. Those lists are
+withdrawn. Their rows are in `withdrawn_unpolished_rows.csv` and their logs stay in the raw folder, marked as unpolished
+in its README.
 
 ### 9.1 Polished states (`polish.csv`)
 
@@ -149,3 +150,73 @@ Each state is a Newton solve (`solve.sh`, staged cuts down to 1e-36, quad-double
 | 13.9241 | 32 | 3.66e-10 | 9.35e-31 |
 | 12 | 64 | 1.18e-14 | 3.37e-29 |
 | 12.6413 | 48 | 3.40e-10 | 5.79e-30 |
+| 14.9287 | 32 | 1.53e-10 | 9.08e-31 |
+| 16.2684 | 32 | 1.47e-10 | 4.50e-31 |
+| 18.058 | 32 | 1.59e-10 | 1.16e-30 |
+| 14.9287 | 48 | 2.83e-9 | 2.74e-22 |
+
+The M 48 state at D 14.9287 stopped at the 1e-30 cut with "NOT SOLVED" (max|F| 2.7e-22, below the 1e-20 rule). The first
+solve stalled at 1.5e-19 at the cut 1e-10 (72 weak directions); the second, from that state with `--cut=1e-11,...` and
+`--weak=110`, took 3.4 h on 3 threads. Its Delta 2.60619107932249201 differs from the M 32 state's by 9e-16.
+
+### 9.2 D 12, polished (checks of item 2)
+
+M 48 modes: lambda 1.3643211, 2.0489209, 2.8108950, constraints 5e-14, 7e-14, 2e-14. The Muller search from 0.2468 does
+not converge, and the polished M 32 scan 0.03 to 0.27 has no dip there: 0.2468 is gone. Rates 0.125 and 0.077 are not
+found as such. The polished state has the gauge zero (0.12565) and a zero at rate 0.13385 (lambda 0.5795), which is the
+same at M 32 and M 48 to 12 digits but has constraint 1.0e-2 at both M and does not fall: kind violates. The older 0.125
+and 0.077 values are "not converged in M".
+
+### 9.3 The three modes in D at M 32, polished (`follow_all_results.csv`, `follow_all.py`)
+
+Forecast (straight line in 1/(D-2) through D 12, 12.6413, 13.1786, written before the run, `forecast.md`) against the
+value:
+
+| D | lambda_1 | line | lambda_2 | line | lambda_3 | line |
+|---|---|---|---|---|---|---|
+| 13.9241 | 1.43129 | 1.4274 | 2.09809 | 2.0948 | 2.74502 | 2.7525 |
+| 14.9287 | 1.46473 | 1.4530 | 2.12467 | 2.1134 | 2.70476 | 2.7288 |
+| 16.2684 | 1.50772 | 1.4815 | 2.16438 | 2.1341 | 2.64351 | 2.7023 |
+| 18.058 | 1.56225 | 1.5121 | 2.23776 | 2.1564 | none physical | 2.6738 |
+
+Every point of modes 1 and 2 and of mode 3 through D 16.2684 has |Mv| below 1e-13, constraint from 1.8e-10 to 1.3e-8 and
+overlap with the previous vector from 0.9978 to 0.9995. The lines miss by growing amounts: the curves are not straight
+in 1/(D-2). The gap lambda_3 - lambda_2 is 0.647, 0.580, 0.479 at D 13.9241, 14.9287, 16.2684.
+
+M 48 at D 14.9287 (polished state, refine 3 from the M 32 vectors):
+
+| mode | lambda M 32 | lambda M 48 | constraint M 32 | constraint M 48 | \|Mv\| M 48 |
+|---|---|---|---|---|---|
+| 2 | 2.1246714 | 2.1246714 | 2.2e-9 | 1.6e-10 | 6.9e-18 |
+| 3 | 2.7047582 | 2.7047582 | 1.8e-9 | 1.8e-10 | 2.4e-17 |
+
+The lambda agree to the ten digits printed. The constraint falls by a factor of 10 to 14.
+
+### 9.4 Stop at D 18.058
+
+Mode 3 fails the overlap test (0.047, constraint 1.2). The gap rule (0.05) did not fire: lambda_3 - lambda_2 was 0.479
+at the last good D. By t5's rule for a lost overlap, one ellipse around the mean of the two upper rates (centre 0.46093,
+half widths 0.07 and 0.12, 32 points, 4 columns) was run at D 18.058 (`logs/pair_18.058.out`): no complex zero, three
+real zeros at rates 0.40843 (converged, constraint 1.2), 0.42840 (mode 2) and 0.48584 (|Mv| 1.6e-9, constraint 1.2). A
+real-axis scan at M 32 (0.40 to 0.52, 49 values, `scan/d18.058_pol_m32.log`, the plan flag says NOT SETTLED) has sign
+changes at 0.408, 0.428, 0.4713 to 0.4725 and 0.4850 to 0.4875. A tight ellipse at 0.4722 gives a fourth zero at 0.47244
+(lambda 2.4678, |Mv| 6e-8, not converged). The two unconverged zeros are not rows of the table
+(`dropped_unconverged_rows.csv`).
+
+What this does and does not show: at M 32 and D 18.058 no physical mode 3 is found where the line puts it (rate 0.4934).
+It is not shown that the mode has left the real axis or collided. Three non-physical real zeros sit within 0.08 of that
+rate, two of them unconverged. The mode may also be under-resolved at M 32 at this D; no M 48 state exists there (a
+polish takes about 3 h). The next step is a state between D 16.2684 and 18.058, and M 48 at D 18.058.
+
+### 9.5 Not done
+
+- M 64 at any D above 12 (no polished M 64 state; each takes about an hour on 2 threads at D 12).
+- D 12.5, 13, 15 and 18: no stored states; the nearest were used (12.6413, 13.1786, 14.9287, 18.058).
+- M 48 at D 18.058 and a state between D 16.2684 and 18.058.
+- Mode 1 at M 48 (t5 asked for the two upper modes).
+
+### 9.6 Forecast score
+
+Written 04:10: no stop by the gap rule through D 18.058 (80%): right, the rule did not fire. All points with overlap
+above 0.99 and constraint below 1e-8 (70%): wrong at D 18.058 (mode 3), and the constraint of mode 2 at D 16.2684 is
+1.3e-8. The gap at 18.058 was forecast at 0.5 +- 0.1: not measurable, mode 3 was lost.
